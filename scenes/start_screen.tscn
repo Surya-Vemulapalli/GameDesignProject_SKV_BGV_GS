@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dswlgva5r2o3g"]
 
-[ext_resource type="AudioStream" uid="uid://bh38njisrcqfh" path="res://Pristine_Title_Screen.ogg" id="1_ncxyx"]
-[ext_resource type="Script" uid="uid://e5ewbcgcfb4x" path="res://start_button.gd" id="2_start_button"]
-[ext_resource type="Script" uid="uid://bwianx5wn8h3n" path="res://start_screen.gd" id="3_start_screen"]
+[ext_resource type="AudioStream" uid="uid://bh38njisrcqfh" path="res://assets/audio/Pristine_Title_Screen.ogg" id="1_ncxyx"]
+[ext_resource type="Script" uid="uid://e5ewbcgcfb4x" path="res://scripts/start_button.gd" id="2_start_button"]
+[ext_resource type="Script" uid="uid://bwianx5wn8h3n" path="res://scripts/start_screen.gd" id="3_start_screen"]
 
 [node name="StartScreen" type="Control" unique_id=2004830375]
 layout_mode = 3

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ck2fkwbbiiex2"]
 
-[ext_resource type="AudioStream" uid="uid://bt8nv6u2jovwj" path="res://Pristine_Overworld.ogg" id="1_k4g30"]
+[ext_resource type="AudioStream" uid="uid://bt8nv6u2jovwj" path="res://assets/audio/Pristine_Overworld.ogg" id="1_k4g30"]
 
 [node name="Overworld" type="Node2D" unique_id=950411929]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://4vbr8p0e655f"
-path="res://.godot/imported/switch_buttons_down.svg-f1944415d6d48ffbd5af9261314fa60b.ctex"
+path="res://.godot/imported/switch_buttons_down.svg-8e0d0cc7920ba0ba65ac53d0640e94aa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://switch_buttons_down.svg"
-dest_files=["res://.godot/imported/switch_buttons_down.svg-f1944415d6d48ffbd5af9261314fa60b.ctex"]
+source_file="res://assets/images/switch_buttons_down.svg"
+dest_files=["res://.godot/imported/switch_buttons_down.svg-8e0d0cc7920ba0ba65ac53d0640e94aa.ctex"]
 
 [params]
 

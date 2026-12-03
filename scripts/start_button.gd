@@ -13,4 +13,4 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_pressed() -> void:
-	get_tree().change_scene_to_file("res://Overworld.tscn")
+	get_tree().change_scene_to_file("res://scenes/Overworld.tscn")
