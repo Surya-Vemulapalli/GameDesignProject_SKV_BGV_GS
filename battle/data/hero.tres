@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FighterStats" format=3]
+
+[ext_resource type="Script" path="res://battle/fighter_stats.gd" id="1_stats"]
+[ext_resource type="Script" path="res://battle/skill.gd" id="2_skill"]
+[ext_resource type="Resource" path="res://battle/skills/fireball.tres" id="3_fireball"]
+[ext_resource type="Resource" path="res://battle/skills/heal.tres" id="4_heal"]
+
+[resource]
+script = ExtResource("1_stats")
+display_name = "Hero"
+max_hp = 40
+max_mp = 12
+attack = 9
+defense = 5
+speed = 7
+skills = Array[ExtResource("2_skill")]([ExtResource("3_fireball"), ExtResource("4_heal")])

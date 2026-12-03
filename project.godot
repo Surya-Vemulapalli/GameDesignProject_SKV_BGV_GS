@@ -15,6 +15,10 @@ run/main_scene="uid://dswlgva5r2o3g"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameState="*res://game_state.gd"
+
 [display]
 
 window/stretch/mode="canvas_items"
