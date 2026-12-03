@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://4vbr8p0e655f"
-path="res://.godot/imported/switch_buttons_down.svg-8e0d0cc7920ba0ba65ac53d0640e94aa.ctex"
+uid="uid://c162370oytfax"
+path="res://.godot/imported/roads2W.png-a4403d4ba8682fa29c1de4c8c95f32ed.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/switch_buttons_down.svg"
-dest_files=["res://.godot/imported/switch_buttons_down.svg-8e0d0cc7920ba0ba65ac53d0640e94aa.ctex"]
+source_file="res://assets/spritesheets/roads2W.png"
+dest_files=["res://.godot/imported/roads2W.png-a4403d4ba8682fa29c1de4c8c95f32ed.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=4.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

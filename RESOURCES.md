@@ -1,3 +1,7 @@
 # External resources
 
 - **ShinyPeaberry bitmap font** by Emily Huo, from the [Peaberry Pixel Font v2.0](https://emhuo.itch.io/peaberry-pixel-font) release. Used on the start screen. Only the BMFont descriptor and its atlas image are included in `assets/fonts/`; the font is licensed under the SIL Open Font License 1.1 (see the original download's `OFL.txt`).
+- **House.png** by Maeve (Maeve Devs), from [Tiny Farm RPG - Asset Pack [16x16]](https://maevedevs.itch.io/farm-rpg). Included from the free “Farm RPG FREE 16x16 - Tiny Asset Pack” download in `assets/images/`. The creator permits use in commercial and non-commercial projects; assets may not be resold or redistributed.
+- **roads2W.png road tileset** from [Road Tiles by Kubi Games](https://kubigames.itch.io/road-tiles). Added to `assets/spritesheets/` as a 64×64 tile spritesheet (the source image is 512×192 pixels, forming an 8×3 grid).
+- **Manhole.png** from [Modern Manhole Cover Round Metal Street](https://freepixel.art/asset/modern-city/modern-manhole-cover-round-metal-street_20260217_074251/). Added as an overworld interaction sprite.
+- **SewerBackground.png** from [Pixel Art Sewer Background by Lil Cthulhu](https://lil-cthulhu.itch.io/pixel-art-sewer-background). Used as the Sewer scene background.
