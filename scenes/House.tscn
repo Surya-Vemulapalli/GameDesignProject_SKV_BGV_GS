@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/Kid_girl.png" id="npc_Daughter"]
 [ext_resource type="Script" path="res://scripts/npc.gd" id="npc_script"]
 [ext_resource type="AudioStream" path="res://assets/audio/Pristine_Overworld.ogg" id="music_overworld"]
+[ext_resource type="Script" path="res://scripts/scene_music.gd" id="scene_music"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Wife.png" id="npc_Wife"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_door"]
 atlas = ExtResource("2_atlas")
@@ -642,7 +644,15 @@ npc_id = "daughter"
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1720450401]
 stream = ExtResource("music_overworld")
 volume_db = -10.0
-autoplay = true
+script = ExtResource("scene_music")
+
+[node name="DahliaKitchen" type="Sprite2D" parent="People" unique_id=1720450630]
+position = Vector2(760, 150)
+scale = Vector2(2, 2)
+texture = ExtResource("npc_Wife")
+hframes = 4
+script = ExtResource("npc_script")
+npc_id = "wife_home"
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=2126394820 groups=["player"]]
 position = Vector2(476, 520)

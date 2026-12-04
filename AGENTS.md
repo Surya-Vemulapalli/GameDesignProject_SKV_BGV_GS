@@ -42,6 +42,15 @@ If a requested feature requires an unspecified design decision, identify the dec
 
 Implementation should support the intended design, not determine it.
 
+## Gameplay
+The mechanics below are the intended design, like the Story section.
+
+You can find loot in rusted boxes that can give healing items, equippable items, or could be an enemy.
+
+Sewer enemies: sewer bat, sewer rat, sludge snake, looties.
+
+There is no inventory or leveling up.
+
 ## Story
 The story below is the intended design. Use its characters, locations, and events when building scenes, dialogue, and fights. "You" and Kelly are used interchangeably: the player character is Kelly.
 
@@ -55,3 +64,9 @@ Then, after he gets the task done, he goes back home and gives his wife the seed
 Then, on the way to pick up the kids from school, they see an explosion in the direction they are heading. They are worried. They then speed their car to the school and send a signal to Elementa. They see the situation around the area, and they see that no one is hurt, but their kids are missing. Kelly sees a note saying, "If you want to see your kids, go to the sewers and find them". So you decide to figure out what happened to them while your wife goes to the bar for protection.
 
 You figure that this is mostly a trap to try to kill you, so you ask Torchy and Elementa to join you through the sewers. (This is the first area that has random encounters).
+
+You see the leader of the group who tried to attack you multiple times. Turns out, he was also a military vet (Jorgan) who got dishonorably discharged because you ratted him out to the general of the army for spying on people.  He will send a group of 6 goons to attack you first, then he will team up with 3 henchmen and attack you directly (Your party vs. him and his 3 henchmen). 
+
+After you defeat him, he says that his kids are being blocked off by a science experiment that he was working on, which was a project that was scrapped by the military. This would create a conglomerate animal that would fuse with each other and would cause a hive mind. After testing it, they realized that this was way too powerful and decided to scrap the plans altogether. You ratted him out before he even had the chance to leak this project. He decided to make one himself. 
+
+You then go to the deepest part of the sewers and find your kids; you are about to leave with them, but then suddenly you see some sewer rats, but they are a different color than normal, and they seem to be forming into one giant blob. Then the boss fight ensues. The issue is that most attacks get easily blocked by the blob, but the blob can’t do much damage in return. You would have to pierce through their defenses.

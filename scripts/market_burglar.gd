@@ -1,0 +1,103 @@
+class_name MarketBurglar
+extends Sprite2D
+## The burglar at the seed stall.
+## - During the seed purchase, walk_in() has him walk in from the right to the stand, next to Kelly.
+## - Right after Kelly wins the fight, he stands there, says his line and runs back off to the
+##   right; then the slime vendor thanks Kelly and gives him 3 free packets of wheat seeds.
+## Hidden the rest of the time, and gone for good once the fight is won.
+
+const GROUP := &"market_burglar"
+
+## Frames of Troublemaker.png.
+const FRAME_FACE_RIGHT := 1
+const FRAME_FACE_LEFT := 2
+const FRAME_KNIFE := 4  # Facing left, knife out.
+
+## Dialogue pose names (third entry of a Chapter1Intro line) and the frame each one shows.
+const POSES := {"knife": FRAME_KNIFE}
+const SPEAKER := "Burglar"
+
+## How far to Kelly's right the burglar stands, in screen pixels.
+@export var distance_from_player: float = 56.0
+## How far (screen pixels) off to the right he walks in from / runs off to.
+@export var offscreen_distance: float = 640.0
+## Seconds to walk in, and to run away.
+@export var walk_in_time: float = 1.6
+@export var run_time: float = 1.0
+## Distance from his position down to his feet, for drawing order (see DepthSort).
+@export var feet_offset: float = 30.0
+
+
+func _ready() -> void:
+	hide()
+	add_to_group(GROUP)
+	DialogueBox.line_started.connect(_on_line_started)
+	if GameState.has_flag(Chapter1Intro.MARKET_FIGHT_WON):
+		queue_free()
+		return
+	if GameState.has_flag(Chapter1Intro.MARKET_FIGHT_STARTED):
+		await get_tree().process_frame  # Let the player be put back where it stood.
+		_play_aftermath()
+
+
+## On his own lines, shows the line's pose; without one he just stands facing Kelly.
+func _on_line_started(speaker: String, pose: String) -> void:
+	if not visible or speaker != SPEAKER:
+		return
+	frame = POSES.get(pose, FRAME_FACE_LEFT)
+
+
+func _process(_delta: float) -> void:
+	DepthSort.apply(self, feet_offset)
+
+
+## Walks in from off-screen right to stand next to Kelly at the stand, facing him.
+func walk_in() -> void:
+	var player := _player()
+	if player == null:
+		return
+	player.can_move = false
+	var spot := player.global_position + Vector2(distance_from_player, 0)
+	global_position = spot + Vector2(offscreen_distance, 0)
+	frame = FRAME_FACE_LEFT
+	show()
+	var tween := create_tween()
+	tween.tween_property(self, "global_position", spot, walk_in_time)
+	await tween.finished
+
+
+func _play_aftermath() -> void:
+	GameState.set_flag(Chapter1Intro.MARKET_FIGHT_WON)
+	var player := _player()
+	if player:
+		player.can_move = false
+		global_position = player.global_position + Vector2(distance_from_player, 0)
+	frame = FRAME_FACE_LEFT
+	show()
+	await DialogueBox.show_lines(Chapter1Intro.LINES.burglar_flees)
+
+	if player:
+		player.can_move = false
+	frame = FRAME_FACE_RIGHT
+	var tween := create_tween()
+	tween.tween_property(self, "global_position:x", global_position.x + offscreen_distance, run_time)
+	await tween.finished
+	hide()
+
+	var vendor := _find_vendor()
+	if vendor and player:
+		vendor._face_toward(player.global_position)
+	GameState.set_flag(Chapter1Intro.GOT_FREE_WHEAT_SEEDS)
+	await DialogueBox.show_lines(Chapter1Intro.LINES.slime_vendor_thanks)
+	queue_free()
+
+
+func _player() -> Node2D:
+	return get_tree().get_first_node_in_group("player") as Node2D
+
+
+func _find_vendor() -> Node:
+	for npc in get_tree().get_nodes_in_group("npc"):
+		if npc.npc_id == "slime_vendor":
+			return npc
+	return null
