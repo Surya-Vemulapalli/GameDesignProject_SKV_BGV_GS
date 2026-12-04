@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="4_uudm8"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="5_bmqi4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/Wife.png" id="npc_Wife"]
+[ext_resource type="Script" path="res://scripts/npc.gd" id="npc_script"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_Wife"]
 atlas = ExtResource("npc_Wife")
@@ -202,6 +203,8 @@ shape = SubResource("RectangleShape2D_35sc8")
 position = Vector2(300, 180)
 scale = Vector2(2, 2)
 texture = SubResource("AtlasTexture_Wife")
+script = ExtResource("npc_script")
+npc_id = "wife"
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=919962410 groups=["player"]]
 position = Vector2(480, 488)

@@ -6,6 +6,8 @@ extends CharacterBody2D
 @export var bounds := Rect2(0, 0, 1152, 648)
 ## Keeps the player this many pixels inside the bounds.
 @export var screen_margin: float = 32.0
+## How close (in pixels) the player must be to a character to talk to them.
+@export var talk_distance: float = 64.0
 
 ## Set to false to freeze the player, e.g. while a prompt is open.
 var can_move := true
@@ -17,6 +19,26 @@ var facing := "down"
 
 func _ready() -> void:
 	SceneDoor.place_arriving_player(self)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not can_move or not event.is_action_pressed("interact"):
+		return
+	var npc := _nearest_npc()
+	if npc:
+		get_viewport().set_input_as_handled()
+		npc.interact()
+
+
+func _nearest_npc() -> Node2D:
+	var nearest: Node2D = null
+	var nearest_distance := talk_distance
+	for npc: Node2D in get_tree().get_nodes_in_group("npc"):
+		var distance := global_position.distance_to(npc.global_position)
+		if distance <= nearest_distance:
+			nearest = npc
+			nearest_distance = distance
+	return nearest
 
 
 func _physics_process(_delta: float) -> void:

@@ -7,6 +7,7 @@
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="5_cmj1i"]
 [ext_resource type="Texture2D" path="res://assets/sprites/Kid_boy.png" id="npc_Son"]
 [ext_resource type="Texture2D" path="res://assets/sprites/Kid_girl.png" id="npc_Daughter"]
+[ext_resource type="Script" path="res://scripts/npc.gd" id="npc_script"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_Son"]
 atlas = ExtResource("npc_Son")
@@ -490,6 +491,7 @@ position = Vector2(476, 624)
 script = ExtResource("3_etd6b")
 target_scene = "res://scenes/Overworld.tscn"
 spawn_point = "FromHouseFront"
+required_flag = "seed_talk_done"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/FrontDoor" unique_id=1451176438]
 shape = SubResource("RectangleShape2D_ea8vi")
@@ -632,11 +634,15 @@ shape = SubResource("RectangleShape2D_tn3j6")
 position = Vector2(100, 220)
 scale = Vector2(2, 2)
 texture = SubResource("AtlasTexture_Son")
+script = ExtResource("npc_script")
+npc_id = "son"
 
 [node name="Daughter" type="Sprite2D" parent="People" unique_id=1720450303]
 position = Vector2(160, 220)
 scale = Vector2(2, 2)
 texture = SubResource("AtlasTexture_Daughter")
+script = ExtResource("npc_script")
+npc_id = "daughter"
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=2126394820 groups=["player"]]
 position = Vector2(476, 520)

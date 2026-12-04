@@ -6,6 +6,10 @@ extends Area2D
 @export_file("*.tscn") var target_scene := ""
 @export var spawn_point := ""
 @export_enum("down", "up", "left", "right") var arrival_facing := "down"
+## If set, the door stays shut until GameState has this flag; walking into it shows
+## locked_lines (a Chapter1Intro.LINES key) instead.
+@export var required_flag := ""
+@export var locked_lines := "yard_locked"
 
 # Remembered across the scene change; read by the arriving player.
 static var _pending_spawn := ""
@@ -18,6 +22,9 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node) -> void:
 	if not body.is_in_group("player") or target_scene.is_empty():
+		return
+	if not required_flag.is_empty() and not GameState.has_flag(required_flag):
+		DialogueBox.show_lines(Chapter1Intro.LINES.get(locked_lines, []))
 		return
 	_pending_spawn = spawn_point
 	_pending_facing = arrival_facing
