@@ -11,8 +11,6 @@ extends Control
 const GAME_OVER_SCENE := "res://scenes/start_screen.tscn"
 const FONT_PATH := "res://assets/fonts/ShinyPeaberry.fnt"
 const MESSAGE_TIME := 1.0
-const CRIT_CHANCE := 0.08
-const ENEMY_SKILL_CHANCE := 0.35
 ## Enemies only use healing skills when an ally is below this fraction of max HP.
 const ENEMY_HEAL_THRESHOLD := 0.6
 ## Pixel-art enemy sprites are drawn at this multiple of their size.
@@ -34,7 +32,7 @@ signal _accepted
 @onready var enemy_row: HBoxContainer = %EnemyRow
 @onready var party_grid: GridContainer = %PartyGrid
 @onready var command_menu: HBoxContainer = %CommandMenu
-@onready var skill_menu: VBoxContainer = %SkillMenu
+@onready var skill_menu: GridContainer = %SkillMenu
 @onready var message_label: Label = %MessageLabel
 @onready var description_label: Label = %DescriptionLabel
 @onready var command_buttons := {
@@ -116,7 +114,7 @@ func _run_battle() -> void:
 		for actor in _turn_order():
 			if not actor.is_alive():
 				continue  # Knocked out earlier this round.
-			actor.defending = false
+			actor.begin_turn()
 
 			var command: Dictionary
 			if actor.is_enemy:
@@ -128,6 +126,12 @@ func _run_battle() -> void:
 			if escaped:
 				get_tree().change_scene_to_file(GameState.return_scene)
 				return
+			var poison_damage := actor.end_turn()
+			if poison_damage > 0:
+				_float_text(actor, str(poison_damage), Color(0.7, 0.4, 0.8))
+				await _say("%s takes %d poison damage." % [actor.display_name, poison_damage])
+				if not actor.is_alive():
+					await _knock_out(actor)
 			if _alive(enemies).is_empty():
 				await _end_battle("Victory!", GameState.return_scene)
 				return
@@ -142,7 +146,7 @@ func _turn_order() -> Array[Battler]:
 		if battler.is_alive():
 			order.append(battler)
 	order.shuffle()  # Random tie-break between equal speeds.
-	order.sort_custom(func(a: Battler, b: Battler) -> bool: return a.stats.speed > b.stats.speed)
+	order.sort_custom(func(a: Battler, b: Battler) -> bool: return a.effective_stat("speed") > b.effective_stat("speed"))
 	return order
 
 
@@ -201,9 +205,10 @@ func _pick_skill(actor: Battler) -> Skill:
 	var buttons: Array = []
 	for skill in actor.stats.skills:
 		var button := _make_menu_button("%s  %d MP" % [skill.display_name, skill.mp_cost])
-		button.disabled = actor.mp < skill.mp_cost
+		button.disabled = not actor.can_afford(skill)
 		button.pressed.connect(_on_pick.bind(skill))
 		button.focus_entered.connect(func() -> void: description_label.text = skill.description)
+		button.mouse_entered.connect(func() -> void: description_label.text = skill.description)
 		buttons.append(button)
 	var back := _make_menu_button("Back")
 	back.pressed.connect(_on_pick.bind(null))
@@ -223,7 +228,9 @@ func _pick_skill(actor: Battler) -> Skill:
 ## Returns null if the player backs out.
 func _pick_target(actor: Battler, skill: Skill) -> Battler:
 	var candidates := _targets_for(actor, skill)
-	if candidates.size() == 1:
+	if candidates.is_empty():
+		return null
+	if skill.all_targets or candidates.size() == 1:
 		return candidates[0]
 	message_label.text = "Use %s on whom?" % skill.display_name
 	var buttons: Array = candidates.map(func(b: Battler) -> Button: return b.button)
@@ -234,14 +241,14 @@ func _pick_target(actor: Battler, skill: Skill) -> Battler:
 func _enemy_command(actor: Battler) -> Dictionary:
 	var usable: Array[Skill] = []
 	for candidate in actor.stats.skills:
-		if actor.mp < candidate.mp_cost:
+		if not actor.can_afford(candidate):
 			continue
 		if candidate.kind == Skill.Kind.HEAL and _most_hurt(_targets_for(actor, candidate)) == null:
 			continue  # Nobody needs healing.
 		usable.append(candidate)
 
 	var skill := _basic_attack
-	if not usable.is_empty() and randf() < ENEMY_SKILL_CHANCE:
+	if not usable.is_empty():
 		skill = usable.pick_random()
 
 	var target: Battler
@@ -271,53 +278,63 @@ func _perform(actor: Battler, command: Dictionary) -> bool:
 
 
 func _use_skill(actor: Battler, skill: Skill, target: Battler) -> void:
-	if not target.is_alive():
-		# The chosen target was knocked out earlier in the round; pick another one.
-		var others := _targets_for(actor, skill)
-		if others.is_empty():
-			return
-		target = others.pick_random()
-
-	actor.spend_mp(skill.mp_cost)
-	if skill == _basic_attack:
-		await _say("%s attacks!" % actor.display_name)
-	else:
-		await _say("%s uses %s!" % [actor.display_name, skill.display_name])
-
-	if skill.kind == Skill.Kind.HEAL:
-		var healed := target.heal(skill.heal_amount)
-		_float_text(target, "+%d" % healed, HP_COLOR)
-		await _say("%s recovers %d HP." % [target.display_name, healed])
+	if not actor.can_afford(skill):
 		return
-
-	var hit := _calc_damage(actor, target, skill)
-	var dealt := target.take_damage(hit.amount)
-	_hit_effect(target)
-	_float_text(target, str(dealt), Color(1, 0.4, 0.35) if hit.crit else Color.WHITE)
-	var text := "%s takes %d damage." % [target.display_name, dealt]
-	if hit.crit:
-		text = "A critical hit! " + text
-	await _say(text)
-
-	if not target.is_alive():
-		await _knock_out(target)
-		await _say("%s is defeated!" % target.display_name)
+	var targets := _targets_for(actor, skill)
+	if targets.is_empty():
+		return
+	if not skill.all_targets:
+		if not target.is_alive():
+			target = targets[0]
+		targets = [target]
+	actor.spend_mp(skill.mp_cost)
+	await _say("%s uses %s!" % [actor.display_name, skill.display_name])
+	var charge_multiplier := 2.0 if actor.charged and skill.kind == Skill.Kind.DAMAGE else 1.0
+	if skill.kind == Skill.Kind.DAMAGE:
+		actor.charged = false
+	for recipient in targets:
+		if not actor.is_alive():
+			break
+		if skill.kind == Skill.Kind.HEAL:
+			var healed := recipient.heal(skill.heal_amount)
+			_float_text(recipient, "+%d" % healed, HP_COLOR)
+			await _say("%s recovers %d HP." % [recipient.display_name, healed])
+		elif skill.kind == Skill.Kind.DAMAGE:
+			var amount := ceili(_calc_damage(actor, recipient, skill).amount * charge_multiplier)
+			var dealt := recipient.take_damage(amount)
+			_hit_effect(recipient)
+			_float_text(recipient, str(dealt), Color.WHITE)
+			await _say("%s takes %d damage." % [recipient.display_name, dealt])
+			if not recipient.is_alive():
+				await _knock_out(recipient)
+				await _say("%s is defeated!" % recipient.display_name)
+			elif recipient.counter_ready and actor.is_enemy != recipient.is_enemy:
+				var counter := Skill.new()
+				counter.element = "electric"
+				var counter_damage := actor.take_damage(_calc_damage(recipient, actor, counter).amount)
+				_hit_effect(actor)
+				_float_text(actor, str(counter_damage), Color.WHITE)
+				await _say("%s counters for %d damage!" % [recipient.display_name, counter_damage])
+				if not actor.is_alive():
+					await _knock_out(actor)
+		if skill.effect == "fortify" and actor.is_alive():
+			actor.apply_effect(skill)
+		elif recipient.is_alive() and skill.effect not in ["", "fortify"]:
+			recipient.apply_effect(skill)
+			await _say("%s: %s." % [recipient.display_name, skill.effect.replace("_", " ")])
 
 
 func _calc_damage(attacker: Battler, defender: Battler, skill: Skill) -> Dictionary:
-	var raw := attacker.stats.offense * skill.power - defender.stats.defense * 0.5
-	raw = maxf(raw, 1.0) * randf_range(0.85, 1.0)
-	var crit := randf() < CRIT_CHANCE
-	if crit:
-		raw *= 1.5
-	return {amount = maxi(roundi(raw), 1), crit = crit}
+	var defense := defender.effective_stat("defense") * (1.0 - skill.defense_ignore)
+	var raw := attacker.effective_stat("offense") * skill.power - defense * 0.5
+	return {amount = maxi(ceili(raw), 1)}
 
 
 func _escape_chance(actor: Battler) -> float:
-	var fastest_enemy := 0
+	var fastest_enemy := 0.0
 	for enemy in _alive(enemies):
-		fastest_enemy = maxi(fastest_enemy, enemy.stats.speed)
-	return clampf(0.5 + (actor.stats.speed - fastest_enemy) * 0.1, 0.1, 0.95)
+		fastest_enemy = maxf(fastest_enemy, enemy.effective_stat("speed"))
+	return clampf(0.5 + (actor.effective_stat("speed") - fastest_enemy) * 0.1, 0.1, 0.95)
 
 
 # --- Helpers ------------------------------------------------------------------------------------
@@ -421,7 +438,7 @@ func _set_pickable(buttons: Array, pickable: bool) -> void:
 func _describe_command(command: StringName) -> void:
 	var descriptions := {
 		&"attack": "Attack one enemy using offense against defense.",
-		&"skills": "Choose a move. Character move sets are still being designed.",
+		&"skills": "Choose an MP-powered skill. Hover or focus a move to see its effect.",
 		&"defend": "Halve incoming damage until this character's next turn.",
 		&"run": "Try to retreat with the entire party. Speed affects the chance of escape.",
 	}
@@ -447,7 +464,16 @@ func _build_enemy_view(enemy: Battler) -> void:
 
 	var button := Button.new()
 	button.flat = true
-	if enemy.stats.texture:
+	if enemy.stats.animations:
+		button.custom_minimum_size = Vector2(200, 200)
+		var sprite := AnimatedSprite2D.new()
+		sprite.sprite_frames = enemy.stats.animations
+		sprite.scale = Vector2(0.60, 0.60)
+		button.add_child(sprite)
+		button.resized.connect(func() -> void: sprite.position = button.size / 2.0)
+		sprite.play("idle")
+		enemy.sprite = sprite
+	elif enemy.stats.texture:
 		button.icon = enemy.stats.texture
 		button.expand_icon = true
 		button.custom_minimum_size = Vector2(230, 250)
@@ -466,6 +492,13 @@ func _build_enemy_view(enemy: Battler) -> void:
 	box.add_child(bar)
 	box.move_child(name_label, 0)
 	box.move_child(bar, 1)
+	var hp_label := Label.new()
+	hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hp_label.add_theme_font_size_override("font_size", 20)
+	box.add_child(hp_label)
+	box.move_child(hp_label, 2)
+	enemy.hp_label = hp_label
+	_add_status_label(enemy, box)
 
 	enemy.view = box
 	enemy.button = button
@@ -484,7 +517,7 @@ func _build_party_view(member: Battler) -> void:
 	box.add_theme_constant_override("separation", 8)
 	var button := Button.new()
 	button.flat = true
-	button.custom_minimum_size = Vector2(142, 190)
+	button.custom_minimum_size = Vector2(142, 140)
 	if member.stats.texture:
 		button.icon = member.stats.texture
 		button.expand_icon = true
@@ -500,12 +533,15 @@ func _build_party_view(member: Battler) -> void:
 	box.add_child(bar)
 	var hp_label := Label.new()
 	hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hp_label.add_theme_font_size_override("font_size", 20)
 	box.add_child(hp_label)
 	var mp_label := Label.new()
 	mp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	mp_label.add_theme_font_size_override("font_size", 20)
 	mp_label.modulate = MP_COLOR.lightened(0.4)
 	mp_label.visible = member.stats.max_mp > 0
 	box.add_child(mp_label)
+	_add_status_label(member, box)
 	member.view = box
 	member.button = button
 	member.name_label = name_label
@@ -518,7 +554,26 @@ func _build_party_view(member: Battler) -> void:
 	_refresh_view(member)
 
 
+func _add_status_label(battler: Battler, box: VBoxContainer) -> void:
+	var label := Label.new()
+	label.add_theme_font_size_override("font_size", 14)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.custom_minimum_size.y = 20
+	box.add_child(label)
+	battler.status_label = label
+
+
 func _refresh_view(battler: Battler) -> void:
+	if battler.status_label:
+		var statuses := PackedStringArray()
+		for key in battler.effects:
+			statuses.append("%s (%d)" % [key.replace("_", " "), battler.effects[key].turns])
+		if battler.charged: statuses.append("Charged")
+		if battler.counter_ready: statuses.append("Counter")
+		if battler.fortified: statuses.append("Fortified")
+		if battler.defending: statuses.append("Defending")
+		battler.status_label.text = ", ".join(statuses)
 	battler.hp_bar.value = battler.hp
 	if battler.hp_label:
 		battler.hp_label.text = "HP %d/%d" % [battler.hp, battler.stats.max_hp]
@@ -547,6 +602,7 @@ func _make_menu_button(text: String) -> Button:
 	var button := Button.new()
 	button.text = text
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.add_theme_font_size_override("font_size", 20)
 	return button
 
 
@@ -583,6 +639,11 @@ func _float_text(battler: Battler, text: String, color: Color) -> void:
 
 func _knock_out(battler: Battler) -> void:
 	if battler.is_enemy:
+		if battler.sprite and battler.stats.animations.has_animation("death"):
+			battler.sprite.play("death")
+			await battler.sprite.animation_finished
+			battler.view.hide()
+			return
 		var tween := create_tween()
 		tween.tween_property(battler.view, "modulate:a", 0.0, 0.5)
 		await tween.finished

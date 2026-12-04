@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Winter Gust"
+description = "Ice | 0.9x power. Hit all enemies; reduce speed by 25% for 3 turns."
+mp_cost = 10
+power = 0.9
+element = "ice"
+all_targets = true
+effect = "speed_down"
+effect_strength = 0.25

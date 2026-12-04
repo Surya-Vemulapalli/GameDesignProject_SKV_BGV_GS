@@ -45,7 +45,7 @@ color = Color(0.10, 0.16, 0.20, 1)
 [node name="Field" type="HBoxContainer" parent="."]
 layout_mode = 1
 anchor_right = 1.0
-anchor_top = 0.35
+anchor_top = 0.32
 anchor_bottom = 0.88
 offset_left = 24.0
 offset_top = 16.0
@@ -125,18 +125,27 @@ layout_mode = 2
 text = "Retreat"
 alignment = 0
 
-[node name="SkillMenu" type="VBoxContainer" parent="BottomPanel/Margin/Columns"]
+[node name="SkillMenu" type="GridContainer" parent="BottomPanel/Margin/Columns"]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(260, 0)
+custom_minimum_size = Vector2(500, 0)
+columns = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 8
 layout_mode = 2
 
-[node name="DescriptionLabel" type="Label" parent="BottomPanel/Margin/Columns"]
+[node name="DescriptionScroll" type="ScrollContainer" parent="BottomPanel/Margin/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 0
+
+[node name="DescriptionLabel" type="Label" parent="BottomPanel/Margin/Columns/DescriptionScroll"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
 autowrap_mode = 3
+theme_override_font_sizes/font_size = 20
 text = "Choose a command to see its description."
 
 [node name="MessagePanel" type="PanelContainer" parent="."]

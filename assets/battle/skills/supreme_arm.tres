@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Supreme Arm"
+description = "Neutral | 1.6x power. Crush one party member with a heavy blow."
+mp_cost = 0
+power = 1.6
+element = "neutral"

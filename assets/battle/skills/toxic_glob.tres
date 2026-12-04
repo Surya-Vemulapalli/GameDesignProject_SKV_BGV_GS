@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Toxic Glob"
+description = "Poison | 1.2x power. Hit and poison one enemy: 15 damage for 3 turns."
+mp_cost = 6
+power = 1.2
+element = "poison"
+effect = "poison"
+effect_strength = 15.0

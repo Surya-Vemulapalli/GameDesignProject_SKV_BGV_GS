@@ -2,17 +2,24 @@
 
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="1_stats"]
 [ext_resource type="Texture2D" path="res://assets/sprites/rat_conglomerate.png" id="2_tex"]
-[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="3_skill"]
-[ext_resource type="Resource" path="res://assets/battle/skills/gnaw.tres" id="4_gnaw"]
-[ext_resource type="Resource" path="res://assets/battle/skills/regroup.tres" id="5_regroup"]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://assets/battle/skills/rat_attack.tres" id="move_0"]
+[ext_resource type="Resource" path="res://assets/battle/skills/supreme_arm.tres" id="move_1"]
+[ext_resource type="Resource" path="res://assets/battle/skills/fortified_attack.tres" id="move_2"]
+[ext_resource type="Resource" path="res://assets/battle/skills/sewer_storm.tres" id="move_3"]
+
+[ext_resource type="SpriteFrames" path="res://assets/battle/enemies/rat_conglomerate_frames.tres" id="animation"]
 
 [resource]
 script = ExtResource("1_stats")
 display_name = "Rat Conglomerate"
 texture = ExtResource("2_tex")
-max_hp = 45
-max_mp = 6
-offense = 8
-defense = 4
-speed = 5
-skills = Array[ExtResource("3_skill")]([ExtResource("4_gnaw"), ExtResource("5_regroup")])
+max_hp = 1800
+max_mp = 0
+offense = 110
+defense = 150
+speed = 60
+infinite_mp = true
+skills = Array[ExtResource("skill_type")]([ExtResource("move_0"), ExtResource("move_1"), ExtResource("move_2"), ExtResource("move_3")])
+animations = ExtResource("animation")
