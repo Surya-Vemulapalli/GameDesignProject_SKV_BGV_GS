@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" path="res://assets/images/Oak_Tree.png" id="8_oak_tree"]
 [ext_resource type="Texture2D" path="res://assets/images/FarmLand_Tile.png" id="9_farmland"]
 [ext_resource type="Texture2D" path="res://assets/images/Outdoor_Decor_Free.png" id="10_decor"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/elementa_frames.tres" id="11_elementa"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_carrot"]
 atlas = ExtResource("10_decor")
@@ -21,6 +22,30 @@ region = Rect2(64, 32, 16, 16)
 [sub_resource type="AtlasTexture" id="AtlasTexture_wheat"]
 atlas = ExtResource("10_decor")
 region = Rect2(96, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_RedTulip"]
+atlas = ExtResource("10_decor")
+region = Rect2(0, 128, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_YellowRose"]
+atlas = ExtResource("10_decor")
+region = Rect2(16, 144, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_RedDaisy"]
+atlas = ExtResource("10_decor")
+region = Rect2(0, 160, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_YellowTulip"]
+atlas = ExtResource("10_decor")
+region = Rect2(16, 128, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_RedRose"]
+atlas = ExtResource("10_decor")
+region = Rect2(0, 144, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_YellowDaisy"]
+atlas = ExtResource("10_decor")
+region = Rect2(16, 160, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8xaq6"]
 atlas = ExtResource("6_ff6um")
@@ -172,7 +197,7 @@ offset_bottom = 648.0
 color = Color(0.627451, 0.7529412, 0.4392157, 1)
 
 [node name="BackDoorMat" type="Sprite2D" parent="World" unique_id=1859563062]
-position = Vector2(161, 330)
+position = Vector2(161, 334)
 rotation = 1.5707964
 texture = SubResource("AtlasTexture_8xaq6")
 
@@ -267,6 +292,115 @@ position = Vector2(192, 256)
 texture = SubResource("AtlasTexture_wheat")
 centered = false
 position = Vector2(208, 256)
+
+[node name="FlowerBed" type="Node2D" parent="World" unique_id=1720450101]
+position = Vector2(203, 342)
+
+[node name="Flower1" type="Sprite2D" parent="World/FlowerBed" unique_id=1720450102]
+position = Vector2(0, 0)
+texture = SubResource("AtlasTexture_RedTulip")
+centered = false
+
+[node name="Flower2" type="Sprite2D" parent="World/FlowerBed" unique_id=1720450103]
+position = Vector2(10, 0)
+texture = SubResource("AtlasTexture_RedDaisy")
+centered = false
+
+[node name="Flower3" type="Sprite2D" parent="World/FlowerBed" unique_id=1720450104]
+position = Vector2(20, 0)
+texture = SubResource("AtlasTexture_RedRose")
+centered = false
+
+[node name="Flower4" type="Sprite2D" parent="World/FlowerBed" unique_id=1720450105]
+position = Vector2(30, 0)
+texture = SubResource("AtlasTexture_RedTulip")
+centered = false
+
+[node name="Flower5" type="Sprite2D" parent="World/FlowerBed" unique_id=1720450106]
+position = Vector2(40, 0)
+texture = SubResource("AtlasTexture_RedDaisy")
+centered = false
+
+[node name="Flower6" type="Sprite2D" parent="World/FlowerBed" unique_id=1720450107]
+position = Vector2(5, 8)
+texture = SubResource("AtlasTexture_YellowTulip")
+centered = false
+
+[node name="Flower7" type="Sprite2D" parent="World/FlowerBed" unique_id=1720450108]
+position = Vector2(15, 8)
+texture = SubResource("AtlasTexture_YellowDaisy")
+centered = false
+
+[node name="Flower8" type="Sprite2D" parent="World/FlowerBed" unique_id=1720450109]
+position = Vector2(25, 8)
+texture = SubResource("AtlasTexture_YellowRose")
+centered = false
+
+[node name="Flower9" type="Sprite2D" parent="World/FlowerBed" unique_id=1720450110]
+position = Vector2(35, 8)
+texture = SubResource("AtlasTexture_YellowTulip")
+centered = false
+
+[node name="Flower10" type="Sprite2D" parent="World/FlowerBed" unique_id=1720450111]
+position = Vector2(45, 8)
+texture = SubResource("AtlasTexture_YellowDaisy")
+centered = false
+
+[node name="Flower11" type="Sprite2D" parent="World/FlowerBed" unique_id=1720450112]
+position = Vector2(0, 16)
+texture = SubResource("AtlasTexture_RedTulip")
+centered = false
+
+[node name="Flower12" type="Sprite2D" parent="World/FlowerBed" unique_id=1720450113]
+position = Vector2(10, 16)
+texture = SubResource("AtlasTexture_RedDaisy")
+centered = false
+
+[node name="Flower13" type="Sprite2D" parent="World/FlowerBed" unique_id=1720450114]
+position = Vector2(20, 16)
+texture = SubResource("AtlasTexture_RedRose")
+centered = false
+
+[node name="Flower14" type="Sprite2D" parent="World/FlowerBed" unique_id=1720450115]
+position = Vector2(30, 16)
+texture = SubResource("AtlasTexture_RedTulip")
+centered = false
+
+[node name="Flower15" type="Sprite2D" parent="World/FlowerBed" unique_id=1720450116]
+position = Vector2(40, 16)
+texture = SubResource("AtlasTexture_RedDaisy")
+centered = false
+
+[node name="Flower16" type="Sprite2D" parent="World/FlowerBed" unique_id=1720450117]
+position = Vector2(5, 24)
+texture = SubResource("AtlasTexture_YellowTulip")
+centered = false
+
+[node name="Flower17" type="Sprite2D" parent="World/FlowerBed" unique_id=1720450118]
+position = Vector2(15, 24)
+texture = SubResource("AtlasTexture_YellowDaisy")
+centered = false
+
+[node name="Flower18" type="Sprite2D" parent="World/FlowerBed" unique_id=1720450119]
+position = Vector2(25, 24)
+texture = SubResource("AtlasTexture_YellowRose")
+centered = false
+
+[node name="Flower19" type="Sprite2D" parent="World/FlowerBed" unique_id=1720450120]
+position = Vector2(35, 24)
+texture = SubResource("AtlasTexture_YellowTulip")
+centered = false
+
+[node name="Flower20" type="Sprite2D" parent="World/FlowerBed" unique_id=1720450121]
+position = Vector2(45, 24)
+texture = SubResource("AtlasTexture_YellowDaisy")
+centered = false
+
+[node name="Elementa" type="AnimatedSprite2D" parent="World" unique_id=1720450201]
+position = Vector2(231, 357)
+sprite_frames = ExtResource("11_elementa")
+animation = &"idle_down"
+autoplay = "idle_down"
 
 [node name="Trees" type="Node2D" parent="World" unique_id=1914614310]
 
@@ -407,7 +541,7 @@ arrival_facing = "up"
 shape = SubResource("RectangleShape2D_wbcx6")
 
 [node name="HouseBackDoor" type="Area2D" parent="World/Doorways" unique_id=1565484612]
-position = Vector2(161, 332)
+position = Vector2(161, 336)
 script = ExtResource("8_666lb")
 target_scene = "res://scenes/House.tscn"
 spawn_point = "FromLivingRoomBack"

@@ -5,6 +5,16 @@
 [ext_resource type="Script" path="res://scripts/scene_door.gd" id="3_etd6b"]
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="4_lr155"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="5_cmj1i"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Kid_boy.png" id="npc_Son"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Kid_girl.png" id="npc_Daughter"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_Son"]
+atlas = ExtResource("npc_Son")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_Daughter"]
+atlas = ExtResource("npc_Daughter")
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_door"]
 atlas = ExtResource("2_atlas")
@@ -615,6 +625,18 @@ shape = SubResource("RectangleShape2D_1tde7")
 [node name="BackEntrance_Plant" type="CollisionShape2D" parent="Collision" unique_id=959849389]
 position = Vector2(1114, 492)
 shape = SubResource("RectangleShape2D_tn3j6")
+
+[node name="People" type="Node2D" parent="." unique_id=1720450301]
+
+[node name="Son" type="Sprite2D" parent="People" unique_id=1720450302]
+position = Vector2(100, 220)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_Son")
+
+[node name="Daughter" type="Sprite2D" parent="People" unique_id=1720450303]
+position = Vector2(160, 220)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_Daughter")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=2126394820 groups=["player"]]
 position = Vector2(476, 520)
