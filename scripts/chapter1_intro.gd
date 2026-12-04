@@ -23,12 +23,17 @@ const LINES := {
 	"son_first": [
 		["Michael", "Good morning dad."],
 		["Kelly", "Good morning Michael. Are you ready for school?"],
+		["Michael", "I am mostly ready, but I am worried about how well I am going to do on this exam."],
+		["Kelly", "Didn't you study for it?"],
+		["Michael", "Yes I did, but I feel like no matter how much I study, it never seems like enough?"],
+		["Kelly", "Remember, do the best you can."],
+		["Michael", "Yes dad."],
 	],
 	"daughter_first": [
 		["Michelle", "Good morning dad."],
 		["Kelly", "Good morning Michelle. Are you ready for school?"],
-		["Michelle", I am dad, I have my presentation ready for my class."],
-		["Kelly", "Remeber to memorize your presentation instead of trying to read off of it. "],
+		["Michelle", "Don't worry dad, I have my presentation ready for my class."],
+		["Kelly", "Remember to memorize your presentation instead of trying to read off of it."],
 	],
 	"elementa_first": [
 		["Kelly", "Good morning Elementa."],
