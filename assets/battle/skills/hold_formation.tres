@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+display_name = "Hold Formation"
+description = "Raise all allies defense by 20% for 3 turns."
+mp_cost = 6
+power = 0
+kind = 2
+target = 1
+all_targets = true
+effect = "defense_up"
+effect_strength = 0.2
+animation_style = &"hold_formation"

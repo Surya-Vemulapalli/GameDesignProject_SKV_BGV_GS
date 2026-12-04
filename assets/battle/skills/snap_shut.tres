@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+display_name = "Snap Shut"
+description = "Neutral | 1.5x power against one target."
+mp_cost = 4
+power = 1.5
+animation_style = &"snap_shut"

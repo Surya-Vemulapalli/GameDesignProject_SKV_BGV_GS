@@ -20,7 +20,7 @@ offset_top = 32.0
 offset_right = 900.0
 offset_bottom = 100.0
 theme_override_font_sizes/font_size = 28
-text = "PIXEL SHATTER — TRANSITION DEMO\nSewer walkway · Kelly encounters two rats"
+text = "PIXEL SHATTER — TRANSITION DEMO\nSewer walkway · Kelly encounters two sewer creatures"
 
 [node name="Start" type="Button" parent="."]
 layout_mode = 1

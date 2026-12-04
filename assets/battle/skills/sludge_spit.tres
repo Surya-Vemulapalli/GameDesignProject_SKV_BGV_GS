@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+display_name = "Sludge Spit"
+description = "Poison | 0.8x power. Lower target speed 25% for 3 turns."
+mp_cost = 5
+power = 0.8
+element = "poison"
+effect = "speed_down"
+effect_strength = 0.25
+animation_style = &"sludge_spit"

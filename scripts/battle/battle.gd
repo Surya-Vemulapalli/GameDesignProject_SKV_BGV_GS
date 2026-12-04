@@ -24,6 +24,8 @@ const ACTIVE_COLOR := Color(1.0, 0.85, 0.3)
 
 ## Enemies used when this scene is run directly instead of through GameState.start_battle().
 @export var default_enemies: Array[FighterStats] = []
+## Optional pool for direct-run test encounters. Two independent picks allow duplicates.
+@export var random_enemy_pool: Array[FighterStats] = []
 ## Preview party used only when running this scene directly (F6).
 @export var preview_party: Array[FighterStats] = []
 @export var normal_music: AudioStream
@@ -80,6 +82,10 @@ func _ready() -> void:
 	action_panel.hide()
 
 	var enemy_stats := default_enemies
+	if GameState.pending_enemies.is_empty() and not random_enemy_pool.is_empty():
+		enemy_stats = []
+		for slot in range(2):
+			enemy_stats.append(random_enemy_pool.pick_random())
 	var allow_run := true
 	var party_stats := preview_party if not preview_party.is_empty() else GameState.party
 	if not GameState.pending_enemies.is_empty():
@@ -283,12 +289,12 @@ func _pick_skill(actor: Battler) -> Skill:
 		button.add_theme_constant_override("h_separation", 8)
 		button.disabled = not actor.can_afford(skill)
 		button.pressed.connect(_on_pick.bind(skill))
-		button.focus_entered.connect(func() -> void: description_label.text = skill.description)
-		button.mouse_entered.connect(func() -> void: description_label.text = skill.description)
+		button.focus_entered.connect(func() -> void: _set_description(skill.description))
+		button.mouse_entered.connect(func() -> void: _set_description(skill.description))
 		buttons.append(button)
 	var back := _make_menu_button("Back")
 	back.pressed.connect(_on_pick.bind(null))
-	back.focus_entered.connect(func() -> void: description_label.text = "Return to commands.")
+	back.focus_entered.connect(func() -> void: _set_description("Return to commands."))
 	buttons.append(back)
 	for button: Button in buttons:
 		skill_menu.add_child(button)
@@ -549,14 +555,22 @@ func _set_pickable(buttons: Array, pickable: bool) -> void:
 		button.focus_mode = Control.FOCUS_ALL if pickable else Control.FOCUS_NONE
 
 
+func _set_description(text: String, color := Color("e8dfc8")) -> void:
+	description_label.text = text
+	description_label.add_theme_color_override("font_color", color)
+
+
 func _describe_command(command: StringName) -> void:
+	if command == &"run" and enemies.any(func(enemy: Battler) -> bool: return enemy.stats.is_boss):
+		_set_description("All you can do is fight.", Color("f08080"))
+		return
 	var descriptions := {
 		&"attack": "Attack one enemy using offense against defense.",
 		&"skills": "Choose an MP-powered skill. Hover or focus a move to see its effect.",
 		&"defend": "Halve incoming damage until this character's next turn.",
 		&"run": "Try to retreat with the entire party. Speed affects the chance of escape.",
 	}
-	description_label.text = descriptions[command]
+	_set_description(descriptions[command])
 
 
 func _apply_font() -> void:
@@ -609,9 +623,11 @@ func _build_combatant_view(battler: Battler, container: Container, large: bool) 
 	if battler.stats.animations:
 		var sprite := AnimatedSprite2D.new()
 		sprite.sprite_frames = battler.stats.animations
-		sprite.scale = Vector2.ONE * 0.94
+		var frame_size := battler.stats.animations.get_frame_texture("idle", 0).get_size()
+		var portrait_size := 300.0 if large else 140.0
+		sprite.scale = Vector2.ONE * portrait_size / maxf(frame_size.x, frame_size.y)
 		button.add_child(sprite)
-		button.resized.connect(func() -> void: sprite.position = Vector2(button.size.x / 2.0, button.size.y - 150))
+		button.resized.connect(func() -> void: sprite.position = Vector2(button.size.x / 2.0, button.size.y - frame_size.y * sprite.scale.y / 2.0))
 		sprite.play("idle")
 		battler.sprite = sprite
 	elif battler.stats.texture:
@@ -763,7 +779,8 @@ func _knock_out(battler: Battler) -> void:
 		if battler.sprite and battler.stats.animations.has_animation("death"):
 			battler.sprite.play("death")
 			await battler.sprite.animation_finished
-			battler.view.hide()
+			if battler.stats.hide_on_defeat:
+				battler.view.hide()
 			return
 		var tween := create_tween()
 		tween.tween_property(battler.view, "modulate:a", 0.0, 0.5)
