@@ -8,14 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/Kid_boy.png" id="npc_Son"]
 [ext_resource type="Texture2D" path="res://assets/sprites/Kid_girl.png" id="npc_Daughter"]
 [ext_resource type="Script" path="res://scripts/npc.gd" id="npc_script"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_Son"]
-atlas = ExtResource("npc_Son")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_Daughter"]
-atlas = ExtResource("npc_Daughter")
-region = Rect2(0, 0, 32, 32)
+[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Overworld.ogg" id="music_overworld"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_door"]
 atlas = ExtResource("2_atlas")
@@ -633,16 +626,23 @@ shape = SubResource("RectangleShape2D_tn3j6")
 [node name="Son" type="Sprite2D" parent="People" unique_id=1720450302]
 position = Vector2(100, 220)
 scale = Vector2(2, 2)
-texture = SubResource("AtlasTexture_Son")
+texture = ExtResource("npc_Son")
+hframes = 4
 script = ExtResource("npc_script")
 npc_id = "son"
 
 [node name="Daughter" type="Sprite2D" parent="People" unique_id=1720450303]
 position = Vector2(160, 220)
 scale = Vector2(2, 2)
-texture = SubResource("AtlasTexture_Daughter")
+texture = ExtResource("npc_Daughter")
+hframes = 4
 script = ExtResource("npc_script")
 npc_id = "daughter"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1720450401]
+stream = ExtResource("music_overworld")
+volume_db = -10.0
+autoplay = true
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=2126394820 groups=["player"]]
 position = Vector2(476, 520)
