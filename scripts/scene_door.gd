@@ -26,10 +26,16 @@ func _on_body_entered(body: Node) -> void:
 	if not required_flag.is_empty() and not GameState.has_flag(required_flag):
 		DialogueBox.show_lines(Chapter1Intro.LINES.get(locked_lines, []))
 		return
-	_pending_spawn = spawn_point
-	_pending_facing = arrival_facing
 	set_deferred("monitoring", false)  # Don't fire twice while the scene changes.
-	get_tree().change_scene_to_file.call_deferred(target_scene)
+	SceneDoor.travel(get_tree(), target_scene, spawn_point, arrival_facing)
+
+
+## Loads target_scene and has the arriving player placed at Spawns/<spawn_point>, facing facing.
+## Doors call this; so do other ways of moving between scenes, like sewer ladders.
+static func travel(tree: SceneTree, target_scene: String, spawn_point: String, facing := "") -> void:
+	_pending_spawn = spawn_point
+	_pending_facing = facing
+	tree.change_scene_to_file.call_deferred(target_scene)
 
 
 ## Called by the player when its scene starts: if it arrived through a door, moves it to that

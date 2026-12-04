@@ -1,12 +1,15 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="FighterStats" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
+[ext_resource type="Texture2D" path="res://assets/sprites/battle/jorgan.png" id="portrait"]
 
 [resource]
 resource_name = "Jorgan Henchman"
 script = ExtResource("stats")
 character_id = &"jorgan_henchman"
 display_name = "Jorgan's Henchman"
+texture = ExtResource("portrait")
+blocks_retreat = true
 max_hp = 150
 max_mp = 16
 offense = 60
