@@ -54,6 +54,7 @@ func location_name(scene_path: String) -> String:
 
 func start_new_game(first_scene: String) -> void:
 	active_slot = 0
+	GameState.reset()
 	get_tree().change_scene_to_file(first_scene)
 
 
@@ -66,6 +67,7 @@ func save_game(slot: int) -> bool:
 		"version": SAVE_VERSION,
 		"saved_at": Time.get_datetime_string_from_system(false, true).substr(0, 16),
 		"scene": scene.scene_file_path,
+		"flags": GameState.flags,
 	}
 	var player := get_tree().get_first_node_in_group("player") as Node2D
 	if player:
@@ -90,6 +92,9 @@ func load_game(slot: int) -> bool:
 	if data.is_empty() or not ResourceLoader.exists(data.scene):
 		return false
 	active_slot = slot
+	# Set before the scene loads, so characters who have left don't appear.
+	var flags: Variant = data.get("flags", {})
+	GameState.flags = flags if flags is Dictionary else {}
 	_pending_load = data
 	_scene_before_load = get_tree().current_scene
 	get_tree().paused = false

@@ -5,6 +5,12 @@
 [ext_resource type="Script" path="res://scripts/scene_door.gd" id="3_fhbdj"]
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="4_uudm8"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="5_bmqi4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Wife.png" id="npc_Wife"]
+[ext_resource type="Script" path="res://scripts/npc.gd" id="npc_script"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_Wife"]
+atlas = ExtResource("npc_Wife")
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7clf7"]
 atlas = ExtResource("2_b6pcl")
@@ -59,10 +65,10 @@ size = Vector2(1152, 32)
 size = Vector2(1152, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bmqi4"]
-size = Vector2(28, 26.4)
+size = Vector2(28, 44)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_35sc8"]
-size = Vector2(28, 26.4)
+size = Vector2(28, 44)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r5446"]
 size = Vector2(20, 8)
@@ -120,6 +126,7 @@ centered = false
 [node name="Doors" type="Node2D" parent="." unique_id=1122770973]
 
 [node name="MasterBedroomDoor" type="Sprite2D" parent="Doors" unique_id=356147379]
+modulate = Color(0.55, 0.5, 0.5, 1)
 position = Vector2(160, 0)
 scale = Vector2(4, 4)
 texture = SubResource("AtlasTexture_r5446")
@@ -172,23 +179,32 @@ spawn_point = "FromUpstairs"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/StairsDown" unique_id=574045862]
 shape = SubResource("RectangleShape2D_l5euh")
 
-[node name="Collision" type="StaticBody2D" parent="." unique_id=1994553090]
+[node name="Collision" type="StaticBody2D" parent="." unique_id=125477884]
 
-[node name="WallRow0_0" type="CollisionShape2D" parent="Collision" unique_id=1547813529]
+[node name="WallRow0_0" type="CollisionShape2D" parent="Collision" unique_id=2040682751]
 position = Vector2(576, 16)
 shape = SubResource("RectangleShape2D_fhbdj")
 
-[node name="WallRow1_0" type="CollisionShape2D" parent="Collision" unique_id=1912590851]
+[node name="WallRow1_0" type="CollisionShape2D" parent="Collision" unique_id=600127098]
 position = Vector2(576, 48)
 shape = SubResource("RectangleShape2D_uudm8")
 
-[node name="Hallway_PlantLeft" type="CollisionShape2D" parent="Collision" unique_id=596886775]
-position = Vector2(38, 600.8)
+[node name="Hallway_PlantLeft" type="CollisionShape2D" parent="Collision" unique_id=2057747054]
+position = Vector2(38, 592)
 shape = SubResource("RectangleShape2D_bmqi4")
 
-[node name="Hallway_PlantRight" type="CollisionShape2D" parent="Collision" unique_id=556147779]
-position = Vector2(1114, 230.8)
+[node name="Hallway_PlantRight" type="CollisionShape2D" parent="Collision" unique_id=1995616902]
+position = Vector2(1114, 222)
 shape = SubResource("RectangleShape2D_35sc8")
+
+[node name="People" type="Node2D" parent="." unique_id=1720450311]
+
+[node name="Wife" type="Sprite2D" parent="People" unique_id=1720450312]
+position = Vector2(300, 180)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_Wife")
+script = ExtResource("npc_script")
+npc_id = "wife"
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=919962410 groups=["player"]]
 position = Vector2(480, 488)

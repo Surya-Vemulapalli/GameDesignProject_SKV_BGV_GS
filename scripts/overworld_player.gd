@@ -2,8 +2,12 @@ extends CharacterBody2D
 ## Top-down player movement for the overworld (arrow keys / d-pad).
 
 @export var speed: float = 150.0
-## Keeps the player this many pixels inside the screen edges.
+## The area the player can walk in. Defaults to the screen; set it larger in scenes that scroll.
+@export var bounds := Rect2(0, 0, 1152, 648)
+## Keeps the player this many pixels inside the bounds.
 @export var screen_margin: float = 32.0
+## How close (in pixels) the player must be to a character to talk to them.
+@export var talk_distance: float = 64.0
 
 ## Set to false to freeze the player, e.g. while a prompt is open.
 var can_move := true
@@ -17,6 +21,26 @@ func _ready() -> void:
 	SceneDoor.place_arriving_player(self)
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if not can_move or not event.is_action_pressed("interact"):
+		return
+	var npc := _nearest_npc()
+	if npc:
+		get_viewport().set_input_as_handled()
+		npc.interact()
+
+
+func _nearest_npc() -> Node2D:
+	var nearest: Node2D = null
+	var nearest_distance := talk_distance
+	for npc: Node2D in get_tree().get_nodes_in_group("npc"):
+		var distance := global_position.distance_to(npc.global_position)
+		if distance <= nearest_distance:
+			nearest = npc
+			nearest_distance = distance
+	return nearest
+
+
 func _physics_process(_delta: float) -> void:
 	var direction := Vector2.ZERO
 	if can_move:
@@ -24,9 +48,8 @@ func _physics_process(_delta: float) -> void:
 	velocity = direction * speed
 	move_and_slide()
 
-	var screen := get_viewport_rect().size
-	global_position = global_position.clamp(
-		Vector2(screen_margin, screen_margin), screen - Vector2(screen_margin, screen_margin))
+	var margin := Vector2(screen_margin, screen_margin)
+	global_position = global_position.clamp(bounds.position + margin, bounds.end - margin)
 
 	if direction == Vector2.ZERO:
 		animated_sprite.play("idle_" + facing)
