@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FighterStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
+
+[resource]
+resource_name = "Jorgan Goon"
+script = ExtResource("stats")
+character_id = &"jorgan_goon"
+display_name = "Jorgan's Goon"
+max_hp = 95
+max_mp = 8
+offense = 50
+defense = 30
+speed = 50

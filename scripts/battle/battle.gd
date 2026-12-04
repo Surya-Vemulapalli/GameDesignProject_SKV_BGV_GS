@@ -9,7 +9,7 @@ extends Control
 ## Start a battle with GameState.start_battle(). Running this scene directly (F6) uses
 ## default_enemies instead.
 
-const GAME_OVER_SCENE := "res://scenes/start_screen.tscn"
+const GAME_OVER_SCENE := "res://scenes/GameOver.tscn"
 const FONT_PATH := "res://assets/fonts/ShinyPeaberry.fnt"
 const MESSAGE_TIME := 1.0
 ## Enemies only use healing skills when an ally is below this fraction of max HP.
@@ -56,6 +56,8 @@ var _picking := false
 var _waiting_accept := false
 var _last_command: StringName = &"attack"
 var _can_retreat := true
+var _planning := false
+var _queued_actions: Dictionary = {}
 
 
 func _ready() -> void:
@@ -77,7 +79,8 @@ func _ready() -> void:
 	var allow_run := true
 	var party_stats := preview_party if not preview_party.is_empty() else GameState.party
 	if not GameState.pending_enemies.is_empty():
-		party_stats = GameState.party
+		party_stats = GameState.pending_party.duplicate() if not GameState.pending_party.is_empty() else GameState.party
+		GameState.pending_party.clear()
 		enemy_stats = GameState.pending_enemies
 		allow_run = GameState.can_run
 		GameState.pending_enemies = []
@@ -102,6 +105,7 @@ func _ready() -> void:
 	for enemy in enemies:
 		_build_enemy_view(enemy)
 
+	GameState.remember_encounter(party_stats.slice(0, GameState.MAX_PARTY_SIZE), enemy_stats, _can_retreat)
 	_run_battle()
 
 
@@ -151,12 +155,27 @@ func _run_battle() -> void:
 				await _end_battle("Victory!", GameState.return_scene, &"success")
 				return
 			if _alive(party).is_empty():
-				await _end_battle("Your party was defeated...", GAME_OVER_SCENE, &"failure")
+				_begin_defeat()
 				return
+
+
+func _begin_defeat() -> void:
+	_picking = false
+	action_panel.hide()
+	message_label.text = "Your party was defeated..."
+	music_player.stop()
+	_sound(&"failure")
+	var transition := preload("res://scripts/battle/defeat_transition.gd").new()
+	get_tree().root.add_child(transition)
+	transition.play(GAME_OVER_SCENE)
 
 
 func _plan_round() -> Dictionary:
 	action_panel.show()
+	_planning = true
+	_queued_actions.clear()
+	for member in party:
+		_refresh_view(member)
 	var commands := {}
 	var members := _alive(party)
 	var index := 0
@@ -166,11 +185,19 @@ func _plan_round() -> Dictionary:
 		if command.action == &"back":
 			index = maxi(index - 1, 0)
 			commands.erase(members[index])
+			_queued_actions.erase(members[index])
+			_refresh_view(members[index])
 			continue
 		commands[member] = command
+		_queued_actions[member] = command.skill.display_name if command.action == &"skill" else String(command.action).capitalize()
+		_refresh_view(member)
 		index += 1
 	for enemy in _alive(enemies):
 		commands[enemy] = _enemy_command(enemy)
+	_planning = false
+	_queued_actions.clear()
+	for member in party:
+		_refresh_view(member)
 	action_panel.hide()
 	description_label.text = ""
 	return commands
@@ -244,6 +271,11 @@ func _pick_skill(actor: Battler) -> Skill:
 	var buttons: Array = []
 	for skill in actor.stats.skills:
 		var button := _make_menu_button("%s  %d MP" % [skill.display_name, skill.mp_cost])
+		var icon_image: Image = BattleEffects.SYMBOLS["heal" if skill.kind == Skill.Kind.HEAL else skill.element].get_image()
+		icon_image.resize(32, 32, Image.INTERPOLATE_NEAREST)
+		button.icon = ImageTexture.create_from_image(icon_image)
+		button.expand_icon = false
+		button.add_theme_constant_override("h_separation", 8)
 		button.disabled = not actor.can_afford(skill)
 		button.pressed.connect(_on_pick.bind(skill))
 		button.focus_entered.connect(func() -> void: description_label.text = skill.description)
@@ -634,8 +666,15 @@ func _refresh_view(battler: Battler) -> void:
 		if battler.counter_ready: statuses.append("Counter")
 		if battler.fortified: statuses.append("Fortified")
 		if battler.defending: statuses.append("Defending")
-		battler.status_label.text = ", ".join(statuses)
-		battler.status_label.tooltip_text = battler.status_label.text
+		var status_text := ", ".join(statuses)
+		if _planning and not battler.is_enemy and _queued_actions.has(battler):
+			battler.status_label.text = "Queued: " + _queued_actions[battler]
+			battler.status_label.modulate = ACTIVE_COLOR
+			battler.status_label.tooltip_text = battler.status_label.text + (" | " + status_text if not status_text.is_empty() else "")
+		else:
+			battler.status_label.text = status_text
+			battler.status_label.modulate = Color.WHITE
+			battler.status_label.tooltip_text = status_text
 	battler.hp_bar.value = battler.hp
 	if battler.hp_label:
 		battler.hp_label.text = "HP %d/%d" % [battler.hp, battler.stats.max_hp]

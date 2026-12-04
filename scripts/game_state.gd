@@ -14,6 +14,11 @@ var party: Array[FighterStats] = [preload("res://assets/battle/characters/hero.t
 
 # Set by start_battle() and read by the battle scene.
 var pending_enemies: Array[FighterStats] = []
+var pending_party: Array[FighterStats] = []
+var retry_party: Array[FighterStats] = []
+var retry_enemies: Array[FighterStats] = []
+var retry_can_run := true
+var retry_return_scene := DEFAULT_RETURN_SCENE
 var can_run := true
 var return_scene := DEFAULT_RETURN_SCENE
 
@@ -27,6 +32,7 @@ func add_party_member(member: FighterStats) -> bool:
 
 
 func start_battle(enemies: Array[FighterStats], allow_run := true) -> void:
+	pending_party.clear()
 	pending_enemies = enemies
 	can_run = allow_run
 	var current := get_tree().current_scene
@@ -35,3 +41,27 @@ func start_battle(enemies: Array[FighterStats], allow_run := true) -> void:
 	else:
 		return_scene = DEFAULT_RETURN_SCENE
 	get_tree().change_scene_to_file(BATTLE_SCENE)
+
+
+func remember_encounter(members: Array[FighterStats], foes: Array[FighterStats], allow_run: bool) -> void:
+	retry_party.assign(members)
+	retry_enemies.assign(foes)
+	retry_can_run = allow_run
+	retry_return_scene = return_scene
+
+
+func retry_battle() -> void:
+	if retry_enemies.is_empty():
+		return
+	pending_party.assign(retry_party)
+	pending_enemies.assign(retry_enemies)
+	can_run = retry_can_run
+	return_scene = retry_return_scene
+	get_tree().change_scene_to_file(BATTLE_SCENE)
+
+
+func clear_retry() -> void:
+	retry_party.clear()
+	retry_enemies.clear()
+	pending_party.clear()
+	pending_enemies.clear()

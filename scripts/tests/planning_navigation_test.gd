@@ -37,7 +37,9 @@ func verify() -> void:
 	check(not await battle._perform(battle.party[0], {action = &"run"}), "Boss retreat blocked during execution too")
 	battle._on_pick(&"attack")
 	await process_frame
+	check(battle.party[0].status_label.text == "Queued: Attack", "Selected action appears under member")
 	await back()
+	check(not battle.party[0].status_label.text.begins_with("Queued:"), "Back clears old queued label")
 	check(battle.message_label.text.contains("Kelly"), "X returns from Elementa to Kelly")
 	await back()
 	check(battle.message_label.text.contains("Kelly"), "Back on first member stays on first member")
@@ -60,6 +62,7 @@ func verify() -> void:
 	await create_timer(2.1).timeout
 	check(battle.party[0].defending and battle.party[1].defending, "Revised commands replace old choices")
 	check(battle.enemies[0].hp == 1500, "Discarded attack never executes")
+	check(battle.party.all(func(b): return not b.status_label.text.begins_with("Queued:")), "Queued labels hide during playback")
 	battle.queue_free()
 	await process_frame
 	var state = root.get_node("GameState")
