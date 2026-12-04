@@ -17,6 +17,8 @@
 
 [ext_resource type="Texture2D" path="res://assets/ui/battle_panel.svg" id="panel_texture"]
 
+[ext_resource type="Script" path="res://scripts/battle/battle_formation.gd" id="formation"]
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxFlat_panel"]
 texture = ExtResource("panel_texture")
 texture_margin_left = 12.0
@@ -68,20 +70,19 @@ theme_override_constants/separation = 24
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="PartyGrid" type="GridContainer" parent="Field/PartySide"]
+[node name="PartyGrid" type="Container" parent="Field/PartySide"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 12
-columns = 4
-size_flags_vertical = 8
+script = ExtResource("formation")
+size_flags_horizontal = 3
 
-[node name="EnemyRow" type="HBoxContainer" parent="Field"]
+[node name="EnemyRow" type="Container" parent="Field"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 32
-alignment = 1
+script = ExtResource("formation")
 
 [node name="BottomPanel" type="PanelContainer" parent="."]
 layout_mode = 1

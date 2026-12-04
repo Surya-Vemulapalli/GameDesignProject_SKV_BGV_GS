@@ -23,6 +23,15 @@ func _ready() -> void:
 func _on_body_entered(body: Node) -> void:
 	if not body.is_in_group("player") or target_scene.is_empty():
 		return
+	if "can_move" in body and not body.can_move:
+		return
+	if target_scene == "res://scenes/Bar.tscn":
+		if GameState.has_flag("bar_fight_won"):
+			DialogueBox.show_lines([["Kelly", "I need to find the kids. I can't stay at the bar."]])
+			return
+		if not GameState.has_flag("bar_invited"):
+			DialogueBox.show_lines([["Kelly", "I should talk to Dahlia at home first."]])
+			return
 	if not required_flag.is_empty() and not GameState.has_flag(required_flag):
 		DialogueBox.show_lines(Chapter1Intro.LINES.get(locked_lines, []))
 		return

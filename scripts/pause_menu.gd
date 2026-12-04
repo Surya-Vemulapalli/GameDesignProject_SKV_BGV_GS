@@ -58,12 +58,16 @@ func close() -> void:
 
 func _can_pause() -> bool:
 	var scene := get_tree().current_scene
-	return scene != null and scene.scene_file_path != TITLE_SCENE
+	return scene != null and scene.scene_file_path != TITLE_SCENE and scene.get_script() != preload("res://scripts/battle/battle.gd")
 
 
 func _show_menu() -> void:
 	menu.show()
-	save_button.grab_focus()
+	save_button.disabled = not SaveManager.can_save()
+	if save_button.disabled:
+		resume_button.grab_focus()
+	else:
+		save_button.grab_focus()
 
 
 func _on_save_pressed() -> void:

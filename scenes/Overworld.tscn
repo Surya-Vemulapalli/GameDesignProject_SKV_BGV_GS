@@ -24,6 +24,8 @@
 [ext_resource type="Script" path="res://scripts/garden_plot.gd" id="garden_plot"]
 [ext_resource type="Script" path="res://scripts/garden_hint.gd" id="garden_hint"]
 
+[ext_resource type="Script" path="res://scripts/chapter1_town.gd" id="chapter1_town"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_8xaq6"]
 atlas = ExtResource("6_ff6um")
 region = Rect2(69, 35, 22, 11)
@@ -237,6 +239,9 @@ corner_radius_bottom_left = 6
 size = Vector2(20, 8)
 
 [node name="Overworld" type="Node2D" unique_id=950411929]
+
+[node name="Chapter1Town" type="Node2D" parent="."]
+script = ExtResource("chapter1_town")
 
 [node name="World" type="Node2D" parent="." unique_id=466024825]
 scale = Vector2(2, 2)
@@ -764,6 +769,7 @@ target_scene = "res://scenes/Bar.tscn"
 spawn_point = "FromOverworld"
 
 [node name="Sprite2D" type="Sprite2D" parent="World/Doorways/BarDoor" unique_id=523893198]
+visible = false
 texture = ExtResource("bar_entrance")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Doorways/BarDoor" unique_id=677674328]
@@ -856,7 +862,7 @@ vertical_alignment = 1
 position = Vector2(366.60428, 883.1202)
 
 [node name="FromBar" type="Marker2D" parent="Spawns" unique_id=1406457706]
-position = Vector2(1840, 930)
+position = Vector2(1465, 940)
 
 [node name="FromLivingRoomBack" type="Marker2D" parent="Spawns" unique_id=1130106951]
 position = Vector2(322, 606)

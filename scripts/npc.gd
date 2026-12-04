@@ -31,6 +31,11 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	# Recruitment happens in this same town scene, after the farm NPC's _ready().
+	if npc_id == "elementa" and Chapter1Intro.has_left(npc_id):
+		hide()
+		queue_free()
+		return
 	DepthSort.apply(self, feet_offset)
 
 

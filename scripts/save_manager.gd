@@ -58,7 +58,15 @@ func start_new_game(first_scene: String) -> void:
 	get_tree().change_scene_to_file(first_scene)
 
 
+func can_save() -> bool:
+	var player := get_tree().get_first_node_in_group("player")
+	var scene := get_tree().current_scene
+	return scene != null and scene.scene_file_path != "res://scenes/Chapter1Ending.tscn" and player != null and bool(player.get("can_move")) and not DialogueBox.is_open()
+
+
 func save_game(slot: int) -> bool:
+	if not can_save():
+		return false
 	var scene := get_tree().current_scene
 	if scene == null or scene.scene_file_path.is_empty():
 		return false
@@ -92,6 +100,7 @@ func load_game(slot: int) -> bool:
 	if data.is_empty() or not ResourceLoader.exists(data.scene):
 		return false
 	active_slot = slot
+	GameState.reset()
 	# Set before the scene loads, so characters who have left don't appear.
 	var flags: Variant = data.get("flags", {})
 	GameState.flags = flags if flags is Dictionary else {}

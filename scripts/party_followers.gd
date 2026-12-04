@@ -1,0 +1,111 @@
+extends Node2D
+## Visual followers retrace Kelly's path; they never block collision or interaction.
+
+var _scene: Node
+var _trail: Array[Vector2] = []
+var _followers: Dictionary = {}
+var _last_position := Vector2.INF
+var _visible_bounds: Dictionary = {}
+var _frame_heights: Dictionary = {}
+
+func _process(delta: float) -> void:
+	var scene := get_tree().current_scene
+	if scene != _scene:
+		for follower in _followers.values():
+			follower.queue_free()
+		_followers.clear()
+		_trail.clear()
+		_last_position = Vector2.INF
+		_scene = scene
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	if not is_instance_valid(player) or not is_instance_valid(scene) or not scene.is_ancestor_of(player) or scene.scene_file_path == "res://scenes/Chapter1Ending.tscn":
+		hide()
+		return
+	show()
+	if player.global_position.distance_to(_last_position) > 300:
+		_trail.clear()
+		for i in 80:
+			_trail.append(player.global_position)
+	if player.global_position.distance_to(_last_position) >= 3:
+		_trail.push_front(player.global_position)
+		if _trail.size() > 100:
+			_trail.resize(100)
+		_last_position = player.global_position
+	var in_sewer: bool = player.get_script().resource_path == "res://scripts/sewer_player.gd"
+	var index := 0
+	for id in ["elementa", "torchy"]:
+		if not GameState.has_flag("recruited_" + id):
+			if _followers.has(id):
+				_followers[id].queue_free()
+				_followers.erase(id)
+			continue
+		index += 1
+		if not _followers.has(id):
+			var sprite := AnimatedSprite2D.new()
+			sprite.sprite_frames = preload("res://assets/sprites/elementa_frames.tres") if id == "elementa" else preload("res://assets/sprites/torchy_bar_frames.tres")
+			sprite.scale = Vector2.ONE * (2.0 if id == "elementa" else 0.5)
+			sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			sprite.position = player.global_position
+			add_child(sprite)
+			_followers[id] = sprite
+		var follower: AnimatedSprite2D = _followers[id]
+		var target := _trail[mini(index * 18, _trail.size() - 1)]
+		var movement := target - follower.position
+		var facing := str(follower.get_meta("facing", str(player.get("facing"))))
+		var moving_time := maxf(0.0, float(follower.get_meta("moving_time", 0.0)) - delta)
+		if movement.length() > 0.1:
+			facing = ("left" if movement.x < 0 else "right") if absf(movement.x) >= absf(movement.y) else ("up" if movement.y < 0 else "down")
+			if in_sewer:
+				facing = ("left" if movement.x < 0 else "right") if absf(movement.x) > 0.1 else str(player.get("facing"))
+			moving_time = 0.12
+		follower.set_meta("moving_time", moving_time)
+		follower.set_meta("facing", facing)
+		var animation := ("walk_" if moving_time > 0.0 else "idle_") + facing
+		if not follower.sprite_frames.has_animation(animation):
+			animation = "idle_" + facing
+		follower.flip_h = id == "torchy" and animation in ["walk_left", "walk_right"]
+		follower.play(animation)
+		if in_sewer:
+			_align_sewer_sprite(follower, player.get_node("AnimatedSprite2D"))
+		follower.position = target
+		DepthSort.apply(follower, 30)
+
+
+func sewer_companions_at_ground(ground_y: float) -> bool:
+	if _scene != get_tree().current_scene:
+		return false
+	for id in ["elementa", "torchy"]:
+		if not _followers.has(id):
+			return false
+		var follower: AnimatedSprite2D = _followers[id]
+		# Sewer sprites have their visible feet aligned 60 pixels below their origin.
+		if absf(follower.global_position.y + 60.0 - ground_y) > 4.0:
+			return false
+	return true
+
+
+func _bounds(texture: Texture2D) -> Rect2:
+	if not _visible_bounds.has(texture):
+		_visible_bounds[texture] = Rect2(texture.get_image().get_used_rect())
+	return _visible_bounds[texture]
+
+
+func _max_height(frames: SpriteFrames) -> float:
+	if not _frame_heights.has(frames):
+		var height := 1.0
+		for animation in frames.get_animation_names():
+			for frame in frames.get_frame_count(animation):
+				height = maxf(height, _bounds(frames.get_frame_texture(animation, frame)).size.y)
+		_frame_heights[frames] = height
+	return _frame_heights[frames]
+
+
+func _align_sewer_sprite(sprite: AnimatedSprite2D, leader: AnimatedSprite2D) -> void:
+	# Keep one scale throughout the walk cycle, but remove each frame's bottom padding.
+	# Kelly's feet are 60 pixels below his origin in every sewer room.
+	var height := _max_height(leader.sprite_frames) * leader.scale.y
+	var sprite_scale := height / _max_height(sprite.sprite_frames)
+	sprite.scale = Vector2.ONE * sprite_scale
+	var texture := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+	var bottom := _bounds(texture).end.y - texture.get_height() * 0.5
+	sprite.offset.y = 60.0 / sprite_scale - bottom

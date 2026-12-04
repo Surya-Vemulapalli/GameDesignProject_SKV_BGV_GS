@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/House.tscn" id="house"]
+[ext_resource type="Script" path="res://scripts/chapter1_ending.gd" id="ending"]
+
+[node name="Chapter1Ending" instance=ExtResource("house")]
+
+[node name="Ending" type="Node" parent="."]
+script = ExtResource("ending")

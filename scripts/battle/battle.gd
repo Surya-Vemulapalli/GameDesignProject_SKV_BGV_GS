@@ -39,8 +39,8 @@ signal _accepted
 
 @onready var music_player: AudioStreamPlayer = %BattleMusic
 @onready var battle_effects: BattleEffects = %BattleEffects
-@onready var enemy_row: HBoxContainer = %EnemyRow
-@onready var party_grid: GridContainer = %PartyGrid
+@onready var enemy_row: Container = %EnemyRow
+@onready var party_grid: Container = %PartyGrid
 @onready var command_menu: HBoxContainer = %CommandMenu
 @onready var skill_menu: GridContainer = %SkillMenu
 @onready var message_label: Label = %MessageLabel
@@ -164,6 +164,7 @@ func _run_battle() -> void:
 				if not actor.is_alive():
 					await _knock_out(actor)
 			if _alive(enemies).is_empty():
+				GameState.complete_battle_victory()
 				await _end_battle("Victory!", GameState.return_scene, &"success")
 				return
 			if _alive(party).is_empty():
@@ -612,6 +613,7 @@ func _compact_label(size: int = 20) -> Label:
 
 
 func _build_combatant_view(battler: Battler, container: Container, large: bool) -> void:
+	var crowded := not battler.is_enemy or enemies.size() >= 3
 	var box := VBoxContainer.new()
 	box.custom_minimum_size.x = 320 if large else 150
 	box.size_flags_vertical = Control.SIZE_SHRINK_END
@@ -619,13 +621,14 @@ func _build_combatant_view(battler: Battler, container: Container, large: bool) 
 	box.add_theme_constant_override("separation", 3)
 	var button := Button.new()
 	button.flat = true
-	button.custom_minimum_size = Vector2(320 if large else 150, 300)
+	button.custom_minimum_size = Vector2(320 if large else 150, 92 if crowded else 300)
 	battler.portrait = button
 	if battler.stats.animations:
 		var sprite := AnimatedSprite2D.new()
 		sprite.sprite_frames = battler.stats.animations
+		sprite.flip_h = battler.stats.battle_flip_h
 		var frame_size := battler.stats.animations.get_frame_texture("idle", 0).get_size()
-		var portrait_size := 300.0 if large else 140.0
+		var portrait_size := 300.0 if large else (92.0 if crowded else 140.0)
 		sprite.scale = Vector2.ONE * portrait_size / maxf(frame_size.x, frame_size.y)
 		button.add_child(sprite)
 		button.resized.connect(func() -> void: sprite.position = Vector2(button.size.x / 2.0, button.size.y - frame_size.y * sprite.scale.y / 2.0))
@@ -634,6 +637,7 @@ func _build_combatant_view(battler: Battler, container: Container, large: bool) 
 	elif battler.stats.texture:
 		var portrait := TextureRect.new()
 		portrait.texture = battler.stats.texture
+		portrait.flip_h = battler.stats.battle_flip_h
 		battler.portrait = portrait
 		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -642,14 +646,14 @@ func _build_combatant_view(battler: Battler, container: Container, large: bool) 
 		portrait.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 		portrait.offset_left = -70
 		portrait.offset_right = 70
-		portrait.offset_top = -140
+		portrait.offset_top = -92 if crowded else -140
 		portrait.offset_bottom = 0
 	else:
 		button.text = battler.display_name
 	button.pressed.connect(_on_pick.bind(battler))
 	_connect_menu_sound(button)
 	box.add_child(button)
-	var name_label := _compact_label(20)
+	var name_label := _compact_label(16 if crowded else 20)
 	name_label.add_theme_color_override("font_shadow_color", Color(0.02, 0.04, 0.05, 0.9))
 	name_label.add_theme_constant_override("shadow_offset_x", 1)
 	name_label.add_theme_constant_override("shadow_offset_y", 2)

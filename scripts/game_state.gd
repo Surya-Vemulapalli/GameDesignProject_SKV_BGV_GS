@@ -25,6 +25,7 @@ var retry_return_scene := DEFAULT_RETURN_SCENE
 var can_run := true
 var return_scene := DEFAULT_RETURN_SCENE
 var flags: Dictionary = {}
+var battle_victory_flag := ""
 
 # Where the player stood when the last battle started (null when there is nothing to restore).
 var _return_player_position: Variant = null
@@ -40,7 +41,8 @@ func add_party_member(member: FighterStats) -> bool:
 
 
 ## members: who fights for this battle only; empty uses the regular party.
-func start_battle(enemies: Array[FighterStats], allow_run := true, members: Array[FighterStats] = []) -> void:
+func start_battle(enemies: Array[FighterStats], allow_run := true, members: Array[FighterStats] = [], victory_flag := "") -> void:
+	battle_victory_flag = victory_flag
 	pending_party.assign(members)
 	pending_enemies = enemies
 	can_run = allow_run
@@ -109,7 +111,14 @@ func retry_battle() -> void:
 	_play_battle_transition()
 
 
+func complete_battle_victory() -> void:
+	if not battle_victory_flag.is_empty():
+		set_flag(battle_victory_flag)
+	battle_victory_flag = ""
+
+
 func clear_retry() -> void:
+	battle_victory_flag = ""
 	retry_party.clear()
 	retry_enemies.clear()
 	pending_party.clear()
@@ -135,6 +144,10 @@ func set_value(key: String, value: Variant) -> void:
 
 ## Clears all progress, for a new game.
 func reset() -> void:
+	clear_retry()
+	party.assign([preload("res://assets/battle/characters/kelly.tres")])
+	SceneDoor._pending_spawn = ""
+	SceneDoor._pending_facing = ""
 	flags = {}
 	_return_player_position = null
 	_return_player_facing = ""

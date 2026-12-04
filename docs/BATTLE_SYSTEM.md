@@ -14,7 +14,7 @@ Read this before implementing encounters. Reuse the shared battle scene and Reso
 - `scripts/battle/battle.gd`: command planning, target selection, resolution, AI, and UI.
 - `scripts/battle/battle_effects.gd`: skill animation choreography; presentation does not calculate damage.
 
-## Start a story encounter without a transition
+## Start a story encounter
 
 Call from the current overworld scene. Set the active party explicitly: GameState initially contains a prototype hero, not the story roster.
 
@@ -34,33 +34,17 @@ func encounter_jorgan() -> void:
     GameState.start_battle(foes, false) # Explicitly disable retreat for this example.
 ```
 
-`start_battle()` records the current scene path and changes scenes immediately. Its optional third argument, `members: Array[FighterStats]`, sets the party for this encounter only; an empty array uses `GameState.party`. Supply a nonempty enemy array. Repeated enemy resources are safe: each gets its own Battler, with letter suffixes for duplicate names.
+`start_battle()` records the current scene path and starts the transition. Its optional third argument, `members: Array[FighterStats]`, sets the party for this encounter only; an empty array uses `GameState.party`. Supply a nonempty enemy array. Repeated enemy resources are safe: each gets its own Battler, with letter suffixes for duplicate names.
 
 Kelly must be included in every story party. Maximum active party is four; this design rule is the caller's responsibility. The battle currently truncates excess members and warns; it does not enforce Kelly's presence or chapter unlocks. Available definitions: `kelly`, `elementa`, `torchy`, `laminar`, `oozui`, `cristowl`, `bramble`. The chapter-one final boss party is Kelly, Elementa, Torchy.
 
-## Start with pixel shatter
+## Automatic pixel-shatter transition
 
-Do not call `start_battle()` first: it would immediately remove the overworld. Prepare its handoff fields, then use the root-owned transition instead. This direct handoff bypasses the position capture in `start_battle()`; integrate position restoration explicitly when using it in a real overworld. The caller must prevent duplicate encounter triggers.
+`GameState.start_battle()` captures the player's return position, stops player movement, fades the active scene or shared music player, and runs pixel shatter before entering Battle. All story encounters should call this shared entry point; do not manually change to Battle or add a second transition. It works with scenes that have no music. Retry uses the same transition while retaining the encounter snapshot. Headless automated runs skip the graphical capture only.
 
-```gdscript
-const SHATTER = preload("res://scripts/battle/pixel_shatter_transition.gd")
-var entering_battle := false
+The standalone BattleTransitionDemo still demonstrates its own mock overworld handoff. F6 directly on Battle starts in battle without an outgoing scene to transition from.
 
-func enter_with_shatter(foes: Array[FighterStats]) -> void:
-    if entering_battle or foes.is_empty():
-        return
-    entering_battle = true
-    # Set GameState.party to the intended story party before this call.
-    GameState.pending_party.clear()
-    GameState.pending_enemies.assign(foes)
-    GameState.can_run = true
-    GameState.return_scene = scene_file_path
-    var transition = SHATTER.new()
-    get_tree().root.add_child(transition)
-    transition.play(GameState.BATTLE_SCENE, $SewerMusic)
-```
-
-Pass the actual playing overworld AudioStreamPlayer, not null. Shatter captures the rendered viewport, briefly brightens it, fades/stops that music, changes scenes, and scatters the captured tiles over the battle. Battle music starts when Battle enters the tree. This requires rendering; use a graphical Godot run to test it. The overlay blocks input and frees itself afterward. The demo remains separate; normal `start_battle()` calls do not automatically shatter.
+The sewer now uses main's six rooms (`Sewer.tscn` through `Sewer6.tscn`), platforms, gravity-based movement, and ladder links. `sewer_encounters.gd` chooses an interval of 8-32 grounded walking steps (32 pixels per step), resetting on room entry and battle return. Standing still, falling, and cutscenes do not count. The enemy pool and party remain Inspector-configurable. The story-side manhole gate still requires both companions to have been recruited.
 
 ## Choose enemies and make test scenes
 
@@ -78,9 +62,11 @@ For a fixed F6 test, inherit Battle.tscn and set `preview_party` and `default_en
 
 Use `is_boss` deliberately: any enemy with it enables boss music, outward-moving particles, large portrait layout, and disables retreat. Otherwise the battle uses normal music and a randomly chosen particle travel direction. Jorgan is not flagged as a chapter boss. `allow_run=false` disables retreat without changing normal music/backgrounds.
 
-There is no responsive multi-row enemy layout yet. Preview large groups such as six goons and adjust the shared layout if necessary; do not assume they fit simply because the array accepts them.
+Both sides use `battle_formation.gd`: three members form a triangle, four form a square, and larger enemy groups use three columns. Each card includes the sprite, full name, HP, MP, and status.
 
 ## Sprites and defeat behavior
+
+Set `battle_flip_h=true` for right-facing source art (such as the default male henchman) so enemies face the party on the left. Already left-facing enemies keep the default false. This affects battle portraits only.
 
 FighterStats can reference a static `texture` or `animations: SpriteFrames`; animations take precedence. Frame order, FPS, and looping are in `assets/battle/enemies/*_frames.tres`, referencing extracted PNGs under `assets/sprites/battle/<enemy>/`. Original GIFs remain under `assets/sprites/`. Editing a GIF alone does not update the extracted battle frames.
 
@@ -113,7 +99,7 @@ All living party members choose actions before resolution; actions execute in sp
 
 ## Return flow and limitations
 
-Victory or successful retreat loads `GameState.return_scene`. This reloads the scene. `start_battle()` captures the player position/facing; player scenes restore them through `GameState.place_returning_player()`. Story flags/values live in GameState and are saved by SaveManager. Enemy removal and battle results still require explicit story integration. Implement approved persistent overworld/story state before relying on this for progression. There is no battle-result callback/reward API yet. Battle HP/MP are fresh per encounter, not persisted back to FighterStats.
+Victory or successful retreat loads `GameState.return_scene`. This reloads the scene. `start_battle()` captures the player position/facing; player scenes restore them through `GameState.place_returning_player()`. Story flags/values live in GameState and are saved by SaveManager. For story encounters, pass an optional fourth `victory_flag` argument to `start_battle()`. The battle sets it only after all enemies are defeated; retry retains it, and reset/clear_retry removes it. Scene controllers resume progression from these saved flags. Battle HP/MP are fresh per encounter, not persisted back to FighterStats.
 
 A party wipe opens GameOver; retry reconstructs the same party/enemy definitions with full resources. It does not reroll a random encounter. Do not overwrite the retry snapshot while a battle is in progress.
 
@@ -134,3 +120,36 @@ godot --headless --path /path/to/temp/project --script res://scripts/tests/round
 ```
 
 Also run the planning-navigation, sound-effects, and game-over tests when touching those systems. Visually play the relevant F6 scene to check sprite sizes, long names, animation timing, music, and input. When adding named skills, update the animation coverage expectation; when approved stats change, update numeric test expectations. Preserve other agents' changes. Commit/push only when the user requests it.
+
+## Bar-team handoff and school sequence
+
+The merged `bar_scene.gd` now starts its two-thug encounter through `GameState.start_battle()` with `bar_battle_won` as the victory flag. Its aftermath sets `GameState.set_flag("bar_fight_won")` before the player leaves for `res://scenes/Overworld.tscn`. For other callers, use `SceneDoor._pending_spawn = "FromBar"` and `_pending_facing = "down"` if changing scenes directly. Do not set this flag merely because a fight was started.
+
+`Chapter1Town` in Overworld then runs the explosion, fade-to-black travel, school investigation, note, and recruitment. `bar_invited` is set only after Dahlia's post-planting lunch conversation. The bar entrance requires that invitation and closes to the player after `bar_fight_won`. The school and decorative houses have collision but no enterable doors. The school note sets `school_note_read`; talking to both companions outside the bar sets `recruited_torchy`, `recruited_elementa`, and finally `sewer_party_ready`. Both the manhole prompt and its Yes action enforce this final flag.
+
+Run `scenes/PostBarStoryTest.tscn` with F6 for the full sequence starting just after leaving the bar. This test deliberately resets **in-memory** story state and seeds the earlier milestones; it does not write a save file. Advance dialogue with Z/A, approach the note to read it, then talk to both companions outside the bar and enter the east-side manhole. Normal play does not automatically seed the bar-victory flag.
+
+## Story guidance and visible companions
+
+`StoryGuidance` shows bobbing dialogue-font GO HERE markers for active story destinations only. It hides them on reaching the destination and clears obsolete markers when the story stage changes. The post-bar stages point to the note, each unrecruited companion, then the manhole. `PartyFollowers` creates non-colliding visual companions after the recruitment flags are set, follows Kelly's recent path, and rebuilds them on scene changes; it does not add extra combatants or change battle party limits.
+
+## Chapter-one sewer story
+
+`sewer_story.gd` is attached to level 3 (`stage = "jorgan"`) and level 6 (`stage = "rescue"`). Level 3 runs Jorgan plus three henchmen, with normal battle music and no retreat. There is no preceding goon battle. Henchmen use the existing default green male sprite. Flags are `jorgan_sewer_won` and `jorgan_sewer_explained`; its downward ladder requires the last flag. Level 6 has no random encounters and uses main's `Kids` sprites and `StoryMarkers` for rescue placement. It shows the children and three tinted rats, plays the squeaks and merge animation, and starts the existing Rat Conglomerate boss with Kelly, Elementa, and Torchy. `rat_conglomerate_won` leads to `Chapter1Ending.tscn`, the homecoming dialogue, and the `CHAPTER 1 END` card; `chapter1_complete` records completion.
+
+Run `scripts/tests/sewer_story_test.gd` for progression, formation, follower-facing, and ending checks. The test advances dialogue and simulates victory through the shared result method; it does not play full battles or establish combat balance. Run battle rule tests separately. Recruited Elementa is removed from the farm by `Chapter1Intro.has_left()`. Sewer followers use horizontal animation even when their path changes height.
+
+### Finale F6 previews
+
+- `scenes/SewerBottomTest.tscn`: starts the recruited trio at level 6's normal `FromAbove` entrance from level 5. Walk right, advance dialogue with Z/A, watch the rats merge, then fight the boss normally. Winning continues into the homecoming.
+- `scenes/AfterRatConglomerateTest.tscn`: skips the fight and starts the actual post-victory fade from the sewer to the house, family dialogue, and chapter-end card.
+
+Both entry points reset and seed in-memory progress only; they do not write saves. They load the real sewer scene, so battle returns and retries do not rerun the test setup.
+
+## Chapter flow and safe checkpoints
+
+Market victory uses `market_battle_won` before the burglar's exit and seed reward. The vendor cannot begin this fight before the family's seed errand. The bar uses `bar_battle_won`, then Dahlia's scolding and Torchy's intervention, then `bar_fight_won` to trigger the school sequence on exit. The bar locks movement until its sequence finishes. The final rescue waits for Kelly **and both recruited followers** to reach the children's floor height.
+
+Pause is disabled in the shared battle controller, including inherited test battles. Saving is additionally disabled when no controllable player is present, during dialogue/cutscenes, and during the chapter ending. New games and loads clear transient battle/door state, preserving only the loaded story flags. The ending scene is the endpoint of this chapter.
+
+`chapter1_connections_test.gd` exercises family conversations, market victory/reward, planting, lunch, the bar fight/aftermath, and the automatic school handoff. `post_bar_story_test.gd` covers investigation/recruitment/manhole gating. `sewer_walkthrough_test.gd` physically walks all six rooms and verifies the full-party landing trigger (random encounters disabled only inside this traversal test). `sewer_story_test.gd` covers Jorgan, transformation, victory handoff, and the homecoming. Battle wins in story tests are simulated through the victory API; these checks do not establish difficulty balance.

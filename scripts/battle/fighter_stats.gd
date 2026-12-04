@@ -10,6 +10,8 @@ extends Resource
 ## Sprite shown on the battlefield.
 @export var texture: Texture2D
 @export var animations: SpriteFrames
+## Flip right-facing source art toward the opposing side; applies only in battle.
+@export var battle_flip_h := false
 ## False leaves the final defeat frame visible on the battlefield.
 @export var hide_on_defeat := true
 @export var infinite_mp := false
