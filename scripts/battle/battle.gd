@@ -289,12 +289,12 @@ func _pick_skill(actor: Battler) -> Skill:
 		button.add_theme_constant_override("h_separation", 8)
 		button.disabled = not actor.can_afford(skill)
 		button.pressed.connect(_on_pick.bind(skill))
-		button.focus_entered.connect(func() -> void: description_label.text = skill.description)
-		button.mouse_entered.connect(func() -> void: description_label.text = skill.description)
+		button.focus_entered.connect(func() -> void: _set_description(skill.description))
+		button.mouse_entered.connect(func() -> void: _set_description(skill.description))
 		buttons.append(button)
 	var back := _make_menu_button("Back")
 	back.pressed.connect(_on_pick.bind(null))
-	back.focus_entered.connect(func() -> void: description_label.text = "Return to commands.")
+	back.focus_entered.connect(func() -> void: _set_description("Return to commands."))
 	buttons.append(back)
 	for button: Button in buttons:
 		skill_menu.add_child(button)
@@ -555,14 +555,22 @@ func _set_pickable(buttons: Array, pickable: bool) -> void:
 		button.focus_mode = Control.FOCUS_ALL if pickable else Control.FOCUS_NONE
 
 
+func _set_description(text: String, color := Color("e8dfc8")) -> void:
+	description_label.text = text
+	description_label.add_theme_color_override("font_color", color)
+
+
 func _describe_command(command: StringName) -> void:
+	if command == &"run" and enemies.any(func(enemy: Battler) -> bool: return enemy.stats.is_boss):
+		_set_description("All you can do is fight.", Color("f08080"))
+		return
 	var descriptions := {
 		&"attack": "Attack one enemy using offense against defense.",
 		&"skills": "Choose an MP-powered skill. Hover or focus a move to see its effect.",
 		&"defend": "Halve incoming damage until this character's next turn.",
 		&"run": "Try to retreat with the entire party. Speed affects the chance of escape.",
 	}
-	description_label.text = descriptions[command]
+	_set_description(descriptions[command])
 
 
 func _apply_font() -> void:
