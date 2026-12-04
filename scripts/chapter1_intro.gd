@@ -16,19 +16,30 @@ const LINES := {
 	# Talking to each character for the first time.
 	"wife_first": [
 		["Dahlia", "Good morning honey, I hope for another wonderful day."],
-		["Dahlia", "I didn't wake you up earlier because you were exhausted last night trying to plant the crops."],
+		["Kelly", "Good morning honey."],
+		["Kelly", "What time is it?"],
+		["Dahlia", "It's 7:30 in the morning."],
+		["Kelly", "It seems like I overslept."],
+		["Kelly", "Sorry about that."],
+		["Dahlia", "Oh no problem."],
+		["Dahlia", "You were exhausted last night trying to plant the crops, so it makes sense why you overslept."],
 		["Kelly", "It did take me a while, but I managed to get them planted, but we need more carrots to plant."],
 		["Dahlia", "We will handle that soon."],
 	],
 	"son_first": [
 		["Michael", "Good morning dad."],
 		["Kelly", "Good morning Michael. Are you ready for school?"],
+		["Michael", "I am mostly ready, but I am worried about how well I am going to do on this exam."],
+		["Kelly", "Didn't you study for it?"],
+		["Michael", "Yes I did, but I feel like no matter how much I study, it never seems like enough?"],
+		["Kelly", "Remember, do the best you can."],
+		["Michael", "Yes dad."],
 	],
 	"daughter_first": [
 		["Michelle", "Good morning dad."],
 		["Kelly", "Good morning Michelle. Are you ready for school?"],
-		["Michelle", I am dad, I have my presentation ready for my class."],
-		["Kelly", "Remeber to memorize your presentation instead of trying to read off of it. "],
+		["Michelle", "Don't worry dad, I have my presentation ready for my class."],
+		["Kelly", "Remember to memorize your presentation instead of trying to read off of it."],
 	],
 	"elementa_first": [
 		["Kelly", "Good morning Elementa."],
@@ -44,13 +55,13 @@ const LINES := {
 		["Dahlia", "Check on Elementa please."],
 	],
 	"son_again": [
-		["Michael", "TODO: son's repeat line."],
+		["Michael", "Didn't you already talk to me?"],
 	],
 	"daughter_again": [
-		["Michelle", "TODO: daughter's repeat line."],
+		["Michelle", "You talked to me already!"],
 	],
 	"elementa_again": [
-		["Elementa", "TODO: Elementa's repeat line."],
+		["Elementa", "We conversed already"],
 	],
 	# Talking to the wife after talking to all four.
 	"kelly_should_tell_dahlia": [
@@ -61,6 +72,7 @@ const LINES := {
 		["Kelly", "We ran out of carrot seeds, so I'll go buy some."],
 		["Kelly", "In the meantime, could you take the kids to school?"],
 		["Dahlia", "Of course, I'll get them ready."],
+		["Kelly", "Thanks honey."],
 	],
 	# Seed stall vendor.
 	"slime_vendor_first": [
