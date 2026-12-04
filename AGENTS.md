@@ -40,3 +40,17 @@ Do not make game-design decisions unless specifically asked.
 If a requested feature requires an unspecified design decision, identify the decision and ask for guidance rather than inventing substantial new gameplay.
 
 Implementation should support the intended design, not determine it.
+
+## Story
+The story below is the intended design. Use its characters, locations, and events when building scenes, dialogue, and fights. "You" and Kelly are used interchangeably: the player character is Kelly.
+
+### Chapter 1 (partial)
+First scene: He wakes up from a bed, then he wakes up his wife. He interacts with his kids and his wife. He also interacts with his pet dragon Elementa. Then after he talks to all 4 of them and goes around the house, the wife will call you to do the task. Helping your wife buy items (the seeds) for the farm.
+
+First fight: Random human harassing the slime man selling the seeds. The person pulls out a weapon and threatens not only the sales slime, but also Kelly. Kelly then fights the person and defeats them.
+
+Then, after he gets the task done, he goes back home and gives his wife the seeds. She then plants the seeds in the garden area, and (this is where the instructions for growing the crops will be). Kelly takes the kids to school, and then proceeds to head to the bar with his wife. Then, there are some people who are friends with the guy you defeated who want to take revenge against you, so it leads to you getting into a fight in the bar against them. After the battle, your wife gets mad at you for picking a fight against them in a public place. Even after they are defeated, they don't relent and threaten to kill your wife, but one of the regulars who likes to go by the name Torchy (a bullperson) decides to step in and burns them away and sends them afar. He turns out to be one of Kelly's friends during the war. The bar knew what happened at the market area and was forgiving to Kelly, especially since he was rich enough to cover any potential damages that could happen.
+
+Then, on the way to pick up the kids from school, they see an explosion in the direction they are heading. They are worried. They then speed their car to the school and send a signal to Elementa. They see the situation around the area, and they see that no one is hurt, but their kids are missing. Kelly sees a note saying, "If you want to see your kids, go to the sewers and find them". So you decide to figure out what happened to them while your wife goes to the bar for protection.
+
+You figure that this is mostly a trap to try to kill you, so you ask Torchy and Elementa to join you through the sewers. (This is the first area that has random encounters).
