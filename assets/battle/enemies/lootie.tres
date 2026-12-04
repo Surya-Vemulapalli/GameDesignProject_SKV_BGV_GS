@@ -1,12 +1,15 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="FighterStats" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
+[ext_resource type="SpriteFrames" path="res://assets/battle/enemies/lootie_frames.tres" id="animation"]
 
 [resource]
 resource_name = "Lootie"
 script = ExtResource("stats")
 character_id = &"lootie"
 display_name = "Lootie"
+blocks_retreat = true
+animations = ExtResource("animation")
 max_hp = 210
 max_mp = 16
 offense = 75

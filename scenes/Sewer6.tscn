@@ -1,0 +1,140 @@
+[gd_scene format=4 uid="uid://bojag6a6fat08"]
+
+[ext_resource type="AudioStream" uid="uid://cnf64hx7kcuql" path="res://assets/audio/Pristine_Sewers.mp3" id="1_sewer_music"]
+[ext_resource type="Texture2D" uid="uid://bexvsxcuit2pm" path="res://assets/images/SewerBackground.png" id="2_background"]
+[ext_resource type="SpriteFrames" uid="uid://ye8f0jl7qrl4" path="res://assets/sprites/player_frames.tres" id="3_player_frames"]
+[ext_resource type="Script" uid="uid://c6q2x6e1wdgpw" path="res://scripts/sewer_player.gd" id="4_player_script"]
+[ext_resource type="TileSet" uid="uid://beqipo5puua73" path="res://assets/tilesets/crystal_cave_tileset.tres" id="5_cave_tiles"]
+[ext_resource type="Script" uid="uid://bow3g73jnvsso" path="res://scripts/scene_music.gd" id="6_scene_music"]
+[ext_resource type="Script" uid="uid://jt2m0dtc4n1a" path="res://scripts/sewer_ladder.gd" id="7_ladder"]
+[ext_resource type="Texture2D" uid="uid://c652g2h6g8urr" path="res://assets/sprites/Kid_boy.png" id="8_son"]
+[ext_resource type="Texture2D" uid="uid://drl0evfssxqqr" path="res://assets/sprites/Kid_girl.png" id="9_daughter"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_walkway"]
+size = Vector2(1152, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ledge"]
+size = Vector2(128, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dead_end"]
+size = Vector2(128, 648)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ladder_up"]
+size = Vector2(80, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
+size = Vector2(40, 8)
+
+[node name="Sewer" type="Node2D" unique_id=774297332]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1465580869]
+position = Vector2(576, 324)
+scale = Vector2(2.239995, 2.592)
+texture = ExtResource("2_background")
+
+[node name="SewerMusic" type="AudioStreamPlayer" parent="." unique_id=181679951]
+stream = ExtResource("1_sewer_music")
+volume_db = -10.0
+script = ExtResource("6_scene_music")
+
+[node name="CavePlatforms" type="TileMapLayer" parent="." unique_id=67620195]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAAAAQAAAACAAQAAAABAAQAAAADAAQAAAABAAMAAAAEAAUAAAAHAAUAAAACAAQAAAAIAAUAAAADAAQAAAAHAAQAAAAEAAUAAAAIAAQAAAAFAAUAAAALAAMAAAACAAQAAAAMAAMAAAADAAQAAAALAAIAAAAGAAUAAAAMAAIAAAAHAAUAAAAOAAYAAAAAAAMAAAAPAAYAAAABAAMAAAAOAAUAAAAIAAUAAAAPAAUAAAAEAAUAAAA=")
+tile_set = ExtResource("5_cave_tiles")
+
+[node name="LadderTiles" type="TileMapLayer" parent="." unique_id=1724524320]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAAAAAAAAAJAAMAAAAAAAEAAAAJAAQAAAAAAAIAAAAJAAMAAAAAAAMAAAAJAAQAAAA=")
+tile_set = ExtResource("5_cave_tiles")
+
+[node name="DeadEndWall" type="TileMapLayer" parent="." unique_id=471786656]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAQAAAAAAACAAEAAAARAAAAAAADAAEAAAAQAAEAAAACAAIAAAARAAEAAAADAAIAAAAQAAIAAAACAAEAAAARAAIAAAADAAEAAAAQAAMAAAACAAIAAAARAAMAAAADAAIAAAAQAAQAAAACAAEAAAARAAQAAAADAAEAAAAQAAUAAAACAAIAAAARAAUAAAADAAIAAAAQAAYAAAACAAEAAAARAAYAAAADAAEAAAAQAAcAAAACAAIAAAARAAcAAAADAAIAAAAQAAgAAAACAAEAAAARAAgAAAADAAEAAAAQAAkAAAACAAIAAAARAAkAAAADAAIAAAA=")
+tile_set = ExtResource("5_cave_tiles")
+
+[node name="SlimePuddle" type="TileMapLayer" parent="." unique_id=2062698174]
+position = Vector2(0, 22)
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAIAAkAAAAKAAAAAAAJAAkAAAAKAAAAAAAKAAkAAAAKAAAAAAA=")
+tile_set = ExtResource("5_cave_tiles")
+
+[node name="SlimeGrate" type="TileMapLayer" parent="." unique_id=1911775452]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAJAAcAAAALAAAAAAAJAAgAAAALAAEAAAAIAAoAAAAKAAYAAAACAAUAAAAJAAMAAAACAAYAAAAJAAMAAAACAAcAAAAJAAMAAAACAAgAAAAJAAMAAAADAAkAAAACAAQAAAAEAAkAAAACAAQAAAAFAAkAAAACAAQAAAAGAAkAAAACAAQAAAAHAAkAAAACAAQAAAALAAkAAAACAAQAAAAMAAkAAAACAAQAAAANAAkAAAACAAQAAAAOAAkAAAACAAQAAAA=")
+tile_set = ExtResource("5_cave_tiles")
+
+[node name="Collision" type="StaticBody2D" parent="." unique_id=852346289]
+
+[node name="Walkway" type="CollisionShape2D" parent="Collision" unique_id=2030801102]
+position = Vector2(576, 640)
+shape = SubResource("RectangleShape2D_walkway")
+
+[node name="ArrivalLedge" type="CollisionShape2D" parent="Collision" unique_id=341633997]
+position = Vector2(64, 264)
+shape = SubResource("RectangleShape2D_ledge")
+one_way_collision = true
+
+[node name="DeadEnd" type="CollisionShape2D" parent="Collision" unique_id=778902032]
+position = Vector2(1088, 324)
+shape = SubResource("RectangleShape2D_dead_end")
+
+[node name="Ladders" type="Node2D" parent="." unique_id=1676605976]
+
+[node name="LadderUp" type="Area2D" parent="Ladders" unique_id=317104763]
+position = Vector2(40, 226)
+script = ExtResource("7_ladder")
+target_scene = "res://scenes/Sewer5.tscn"
+spawn_point = "FromBelow"
+direction = "up"
+arrival_facing = "left"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladders/LadderUp" unique_id=824096204]
+shape = SubResource("RectangleShape2D_ladder_up")
+
+[node name="Kids" type="Node2D" parent="." unique_id=1901795096]
+
+[node name="Son" type="Sprite2D" parent="Kids" unique_id=374551764]
+position = Vector2(880, 560)
+scale = Vector2(4, 4)
+texture = ExtResource("8_son")
+hframes = 4
+frame = 2
+
+[node name="Daughter" type="Sprite2D" parent="Kids" unique_id=118462202]
+position = Vector2(960, 560)
+scale = Vector2(4, 4)
+texture = ExtResource("9_daughter")
+hframes = 4
+frame = 2
+
+[node name="StoryMarkers" type="Node2D" parent="." unique_id=1548715309]
+
+[node name="KidsFound" type="Marker2D" parent="StoryMarkers" unique_id=1146373580]
+position = Vector2(800, 560)
+
+[node name="RatConglomerateForms" type="Marker2D" parent="StoryMarkers" unique_id=1452566356]
+position = Vector2(608, 560)
+
+[node name="Spawns" type="Node2D" parent="." unique_id=536941682]
+
+[node name="FromAbove" type="Marker2D" parent="Spawns" unique_id=1413979723]
+position = Vector2(48, 196)
+
+[node name="FromBelow" type="Marker2D" parent="Spawns" unique_id=1604733223]
+position = Vector2(980, 560)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=101129711 groups=["player"]]
+position = Vector2(48, 196)
+floor_max_angle = 0.872665
+floor_snap_length = 32.0
+script = ExtResource("4_player_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1913330314]
+texture_filter = 1
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("3_player_frames")
+animation = &"idle_right"
+
+[node name="Feet" type="CollisionShape2D" parent="Player" unique_id=1740215749]
+position = Vector2(0, 56)
+shape = SubResource("RectangleShape2D_feet")

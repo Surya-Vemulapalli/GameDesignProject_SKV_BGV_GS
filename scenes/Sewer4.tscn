@@ -1,0 +1,113 @@
+[gd_scene format=4 uid="uid://vqb27j1odwae"]
+
+[ext_resource type="AudioStream" uid="uid://cnf64hx7kcuql" path="res://assets/audio/Pristine_Sewers.mp3" id="1_sewer_music"]
+[ext_resource type="Texture2D" uid="uid://bexvsxcuit2pm" path="res://assets/images/SewerBackground.png" id="2_background"]
+[ext_resource type="SpriteFrames" uid="uid://ye8f0jl7qrl4" path="res://assets/sprites/player_frames.tres" id="3_player_frames"]
+[ext_resource type="Script" uid="uid://c6q2x6e1wdgpw" path="res://scripts/sewer_player.gd" id="4_player_script"]
+[ext_resource type="TileSet" uid="uid://beqipo5puua73" path="res://assets/tilesets/crystal_cave_tileset.tres" id="5_cave_tiles"]
+[ext_resource type="Script" uid="uid://bow3g73jnvsso" path="res://scripts/scene_music.gd" id="6_scene_music"]
+[ext_resource type="Script" uid="uid://jt2m0dtc4n1a" path="res://scripts/sewer_ladder.gd" id="7_ladder"]
+[ext_resource type="Script" uid="uid://ch8yexjbsue04" path="res://scripts/sewer_encounters.gd" id="8_encounters"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_walkway"]
+size = Vector2(1152, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ledge"]
+size = Vector2(128, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ladder_up"]
+size = Vector2(80, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ladder_down"]
+size = Vector2(64, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
+size = Vector2(40, 8)
+
+[node name="Sewer" type="Node2D" unique_id=1392306069]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1904426924]
+position = Vector2(576, 324)
+scale = Vector2(2.239995, 2.592)
+texture = ExtResource("2_background")
+
+[node name="SewerMusic" type="AudioStreamPlayer" parent="." unique_id=368994256]
+stream = ExtResource("1_sewer_music")
+volume_db = -10.0
+script = ExtResource("6_scene_music")
+
+[node name="CavePlatforms" type="TileMapLayer" parent="." unique_id=215488006]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAAAAQAAAACAAQAAAABAAQAAAADAAQAAAABAAMAAAAJAAUAAAAKAAEAAAAMAAAAAAAOAAIAAAAMAAEAAAAIAAYAAAAAAAMAAAAJAAYAAAABAAMAAAAIAAUAAAAEAAQAAAAJAAUAAAAHAAQAAAANAAQAAAACAAQAAAAOAAQAAAADAAQAAAANAAMAAAAMAAUAAAACAAQAAAAKAAYAAAADAAQAAAAKAAYAAAAEAAQAAAAKAAYAAAAFAAQAAAAKAAYAAAAGAAQAAAAKAAYAAAAIAAQAAAAKAAYAAAAJAAQAAAAKAAYAAAAHAAQAAAAKAAYAAAAKAAQAAAAKAAYAAAALAAQAAAAKAAYAAAAMAAQAAAAKAAYAAAAOAAMAAAAHAAUAAAAPAAcAAAACAAQAAAAOAAgAAAACAAQAAAA=")
+tile_set = ExtResource("5_cave_tiles")
+
+[node name="LadderTiles" type="TileMapLayer" parent="." unique_id=477008989]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAAAAAAAAAJAAMAAAAAAAEAAAAJAAQAAAAAAAIAAAAJAAMAAAAAAAMAAAAJAAQAAAA=")
+tile_set = ExtResource("5_cave_tiles")
+
+[node name="LadderDownTop" type="TileMapLayer" parent="." unique_id=35273009]
+position = Vector2(0, -20)
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAQAAkAAAAJAAMAAAA=")
+tile_set = ExtResource("5_cave_tiles")
+
+[node name="Collision" type="StaticBody2D" parent="." unique_id=4281547]
+
+[node name="Walkway" type="CollisionShape2D" parent="Collision" unique_id=668284784]
+position = Vector2(576, 640)
+shape = SubResource("RectangleShape2D_walkway")
+
+[node name="ArrivalLedge" type="CollisionShape2D" parent="Collision" unique_id=278456170]
+position = Vector2(64, 264)
+shape = SubResource("RectangleShape2D_ledge")
+one_way_collision = true
+
+[node name="Ladders" type="Node2D" parent="." unique_id=1754341860]
+
+[node name="LadderUp" type="Area2D" parent="Ladders" unique_id=871095809]
+position = Vector2(40, 226)
+script = ExtResource("7_ladder")
+target_scene = "res://scenes/Sewer3.tscn"
+spawn_point = "FromBelow"
+direction = "up"
+arrival_facing = "left"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladders/LadderUp" unique_id=1304914631]
+shape = SubResource("RectangleShape2D_ladder_up")
+
+[node name="LadderDown" type="Area2D" parent="Ladders" unique_id=330179884]
+position = Vector2(1056, 600)
+script = ExtResource("7_ladder")
+target_scene = "res://scenes/Sewer5.tscn"
+spawn_point = "FromAbove"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladders/LadderDown" unique_id=441418400]
+shape = SubResource("RectangleShape2D_ladder_down")
+
+[node name="Encounters" type="Node" parent="." unique_id=467837633]
+script = ExtResource("8_encounters")
+
+[node name="Spawns" type="Node2D" parent="." unique_id=678702177]
+
+[node name="FromAbove" type="Marker2D" parent="Spawns" unique_id=255612023]
+position = Vector2(48, 196)
+
+[node name="FromBelow" type="Marker2D" parent="Spawns" unique_id=1509497140]
+position = Vector2(980, 560)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=479692736 groups=["player"]]
+position = Vector2(48, 196)
+floor_max_angle = 0.872665
+floor_snap_length = 32.0
+script = ExtResource("4_player_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=2096018745]
+texture_filter = 1
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("3_player_frames")
+animation = &"idle_right"
+
+[node name="Feet" type="CollisionShape2D" parent="Player" unique_id=1764210880]
+position = Vector2(0, 56)
+shape = SubResource("RectangleShape2D_feet")

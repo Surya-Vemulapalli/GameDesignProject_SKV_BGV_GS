@@ -3,9 +3,11 @@ extends Node
 ##
 ## To start a fight from anywhere (e.g. an overworld encounter):
 ##     GameState.start_battle([preload("res://assets/battle/enemies/rat_conglomerate.tres")])
+## Every battle opens with the pixel-shatter transition (start_battle and retry_battle play it).
 ## Story progress is stored as named flags and written into each save by SaveManager.
 
 const BATTLE_SCENE := "res://scenes/Battle.tscn"
+const BATTLE_TRANSITION := preload("res://scripts/battle/pixel_shatter_transition.gd")
 const DEFAULT_RETURN_SCENE := "res://scenes/Overworld.tscn"
 
 const MAX_PARTY_SIZE := 4
@@ -51,7 +53,30 @@ func start_battle(enemies: Array[FighterStats], allow_run := true, members: Arra
 	var player := get_tree().get_first_node_in_group("player") as Node2D
 	_return_player_position = player.global_position if player else null
 	_return_player_facing = str(player.get("facing")) if player and "facing" in player else ""
-	get_tree().change_scene_to_file(BATTLE_SCENE)
+	if player and "can_move" in player:
+		player.can_move = false  # Hold still while the screen shatters.
+	_play_battle_transition()
+
+
+## Shatters the current screen into the battle scene, fading out whatever music is playing.
+func _play_battle_transition() -> void:
+	var transition := BATTLE_TRANSITION.new()
+	get_tree().root.add_child(transition)
+	transition.play(BATTLE_SCENE, _playing_music())
+
+
+## The music player that's currently playing: the Music autoload's, or one in the current scene.
+func _playing_music() -> AudioStreamPlayer:
+	var shared: AudioStreamPlayer = Music.current_player()
+	if shared:
+		return shared
+	var scene := get_tree().current_scene
+	if scene:
+		for node in scene.find_children("*", "AudioStreamPlayer", true, false):
+			var music := node as AudioStreamPlayer
+			if music.playing:
+				return music
+	return null
 
 
 ## Called by the player when its scene starts: after a battle, puts it back where it stood.
@@ -81,7 +106,7 @@ func retry_battle() -> void:
 	pending_enemies.assign(retry_enemies)
 	can_run = retry_can_run
 	return_scene = retry_return_scene
-	get_tree().change_scene_to_file(BATTLE_SCENE)
+	_play_battle_transition()
 
 
 func clear_retry() -> void:
