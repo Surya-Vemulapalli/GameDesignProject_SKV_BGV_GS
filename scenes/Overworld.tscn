@@ -444,7 +444,7 @@ script = ExtResource("npc_script")
 npc_id = "elementa"
 
 [node name="SeedStall" type="Node2D" parent="World" unique_id=1820550001]
-position = Vector2(700, 190)
+position = Vector2(700, 500)
 
 [node name="Canopy" type="Node2D" parent="World/SeedStall" unique_id=1820550002]
 position = Vector2(-64, -64)

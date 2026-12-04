@@ -11,7 +11,72 @@ func _ready() -> void:
 	add_to_group("npc")
 	if Chapter1Intro.has_left(npc_id):
 		queue_free()
+		return
+	# When Dahlia has come downstairs after the seed talk, start the walk to the front door.
+	if npc_id == "wife" and GameState.has_flag("dahlia_going_downstairs") and not GameState.has_flag("family_left_house"):
+		_start_exit_walk()
+	if npc_id in ["son", "daughter"] and GameState.has_flag("dahlia_going_downstairs") and not GameState.has_flag("family_left_house"):
+		_start_exit_walk()
+
+
+## Called on Dahlia and the kids when they appear downstairs after the seed talk.
+func _start_exit_walk() -> void:
+	var front_door_pos := Vector2(476, 624)
+	var offset := Vector2.ZERO
+	if npc_id == "son":
+		offset = Vector2(-30, 0)
+	elif npc_id == "daughter":
+		offset = Vector2(30, 0)
+	var tween := create_tween()
+	tween.tween_property(self, "global_position", front_door_pos + offset, 2.0)
+	tween.tween_callback(func() -> void:
+		if npc_id == "wife":
+			GameState.set_flag("family_left_house")
+		queue_free()
+	)
 
 
 func interact() -> void:
+	var player := get_tree().get_first_node_in_group("player")
+	if player:
+		_face_toward(player.global_position)
 	Chapter1Intro.talk_to(self)
+
+
+## Turns the NPC to face toward a world position.
+## Picks a direction from the four cardinals and applies it to whatever
+## sprite child the NPC has (AnimatedSprite2D or Sprite2D).
+func _face_toward(target: Vector2) -> void:
+	var diff := target - global_position
+	var dir: String
+	if absf(diff.x) >= absf(diff.y):
+		dir = "right" if diff.x > 0.0 else "left"
+	else:
+		dir = "down" if diff.y > 0.0 else "up"
+
+	# AnimatedSprite2D: play directional idle if it exists, otherwise leave as-is.
+	var anim_sprite := _find_sprite_node("AnimatedSprite2D")
+	if anim_sprite:
+		var anim_name := "idle_" + dir
+		if anim_sprite.sprite_frames and anim_sprite.sprite_frames.has_animation(anim_name):
+			anim_sprite.play(anim_name)
+		else:
+			# No directional animation — at least flip left/right.
+			anim_sprite.flip_h = (dir == "left")
+		return
+
+	# Sprite2D: flip horizontally for left/right.
+	var sprite := _find_sprite_node("Sprite2D")
+	if sprite:
+		sprite.flip_h = (dir == "left")
+
+
+func _find_sprite_node(type_name: String) -> Node:
+	# Check if this node itself is the sprite type.
+	if get_class() == type_name:
+		return self
+	# Otherwise look for a child of that type.
+	for child in get_children():
+		if child.get_class() == type_name:
+			return child
+	return null
