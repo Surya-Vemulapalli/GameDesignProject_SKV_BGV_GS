@@ -54,3 +54,5 @@ Then, after he gets the task done, he goes back home and gives his wife the seed
 Then, on the way to pick up the kids from school, they see an explosion in the direction they are heading. They are worried. They then speed their car to the school and send a signal to Elementa. They see the situation around the area, and they see that no one is hurt, but their kids are missing. Kelly sees a note saying, "If you want to see your kids, go to the sewers and find them". So you decide to figure out what happened to them while your wife goes to the bar for protection.
 
 You figure that this is mostly a trap to try to kill you, so you ask Torchy and Elementa to join you through the sewers. (This is the first area that has random encounters).
+## Battle System Integration
+Before creating or modifying encounters, read [docs/BATTLE_SYSTEM.md](docs/BATTLE_SYSTEM.md). It documents the shared scene and GameState handoff, party/enemy resources, sprite frame mappings, skill authoring, transitions, tests, and current limitations. Reuse this system rather than duplicating battle logic.

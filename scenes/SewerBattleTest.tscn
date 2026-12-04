@@ -1,8 +1,12 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/Battle.tscn" id="battle"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
 [ext_resource type="Resource" path="res://assets/battle/enemies/sewer_rat.tres" id="rat"]
 
+[ext_resource type="Resource" path="res://assets/battle/enemies/lootie.tres" id="lootie"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/sludge_snake.tres" id="sludge_snake"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/sewer_bat.tres" id="sewer_bat"]
+
 [node name="SewerBattleTest" instance=ExtResource("battle")]
-default_enemies = Array[ExtResource("stats")]([ExtResource("rat"), ExtResource("rat")])
+random_enemy_pool = Array[ExtResource("stats")]([ExtResource("rat"), ExtResource("lootie"), ExtResource("sludge_snake"), ExtResource("sewer_bat")])

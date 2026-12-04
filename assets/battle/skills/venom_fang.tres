@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+display_name = "Venom Fang"
+description = "Poison | 1x power. Poison deals 10 damage per turn for 3 turns."
+mp_cost = 4
+power = 1.0
+element = "poison"
+effect = "poison"
+effect_strength = 10.0
+animation_style = &"venom_fang"

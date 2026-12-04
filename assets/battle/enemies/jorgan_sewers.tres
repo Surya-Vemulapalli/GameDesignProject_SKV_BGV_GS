@@ -1,6 +1,13 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="FighterStats" load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
+
+[ext_resource type="SpriteFrames" path="res://assets/battle/enemies/jorgan_frames.tres" id="frames"]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://assets/battle/skills/veterans_strike.tres" id="veterans_strike"]
+[ext_resource type="Resource" path="res://assets/battle/skills/intimidate.tres" id="intimidate"]
+[ext_resource type="Resource" path="res://assets/battle/skills/hold_formation.tres" id="hold_formation"]
 
 [resource]
 resource_name = "Jorgan Sewers"
@@ -12,3 +19,6 @@ max_mp = 40
 offense = 90
 defense = 85
 speed = 75
+animations = ExtResource("frames")
+hide_on_defeat = false
+skills = Array[ExtResource("skill_type")]([ExtResource("veterans_strike"), ExtResource("intimidate"), ExtResource("hold_formation")])

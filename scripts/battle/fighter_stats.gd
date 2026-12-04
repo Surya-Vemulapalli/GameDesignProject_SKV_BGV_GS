@@ -10,6 +10,8 @@ extends Resource
 ## Sprite shown on the battlefield.
 @export var texture: Texture2D
 @export var animations: SpriteFrames
+## False leaves the final defeat frame visible on the battlefield.
+@export var hide_on_defeat := true
 @export var infinite_mp := false
 ## Selects boss music for encounters containing this fighter.
 @export var is_boss := false

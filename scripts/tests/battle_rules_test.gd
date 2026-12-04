@@ -47,6 +47,9 @@ func run_checks() -> void:
 	check(rolls.keys().any(func(value): return value < 91), "Low damage rolls occur")
 	check(rolls.keys().any(func(value): return value > 91), "High damage rolls occur")
 	battle.damage_variance = 0.0
+	var lootie := Battler.new(load("res://assets/battle/enemies/lootie.tres"), true)
+	lootie.apply_effect(move("lock_tight"))
+	check(is_equal_approx(lootie.effective_stat("defense"), 106.25), "Lock Tight raises actual defense")
 	var kelly := fighter("kelly")
 	kelly.begin_turn()
 	kelly.apply_effect(move("rally"))
