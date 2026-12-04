@@ -3,6 +3,7 @@
 [ext_resource type="AudioStream" uid="uid://bh38njisrcqfh" path="res://assets/audio/Pristine_Title_Screen.ogg" id="1_ncxyx"]
 [ext_resource type="Script" uid="uid://e5ewbcgcfb4x" path="res://scripts/start_button.gd" id="2_start_button"]
 [ext_resource type="Script" uid="uid://bwianx5wn8h3n" path="res://scripts/start_screen.gd" id="3_start_screen"]
+[ext_resource type="PackedScene" path="res://scenes/SaveSlots.tscn" id="4_save_slots"]
 
 [node name="StartScreen" type="Control" unique_id=2004830375]
 layout_mode = 3
@@ -39,13 +40,24 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 110
 text = "P R I S T I N E"
 
-[node name="Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=2092661136]
+[node name="NewGameButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=2092661136]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
-text = "Start"
+text = "New Game"
 script = ExtResource("2_start_button")
+
+[node name="ContinueButton" type="Button" parent="CenterContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Continue"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2044671754]
 stream = ExtResource("1_ncxyx")
 volume_db = -10.0
 autoplay = true
+
+[node name="SaveSlots" parent="." instance=ExtResource("4_save_slots")]
+unique_name_in_owner = true
+layout_mode = 1
