@@ -59,6 +59,7 @@ func _ready() -> void:
 	for command: StringName in command_buttons:
 		var button: Button = command_buttons[command]
 		button.pressed.connect(_on_pick.bind(command))
+		_connect_menu_sound(button)
 		button.focus_entered.connect(_describe_command.bind(command))
 		button.mouse_entered.connect(_describe_command.bind(command))
 	_set_pickable(command_buttons.values(), false)
@@ -94,6 +95,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if _picking and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
+		_sound(&"ui_cancel")
 		_picked.emit(null)
 	elif _waiting_accept and (
 		event.is_action_pressed("ui_accept")
@@ -129,15 +131,16 @@ func _run_battle() -> void:
 				return
 			var poison_damage := actor.end_turn()
 			if poison_damage > 0:
+				_sound(&"debuff")
 				_float_text(actor, str(poison_damage), Color(0.7, 0.4, 0.8))
 				await _say("%s takes %d poison damage." % [actor.display_name, poison_damage])
 				if not actor.is_alive():
 					await _knock_out(actor)
 			if _alive(enemies).is_empty():
-				await _end_battle("Victory!", GameState.return_scene)
+				await _end_battle("Victory!", GameState.return_scene, &"success")
 				return
 			if _alive(party).is_empty():
-				await _end_battle("Your party was defeated...", GAME_OVER_SCENE)
+				await _end_battle("Your party was defeated...", GAME_OVER_SCENE, &"failure")
 				return
 
 
@@ -151,7 +154,8 @@ func _turn_order() -> Array[Battler]:
 	return order
 
 
-func _end_battle(text: String, next_scene: String) -> void:
+func _end_battle(text: String, next_scene: String, cue: StringName) -> void:
+	_sound(cue)
 	message_label.text = text + "\n(Press Enter)"
 	await get_tree().create_timer(0.5).timeout  # Don't let a held button skip the result.
 	await _wait_for_accept()
@@ -267,11 +271,14 @@ func _perform(actor: Battler, command: Dictionary) -> bool:
 	match command.action:
 		&"defend":
 			actor.defending = true
+			_sound(&"guard")
 			await _say("%s is defending." % actor.display_name)
 		&"run":
 			if randf() < _escape_chance(actor):
+				_sound(&"movement")
 				await _say("Got away safely!")
 				return true
+			_sound(&"ui_denied")
 			await _say("Couldn't get away!")
 		&"skill":
 			await _use_skill(actor, command.skill, command.target)
@@ -280,6 +287,7 @@ func _perform(actor: Battler, command: Dictionary) -> bool:
 
 func _use_skill(actor: Battler, skill: Skill, target: Battler) -> void:
 	if not actor.can_afford(skill):
+		_sound(&"ui_denied")
 		return
 	var targets := _targets_for(actor, skill)
 	if targets.is_empty():
@@ -303,6 +311,9 @@ func _use_skill(actor: Battler, skill: Skill, target: Battler) -> void:
 			await _say("%s recovers %d HP." % [recipient.display_name, healed])
 		elif skill.kind == Skill.Kind.DAMAGE:
 			var amount := ceili(_calc_damage(actor, recipient, skill).amount * charge_multiplier)
+			var guarded := recipient.defending or recipient.counter_ready or recipient.fortified \
+				or recipient.effect_value("shield") > 0.0
+			_sound(SoundEffects.impact_cue(skill, guarded))
 			var dealt := recipient.take_damage(amount)
 			_hit_effect(recipient)
 			_float_text(recipient, str(dealt), Color.WHITE)
@@ -315,6 +326,7 @@ func _use_skill(actor: Battler, skill: Skill, target: Battler) -> void:
 				counter.element = "electric"
 				counter.animation_style = &"static_counter"
 				await _animate_skill(recipient, counter, [actor])
+				_sound(&"hit")
 				var counter_damage := actor.take_damage(_calc_damage(recipient, actor, counter).amount)
 				_hit_effect(actor)
 				_float_text(actor, str(counter_damage), Color.WHITE)
@@ -329,6 +341,7 @@ func _use_skill(actor: Battler, skill: Skill, target: Battler) -> void:
 
 
 func _animate_skill(actor: Battler, skill: Skill, targets: Array[Battler]) -> void:
+	_sound(SoundEffects.cue_for_skill(skill))
 	var positions: Array[Vector2] = []
 	for recipient in targets:
 		positions.append(_effect_origin(recipient))
@@ -439,6 +452,7 @@ func _pick_from(buttons: Array, focus: Control = null) -> Variant:
 
 func _on_pick(value: Variant) -> void:
 	if _picking:
+		_sound(&"ui_cancel" if value == null else &"ui_confirm")
 		_picked.emit(value)
 
 
@@ -498,6 +512,7 @@ func _build_enemy_view(enemy: Battler) -> void:
 		button.text = enemy.display_name
 		button.custom_minimum_size = Vector2(160, 160)
 	button.pressed.connect(_on_pick.bind(enemy))
+	_connect_menu_sound(button)
 	box.add_child(button)
 
 	var name_label := Label.new()
@@ -541,6 +556,7 @@ func _build_party_view(member: Battler) -> void:
 	else:
 		button.text = member.display_name
 	button.pressed.connect(_on_pick.bind(member))
+	_connect_menu_sound(button)
 	box.add_child(button)
 	var name_label := Label.new()
 	name_label.text = member.display_name
@@ -620,6 +636,7 @@ func _make_menu_button(text: String) -> Button:
 	button.text = text
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.add_theme_font_size_override("font_size", 20)
+	_connect_menu_sound(button)
 	return button
 
 
@@ -655,6 +672,7 @@ func _float_text(battler: Battler, text: String, color: Color) -> void:
 
 
 func _knock_out(battler: Battler) -> void:
+	_sound(&"knockout")
 	if battler.is_enemy:
 		if battler.sprite and battler.stats.animations.has_animation("death"):
 			battler.sprite.play("death")
@@ -666,3 +684,15 @@ func _knock_out(battler: Battler) -> void:
 		await tween.finished
 	else:
 		battler.view.modulate = Color(0.5, 0.5, 0.5)  # Undo the hit flash's reset to white.
+
+
+func _sound(cue: StringName) -> void:
+	SoundEffects.play(cue)
+
+
+func _connect_menu_sound(button: Button) -> void:
+	var navigate := func() -> void:
+		if _picking and not button.disabled:
+			_sound(&"ui_move")
+	button.focus_entered.connect(navigate)
+	button.mouse_entered.connect(navigate)

@@ -10,3 +10,9 @@
 
 - **Battle element symbols** supplied by the project team: [original Elements.gif](assets/sprites/Elements.gif). Exported in frame order as Neutral, Fire, Water, Poison, Electric, Ice, Heal, and Boom under `assets/sprites/battle/elements/`.
 - **Side-facing party portraits** use frame 4 of the existing [Kelly](assets/sprites/Sprite-0001.gif), [Elementa](assets/sprites/Elementa.gif), [Torchy](assets/sprites/Bull_party.gif), [Oozui](assets/sprites/Slime_party.gif), [Laminar](assets/sprites/Lizard_party.gif), and [Cristowl](assets/sprites/Owl_party.gif) GIFs.
+
+- **FREE Pixel Combat SFX** by **Helton Yan**, [original pack](https://heltonyan.itch.io/pixelcombat), licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). A curated set of 28 sounds is included in `assets/audio/sfx/pixel_combat/`, with one variant (001) per selection. Converted to 48 kHz/16-bit PCM WAV, near-silent padding trimmed with a short end fade; source stereo preserved. [Manifest](assets/audio/sfx/pixel_combat/manifest.json) records every original filename and intended use. No endorsement by the creator is implied.
+
+### Sound-effect use
+
+Battle audio uses the `SoundEffects` autoload and a separate `SFX` bus. Its `volume_db` and `muted` properties control sound effects without affecting music. Other scenes can call `SoundEffects.play("item_pickup")`, `SoundEffects.play("coin")`, `SoundEffects.play("interact")`, or the appropriate footstep cue. See the manifest for all cue names. Footsteps and inventory/quest sounds are available for future integration; they do not add those gameplay systems. Sounds are non-looping and have fixed pitch, with no randomized variants.
