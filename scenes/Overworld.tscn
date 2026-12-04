@@ -20,6 +20,8 @@
 [ext_resource type="Script" path="res://scripts/market_burglar.gd" id="burglar_script"]
 [ext_resource type="Script" path="res://scripts/depth_sort.gd" id="depth_sort"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="scene_music"]
+[ext_resource type="Script" path="res://scripts/garden_plot.gd" id="garden_plot"]
+[ext_resource type="Script" path="res://scripts/garden_hint.gd" id="garden_hint"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_carrot"]
 atlas = ExtResource("10_decor")
@@ -540,6 +542,52 @@ texture = ExtResource("burglar_sheet")
 hframes = 6
 script = ExtResource("burglar_script")
 
+[node name="GardenPlots" type="Node2D" parent="World" unique_id=1720450601]
+
+[node name="Plot1" type="Node2D" parent="World/GardenPlots" unique_id=1720450602]
+position = Vector2(168, 280)
+script = ExtResource("garden_plot")
+plot_index = 0
+
+[node name="Sprout" type="Sprite2D" parent="World/GardenPlots/Plot1" unique_id=1720450603]
+visible = false
+texture = ExtResource("10_decor")
+region_enabled = true
+region_rect = Rect2(48, 16, 16, 16)
+
+[node name="Plot2" type="Node2D" parent="World/GardenPlots" unique_id=1720450604]
+position = Vector2(184, 280)
+script = ExtResource("garden_plot")
+plot_index = 1
+
+[node name="Sprout" type="Sprite2D" parent="World/GardenPlots/Plot2" unique_id=1720450605]
+visible = false
+texture = ExtResource("10_decor")
+region_enabled = true
+region_rect = Rect2(48, 16, 16, 16)
+
+[node name="Plot3" type="Node2D" parent="World/GardenPlots" unique_id=1720450606]
+position = Vector2(200, 280)
+script = ExtResource("garden_plot")
+plot_index = 2
+
+[node name="Sprout" type="Sprite2D" parent="World/GardenPlots/Plot3" unique_id=1720450607]
+visible = false
+texture = ExtResource("10_decor")
+region_enabled = true
+region_rect = Rect2(48, 16, 16, 16)
+
+[node name="Plot4" type="Node2D" parent="World/GardenPlots" unique_id=1720450608]
+position = Vector2(216, 280)
+script = ExtResource("garden_plot")
+plot_index = 3
+
+[node name="Sprout" type="Sprite2D" parent="World/GardenPlots/Plot4" unique_id=1720450609]
+visible = false
+texture = ExtResource("10_decor")
+region_enabled = true
+region_rect = Rect2(48, 16, 16, 16)
+
 [node name="Trees" type="Node2D" parent="World" unique_id=1914614310]
 
 [node name="OakTree1" type="Sprite2D" parent="World/Trees" unique_id=2132464494]
@@ -765,6 +813,30 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 text = "No"
+
+[node name="GardenHint" type="CanvasLayer" parent="." unique_id=1720450620]
+layer = 4
+script = ExtResource("garden_hint")
+
+[node name="Panel" type="PanelContainer" parent="GardenHint" unique_id=1720450621]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = -76.0
+offset_right = 330.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_prompt")
+
+[node name="HintLabel" type="Label" parent="GardenHint/Panel" unique_id=1720450622]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Spawns" type="Node2D" parent="." unique_id=1732192091]
 

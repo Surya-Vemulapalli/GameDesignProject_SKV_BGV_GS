@@ -34,10 +34,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		npc.interact()
 
 
+## The nearest character (group "npc") or usable object (group "interactable", with an
+## interact() method and optionally can_interact()) within talk_distance.
 func _nearest_npc() -> Node2D:
 	var nearest: Node2D = null
 	var nearest_distance := talk_distance
-	for npc: Node2D in get_tree().get_nodes_in_group("npc"):
+	var candidates := get_tree().get_nodes_in_group("npc") + get_tree().get_nodes_in_group("interactable")
+	for npc: Node2D in candidates:
+		if npc.has_method("can_interact") and not npc.can_interact():
+			continue
 		var distance := global_position.distance_to(npc.global_position)
 		if distance <= nearest_distance:
 			nearest = npc

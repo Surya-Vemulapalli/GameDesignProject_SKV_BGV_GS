@@ -99,6 +99,15 @@ func set_flag(flag: String) -> void:
 	flags[flag] = true
 
 
+## Story values that aren't just on/off (e.g. what's planted in a garden plot). Saved with the flags.
+func get_value(key: String, default: Variant = null) -> Variant:
+	return flags.get(key, default)
+
+
+func set_value(key: String, value: Variant) -> void:
+	flags[key] = value
+
+
 ## Clears all progress, for a new game.
 func reset() -> void:
 	flags = {}

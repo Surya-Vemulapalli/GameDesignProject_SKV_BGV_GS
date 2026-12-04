@@ -17,6 +17,20 @@ const MARKET_FIGHT_WON := "market_fight_won"
 const GOT_FREE_WHEAT_SEEDS := "got_free_wheat_seeds"
 ## These characters are gone from the house after the seed talk.
 const LEAVE_AFTER_SEED_TALK := ["wife", "son", "daughter"]
+## Characters who only appear once a flag is set: Dahlia is back home in the kitchen after the
+## market fight.
+const ARRIVE_AFTER := {"wife_home": MARKET_FIGHT_WON}
+
+## Back home: when Kelly talks to Dahlia in the kitchen, he explains how planting works, and can
+## then plant the seeds himself in the empty garden plots (GardenPlot). PLANTING_DONE is set once
+## every packet is planted.
+const PLANTING_STARTED := "planting_started"
+const PLANTING_DONE := "planting_done"
+## Seed packets Kelly has to plant: the carrot seeds he bought and the 3 free wheat packets.
+const SEED_PACKETS := {"carrot": 1, "wheat": 3}
+const SEED_NAMES := {"carrot": "Carrot", "wheat": "Wheat"}
+## Shown on screen in the backyard until all the seeds are planted.
+const PLANTING_HINT := "Stand next to an empty plot and press Z to plant."
 
 ## All of the intro's dialogue. Each line is [speaker, text], or [speaker, text, pose] to put the
 ## speaker in a pose for that line (e.g. "knife" for the burglar; see MarketBurglar).
@@ -112,6 +126,20 @@ const LINES := {
 	"slime_vendor_again": [
 		["Slime Vendor", "Thank you so much"],
 	],
+	# Back home after the market, Dahlia in the kitchen.
+	"wife_home_first": [
+		["Dahlia", "Welcome back, what happened."],
+		["Kelly", "I got the seeds."],
+		["Kelly", "Planting the seeds is as simple as  standing next to a plot, pressing Z, and picking a seed"],
+	],
+	"wife_home_planting": [
+		["Kelly", "TODO: Kelly reminds himself to plant the seeds in the empty plots."],
+	],
+	"wife_home_done": [
+		["Dahlia", "TODO: Dahlia's line once all the seeds are planted."],
+	],
+	# Choosing which seeds to plant in an empty plot.
+	"plant_which": ["", "Which seeds should Kelly plant here?"],
 	# Trying to leave the yard before the seed talk.
 	"yard_locked": [
 		["Kelly", "TODO: I should check on everyone first."],
@@ -126,13 +154,46 @@ static func is_ready_for_seed_talk() -> bool:
 	return true
 
 
-## True when this character should no longer be in the house.
+## True when this character shouldn't be in the scene: they've left, or haven't arrived yet.
 static func has_left(npc_id: String) -> bool:
+	if ARRIVE_AFTER.has(npc_id) and not GameState.has_flag(ARRIVE_AFTER[npc_id]):
+		return true
 	return npc_id in LEAVE_AFTER_SEED_TALK and GameState.has_flag(SEED_TALK_DONE)
+
+
+## What's planted in garden plot number plot_index ("" if nothing).
+static func planted_in(plot_index: int) -> String:
+	return str(GameState.get_value("garden_plot_%d" % plot_index, ""))
+
+
+## Packets of this kind of seed Kelly still has to plant.
+static func seeds_left(kind: String) -> int:
+	var used := 0
+	for key: String in GameState.flags:
+		if key.begins_with("garden_plot_") and str(GameState.flags[key]) == kind:
+			used += 1
+	return SEED_PACKETS.get(kind, 0) - used
+
+
+static func plant(plot_index: int, kind: String) -> void:
+	GameState.set_value("garden_plot_%d" % plot_index, kind)
+	for seed_kind: String in SEED_PACKETS:
+		if seeds_left(seed_kind) > 0:
+			return
+	GameState.set_flag(PLANTING_DONE)
 
 
 static func talk_to(npc: Node) -> void:
 	var npc_id: String = npc.npc_id
+	if npc_id == "wife_home":
+		var home_key := "wife_home_first"
+		if GameState.has_flag(PLANTING_DONE):
+			home_key = "wife_home_done"
+		elif GameState.has_flag(PLANTING_STARTED):
+			home_key = "wife_home_planting"
+		GameState.set_flag(PLANTING_STARTED)
+		await DialogueBox.show_lines(LINES[home_key])
+		return
 	if npc_id == "wife" and is_ready_for_seed_talk() and not GameState.has_flag(SEED_TALK_DONE):
 		GameState.set_flag(SEED_TALK_DONE)
 		await DialogueBox.show_lines(LINES.wife_seed_talk)

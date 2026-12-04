@@ -4,8 +4,10 @@ extends CanvasLayer
 ##
 ## Usage: await DialogueBox.show_lines([["Wife", "Morning!"], ["Kelly", "Morning."]])
 ## A line can have a third entry, a pose name, passed on through line_started.
+## For a question: var picked := await DialogueBox.choose(["", "Plant what?"], ["Carrot", "Wheat"])
 
 signal finished
+signal _chosen(index: int)
 ## Emitted as each line appears. pose is the line's optional third entry ("" if it has none),
 ## so characters can change pose for that line.
 signal line_started(speaker: String, pose: String)
@@ -24,15 +26,20 @@ const FONT_PATH := "res://assets/fonts/ShinyPeaberry.fnt"
 var _lines: Array = []
 var _index := 0
 var _typing: Tween
+var _choosing := false
 
 @onready var box: Control = %Box
 @onready var name_label: Label = %NameLabel
 @onready var text_label: Label = %TextLabel
+var choice_row := HBoxContainer.new()
 
 
 func _ready() -> void:
 	hide()
 	_apply_font()
+	choice_row.add_theme_constant_override("separation", 16)
+	choice_row.hide()
+	text_label.get_parent().add_child(choice_row)
 
 
 func is_open() -> bool:
@@ -52,7 +59,52 @@ func show_lines(lines: Array) -> void:
 	await finished
 
 
+## Shows the line with a row of options and returns the index picked, or -1 if cancelled
+## (Esc / ui_cancel). Options whose index is in disabled can't be picked.
+## Left/right moves between options; "interact" (or Enter/Space) picks one.
+func choose(line: Array, options: Array, disabled: Array = []) -> int:
+	_lines = [line]
+	_index = 0
+	_set_player_can_move(false)
+	_place_box()
+	show()
+	_show_current()
+	_finish_typing()
+	var first_enabled: Button = null
+	for i in options.size():
+		var button := Button.new()
+		button.text = options[i]
+		button.disabled = i in disabled
+		button.pressed.connect(func() -> void: _chosen.emit(i))
+		choice_row.add_child(button)
+		if first_enabled == null and not button.disabled:
+			first_enabled = button
+	choice_row.show()
+	if first_enabled:
+		first_enabled.grab_focus()
+	_choosing = true
+	var picked: int = await _chosen
+	_choosing = false
+	SoundEffects.play(&"click")
+	for button in choice_row.get_children():
+		button.queue_free()
+	choice_row.hide()
+	hide()
+	_set_player_can_move(true)
+	return picked
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if _choosing:
+		if event.is_action_pressed("ui_cancel"):
+			get_viewport().set_input_as_handled()
+			_chosen.emit(-1)
+		elif event.is_action_pressed("interact"):
+			get_viewport().set_input_as_handled()
+			var focused := get_viewport().gui_get_focus_owner() as Button
+			if focused and focused.get_parent() == choice_row and not focused.disabled:
+				focused.pressed.emit()
+		return
 	if not visible or not event.is_action_pressed("interact"):
 		return
 	get_viewport().set_input_as_handled()
@@ -72,6 +124,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _show_current() -> void:
 	var line: Array = _lines[_index]
 	name_label.text = line[0]
+	name_label.visible = not str(line[0]).is_empty()  # Narration has no speaker.
 	text_label.text = line[1]
 	line_started.emit(line[0], line[2] if line.size() > 2 else "")
 	_type_out()
