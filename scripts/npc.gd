@@ -89,13 +89,7 @@ func _face_toward(target: Vector2) -> void:
 
 
 func _find_sprite_node(type_name: String) -> Node:
-	# Check if this node itself is the right type.
-	# (get_class() returns the built-in class, so use `is` for Sprite2D/AnimatedSprite2D.)
-	if type_name == "AnimatedSprite2D" and self is AnimatedSprite2D:
-		return self
-	if type_name == "Sprite2D" and self is Sprite2D:
-		return self
-	# Otherwise look for a child of that type.
+	# Npc extends Node2D, so its visuals are child nodes.
 	for child in get_children():
 		if type_name == "AnimatedSprite2D" and child is AnimatedSprite2D:
 			return child
