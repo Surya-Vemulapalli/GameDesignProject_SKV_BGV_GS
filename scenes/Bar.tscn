@@ -1,64 +1,87 @@
-[gd_scene format=4]
+[gd_scene format=3 uid="uid://beths75u01cf7"]
 
-[ext_resource type="Texture2D" path="res://assets/images/BarBackground.png" id="1_background"]
-[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Bar.mp3" id="7_music"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="2_player_frames"]
-[ext_resource type="Script" path="res://scripts/overworld_player.gd" id="3_player_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/Wife.png" id="4_wife"]
-[ext_resource type="Script" path="res://scripts/scene_door.gd" id="5_scene_door"]
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bar_exit"]
-size = Vector2(80, 24)
+[ext_resource type="Texture2D" uid="uid://do3o0umfh8dni" path="res://assets/images/BarBackground.png" id="1_background"]
+[ext_resource type="SpriteFrames" uid="uid://ye8f0jl7qrl4" path="res://assets/sprites/player_frames.tres" id="2_player_frames"]
+[ext_resource type="Script" uid="uid://ccitae8hau764" path="res://scripts/overworld_player.gd" id="3_player_script"]
+[ext_resource type="Texture2D" uid="uid://p1erij7i8js7" path="res://assets/sprites/Wife.png" id="4_wife"]
+[ext_resource type="Script" uid="uid://c71qep4vl6c48" path="res://scripts/scene_door.gd" id="5_scene_door"]
+[ext_resource type="AudioStream" uid="uid://cve6jrf5s5aa" path="res://assets/audio/Pristine_Bar.mp3" id="7_music"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/bar_human_yellow_frames.tres" id="8_patron_yellow"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/bar_human_green_frames.tres" id="9_patron_green"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/torchy_bar_frames.tres" id="10_torchy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player_feet"]
 size = Vector2(20, 8)
 
-[node name="Bar" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bar_exit"]
+size = Vector2(80, 24)
 
-[node name="Background" type="Sprite2D" parent="."]
+[node name="Bar" type="Node2D" unique_id=2055680963]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1835151224]
 position = Vector2(576, 324)
 scale = Vector2(1.0817, 0.8213)
 texture = ExtResource("1_background")
 
-[node name="BarMusic" type="AudioStreamPlayer" parent="."]
+[node name="BarMusic" type="AudioStreamPlayer" parent="." unique_id=2075223941]
 stream = ExtResource("7_music")
 volume_db = -10.0
 autoplay = true
 
-[node name="Wife" type="Sprite2D" parent="."]
-position = Vector2(520, 550)
+[node name="Wife" type="Sprite2D" parent="." unique_id=414854418]
+position = Vector2(711, 437)
 scale = Vector2(2, 2)
 texture = ExtResource("4_wife")
 hframes = 4
-frame = 0
 
-[node name="Spawns" type="Node2D" parent="."]
+[node name="YellowShirtPatron" type="AnimatedSprite2D" parent="." unique_id=1407695454]
+texture_filter = 1
+position = Vector2(282, 500)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("8_patron_yellow")
+animation = &"idle_down"
 
-[node name="FromOverworld" type="Marker2D" parent="Spawns"]
+[node name="GreenShirtPatron" type="AnimatedSprite2D" parent="." unique_id=605361854]
+texture_filter = 1
+position = Vector2(384, 496)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("9_patron_green")
+animation = &"idle_down"
+
+[node name="Torchy" type="AnimatedSprite2D" parent="." unique_id=1575054022]
+texture_filter = 1
+position = Vector2(173, 503)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("10_torchy")
+animation = &"idle_down"
+
+[node name="Spawns" type="Node2D" parent="." unique_id=1940378498]
+
+[node name="FromOverworld" type="Marker2D" parent="Spawns" unique_id=425950613]
 position = Vector2(576, 548)
 
-[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
-position = Vector2(576, 548)
+[node name="Player" type="CharacterBody2D" parent="." unique_id=757991781 groups=["player"]]
+position = Vector2(647, 438)
 script = ExtResource("3_player_script")
-bounds = Rect2(0, 0, 1152, 648)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1150987023]
 texture_filter = 1
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("2_player_frames")
 animation = &"idle_down"
 
-[node name="Feet" type="CollisionShape2D" parent="Player"]
+[node name="Feet" type="CollisionShape2D" parent="Player" unique_id=2098745397]
 position = Vector2(0, 26)
 shape = SubResource("RectangleShape2D_player_feet")
 
-[node name="Doorways" type="Node2D" parent="."]
+[node name="Doorways" type="Node2D" parent="." unique_id=1344925982]
 
-[node name="Exit" type="Area2D" parent="Doorways"]
+[node name="Exit" type="Area2D" parent="Doorways" unique_id=488313312]
 position = Vector2(576, 612)
 script = ExtResource("5_scene_door")
 target_scene = "res://scenes/Overworld.tscn"
 spawn_point = "FromBar"
 arrival_facing = "up"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/Exit"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/Exit" unique_id=1918231532]
 shape = SubResource("RectangleShape2D_bar_exit")
