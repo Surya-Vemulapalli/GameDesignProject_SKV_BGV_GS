@@ -1,6 +1,7 @@
 [gd_scene format=4]
 
 [ext_resource type="Texture2D" path="res://assets/images/BarBackground.png" id="1_background"]
+[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Bar.mp3" id="7_music"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="2_player_frames"]
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="3_player_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/Wife.png" id="4_wife"]
@@ -17,6 +18,11 @@ size = Vector2(20, 8)
 position = Vector2(576, 324)
 scale = Vector2(1.0817, 0.8213)
 texture = ExtResource("1_background")
+
+[node name="BarMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_music")
+volume_db = -10.0
+autoplay = true
 
 [node name="Wife" type="Sprite2D" parent="."]
 position = Vector2(520, 550)
