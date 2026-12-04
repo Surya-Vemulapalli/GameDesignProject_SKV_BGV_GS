@@ -12,3 +12,4 @@ element = "ice"
 all_targets = true
 effect = "speed_down"
 effect_strength = 0.25
+animation_style = &"winter_gust"

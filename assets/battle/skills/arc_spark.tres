@@ -10,3 +10,4 @@ mp_cost = 10
 power = 1.0
 element = "electric"
 all_targets = true
+animation_style = &"arc_spark"

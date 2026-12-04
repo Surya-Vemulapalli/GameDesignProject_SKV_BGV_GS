@@ -11,3 +11,4 @@ power = 1.0
 element = "poison"
 effect = "poison"
 effect_strength = 15.0
+animation_style = &"venom_breath"

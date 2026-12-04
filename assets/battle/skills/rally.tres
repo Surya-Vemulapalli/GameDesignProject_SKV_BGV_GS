@@ -13,3 +13,4 @@ kind = 2
 target = 1
 effect = "offense_up"
 effect_strength = 0.25
+animation_style = &"rally"

@@ -9,3 +9,4 @@ description = "Neutral | 1.6x power. Crush one party member with a heavy blow."
 mp_cost = 0
 power = 1.6
 element = "neutral"
+animation_style = &"supreme_arm"

@@ -10,3 +10,4 @@ mp_cost = 0
 power = 0.6
 element = "neutral"
 effect = "fortify"
+animation_style = &"fortified_attack"

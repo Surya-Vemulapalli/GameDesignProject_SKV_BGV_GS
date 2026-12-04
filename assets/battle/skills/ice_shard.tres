@@ -9,3 +9,4 @@ description = "Ice | 1.6x power. Ice damage to one enemy."
 mp_cost = 5
 power = 1.6
 element = "ice"
+animation_style = &"ice_shard"

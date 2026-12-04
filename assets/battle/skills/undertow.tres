@@ -11,3 +11,4 @@ power = 1.1
 element = "water"
 effect = "offense_down"
 effect_strength = 0.25
+animation_style = &"undertow"

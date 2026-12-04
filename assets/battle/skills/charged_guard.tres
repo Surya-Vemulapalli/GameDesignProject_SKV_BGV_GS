@@ -12,3 +12,4 @@ element = "electric"
 kind = 2
 target = 2
 effect = "counter"
+animation_style = &"charged_guard"

@@ -7,3 +7,6 @@
 - **SewerBackground.png** from [Pixel Art Sewer Background by Lil Cthulhu](https://lil-cthulhu.itch.io/pixel-art-sewer-background). Used as the Sewer scene background.
 
 - **Rat Conglomerate animation** supplied by the project team: [original GIF](assets/sprites/Rat-conglomerate.gif). Frames in `assets/sprites/battle/rat_conglomerate/` were exported from the supplied GIF at its original 0.25-second timing. Idle loops frames 0–3; death plays frames 4–8 once.
+
+- **Battle element symbols** supplied by the project team: [original Elements.gif](assets/sprites/Elements.gif). Exported in frame order as Neutral, Fire, Water, Poison, Electric, Ice, Heal, and Boom under `assets/sprites/battle/elements/`.
+- **Side-facing party portraits** use frame 4 of the existing [Kelly](assets/sprites/Sprite-0001.gif), [Elementa](assets/sprites/Elementa.gif), [Torchy](assets/sprites/Bull_party.gif), [Oozui](assets/sprites/Slime_party.gif), [Laminar](assets/sprites/Lizard_party.gif), and [Cristowl](assets/sprites/Owl_party.gif) GIFs.

@@ -10,3 +10,4 @@ mp_cost = 0
 power = 0.8
 element = "neutral"
 all_targets = true
+animation_style = &"sewer_storm"

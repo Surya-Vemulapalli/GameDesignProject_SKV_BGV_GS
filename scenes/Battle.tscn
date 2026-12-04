@@ -9,6 +9,8 @@
 [ext_resource type="Resource" path="res://assets/battle/characters/torchy.tres" id="party_torchy"]
 [ext_resource type="Resource" path="res://assets/battle/characters/oozui.tres" id="party_oozui"]
 
+[ext_resource type="Script" path="res://scripts/battle/battle_effects.gd" id="effects_script"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 bg_color = Color(0.06, 0.10, 0.15, 0.98)
 border_width_left = 4
@@ -165,3 +167,7 @@ size_flags_horizontal = 3
 vertical_alignment = 1
 horizontal_alignment = 1
 autowrap_mode = 3
+
+[node name="BattleEffects" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("effects_script")

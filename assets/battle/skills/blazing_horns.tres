@@ -9,3 +9,4 @@ description = "Fire | 1.7x power. Heavy Fire damage to one enemy."
 mp_cost = 8
 power = 1.7
 element = "fire"
+animation_style = &"blazing_horns"

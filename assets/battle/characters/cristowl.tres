@@ -7,6 +7,8 @@
 [ext_resource type="Resource" path="res://assets/battle/skills/winter_gust.tres" id="move_1"]
 [ext_resource type="Resource" path="res://assets/battle/skills/soothing_snow.tres" id="move_2"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/battle/cristowl.png" id="portrait"]
+
 [resource]
 script = ExtResource("1")
 character_id = &"cristowl"
@@ -18,3 +20,4 @@ speed = 99
 max_hp = 300
 max_mp = 40
 skills = Array[ExtResource("skill_type")]([ExtResource("move_0"), ExtResource("move_1"), ExtResource("move_2")])
+texture = ExtResource("portrait")

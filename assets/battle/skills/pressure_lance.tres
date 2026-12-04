@@ -10,3 +10,4 @@ mp_cost = 6
 power = 1.4
 element = "water"
 defense_ignore = 0.5
+animation_style = &"pressure_lance"

@@ -10,3 +10,4 @@ mp_cost = 10
 power = 1.1
 element = "fire"
 all_targets = true
+animation_style = &"furnace_burst"

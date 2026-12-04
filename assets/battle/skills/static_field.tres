@@ -12,3 +12,4 @@ element = "electric"
 all_targets = true
 effect = "offense_down"
 effect_strength = 0.2
+animation_style = &"static_field"

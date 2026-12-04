@@ -10,3 +10,5 @@ func _hit_effect(_battler: Battler) -> void:
 	pass
 func _knock_out(_battler: Battler) -> void:
 	await get_tree().process_frame
+func _animate_skill(_actor: Battler, _skill: Skill, _targets: Array[Battler]) -> void:
+	await get_tree().process_frame

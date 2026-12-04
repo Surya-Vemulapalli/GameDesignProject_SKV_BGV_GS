@@ -9,3 +9,4 @@ description = "Electric | 1.5x power. Electric damage to one enemy."
 mp_cost = 6
 power = 1.5
 element = "electric"
+animation_style = &"thunder_quill"

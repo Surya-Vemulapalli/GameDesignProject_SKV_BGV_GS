@@ -11,3 +11,4 @@ power = 1.0
 element = "poison"
 effect = "defense_down"
 effect_strength = 0.3
+animation_style = &"corrosive_slime"

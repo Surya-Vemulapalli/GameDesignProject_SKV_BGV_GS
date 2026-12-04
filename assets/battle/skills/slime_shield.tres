@@ -13,3 +13,4 @@ kind = 2
 target = 1
 effect = "shield"
 effect_strength = 0.3
+animation_style = &"slime_shield"

@@ -23,3 +23,6 @@ enum Target { ENEMY, ALLY, SELF }
 @export var effect: String = ""
 @export var effect_strength := 0.0
 @export var effect_turns := 3
+
+## Visual choreography only; does not change damage or targeting.
+@export var animation_style: StringName = &"strike"

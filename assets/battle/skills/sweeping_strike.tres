@@ -10,3 +10,4 @@ mp_cost = 8
 power = 1.0
 element = "neutral"
 all_targets = true
+animation_style = &"sweeping_strike"

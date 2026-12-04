@@ -12,3 +12,4 @@ element = "fire"
 kind = 2
 target = 2
 effect = "charge"
+animation_style = &"burning_resolve"

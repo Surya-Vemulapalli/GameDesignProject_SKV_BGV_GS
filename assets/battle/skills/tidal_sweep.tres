@@ -10,3 +10,4 @@ mp_cost = 9
 power = 1.0
 element = "water"
 all_targets = true
+animation_style = &"tidal_sweep"

@@ -9,3 +9,4 @@ description = "Neutral | 1x power. Attack one party member."
 mp_cost = 0
 power = 1.0
 element = "neutral"
+animation_style = &"rat_attack"

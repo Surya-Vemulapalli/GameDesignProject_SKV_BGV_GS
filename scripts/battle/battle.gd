@@ -29,6 +29,7 @@ const ACTIVE_COLOR := Color(1.0, 0.85, 0.3)
 signal _picked(value: Variant)
 signal _accepted
 
+@onready var battle_effects: BattleEffects = %BattleEffects
 @onready var enemy_row: HBoxContainer = %EnemyRow
 @onready var party_grid: GridContainer = %PartyGrid
 @onready var command_menu: HBoxContainer = %CommandMenu
@@ -289,6 +290,7 @@ func _use_skill(actor: Battler, skill: Skill, target: Battler) -> void:
 		targets = [target]
 	actor.spend_mp(skill.mp_cost)
 	await _say("%s uses %s!" % [actor.display_name, skill.display_name])
+	await _animate_skill(actor, skill, targets)
 	var charge_multiplier := 2.0 if actor.charged and skill.kind == Skill.Kind.DAMAGE else 1.0
 	if skill.kind == Skill.Kind.DAMAGE:
 		actor.charged = false
@@ -311,6 +313,8 @@ func _use_skill(actor: Battler, skill: Skill, target: Battler) -> void:
 			elif recipient.counter_ready and actor.is_enemy != recipient.is_enemy:
 				var counter := Skill.new()
 				counter.element = "electric"
+				counter.animation_style = &"static_counter"
+				await _animate_skill(recipient, counter, [actor])
 				var counter_damage := actor.take_damage(_calc_damage(recipient, actor, counter).amount)
 				_hit_effect(actor)
 				_float_text(actor, str(counter_damage), Color.WHITE)
@@ -322,6 +326,19 @@ func _use_skill(actor: Battler, skill: Skill, target: Battler) -> void:
 		elif recipient.is_alive() and skill.effect not in ["", "fortify"]:
 			recipient.apply_effect(skill)
 			await _say("%s: %s." % [recipient.display_name, skill.effect.replace("_", " ")])
+
+
+func _animate_skill(actor: Battler, skill: Skill, targets: Array[Battler]) -> void:
+	var positions: Array[Vector2] = []
+	for recipient in targets:
+		positions.append(_effect_origin(recipient))
+	await battle_effects.play(skill, _effect_origin(actor), positions)
+
+
+func _effect_origin(battler: Battler) -> Vector2:
+	if battler.sprite:
+		return battler.sprite.global_position
+	return battler.button.get_global_rect().get_center()
 
 
 func _calc_damage(attacker: Battler, defender: Battler, skill: Skill) -> Dictionary:
