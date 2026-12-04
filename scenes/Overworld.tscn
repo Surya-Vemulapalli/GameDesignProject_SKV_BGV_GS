@@ -5,26 +5,13 @@
 [ext_resource type="Texture2D" uid="uid://c162370oytfax" path="res://assets/spritesheets/roads2W.png" id="3_puia7"]
 [ext_resource type="Texture2D" uid="uid://br7nm7mtbt4na" path="res://assets/images/Manhole.png" id="4_manhole"]
 [ext_resource type="Script" uid="uid://btefmvck5wvj6" path="res://scripts/manhole.gd" id="5_manhole_script"]
-[ext_resource type="Script" path="res://scripts/overworld_player.gd" id="6_player_script"]
+[ext_resource type="Script" uid="uid://ccitae8hau764" path="res://scripts/overworld_player.gd" id="6_player_script"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="7_player_frames"]
+[ext_resource type="Texture2D" uid="uid://duwp63o2l0fvt" path="res://assets/images/Oak_Tree.png" id="8_oak_tree"]
+[ext_resource type="Texture2D" uid="uid://d1qrh83p6jhwy" path="res://assets/images/FarmLand_Tile.png" id="9_farmland"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_manhole"]
 radius = 12.0
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
-size = Vector2(20, 8)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prompt"]
-bg_color = Color(0.07, 0.06, 0.1, 0.95)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.86, 0.84, 0.9, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gacct"]
 texture = ExtResource("3_puia7")
@@ -52,6 +39,36 @@ texture_region_size = Vector2i(64, 64)
 tile_size = Vector2i(64, 64)
 sources/0 = SubResource("TileSetAtlasSource_gacct")
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_farmland"]
+texture = ExtResource("9_farmland")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_16px"]
+sources/0 = SubResource("TileSetAtlasSource_farmland")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
+size = Vector2(20, 8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prompt"]
+bg_color = Color(0.07, 0.06, 0.1, 0.95)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.86, 0.84, 0.9, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
 [node name="Overworld" type="Node2D" unique_id=950411929]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1078133678]
@@ -65,14 +82,14 @@ scale = Vector2(0.664557, 0.664557)
 texture = ExtResource("2_house")
 
 [node name="Manhole" type="Area2D" parent="." unique_id=308558727]
-position = Vector2(316, 390)
+position = Vector2(1070, 410)
 script = ExtResource("5_manhole_script")
 
-[node name="Sprite2D" type="Sprite2D" parent="Manhole"]
+[node name="Sprite2D" type="Sprite2D" parent="Manhole" unique_id=284981350]
 scale = Vector2(-0.11999976, -0.11999976)
 texture = ExtResource("4_manhole")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Manhole"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Manhole" unique_id=851410341]
 shape = SubResource("CircleShape2D_manhole")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=145928461]
@@ -85,24 +102,85 @@ position = Vector2(0, -1)
 tile_map_data = PackedByteArray("AAACAAcAAAACAAAAAAADAAcAAAACAAAAAAAEAAcAAAACAAAAAAAFAAcAAAACAAAAAAAGAAcAAAACAAAAAAAHAAcAAAACAAAAAAAIAAcAAAACAAAAAAAJAAcAAAACAAAAAAAMAAcAAAACAAAAAAANAAcAAAACAAAAAAAOAAcAAAACAAAAAAAPAAcAAAACAAAAAAABAAcAAAAAAAIAAAABAAYAAAADAAAAAAABAAUAAAADAAAAAAABAAQAAAADAAAAAAABAAMAAAADAAAAAAABAAIAAAAAAAIAAAABAAEAAAADAAAAAAABAAAAAAADAAAAAAABAAgAAAADAAAAAAABAAkAAAADAAAAAAABAAoAAAADAAAAAAAAAAcAAAACAAAAAAAQAAcAAAACAAAAAAARAAcAAAACAAAAAAALAAcAAAACAAAAAAAKAAcAAAAAAAIAAAAKAAYAAAADAAAAAAAKAAUAAAADAAAAAAAKAAQAAAADAAAAAAAKAAMAAAADAAAAAAAKAAIAAAAAAAIAAAAKAAEAAAADAAAAAAAKAAAAAAADAAAAAAAKAAgAAAADAAAAAAAKAAkAAAADAAAAAAAKAAoAAAADAAAAAAAAAAIAAAACAAAAAAACAAIAAAACAAAAAAADAAIAAAACAAAAAAAEAAIAAAACAAAAAAAFAAIAAAACAAAAAAAGAAIAAAACAAAAAAAHAAIAAAACAAAAAAAIAAIAAAACAAAAAAAJAAIAAAACAAAAAAALAAIAAAACAAAAAAAMAAIAAAACAAAAAAANAAIAAAACAAAAAAAOAAIAAAACAAAAAAAPAAIAAAACAAAAAAAQAAIAAAACAAAAAAARAAIAAAACAAAAAAA=")
 tile_set = SubResource("TileSet_fbxfn")
 
-[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+[node name="FarmlandLayer" type="TileMapLayer" parent="." unique_id=455232301]
+scale = Vector2(2, 2)
+tile_set = SubResource("TileSet_16px")
+
+[node name="Trees" type="Node2D" parent="." unique_id=1914614310]
+
+[node name="OakTree1" type="Sprite2D" parent="Trees" unique_id=2132464494]
+position = Vector2(250, 64)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+
+[node name="OakTree2" type="Sprite2D" parent="Trees" unique_id=1073937104]
+position = Vector2(480, 64)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+
+[node name="OakTree3" type="Sprite2D" parent="Trees" unique_id=711926464]
+position = Vector2(850, 64)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+
+[node name="OakTree4" type="Sprite2D" parent="Trees" unique_id=1901315823]
+position = Vector2(1060, 64)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+
+[node name="OakTree5" type="Sprite2D" parent="Trees" unique_id=422372413]
+position = Vector2(470, 260)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+
+[node name="OakTree6" type="Sprite2D" parent="Trees" unique_id=1004748272]
+position = Vector2(590, 350)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+
+[node name="OakTree7" type="Sprite2D" parent="Trees" unique_id=1236418792]
+position = Vector2(790, 270)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+
+[node name="OakTree8" type="Sprite2D" parent="Trees" unique_id=310034854]
+position = Vector2(990, 300)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+
+[node name="OakTree9" type="Sprite2D" parent="Trees" unique_id=316137995]
+position = Vector2(890, 400)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+
+[node name="OakTree10" type="Sprite2D" parent="Trees" unique_id=1678599979]
+position = Vector2(300, 585)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+
+[node name="OakTree11" type="Sprite2D" parent="Trees" unique_id=1885147482]
+position = Vector2(880, 585)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1155783491 groups=["player"]]
 position = Vector2(240, 470)
 motion_mode = 1
 script = ExtResource("6_player_script")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1635657357]
 texture_filter = 1
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("7_player_frames")
 animation = &"idle_down"
 
-[node name="Feet" type="CollisionShape2D" parent="Player"]
+[node name="Feet" type="CollisionShape2D" parent="Player" unique_id=387823128]
 position = Vector2(0, 26)
 shape = SubResource("RectangleShape2D_feet")
 
-[node name="PromptLayer" type="CanvasLayer" parent="."]
+[node name="PromptLayer" type="CanvasLayer" parent="." unique_id=48756739]
 
-[node name="EnterPrompt" type="PanelContainer" parent="PromptLayer"]
+[node name="EnterPrompt" type="PanelContainer" parent="PromptLayer" unique_id=556676465]
 unique_name_in_owner = true
 visible = false
 anchors_preset = 7
@@ -118,35 +196,35 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_prompt")
 
-[node name="Margin" type="MarginContainer" parent="PromptLayer/EnterPrompt"]
+[node name="Margin" type="MarginContainer" parent="PromptLayer/EnterPrompt" unique_id=12967145]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 12
 
-[node name="Rows" type="VBoxContainer" parent="PromptLayer/EnterPrompt/Margin"]
+[node name="Rows" type="VBoxContainer" parent="PromptLayer/EnterPrompt/Margin" unique_id=1030781580]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="Question" type="Label" parent="PromptLayer/EnterPrompt/Margin/Rows"]
+[node name="Question" type="Label" parent="PromptLayer/EnterPrompt/Margin/Rows" unique_id=1558383032]
 layout_mode = 2
 text = "Enter the sewer?"
 horizontal_alignment = 1
 
-[node name="Buttons" type="HBoxContainer" parent="PromptLayer/EnterPrompt/Margin/Rows"]
+[node name="Buttons" type="HBoxContainer" parent="PromptLayer/EnterPrompt/Margin/Rows" unique_id=1320166285]
 layout_mode = 2
 theme_override_constants/separation = 24
 alignment = 1
 
-[node name="YesButton" type="Button" parent="PromptLayer/EnterPrompt/Margin/Rows/Buttons"]
+[node name="YesButton" type="Button" parent="PromptLayer/EnterPrompt/Margin/Rows/Buttons" unique_id=2096513036]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 text = "Yes"
 
-[node name="NoButton" type="Button" parent="PromptLayer/EnterPrompt/Margin/Rows/Buttons"]
+[node name="NoButton" type="Button" parent="PromptLayer/EnterPrompt/Margin/Rows/Buttons" unique_id=227852163]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
