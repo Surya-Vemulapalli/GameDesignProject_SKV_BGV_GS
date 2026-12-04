@@ -2,64 +2,9 @@
 
 [ext_resource type="AudioStream" uid="uid://cnf64hx7kcuql" path="res://assets/audio/Pristine_Sewers.mp3" id="1_sewer_music"]
 [ext_resource type="Texture2D" uid="uid://bexvsxcuit2pm" path="res://assets/images/SewerBackground.png" id="2_background"]
-[ext_resource type="Texture2D" path="res://assets/sprites/Player.png" id="3_player_sheet"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="3_player_frames"]
 [ext_resource type="Script" path="res://scripts/sewer_player.gd" id="4_player_script"]
 
-[sub_resource type="AtlasTexture" id="PlayerFrame00"]
-atlas = ExtResource("3_player_sheet")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="PlayerFrame01"]
-atlas = ExtResource("3_player_sheet")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="PlayerFrame02"]
-atlas = ExtResource("3_player_sheet")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="PlayerFrame03"]
-atlas = ExtResource("3_player_sheet")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="PlayerFrame04"]
-atlas = ExtResource("3_player_sheet")
-region = Rect2(128, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="PlayerFrame05"]
-atlas = ExtResource("3_player_sheet")
-region = Rect2(160, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="PlayerFrame06"]
-atlas = ExtResource("3_player_sheet")
-region = Rect2(192, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="PlayerFrame07"]
-atlas = ExtResource("3_player_sheet")
-region = Rect2(224, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="PlayerFrame08"]
-atlas = ExtResource("3_player_sheet")
-region = Rect2(256, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="PlayerFrame09"]
-atlas = ExtResource("3_player_sheet")
-region = Rect2(288, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="PlayerFrame10"]
-atlas = ExtResource("3_player_sheet")
-region = Rect2(320, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="PlayerFrame11"]
-atlas = ExtResource("3_player_sheet")
-region = Rect2(352, 0, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_player"]
-animations = [{
-"frames": [{"duration": 1.0, "texture": SubResource("PlayerFrame00")}, {"duration": 1.0, "texture": SubResource("PlayerFrame01")}, {"duration": 1.0, "texture": SubResource("PlayerFrame02")}, {"duration": 1.0, "texture": SubResource("PlayerFrame03")}, {"duration": 1.0, "texture": SubResource("PlayerFrame04")}, {"duration": 1.0, "texture": SubResource("PlayerFrame05")}, {"duration": 1.0, "texture": SubResource("PlayerFrame06")}, {"duration": 1.0, "texture": SubResource("PlayerFrame07")}, {"duration": 1.0, "texture": SubResource("PlayerFrame08")}, {"duration": 1.0, "texture": SubResource("PlayerFrame09")}, {"duration": 1.0, "texture": SubResource("PlayerFrame10")}, {"duration": 1.0, "texture": SubResource("PlayerFrame11")}],
-"loop": true,
-"name": &"walk",
-"speed": 8.0
-}]
 [node name="Sewer" type="Node2D" unique_id=1457690284]
 
 [node name="Background" type="Sprite2D" parent="." unique_id=214651122]
@@ -72,11 +17,12 @@ stream = ExtResource("1_sewer_music")
 volume_db = -10.0
 autoplay = true
 
-[node name="Player" type="CharacterBody2D" parent="." position = Vector2(576, 560)]
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(576, 560)
 script = ExtResource("4_player_script")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
-sprite_frames = SubResource("SpriteFrames_player")
-animation = &"walk"
-playing = true
+texture_filter = 1
 scale = Vector2(4, 4)
+sprite_frames = ExtResource("3_player_frames")
+animation = &"idle_right"
