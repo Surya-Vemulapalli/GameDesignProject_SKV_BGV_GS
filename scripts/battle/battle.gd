@@ -96,7 +96,8 @@ func _ready() -> void:
 		GameState.pending_enemies = []
 	var boss_encounter := enemy_stats.any(func(stats: FighterStats) -> bool: return stats.is_boss)
 	$Background.configure(boss_encounter)
-	_can_retreat = allow_run and not boss_encounter
+	var retreat_blocked := enemy_stats.any(func(stats: FighterStats) -> bool: return stats.blocks_retreat)
+	_can_retreat = allow_run and not boss_encounter and not retreat_blocked
 	command_buttons[&"run"].disabled = not _can_retreat
 	command_buttons[&"run"].tooltip_text = "Retreat is unavailable in this encounter." if not _can_retreat else ""
 	music_player.stream = boss_music if boss_encounter else normal_music

@@ -22,3 +22,4 @@ speed = 75
 animations = ExtResource("frames")
 hide_on_defeat = false
 skills = Array[ExtResource("skill_type")]([ExtResource("veterans_strike"), ExtResource("intimidate"), ExtResource("hold_formation")])
+blocks_retreat = true

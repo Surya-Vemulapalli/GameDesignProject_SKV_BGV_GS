@@ -9,11 +9,23 @@ func _input(_event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
+## overworld_music may be null when nothing is playing.
 func play(next_scene: String, overworld_music: AudioStreamPlayer) -> void:
 	layer = 100
-	# Capture before adding any overlay; preserve the actual rendered overworld.
-	await RenderingServer.frame_post_draw
-	var snapshot := ImageTexture.create_from_image(get_viewport().get_texture().get_image())
+	var image: Image = null
+	# Headless runs (tests) never draw a frame, so there's nothing to capture.
+	if DisplayServer.get_name() != "headless":
+		# Capture before adding any overlay; preserve the actual rendered overworld.
+		await RenderingServer.frame_post_draw
+		image = get_viewport().get_texture().get_image()
+	if image == null or image.is_empty():
+		# Nothing to capture (e.g. a headless run): just open the scene.
+		if overworld_music:
+			overworld_music.stop()
+		get_tree().change_scene_to_file(next_scene)
+		queue_free()
+		return
+	var snapshot := ImageTexture.create_from_image(image)
 	var screen := get_viewport().get_visible_rect().size
 	var frozen := TextureRect.new()
 	frozen.texture = snapshot
@@ -21,11 +33,13 @@ func play(next_scene: String, overworld_music: AudioStreamPlayer) -> void:
 	frozen.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(frozen)
 	var fade := create_tween()
-	fade.tween_property(overworld_music, "volume_db", -50.0, 0.22)
+	if overworld_music:
+		fade.tween_property(overworld_music, "volume_db", -50.0, 0.22)
 	fade.parallel().tween_property(frozen, "modulate", Color(1.5, 1.5, 1.5), 0.08)
 	fade.tween_property(frozen, "modulate", Color.WHITE, 0.08)
 	await fade.finished
-	overworld_music.stop()
+	if overworld_music:
+		overworld_music.stop()
 	var pieces: Array[Sprite2D] = []
 	for y in range(0, int(screen.y), tile_size):
 		for x in range(0, int(screen.x), tile_size):
