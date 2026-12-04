@@ -6,9 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://p1erij7i8js7" path="res://assets/sprites/Wife.png" id="4_wife"]
 [ext_resource type="Script" uid="uid://c71qep4vl6c48" path="res://scripts/scene_door.gd" id="5_scene_door"]
 [ext_resource type="AudioStream" uid="uid://cve6jrf5s5aa" path="res://assets/audio/Pristine_Bar.mp3" id="7_music"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/bar_human_yellow_frames.tres" id="8_patron_yellow"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/bar_human_green_frames.tres" id="9_patron_green"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/torchy_bar_frames.tres" id="10_torchy"]
+[ext_resource type="SpriteFrames" uid="uid://b0oelqu05ilgk" path="res://assets/sprites/bar_human_yellow_frames.tres" id="8_patron_yellow"]
+[ext_resource type="SpriteFrames" uid="uid://060askkqtir4" path="res://assets/sprites/bar_human_green_frames.tres" id="9_patron_green"]
+[ext_resource type="SpriteFrames" uid="uid://boud3uynks7rr" path="res://assets/sprites/torchy_bar_frames.tres" id="10_torchy"]
+[ext_resource type="Script" uid="uid://bdq7dfsf28ips" path="res://scripts/bar_scene.gd" id="11_bar_script"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player_feet"]
 size = Vector2(20, 8)
@@ -17,6 +18,7 @@ size = Vector2(20, 8)
 size = Vector2(80, 24)
 
 [node name="Bar" type="Node2D" unique_id=2055680963]
+script = ExtResource("11_bar_script")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1835151224]
 position = Vector2(576, 324)

@@ -11,6 +11,7 @@ Use Godot's normal scene/node architecture.
 Prefer simple solutions appropriate for a small game.
 Do not add external plugins or dependencies without permission.
 Do not modify files inside the .godot/ directory.
+Do not use curly quotes in dialogue or other on-screen text.
 ### Audio Importing
 All music for backgrounds of scenes should loop by default
 For looping MP3 music, enable `loop=true` in the audio file's Godot import settings (Inspector > Import tab), then click **Reimport**. Godot writes this setting to the adjacent `.mp3.import` file; the scene's `AudioStreamPlayer` should then reference the imported stream. Do not assume MP3 streams loop by default.
