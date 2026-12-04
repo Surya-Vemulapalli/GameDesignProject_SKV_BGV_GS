@@ -1,0 +1,8 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Battle.tscn" id="battle"]
+[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/sewer_rat.tres" id="rat"]
+
+[node name="SewerBattleTest" instance=ExtResource("battle")]
+default_enemies = Array[ExtResource("stats")]([ExtResource("rat"), ExtResource("rat")])

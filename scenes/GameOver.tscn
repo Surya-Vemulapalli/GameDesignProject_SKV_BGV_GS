@@ -1,0 +1,77 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/game_over.gd" id="script"]
+[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Game_Over.mp3" id="music"]
+[ext_resource type="Texture2D" path="res://assets/ui/battle_panel.svg" id="border"]
+
+[sub_resource type="StyleBoxTexture" id="panel"]
+texture = ExtResource("border")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+content_margin_left = 24.0
+content_margin_top = 14.0
+content_margin_right = 24.0
+content_margin_bottom = 14.0
+
+[node name="GameOver" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.025, 0.02, 0.035, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Menu" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Title" type="Label" parent="Center/Menu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87, 0.43, 0.37, 1)
+theme_override_font_sizes/font_size = 76
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Center/Menu"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 22)
+
+[node name="TryAgain" type="Button" parent="Center/Menu"]
+layout_mode = 2
+custom_minimum_size = Vector2(380, 60)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("panel")
+text = "Try Again"
+
+[node name="ReturnToMenu" type="Button" parent="Center/Menu"]
+layout_mode = 2
+custom_minimum_size = Vector2(380, 60)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("panel")
+text = "Return to Menu"
+
+[node name="Hint" type="Label" parent="Center/Menu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.6, 0.65, 1)
+theme_override_font_sizes/font_size = 16
+text = "Z / A to select"
+horizontal_alignment = 1
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("music")
+volume_db = -12.0
+autoplay = true

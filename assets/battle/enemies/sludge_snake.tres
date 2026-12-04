@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FighterStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
+
+[resource]
+resource_name = "Sludge Snake"
+script = ExtResource("stats")
+character_id = &"sludge_snake"
+display_name = "Sludge-snake"
+max_hp = 140
+max_mp = 20
+offense = 60
+defense = 45
+speed = 65

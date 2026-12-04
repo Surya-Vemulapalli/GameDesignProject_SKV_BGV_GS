@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Furnace Burst"
+description = "Fire | 1.1x power. Fire damage to all enemies."
+mp_cost = 10
+power = 1.1
+element = "fire"
+all_targets = true
+animation_style = &"furnace_burst"

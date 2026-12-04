@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FighterStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
+
+[resource]
+resource_name = "Sewer Bat"
+script = ExtResource("stats")
+character_id = &"sewer_bat"
+display_name = "Sewer Bat"
+max_hp = 80
+max_mp = 12
+offense = 50
+defense = 20
+speed = 100

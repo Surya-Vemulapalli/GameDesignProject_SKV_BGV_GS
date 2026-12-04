@@ -1,3 +1,186 @@
 [gd_scene format=3 uid="uid://d20hd7npnm7w1"]
 
-[node name="Battle" type="Node2D" unique_id=481113782]
+[ext_resource type="Script" path="res://scripts/battle/battle.gd" id="1_battle"]
+[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="2_stats"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/rat_conglomerate.tres" id="3_rat"]
+
+[ext_resource type="Resource" path="res://assets/battle/characters/kelly.tres" id="party_kelly"]
+[ext_resource type="Resource" path="res://assets/battle/characters/elementa.tres" id="party_elementa"]
+[ext_resource type="Resource" path="res://assets/battle/characters/torchy.tres" id="party_torchy"]
+
+[ext_resource type="Script" path="res://scripts/battle/battle_effects.gd" id="effects_script"]
+
+[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Battle.mp3" id="music_normal"]
+[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Boss.mp3" id="music_boss"]
+
+[ext_resource type="Script" path="res://scripts/battle/battle_background.gd" id="motion_background"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/battle_panel.svg" id="panel_texture"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxFlat_panel"]
+texture = ExtResource("panel_texture")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+
+[node name="Battle" type="Control" unique_id=481113782]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_battle")
+normal_music = ExtResource("music_normal")
+boss_music = ExtResource("music_boss")
+preview_party = Array[ExtResource("2_stats")]([ExtResource("party_kelly"), ExtResource("party_elementa"), ExtResource("party_torchy")])
+default_enemies = Array[ExtResource("2_stats")]([ExtResource("3_rat")])
+
+[node name="Background" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("motion_background")
+
+[node name="Field" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_top = 0.30
+anchor_bottom = 0.88
+offset_left = 24.0
+offset_top = 0.0
+offset_right = -24.0
+offset_bottom = -8.0
+grow_horizontal = 2
+theme_override_constants/separation = 24
+
+[node name="PartySide" type="HBoxContainer" parent="Field"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PartyGrid" type="GridContainer" parent="Field/PartySide"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 12
+columns = 4
+size_flags_vertical = 8
+
+[node name="EnemyRow" type="HBoxContainer" parent="Field"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="BottomPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 0.32
+offset_top = 16.0
+offset_left = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="BottomPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Columns" type="HBoxContainer" parent="BottomPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="CommandMenu" type="HBoxContainer" parent="BottomPanel/Margin/Columns"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="AttackButton" type="Button" parent="BottomPanel/Margin/Columns/CommandMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Attack"
+alignment = 0
+
+[node name="SkillsButton" type="Button" parent="BottomPanel/Margin/Columns/CommandMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Skills"
+alignment = 0
+
+[node name="DefendButton" type="Button" parent="BottomPanel/Margin/Columns/CommandMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Defend"
+alignment = 0
+
+[node name="RunButton" type="Button" parent="BottomPanel/Margin/Columns/CommandMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Retreat"
+alignment = 0
+
+[node name="SkillMenu" type="GridContainer" parent="BottomPanel/Margin/Columns"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(500, 0)
+columns = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 8
+layout_mode = 2
+
+[node name="DescriptionScroll" type="ScrollContainer" parent="BottomPanel/Margin/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 0
+
+[node name="DescriptionLabel" type="Label" parent="BottomPanel/Margin/Columns/DescriptionScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 20
+text = "Choose a command to see its description."
+
+[node name="MessagePanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_top = 0.89
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_right = -16.0
+offset_bottom = -12.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="MessageLabel" type="Label" parent="MessagePanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+vertical_alignment = 1
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BattleEffects" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("effects_script")
+
+[node name="BattleMusic" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+volume_db = -12.0

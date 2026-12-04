@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Charged Guard"
+description = "Until your next turn: halve damage and counter each damaging enemy action with a 1x Electric hit."
+mp_cost = 8
+power = 0
+element = "electric"
+kind = 2
+target = 2
+effect = "counter"
+animation_style = &"charged_guard"
