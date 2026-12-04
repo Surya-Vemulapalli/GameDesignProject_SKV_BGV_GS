@@ -153,6 +153,10 @@ const LINES := {
 		["Yellow", "You disrespected my friend over at the seed market."],
 		["Green", "You're gonna pay for this!"],
 	],
+	"bar_after_fight": [
+		["Dahlia", "Getting into fights in public? Kelly, grow up!"],
+		["Green", "Watch out bud, I’m gonna kill her too!"],
+	],
 }
 
 

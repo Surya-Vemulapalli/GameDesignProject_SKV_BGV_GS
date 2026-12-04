@@ -3,10 +3,14 @@ extends Node2D
 const TRANSITION := preload("res://scripts/battle/pixel_shatter_transition.gd")
 const BAR_BATTLE_SCENE := "res://scenes/BarBattleTest.tscn"
 const FIGHT_STARTED_FLAG := "bar_fight_started"
+const DAHLIA_SCOLDING_SHOWN_FLAG := "bar_dahlia_scolding_shown"
 
 
 func _ready() -> void:
 	if GameState.has_flag(FIGHT_STARTED_FLAG):
+		if not GameState.has_flag(DAHLIA_SCOLDING_SHOWN_FLAG):
+			GameState.set_flag(DAHLIA_SCOLDING_SHOWN_FLAG)
+			await DialogueBox.show_lines(Chapter1Intro.LINES["bar_after_fight"])
 		return
 	await get_tree().create_timer(2.0).timeout
 	if not is_inside_tree() or GameState.has_flag(FIGHT_STARTED_FLAG):
