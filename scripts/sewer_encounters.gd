@@ -1,5 +1,6 @@
 extends Node
-## Random encounters while walking through a sewer level. Add one to each sewer level scene.
+## Random encounters while walking through a sewer level. Sewer levels 1-5 each have one;
+## level 6, the deepest, has none.
 ## Every step_length pixels Kelly walks on the ground, there's a chance_per_step chance of a fight
 ## with 1-3 random enemies from enemy_pool. The first safe_distance pixels after arriving in the
 ## level (or coming back from a fight) never start one.

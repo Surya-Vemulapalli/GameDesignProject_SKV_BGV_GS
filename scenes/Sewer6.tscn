@@ -7,7 +7,8 @@
 [ext_resource type="TileSet" path="res://assets/tilesets/crystal_cave_tileset.tres" id="5_cave_tiles"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="6_scene_music"]
 [ext_resource type="Script" path="res://scripts/sewer_ladder.gd" id="7_ladder"]
-[ext_resource type="Script" path="res://scripts/sewer_encounters.gd" id="8_encounters"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Kid_boy.png" id="8_son"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Kid_girl.png" id="9_daughter"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
 size = Vector2(40, 8)
@@ -21,8 +22,8 @@ size = Vector2(128, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ladder_up"]
 size = Vector2(80, 60)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ladder_down"]
-size = Vector2(64, 80)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dead_end"]
+size = Vector2(128, 648)
 
 [node name="Sewer" type="Node2D"]
 
@@ -51,6 +52,22 @@ scale = Vector2(2, 2)
 tile_map_data = PackedByteArray("AAAAAAAAAAAJAAMAAAAAAAEAAAAJAAQAAAAAAAIAAAAJAAMAAAAAAAMAAAAJAAQAAAA=")
 tile_set = ExtResource("5_cave_tiles")
 
+[node name="DeadEndWall" type="TileMapLayer" parent="."]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAQAAAAAAACAAEAAAARAAAAAAADAAEAAAAQAAEAAAACAAIAAAARAAEAAAADAAIAAAAQAAIAAAACAAEAAAARAAIAAAADAAEAAAAQAAMAAAACAAIAAAARAAMAAAADAAIAAAAQAAQAAAACAAEAAAARAAQAAAADAAEAAAAQAAUAAAACAAIAAAARAAUAAAADAAIAAAAQAAYAAAACAAEAAAARAAYAAAADAAEAAAAQAAcAAAACAAIAAAARAAcAAAADAAIAAAAQAAgAAAACAAEAAAARAAgAAAADAAEAAAAQAAkAAAACAAIAAAARAAkAAAADAAIAAAA=")
+tile_set = ExtResource("5_cave_tiles")
+
+[node name="SlimePuddle" type="TileMapLayer" parent="."]
+position = Vector2(0, 22)
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAIAAkAAAAKAAAAAAAJAAkAAAAKAAAAAAAKAAkAAAAKAAAAAAA=")
+tile_set = ExtResource("5_cave_tiles")
+
+[node name="SlimeGrate" type="TileMapLayer" parent="."]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAJAAcAAAALAAAAAAAJAAgAAAALAAEAAAA=")
+tile_set = ExtResource("5_cave_tiles")
+
 [node name="Collision" type="StaticBody2D" parent="."]
 
 [node name="Walkway" type="CollisionShape2D" parent="Collision"]
@@ -65,6 +82,10 @@ one_way_collision = true
 [node name="StairsRamp" type="CollisionPolygon2D" parent="Collision"]
 polygon = PackedVector2Array(128, 256, 496, 620, 128, 620)
 
+[node name="DeadEnd" type="CollisionShape2D" parent="Collision"]
+position = Vector2(1088, 324)
+shape = SubResource("RectangleShape2D_dead_end")
+
 [node name="Ladders" type="Node2D" parent="."]
 
 [node name="LadderUp" type="Area2D" parent="Ladders"]
@@ -78,8 +99,29 @@ arrival_facing = "left"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ladders/LadderUp"]
 shape = SubResource("RectangleShape2D_ladder_up")
 
-[node name="Encounters" type="Node" parent="."]
-script = ExtResource("8_encounters")
+[node name="Kids" type="Node2D" parent="."]
+
+[node name="Son" type="Sprite2D" parent="Kids"]
+position = Vector2(880, 560)
+scale = Vector2(4, 4)
+texture = ExtResource("8_son")
+hframes = 4
+frame = 2
+
+[node name="Daughter" type="Sprite2D" parent="Kids"]
+position = Vector2(960, 560)
+scale = Vector2(4, 4)
+texture = ExtResource("9_daughter")
+hframes = 4
+frame = 2
+
+[node name="StoryMarkers" type="Node2D" parent="."]
+
+[node name="KidsFound" type="Marker2D" parent="StoryMarkers"]
+position = Vector2(800, 560)
+
+[node name="RatConglomerateForms" type="Marker2D" parent="StoryMarkers"]
+position = Vector2(608, 560)
 
 [node name="Spawns" type="Node2D" parent="."]
 

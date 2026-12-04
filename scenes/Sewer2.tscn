@@ -7,6 +7,7 @@
 [ext_resource type="TileSet" path="res://assets/tilesets/crystal_cave_tileset.tres" id="5_cave_tiles"]
 [ext_resource type="Script" uid="uid://bow3g73jnvsso" path="res://scripts/scene_music.gd" id="6_scene_music"]
 [ext_resource type="Script" uid="uid://jt2m0dtc4n1a" path="res://scripts/sewer_ladder.gd" id="7_ladder"]
+[ext_resource type="Script" path="res://scripts/sewer_encounters.gd" id="8_encounters"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_walkway"]
 size = Vector2(1152, 40)
