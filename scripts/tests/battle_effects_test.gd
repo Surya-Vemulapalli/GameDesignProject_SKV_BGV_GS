@@ -26,8 +26,6 @@ func verify() -> void:
 			styles[skill.animation_style] = true
 		if skill.kind == Skill.Kind.HEAL:
 			check(effects.symbol_for(skill) == "heal", "Healing uses Heal: " + file)
-		elif skill.element == "neutral" and skill.kind == Skill.Kind.DAMAGE and skill.power >= 1.4:
-			check(effects.symbol_for(skill) == "boom", "Heavy neutral damage uses Boom: " + file)
 		else:
 			check(effects.symbol_for(skill) == skill.element, "Correct element: " + file)
 		await effects.play(skill, Vector2(200, 350), destinations)
@@ -36,7 +34,9 @@ func verify() -> void:
 		count += 1
 	check(styles.size() == 28, "All 28 approved skills have named choreography")
 	var basic := Skill.new()
-	check(effects.symbol_for(basic) == "neutral", "Basic attack uses Neutral")
+	check(effects.symbol_for(basic) == "neutral", "Default neutral skill uses Neutral")
+	basic.animation_style = &"basic_attack"
+	check(effects.symbol_for(basic) == "boom", "Basic attack uses Boom")
 	await effects.play(basic, Vector2(200, 350), destinations)
 	var counter := Skill.new()
 	counter.element = "electric"

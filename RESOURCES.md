@@ -16,3 +16,5 @@
 ### Sound-effect use
 
 Battle audio uses the `SoundEffects` autoload and a separate `SFX` bus. Its `volume_db` and `muted` properties control sound effects without affecting music. Other scenes can call `SoundEffects.play("item_pickup")`, `SoundEffects.play("coin")`, `SoundEffects.play("interact")`, or the appropriate footstep cue. See the manifest for all cue names. Footsteps and inventory/quest sounds are available for future integration; they do not add those gameplay systems. Sounds are non-looping and have fixed pitch, with no randomized variants.
+
+- **Tiny5** pixel font, from [Google Fonts](https://github.com/google/fonts/tree/main/ofl/tiny5). Used for compact battle names, HP/MP, and status labels. Licensed under the SIL Open Font License 1.1; license included at `assets/fonts/Tiny5-OFL.txt`.

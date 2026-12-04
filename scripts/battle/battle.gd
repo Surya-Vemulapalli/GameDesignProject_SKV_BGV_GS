@@ -10,6 +10,7 @@ extends Control
 ## default_enemies instead.
 
 const GAME_OVER_SCENE := "res://scenes/GameOver.tscn"
+const HUD_FONT := preload("res://assets/fonts/Tiny5.ttf")
 const FONT_PATH := "res://assets/fonts/ShinyPeaberry.fnt"
 const MESSAGE_TIME := 1.0
 ## Enemies only use healing skills when an ally is below this fraction of max HP.
@@ -27,6 +28,8 @@ const ACTIVE_COLOR := Color(1.0, 0.85, 0.3)
 @export var preview_party: Array[FighterStats] = []
 @export var normal_music: AudioStream
 @export var boss_music: AudioStream
+## Per-target damage roll around normal damage; 0 disables randomness.
+@export_range(0.0, 0.5, 0.01) var damage_variance := 0.10
 
 ## Emitted with the chosen value while the player is picking (null means "back").
 signal _picked(value: Variant)
@@ -63,6 +66,7 @@ var _queued_actions: Dictionary = {}
 func _ready() -> void:
 	_apply_font()
 	_basic_attack.display_name = "Attack"
+	_basic_attack.animation_style = &"basic_attack"
 
 	for command: StringName in command_buttons:
 		var button: Button = command_buttons[command]
@@ -85,6 +89,7 @@ func _ready() -> void:
 		allow_run = GameState.can_run
 		GameState.pending_enemies = []
 	var boss_encounter := enemy_stats.any(func(stats: FighterStats) -> bool: return stats.is_boss)
+	$Background.configure(boss_encounter)
 	_can_retreat = allow_run and not boss_encounter
 	command_buttons[&"run"].disabled = not _can_retreat
 	command_buttons[&"run"].tooltip_text = "Retreat is unavailable in this encounter." if not _can_retreat else ""
@@ -432,7 +437,10 @@ func _effect_origin(battler: Battler) -> Vector2:
 func _calc_damage(attacker: Battler, defender: Battler, skill: Skill) -> Dictionary:
 	var defense := defender.effective_stat("defense") * (1.0 - skill.defense_ignore)
 	var raw := attacker.effective_stat("offense") * skill.power - defense * 0.5
-	return {amount = maxi(ceili(raw), 1)}
+	var normal_damage := maxi(ceili(raw), 1)
+	var minimum := maxi(ceili(normal_damage * (1.0 - damage_variance)), 1)
+	var maximum := maxi(floori(normal_damage * (1.0 + damage_variance)), minimum)
+	return {amount = randi_range(minimum, maximum)}
 
 
 func _escape_chance(actor: Battler) -> float:
@@ -559,22 +567,30 @@ func _apply_font() -> void:
 	var battle_theme := Theme.new()
 	battle_theme.default_font = font
 	battle_theme.default_font_size = 28
+	# Coordinated tints preserve the bitmap font's existing pixel shading.
+	battle_theme.set_color("font_color", "Button", Color("c9efdc"))
+	battle_theme.set_color("font_hover_color", "Button", Color("e5fff0"))
+	battle_theme.set_color("font_focus_color", "Button", Color("e5fff0"))
+	battle_theme.set_color("font_pressed_color", "Button", Color("a9d9c2"))
+	battle_theme.set_color("font_disabled_color", "Button", Color("71807e"))
+	description_label.add_theme_color_override("font_color", Color("e8dfc8"))
+	message_label.add_theme_color_override("font_color", Color("d8d2f0"))
 	theme = battle_theme
 
 
 # --- Views --------------------------------------------------------------------------------------
 
 func _build_enemy_view(enemy: Battler) -> void:
-	_build_combatant_view(enemy, enemy_row, true)
+	_build_combatant_view(enemy, enemy_row, enemy.stats.is_boss)
 
 
 func _build_party_view(member: Battler) -> void:
 	_build_combatant_view(member, party_grid, false)
 
 
-func _compact_label(size: int = 16) -> Label:
+func _compact_label(size: int = 20) -> Label:
 	var label := Label.new()
-	label.add_theme_font_override("font", ThemeDB.fallback_font)
+	label.add_theme_font_override("font", HUD_FONT)
 	label.add_theme_font_size_override("font_size", size)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	return label
@@ -616,7 +632,10 @@ func _build_combatant_view(battler: Battler, container: Container, large: bool) 
 	button.pressed.connect(_on_pick.bind(battler))
 	_connect_menu_sound(button)
 	box.add_child(button)
-	var name_label := _compact_label(18)
+	var name_label := _compact_label(20)
+	name_label.add_theme_color_override("font_shadow_color", Color(0.02, 0.04, 0.05, 0.9))
+	name_label.add_theme_constant_override("shadow_offset_x", 1)
+	name_label.add_theme_constant_override("shadow_offset_y", 2)
 	name_label.text = battler.display_name
 	box.add_child(name_label)
 	var bar := _make_bar(HP_COLOR, battler.stats.max_hp)
@@ -627,9 +646,10 @@ func _build_combatant_view(battler: Battler, container: Container, large: bool) 
 	numbers.add_theme_constant_override("separation", 12)
 	box.add_child(numbers)
 	var hp_label := _compact_label()
+	hp_label.add_theme_color_override("font_color", Color("b5dfb1"))
 	numbers.add_child(hp_label)
 	var mp_label := _compact_label()
-	mp_label.modulate = MP_COLOR.lightened(0.4)
+	mp_label.add_theme_color_override("font_color", Color("abc9ef"))
 	mp_label.visible = not large and battler.stats.max_mp > 0
 	numbers.add_child(mp_label)
 	_add_status_label(battler, box)
@@ -646,8 +666,7 @@ func _build_combatant_view(battler: Battler, container: Container, large: bool) 
 
 
 func _add_status_label(battler: Battler, box: VBoxContainer) -> void:
-	var label := _compact_label(12)
-	label.add_theme_font_size_override("font_size", 12)
+	var label := _compact_label(15)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.custom_minimum_size.y = 16

@@ -1,12 +1,15 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="FighterStats" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/battle/sewer_rat.png" id="portrait"]
 
 [resource]
 resource_name = "Sewer Rat"
 script = ExtResource("stats")
 character_id = &"sewer_rat"
 display_name = "Sewer Rat"
+texture = ExtResource("portrait")
 max_hp = 90
 max_mp = 0
 offense = 55

@@ -13,6 +13,7 @@ func verify() -> void:
 	root.get_node("SoundEffects").muted = true
 	var scene: PackedScene = load("res://scenes/Battle.tscn")
 	var battle = scene.instantiate()
+	battle.damage_variance = 0.0
 	root.add_child(battle)
 	await create_timer(1.2).timeout
 	check(battle.music_player.stream == battle.boss_music and battle.music_player.playing, "Boss music selected and playing")
@@ -36,7 +37,7 @@ func verify() -> void:
 	check(battle.message_label.text.contains("Elementa uses Flame Breath"), "Faster Elementa resolves before Kelly")
 	check(not battle.command_menu.visible and battle.party[1].mp == 33, "Execution hides commands and spends MP")
 	await create_timer(1.2).timeout
-	check(battle.enemies[0].hp == 1423, "Queued skill resolves normally")
+	check(battle.enemies[0].hp == 1413, "Queued skill resolves normally")
 	var old_music = battle.music_player
 	battle.queue_free()
 	await process_frame

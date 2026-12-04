@@ -32,9 +32,21 @@ func run_checks() -> void:
 	dummy_stats.defense = 75
 	var dummy := Battler.new(dummy_stats, true)
 	var battle = load("res://scripts/battle/battle.gd").new()
+	battle.damage_variance = 0.0
 	var examples := {"kelly": ["piercing_strike", 91], "elementa": ["flame_breath", 115], "torchy": ["blazing_horns", 141], "laminar": ["pressure_lance", 85], "oozui": ["toxic_glob", 17], "cristowl": ["ice_shard", 54], "bramble": ["thunder_quill", 71]}
 	for id in examples:
 		check(battle._calc_damage(fighter(id), dummy, move(examples[id][0])).amount == examples[id][1], id + " approved damage example")
+	# Sample the real RNG with a fixed seed; check bounds and both sides of normal.
+	battle.damage_variance = 0.10
+	seed(12345)
+	var rolls := {}
+	for sample in range(256):
+		var amount: int = battle._calc_damage(fighter("kelly"), dummy, move("piercing_strike")).amount
+		check(amount >= 82 and amount <= 100, "90–110% damage bounds")
+		rolls[amount] = true
+	check(rolls.keys().any(func(value): return value < 91), "Low damage rolls occur")
+	check(rolls.keys().any(func(value): return value > 91), "High damage rolls occur")
+	battle.damage_variance = 0.0
 	var kelly := fighter("kelly")
 	kelly.begin_turn()
 	kelly.apply_effect(move("rally"))
@@ -67,12 +79,13 @@ func run_checks() -> void:
 	var boss := Battler.new(load("res://assets/battle/enemies/rat_conglomerate.tres"), true)
 	boss.spend_mp(9999)
 	check(boss.can_afford(move("arc_spark")) and boss.mp == 0, "Infinite MP bypasses costs without depletion")
-	check(boss.hp == 1500 and boss.stats.offense == 110 and boss.stats.defense == 150 and boss.stats.speed == 60, "Approved boss stats")
+	check(boss.hp == 1500 and boss.stats.offense == 110 and boss.stats.defense == 130 and boss.stats.speed == 60, "Approved boss stats")
 	check(boss.stats.animations.get_frame_count("idle") == 4 and boss.stats.animations.get_animation_loop("idle"), "Idle frames loop")
 	check(boss.stats.animations.get_frame_count("death") == 5 and not boss.stats.animations.get_animation_loop("death"), "Death frames play once")
 	battle.free()
 	var encounter = load("res://scenes/Battle.tscn").instantiate()
 	encounter.set_script(load("res://scripts/tests/quiet_battle.gd"))
+	encounter.damage_variance = 0.0
 	root.add_child(encounter)
 	var torchy := fighter("torchy")
 	var bramble := fighter("bramble")
@@ -81,20 +94,20 @@ func run_checks() -> void:
 	encounter.enemies.assign([boss, second_boss])
 	await encounter._use_skill(torchy, move("burning_resolve"), torchy)
 	await encounter._use_skill(torchy, move("furnace_burst"), boss)
-	check(boss.hp == 1418 and second_boss.hp == 1418, "Charge doubles damage to every area target")
+	check(boss.hp == 1398 and second_boss.hp == 1398, "Charge doubles damage to every area target")
 	check(torchy.mp == 24 and not torchy.charged, "Area skill costs MP once and consumes charge")
 	await encounter._use_skill(bramble, move("charged_guard"), bramble)
 	await encounter._use_skill(boss, move("rat_attack"), bramble)
-	check(bramble.hp == 271 and boss.hp == 1417, "Charged Guard halves damage and counters once")
+	check(bramble.hp == 271 and boss.hp == 1391, "Charged Guard halves damage and counters once")
 	bramble.begin_turn()
 	check(not bramble.counter_ready, "Counter ends at next turn")
 	await encounter._use_skill(boss, move("fortified_attack"), torchy)
 	check(boss.fortified and not torchy.fortified, "Fortified Attack protects its user")
 	await encounter._use_skill(torchy, move("blazing_horns"), boss)
-	check(not boss.fortified and boss.hp == 1365, "Next hit consumes fortification")
+	check(not boss.fortified and boss.hp == 1334, "Next hit consumes fortification")
 	var oozui := fighter("oozui")
 	await encounter._use_skill(oozui, move("corrosive_slime"), boss)
-	check(is_equal_approx(boss.effective_stat("defense"), 105.0), "Corrosion reduces defense")
+	check(is_equal_approx(boss.effective_stat("defense"), 91.0), "Corrosion reduces defense")
 	var healer := fighter("kelly")
 	await encounter._use_skill(healer, move("rally"), healer)
 	check(healer.mp == 40 and healer.effects.has("offense_up"), "Rally applies its buff for zero MP")

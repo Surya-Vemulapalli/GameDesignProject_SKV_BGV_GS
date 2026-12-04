@@ -21,7 +21,7 @@ var _finish_time := 0.0
 func symbol_for(skill: Skill) -> String:
 	if skill.kind == Skill.Kind.HEAL:
 		return "heal"
-	if skill.element == "neutral" and skill.kind == Skill.Kind.DAMAGE and skill.power >= 1.4:
+	if skill.animation_style == &"basic_attack":
 		return "boom"
 	return skill.element if SYMBOLS.has(skill.element) else "neutral"
 
@@ -119,9 +119,14 @@ func _choreograph(layer: Node2D, skill: Skill, source: Vector2, target: Vector2)
 		_ring(layer, "heal", target, 6, 50, 25, 0.15)
 		return
 	match skill.animation_style:
+		&"basic_attack":
+			var offsets := [Vector2(-24, -18), Vector2(23, 10), Vector2(0, -5)]
+			for i in offsets.size():
+				var position: Vector2 = target + offsets[i]
+				_symbol(layer, key, position, position, 0.45, i * 0.1, 0.08, 0.55)
 		&"piercing_strike":
 			_stream(layer, "neutral", source, target + Vector2(30 * direction, 0), 5, 0)
-			_symbol(layer, "boom", target, target, 0.45, 0.4, 0.2, 1.1)
+			_symbol(layer, key, target, target, 0.45, 0.4, 0.2, 1.1)
 		&"sweeping_strike":
 			for i in range(8):
 				_symbol(layer, key, target + Vector2(-80 * direction, 30 - i * 8),
@@ -202,8 +207,8 @@ func _choreograph(layer: Node2D, skill: Skill, source: Vector2, target: Vector2)
 		&"rat_attack":
 			_stream(layer, key, source, target, 6, 45, -15, 0.25)
 		&"supreme_arm":
-			_symbol(layer, "boom", target + Vector2(0, -100), target, 0.5, 0, 0.5, 1.3)
-			_ring(layer, "boom", target, 7, 10, 85, 0.45)
+			_symbol(layer, key, target + Vector2(0, -100), target, 0.5, 0, 0.5, 1.3)
+			_ring(layer, key, target, 7, 10, 85, 0.45)
 		&"fortified_attack":
 			_stream(layer, key, source, target, 3, 20, 0, 0.3)
 			_ring(layer, key, source, 8, 65, 45, 0.35)

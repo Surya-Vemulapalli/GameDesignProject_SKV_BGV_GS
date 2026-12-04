@@ -13,7 +13,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/Pristine_Battle.mp3" id="music_normal"]
 [ext_resource type="AudioStream" path="res://assets/audio/Pristine_Boss.mp3" id="music_boss"]
 
-[ext_resource type="Texture2D" path="res://assets/images/SewerBackground.png" id="sewer_background"]
+[ext_resource type="Script" path="res://scripts/battle/battle_background.gd" id="motion_background"]
 
 [ext_resource type="Texture2D" path="res://assets/ui/battle_panel.svg" id="panel_texture"]
 
@@ -42,7 +42,7 @@ boss_music = ExtResource("music_boss")
 preview_party = Array[ExtResource("2_stats")]([ExtResource("party_kelly"), ExtResource("party_elementa"), ExtResource("party_torchy")])
 default_enemies = Array[ExtResource("2_stats")]([ExtResource("3_rat")])
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Background" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -50,9 +50,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("sewer_background")
-expand_mode = 1
-stretch_mode = 6
+script = ExtResource("motion_background")
 
 [node name="Field" type="HBoxContainer" parent="."]
 layout_mode = 1
