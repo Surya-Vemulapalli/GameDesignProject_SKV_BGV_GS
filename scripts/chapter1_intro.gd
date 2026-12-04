@@ -16,12 +16,12 @@ const LINES := {
 	# Talking to each character for the first time.
 	"wife_first": [
 		["Dahlia", "Good morning honey, I hope for another wonderful day."],
-		["Kelly", "Good morning honey."]
-		["Kelly", "What time is it?"]
-		["Dahlia", "It's 7:30 in the morning."]
-		["Kelly", "It seems like I overslept."]
-		["Kelly", "Sorry about that."]
-		["Dahlia", "Oh no problem."]
+		["Kelly", "Good morning honey."],
+		["Kelly", "What time is it?"],
+		["Dahlia", "It's 7:30 in the morning."],
+		["Kelly", "It seems like I overslept."],
+		["Kelly", "Sorry about that."],
+		["Dahlia", "Oh no problem."],
 		["Dahlia", "You were exhausted last night trying to plant the crops, so it makes sense why you overslept."],
 		["Kelly", "It did take me a while, but I managed to get them planted, but we need more carrots to plant."],
 		["Dahlia", "We will handle that soon."],
@@ -72,7 +72,7 @@ const LINES := {
 		["Kelly", "We ran out of carrot seeds, so I'll go buy some."],
 		["Kelly", "In the meantime, could you take the kids to school?"],
 		["Dahlia", "Of course, I'll get them ready."],
-		["Kelly", "Thanks honey."]
+		["Kelly", "Thanks honey."],
 	],
 	# Seed stall vendor.
 	"slime_vendor_first": [
