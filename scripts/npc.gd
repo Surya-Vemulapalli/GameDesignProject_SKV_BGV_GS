@@ -53,36 +53,53 @@ func _add_feet_collision() -> void:
 
 ## Called on Dahlia and the kids when they appear downstairs after the seed talk.
 func _start_exit_walk() -> void:
-	const TILE_SIZE := 32.0
-	const STEP_DURATION := 0.18
 	var front_door_pos := Vector2(476, 624)
 	var offset := Vector2.ZERO
 	if npc_id == "son":
 		offset = Vector2(-32, 0)
 	elif npc_id == "daughter":
 		offset = Vector2(32, 0)
-	
-	var destination := front_door_pos + offset
-	
-	while global_position.distance_to(destination) > 1.0:
-		var diff := destination - global_position
-		var step := Vector2.ZERO
-		
-		if absf(diff.x) >= absf(diff.y):
-			step.x = minf(TILE_SIZE, absf(diff.x)) * signf(diff.x)
-		else:
-			step.y = minf(TILE_SIZE, absf(diff.y)) * signf(diff.y)
-		
-		var next_pos := global_position + step
-		_face_toward(next_pos)
-		
-		var tween := create_tween()
-		tween.tween_property(self, "global_position", next_pos, STEP_DURATION)
-		await tween.finished
-	
+	await walk_to(front_door_pos + offset)
 	if npc_id == "wife":
 		GameState.set_flag("family_left_house")
 	queue_free()
+
+
+## Walks to destination one 32px tile at a time (along whichever axis is farther first), facing
+## the way it walks. If the next bit of movement would make its feet touch the player's, it
+## waits until the player steps aside, so it never walks into or through the player.
+## Furniture doesn't block it.
+func walk_to(destination: Vector2) -> void:
+	const TILE_SIZE := 32.0
+	const SPEED := TILE_SIZE / 0.18  # One tile every 0.18 seconds.
+	while global_position.distance_to(destination) > 0.5:
+		var diff := destination - global_position
+		var step_target := global_position
+		if absf(diff.x) >= absf(diff.y):
+			step_target.x += minf(TILE_SIZE, absf(diff.x)) * signf(diff.x)
+		else:
+			step_target.y += minf(TILE_SIZE, absf(diff.y)) * signf(diff.y)
+		_face_toward(step_target)
+		while global_position.distance_to(step_target) > 0.5:
+			await get_tree().physics_frame
+			var next := global_position.move_toward(step_target, SPEED * get_physics_process_delta_time())
+			if not _would_touch_player(next):
+				global_position = next
+		global_position = step_target
+
+
+## True if this character's feet box, moved to position, would touch the player's feet box.
+func _would_touch_player(position_to_check: Vector2) -> bool:
+	if feet_size.x <= 0.0 or feet_size.y <= 0.0:
+		return false
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	var player_feet := player.get_node_or_null("Feet") as CollisionShape2D if player else null
+	if player_feet == null or not player_feet.shape is RectangleShape2D:
+		return false
+	var size: Vector2 = player_feet.shape.size
+	var player_box := player_feet.get_global_transform() * Rect2(-size / 2.0, size)
+	var my_box := Rect2(position_to_check + Vector2(0, feet_offset) - feet_size / 2.0, feet_size)
+	return my_box.grow(1.0).intersects(player_box)
 
 
 func interact() -> void:

@@ -15,6 +15,18 @@ const MARKET_FIGHT_STARTED := "market_fight_started"
 const MARKET_FIGHT_WON := "market_fight_won"
 ## Set when the slime vendor gives Kelly the 3 free packets of wheat seeds.
 const GOT_FREE_WHEAT_SEEDS := "got_free_wheat_seeds"
+
+## Sewer level 6 (SewerRescue): after Kelly talks to his kids, the Rat Conglomerate forms and
+## crawls toward him, then the boss fight starts. DEFEATED is set once he's back from winning it.
+const RAT_FIGHT_STARTED := "rat_conglomerate_fight_started"
+const RAT_CONGLOMERATE_DEFEATED := "rat_conglomerate_defeated"
+const RAT_CONGLOMERATE := preload("res://assets/battle/enemies/rat_conglomerate.tres")
+## The story's sewer party: Kelly, with Torchy and Elementa.
+const SEWER_PARTY := [
+	preload("res://assets/battle/characters/kelly.tres"),
+	preload("res://assets/battle/characters/torchy.tres"),
+	preload("res://assets/battle/characters/elementa.tres"),
+]
 ## These characters are gone from the house after the seed talk.
 const LEAVE_AFTER_SEED_TALK := ["wife", "son", "daughter"]
 ## Characters who only appear once a flag is set: Dahlia is back home in the kitchen after the
@@ -143,6 +155,20 @@ const LINES := {
 	],
 	# Choosing which seeds to plant in an empty plot.
 	"plant_which": ["", "Which seeds should Kelly plant here?"],
+	# Sewer level 6: finding the kids (SewerRescue).
+	"kids_found": [
+		["Michael", "TODO: Michael sees Kelly."],
+		["Michelle", "TODO: Michelle's line."],
+		["Kelly", "TODO: Kelly tells them they're leaving."],
+	],
+	# Just after the Rat Conglomerate forms, before it crawls toward Kelly.
+	"rat_conglomerate_appears": [
+		["Kelly", "TODO: Kelly reacts to the rats fusing into a giant blob."],
+	],
+	# Talking to the kids after the Rat Conglomerate is beaten.
+	"kids_after_rescue": [
+		["Michael", "TODO: the kids' line after the fight."],
+	],
 	# Trying to leave the yard before the seed talk.
 	"yard_locked": [
 		["Kelly", "(I should check on everyone first.)"],
@@ -296,7 +322,11 @@ static func _walk_family_to_stairs(wife: Node) -> void:
 
 
 ## Moves an NPC one 32px tile at a time toward destination, updating facing each step.
+## Characters (Npc) wait for the player to step aside instead of walking through them.
 static func _walk_tile_by_tile(npc: Node2D, destination: Vector2) -> void:
+	if npc.has_method("walk_to"):
+		await npc.walk_to(destination)
+		return
 	const TILE_SIZE := 32.0
 	const STEP_DURATION := 0.18
 

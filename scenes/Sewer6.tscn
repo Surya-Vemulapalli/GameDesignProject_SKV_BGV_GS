@@ -9,6 +9,8 @@
 [ext_resource type="Script" uid="uid://jt2m0dtc4n1a" path="res://scripts/sewer_ladder.gd" id="7_ladder"]
 [ext_resource type="Texture2D" uid="uid://c652g2h6g8urr" path="res://assets/sprites/Kid_boy.png" id="8_son"]
 [ext_resource type="Texture2D" uid="uid://drl0evfssxqqr" path="res://assets/sprites/Kid_girl.png" id="9_daughter"]
+[ext_resource type="Script" path="res://scripts/sewer_rescue.gd" id="10_rescue"]
+[ext_resource type="SpriteFrames" path="res://assets/battle/enemies/rat_conglomerate_frames.tres" id="11_rat_frames"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_walkway"]
 size = Vector2(1152, 40)
@@ -21,6 +23,9 @@ size = Vector2(128, 648)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ladder_up"]
 size = Vector2(80, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kid"]
+size = Vector2(40, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
 size = Vector2(40, 8)
@@ -92,21 +97,41 @@ arrival_facing = "left"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ladders/LadderUp" unique_id=824096204]
 shape = SubResource("RectangleShape2D_ladder_up")
 
-[node name="Kids" type="Node2D" parent="." unique_id=1901795096]
+[node name="Rescue" type="Node2D" parent="." unique_id=1901795096]
+position = Vector2(920, 560)
+script = ExtResource("10_rescue")
 
-[node name="Son" type="Sprite2D" parent="Kids" unique_id=374551764]
-position = Vector2(880, 560)
+[node name="Son" type="Sprite2D" parent="Rescue" unique_id=374551764]
+position = Vector2(-40, 0)
 scale = Vector2(4, 4)
 texture = ExtResource("8_son")
 hframes = 4
 frame = 2
 
-[node name="Daughter" type="Sprite2D" parent="Kids" unique_id=118462202]
-position = Vector2(960, 560)
+[node name="Daughter" type="Sprite2D" parent="Rescue" unique_id=118462202]
+position = Vector2(40, 0)
 scale = Vector2(4, 4)
 texture = ExtResource("9_daughter")
 hframes = 4
 frame = 2
+
+[node name="RatConglomerate" type="AnimatedSprite2D" parent="Rescue"]
+visible = false
+position = Vector2(-312, 60)
+scale = Vector2(0.6, 0.6)
+sprite_frames = ExtResource("11_rat_frames")
+animation = &"idle"
+offset = Vector2(0, -160)
+
+[node name="KidsCollision" type="StaticBody2D" parent="Rescue"]
+
+[node name="Son" type="CollisionShape2D" parent="Rescue/KidsCollision"]
+position = Vector2(-40, 36)
+shape = SubResource("RectangleShape2D_kid")
+
+[node name="Daughter" type="CollisionShape2D" parent="Rescue/KidsCollision"]
+position = Vector2(40, 36)
+shape = SubResource("RectangleShape2D_kid")
 
 [node name="StoryMarkers" type="Node2D" parent="." unique_id=1548715309]
 
