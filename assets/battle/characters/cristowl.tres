@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CharacterBattleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/character_battle_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+character_id = &"cristowl"
+display_name = "Cristowl"
+attack_elements = PackedStringArray("ice")
+offense = 57
+defense = 74
+speed = 99
