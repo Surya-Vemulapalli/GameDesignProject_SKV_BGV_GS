@@ -52,8 +52,10 @@ func _symbol(layer: Node2D, key: String, start: Vector2, finish: Vector2,
 	tween.tween_callback(sprite.show)
 	tween.tween_method(func(progress: float) -> void:
 		sprite.position = start.lerp(finish, progress) + Vector2(0, -sin(progress * PI) * arc)
-		sprite.scale = Vector2.ONE * lerpf(size, end_size, progress)
-		sprite.rotation = spin * progress
+		var pulse := 1.0 + sin(progress * PI) * 0.65
+		sprite.scale = Vector2.ONE * lerpf(size, end_size, progress) * pulse
+		var rotation_amount := spin if not is_zero_approx(spin) else (0.5 if key in ["fire", "water", "heal"] else PI)
+		sprite.rotation = rotation_amount * progress
 		sprite.modulate.a = minf(1.0, (1.0 - progress) * 5.0)
 	, 0.0, 1.0, duration * duration_scale)
 	tween.tween_callback(sprite.queue_free)

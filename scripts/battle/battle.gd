@@ -1,7 +1,8 @@
 extends Control
 ## Turn-based battle.
 ##
-## Each round, every living fighter acts once, fastest first. Party members pick a command from
+## Each round, party commands are collected first, then living fighters act fastest first.
+## Party members pick a command from
 ## the menu (Attack / Skills / Defend / Run); enemies choose on their own. The battle ends when
 ## one side is wiped out or the party runs away.
 ##
@@ -24,11 +25,14 @@ const ACTIVE_COLOR := Color(1.0, 0.85, 0.3)
 @export var default_enemies: Array[FighterStats] = []
 ## Preview party used only when running this scene directly (F6).
 @export var preview_party: Array[FighterStats] = []
+@export var normal_music: AudioStream
+@export var boss_music: AudioStream
 
 ## Emitted with the chosen value while the player is picking (null means "back").
 signal _picked(value: Variant)
 signal _accepted
 
+@onready var music_player: AudioStreamPlayer = %BattleMusic
 @onready var battle_effects: BattleEffects = %BattleEffects
 @onready var enemy_row: HBoxContainer = %EnemyRow
 @onready var party_grid: GridContainer = %PartyGrid
@@ -75,6 +79,9 @@ func _ready() -> void:
 		allow_run = GameState.can_run
 		GameState.pending_enemies = []
 	command_buttons[&"run"].disabled = not allow_run
+	music_player.stream = boss_music if enemy_stats.any(func(stats: FighterStats) -> bool: return stats.is_boss) else normal_music
+	if music_player.stream:
+		music_player.play()
 
 	if party_stats.size() > GameState.MAX_PARTY_SIZE:
 		push_warning("Party has %d members; only the first %d will fight."
@@ -114,16 +121,14 @@ func _run_battle() -> void:
 	await _say("%s appeared!" % _join_names(enemies))
 
 	while true:
+		var commands := await _plan_round()
+		message_label.text = "Actions ready - resolving round!"
 		for actor in _turn_order():
 			if not actor.is_alive():
 				continue  # Knocked out earlier this round.
 			actor.begin_turn()
 
-			var command: Dictionary
-			if actor.is_enemy:
-				command = _enemy_command(actor)
-			else:
-				command = await _player_command(actor)
+			var command: Dictionary = commands[actor]
 
 			var escaped: bool = await _perform(actor, command)
 			if escaped:
@@ -142,6 +147,16 @@ func _run_battle() -> void:
 			if _alive(party).is_empty():
 				await _end_battle("Your party was defeated...", GAME_OVER_SCENE, &"failure")
 				return
+
+
+func _plan_round() -> Dictionary:
+	var commands := {}
+	for member in party:
+		if member.is_alive():
+			commands[member] = await _player_command(member)
+	for enemy in _alive(enemies):
+		commands[enemy] = _enemy_command(enemy)
+	return commands
 
 
 func _turn_order() -> Array[Battler]:
@@ -171,7 +186,7 @@ func _player_command(actor: Battler) -> Dictionary:
 
 	var result := {}
 	while result.is_empty():
-		message_label.text = "What will %s do?" % actor.display_name
+		message_label.text = "Choose action: %s" % actor.display_name
 		command_menu.show()
 		var focus: Button = command_buttons[_last_command]
 		if focus.disabled:
@@ -351,7 +366,7 @@ func _animate_skill(actor: Battler, skill: Skill, targets: Array[Battler]) -> vo
 func _effect_origin(battler: Battler) -> Vector2:
 	if battler.sprite:
 		return battler.sprite.global_position
-	return battler.button.get_global_rect().get_center()
+	return battler.button.global_position + Vector2(battler.button.size.x / 2.0, battler.button.size.y - 70)
 
 
 func _calc_damage(attacker: Battler, defender: Battler, skill: Skill) -> Dictionary:
@@ -490,109 +505,92 @@ func _apply_font() -> void:
 # --- Views --------------------------------------------------------------------------------------
 
 func _build_enemy_view(enemy: Battler) -> void:
-	var box := VBoxContainer.new()
-	box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-
-	var button := Button.new()
-	button.flat = true
-	if enemy.stats.animations:
-		button.custom_minimum_size = Vector2(200, 200)
-		var sprite := AnimatedSprite2D.new()
-		sprite.sprite_frames = enemy.stats.animations
-		sprite.scale = Vector2(0.60, 0.60)
-		button.add_child(sprite)
-		button.resized.connect(func() -> void: sprite.position = button.size / 2.0)
-		sprite.play("idle")
-		enemy.sprite = sprite
-	elif enemy.stats.texture:
-		button.icon = enemy.stats.texture
-		button.expand_icon = true
-		button.custom_minimum_size = Vector2(230, 250)
-	else:
-		button.text = enemy.display_name
-		button.custom_minimum_size = Vector2(160, 160)
-	button.pressed.connect(_on_pick.bind(enemy))
-	_connect_menu_sound(button)
-	box.add_child(button)
-
-	var name_label := Label.new()
-	name_label.text = enemy.display_name
-	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(name_label)
-
-	var bar := _make_bar(HP_COLOR, enemy.stats.max_hp)
-	box.add_child(bar)
-	box.move_child(name_label, 0)
-	box.move_child(bar, 1)
-	var hp_label := Label.new()
-	hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hp_label.add_theme_font_size_override("font_size", 20)
-	box.add_child(hp_label)
-	box.move_child(hp_label, 2)
-	enemy.hp_label = hp_label
-	_add_status_label(enemy, box)
-
-	enemy.view = box
-	enemy.button = button
-	enemy.name_label = name_label
-	enemy.hp_bar = bar
-	_set_pickable([button], false)
-	enemy_row.add_child(box)
-	enemy.changed.connect(_refresh_view.bind(enemy))
-	_refresh_view(enemy)
+	_build_combatant_view(enemy, enemy_row, true)
 
 
 func _build_party_view(member: Battler) -> void:
+	_build_combatant_view(member, party_grid, false)
+
+
+func _compact_label(size: int = 16) -> Label:
+	var label := Label.new()
+	label.add_theme_font_override("font", ThemeDB.fallback_font)
+	label.add_theme_font_size_override("font_size", size)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	return label
+
+
+func _build_combatant_view(battler: Battler, container: Container, large: bool) -> void:
 	var box := VBoxContainer.new()
-	box.custom_minimum_size = Vector2(142, 0)
+	box.custom_minimum_size.x = 320 if large else 150
+	box.size_flags_vertical = Control.SIZE_SHRINK_END
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	box.add_theme_constant_override("separation", 8)
+	box.add_theme_constant_override("separation", 3)
 	var button := Button.new()
 	button.flat = true
-	button.custom_minimum_size = Vector2(142, 140)
-	if member.stats.texture:
-		button.icon = member.stats.texture
-		button.expand_icon = true
+	button.custom_minimum_size = Vector2(320 if large else 150, 300)
+	if battler.stats.animations:
+		var sprite := AnimatedSprite2D.new()
+		sprite.sprite_frames = battler.stats.animations
+		sprite.scale = Vector2.ONE * 0.94
+		button.add_child(sprite)
+		button.resized.connect(func() -> void: sprite.position = Vector2(button.size.x / 2.0, button.size.y - 150))
+		sprite.play("idle")
+		battler.sprite = sprite
+	elif battler.stats.texture:
+		var portrait := TextureRect.new()
+		portrait.texture = battler.stats.texture
+		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		button.add_child(portrait)
+		portrait.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+		portrait.offset_left = -70
+		portrait.offset_right = 70
+		portrait.offset_top = -140
+		portrait.offset_bottom = 0
 	else:
-		button.text = member.display_name
-	button.pressed.connect(_on_pick.bind(member))
+		button.text = battler.display_name
+	button.pressed.connect(_on_pick.bind(battler))
 	_connect_menu_sound(button)
 	box.add_child(button)
-	var name_label := Label.new()
-	name_label.text = member.display_name
-	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var name_label := _compact_label(18)
+	name_label.text = battler.display_name
 	box.add_child(name_label)
-	var bar := _make_bar(HP_COLOR, member.stats.max_hp)
+	var bar := _make_bar(HP_COLOR, battler.stats.max_hp)
+	bar.custom_minimum_size.y = 5
 	box.add_child(bar)
-	var hp_label := Label.new()
-	hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hp_label.add_theme_font_size_override("font_size", 20)
-	box.add_child(hp_label)
-	var mp_label := Label.new()
-	mp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	mp_label.add_theme_font_size_override("font_size", 20)
+	var numbers := HBoxContainer.new()
+	numbers.alignment = BoxContainer.ALIGNMENT_CENTER
+	numbers.add_theme_constant_override("separation", 12)
+	box.add_child(numbers)
+	var hp_label := _compact_label()
+	numbers.add_child(hp_label)
+	var mp_label := _compact_label()
 	mp_label.modulate = MP_COLOR.lightened(0.4)
-	mp_label.visible = member.stats.max_mp > 0
-	box.add_child(mp_label)
-	_add_status_label(member, box)
-	member.view = box
-	member.button = button
-	member.name_label = name_label
-	member.hp_label = hp_label
-	member.mp_label = mp_label
-	member.hp_bar = bar
+	mp_label.visible = not large and battler.stats.max_mp > 0
+	numbers.add_child(mp_label)
+	_add_status_label(battler, box)
+	battler.view = box
+	battler.button = button
+	battler.name_label = name_label
+	battler.hp_label = hp_label
+	battler.mp_label = mp_label
+	battler.hp_bar = bar
 	_set_pickable([button], false)
-	party_grid.add_child(box)
-	member.changed.connect(_refresh_view.bind(member))
-	_refresh_view(member)
+	container.add_child(box)
+	battler.changed.connect(_refresh_view.bind(battler))
+	_refresh_view(battler)
 
 
 func _add_status_label(battler: Battler, box: VBoxContainer) -> void:
-	var label := Label.new()
-	label.add_theme_font_size_override("font_size", 14)
+	var label := _compact_label(12)
+	label.add_theme_font_size_override("font_size", 12)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.custom_minimum_size.y = 20
+	label.custom_minimum_size.y = 16
+	label.clip_text = true
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	box.add_child(label)
 	battler.status_label = label
 
@@ -607,6 +605,7 @@ func _refresh_view(battler: Battler) -> void:
 		if battler.fortified: statuses.append("Fortified")
 		if battler.defending: statuses.append("Defending")
 		battler.status_label.text = ", ".join(statuses)
+		battler.status_label.tooltip_text = battler.status_label.text
 	battler.hp_bar.value = battler.hp
 	if battler.hp_label:
 		battler.hp_label.text = "HP %d/%d" % [battler.hp, battler.stats.max_hp]
@@ -661,8 +660,7 @@ func _float_text(battler: Battler, text: String, color: Color) -> void:
 	label.add_theme_constant_override("outline_size", 8)
 	label.add_theme_color_override("font_outline_color", Color.BLACK)
 	add_child(label)
-	var anchor := battler.button
-	label.global_position = anchor.global_position + Vector2(anchor.size.x / 2 - 16, anchor.size.y * 0.25)
+	label.global_position = _effect_origin(battler) + Vector2(-16, -25)
 
 	var tween := create_tween()
 	tween.tween_property(label, "position:y", label.position.y - 50, 0.8) \

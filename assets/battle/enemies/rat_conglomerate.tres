@@ -23,3 +23,4 @@ speed = 60
 infinite_mp = true
 skills = Array[ExtResource("skill_type")]([ExtResource("move_0"), ExtResource("move_1"), ExtResource("move_2"), ExtResource("move_3")])
 animations = ExtResource("animation")
+is_boss = true

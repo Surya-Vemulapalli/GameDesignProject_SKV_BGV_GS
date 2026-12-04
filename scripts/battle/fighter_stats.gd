@@ -11,6 +11,8 @@ extends Resource
 @export var texture: Texture2D
 @export var animations: SpriteFrames
 @export var infinite_mp := false
+## Selects boss music for encounters containing this fighter.
+@export var is_boss := false
 @export var max_hp := 30
 @export var max_mp := 0
 @export_range(1, 9999, 1) var offense: int = 5
