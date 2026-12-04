@@ -88,7 +88,7 @@ const LINES := {
 	],
 	# Talking to the wife after talking to all four.
 	"kelly_should_tell_dahlia": [
-		["Kelly", "I should tell Dahlia that I'll go to the store."],
+		["Kelly", "(I should tell Dahlia that I'll go to the store.)"],
 	],
 	# Talking to the wife after talking to all four.
 	"wife_seed_talk": [
@@ -130,19 +130,19 @@ const LINES := {
 	"wife_home_first": [
 		["Dahlia", "Welcome back, what happened."],
 		["Kelly", "I got the seeds."],
-		["Kelly", "Planting the seeds is as simple as  standing next to a plot, pressing Z, and picking a seed"],
+		["Kelly", "Planting the seeds is as simple as standing next to a plot, pressing Z, and picking a seed"],
 	],
 	"wife_home_planting": [
-		["Kelly", "TODO: Kelly reminds himself to plant the seeds in the empty plots."],
+		["Kelly", "I need to make sure to plot these seeds in the empty plot."],
 	],
 	"wife_home_done": [
-		["Dahlia", "TODO: Dahlia's line once all the seeds are planted."],
+		["Dahlia", "Thanks for planting the seeds"],
 	],
 	# Choosing which seeds to plant in an empty plot.
 	"plant_which": ["", "Which seeds should Kelly plant here?"],
 	# Trying to leave the yard before the seed talk.
 	"yard_locked": [
-		["Kelly", "TODO: I should check on everyone first."],
+		["Kelly", "(I should check on everyone first.)"],
 	],
 }
 
