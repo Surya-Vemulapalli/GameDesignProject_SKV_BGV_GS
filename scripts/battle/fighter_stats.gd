@@ -13,6 +13,8 @@ extends Resource
 @export var infinite_mp := false
 ## Selects boss music for encounters containing this fighter.
 @export var is_boss := false
+## The party can't run from encounters containing this fighter (bosses never allow it either).
+@export var blocks_retreat := false
 @export var max_hp := 30
 @export var max_mp := 0
 @export_range(1, 9999, 1) var offense: int = 5
