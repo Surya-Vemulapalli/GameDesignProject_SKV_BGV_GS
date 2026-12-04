@@ -4,10 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://bexvsxcuit2pm" path="res://assets/images/SewerBackground.png" id="2_background"]
 [ext_resource type="SpriteFrames" uid="uid://ye8f0jl7qrl4" path="res://assets/sprites/player_frames.tres" id="3_player_frames"]
 [ext_resource type="Script" uid="uid://c6q2x6e1wdgpw" path="res://scripts/sewer_player.gd" id="4_player_script"]
-[ext_resource type="TileSet" path="res://assets/tilesets/crystal_cave_tileset.tres" id="5_cave_tiles"]
+[ext_resource type="TileSet" uid="uid://beqipo5puua73" path="res://assets/tilesets/crystal_cave_tileset.tres" id="5_cave_tiles"]
 [ext_resource type="Script" uid="uid://bow3g73jnvsso" path="res://scripts/scene_music.gd" id="6_scene_music"]
 [ext_resource type="Script" uid="uid://jt2m0dtc4n1a" path="res://scripts/sewer_ladder.gd" id="7_ladder"]
-[ext_resource type="Script" path="res://scripts/sewer_encounters.gd" id="8_encounters"]
+[ext_resource type="Script" uid="uid://ch8yexjbsue04" path="res://scripts/sewer_encounters.gd" id="8_encounters"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_walkway"]
 size = Vector2(1152, 40)
@@ -37,8 +37,9 @@ volume_db = -10.0
 script = ExtResource("6_scene_music")
 
 [node name="CavePlatforms" type="TileMapLayer" parent="." unique_id=506669923]
+position = Vector2(-1, 0)
 scale = Vector2(2, 2)
-tile_map_data = PackedByteArray("AAAAAAQAAAACAAQAAAABAAQAAAADAAQAAAABAAMAAAAGAAUAAAAJAAMAAAACAAQAAAAKAAMAAAADAAQAAAAJAAIAAAAEAAQAAAAKAAIAAAAGAAQAAAANAAUAAAAAAAMAAAAOAAUAAAABAAMAAAANAAQAAAAGAAUAAAA=")
+tile_map_data = PackedByteArray("AAAAAAQAAAACAAQAAAABAAQAAAADAAQAAAABAAMAAAAGAAUAAAAJAAMAAAACAAQAAAAKAAMAAAADAAQAAAAJAAIAAAAEAAQAAAAKAAIAAAAGAAQAAAANAAUAAAAAAAMAAAAOAAUAAAABAAMAAAANAAQAAAAGAAUAAAACAAQAAAADAAQAAAADAAQAAAADAAQAAAAEAAUAAAADAAQAAAAFAAUAAAADAAQAAAAEAAQAAAADAAQAAAAFAAQAAAADAAQAAAAGAAQAAAADAAQAAAAGAAMAAAADAAQAAAAHAAMAAAADAAQAAAAIAAMAAAADAAQAAAAFAAMAAAADAAQAAAAEAAMAAAADAAQAAAADAAMAAAADAAQAAAACAAMAAAADAAQAAAD+/wUAAAADAAQAAAD//wYAAAADAAQAAAABAAcAAAADAAQAAAACAAcAAAADAAQAAAADAAgAAAAHAAIAAAAEAAgAAAAHAAIAAAAFAAgAAAAHAAIAAAAGAAgAAAAHAAIAAAAHAAgAAAAHAAIAAAAHAAkAAAAHAAIAAAAGAAkAAAAHAAIAAAAFAAkAAAAHAAIAAAAEAAkAAAAHAAIAAAADAAkAAAAHAAIAAAAIAAkAAAAHAAIAAAA=")
 tile_set = ExtResource("5_cave_tiles")
 
 [node name="LadderTiles" type="TileMapLayer" parent="." unique_id=1793318467]
@@ -97,7 +98,7 @@ spawn_point = "FromAbove"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ladders/LadderDown" unique_id=1609994472]
 shape = SubResource("RectangleShape2D_ladder_down")
 
-[node name="Encounters" type="Node" parent="."]
+[node name="Encounters" type="Node" parent="." unique_id=1931653192]
 script = ExtResource("8_encounters")
 
 [node name="Spawns" type="Node2D" parent="." unique_id=2016667201]

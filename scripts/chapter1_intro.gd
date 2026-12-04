@@ -21,6 +21,16 @@ const GOT_FREE_WHEAT_SEEDS := "got_free_wheat_seeds"
 const RAT_FIGHT_STARTED := "rat_conglomerate_fight_started"
 const RAT_CONGLOMERATE_DEFEATED := "rat_conglomerate_defeated"
 const RAT_CONGLOMERATE := preload("res://assets/battle/enemies/rat_conglomerate.tres")
+## Sewer level 5 (SewerJorgan): Jorgan sends his 6 goons at Kelly's party, then fights them himself
+## with 3 henchmen, then explains the scrapped military experiment.
+const JORGAN_MET := "jorgan_met"
+const GOONS_FIGHT_STARTED := "jorgan_goons_fight_started"
+const GOONS_DEFEATED := "jorgan_goons_defeated"
+const JORGAN_FIGHT_STARTED := "jorgan_fight_started"
+const JORGAN_DEFEATED := "jorgan_defeated"
+const JORGAN_GOON := preload("res://assets/battle/enemies/jorgan_goon.tres")
+const JORGAN_HENCHMAN := preload("res://assets/battle/enemies/jorgan_henchman.tres")
+const JORGAN_SEWERS := preload("res://assets/battle/enemies/jorgan_sewers.tres")
 ## The story's sewer party: Kelly, with Torchy and Elementa.
 const SEWER_PARTY := [
 	preload("res://assets/battle/characters/kelly.tres"),
@@ -155,6 +165,21 @@ const LINES := {
 	],
 	# Choosing which seeds to plant in an empty plot.
 	"plant_which": ["", "Which seeds should Kelly plant here?"],
+	# Sewer level 5: Jorgan and his gang (SewerJorgan).
+	"jorgan_reveal": [
+		["Jorgan", "TODO: Jorgan reveals he's the leader behind the attacks."],
+		["Jorgan", "TODO: he's a military vet, dishonorably discharged because Kelly reported his spying."],
+		["Kelly", "TODO: Kelly's reply."],
+		["Jorgan", "TODO: Jorgan sends his 6 goons."],
+	],
+	"jorgan_after_goons": [
+		["Jorgan", "TODO: Jorgan calls in his 3 henchmen and fights Kelly himself."],
+	],
+	"jorgan_explains": [
+		["Jorgan", "TODO: the kids are blocked off by a science experiment he was working on."],
+		["Jorgan", "TODO: a scrapped military project - a conglomerate animal that fuses into a hive mind."],
+		["Jorgan", "TODO: Kelly reported him before he could leak it, so he made one himself."],
+	],
 	# Sewer level 6: finding the kids (SewerRescue).
 	"kids_found": [
 		["Michael", "TODO: Michael sees Kelly."],

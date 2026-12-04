@@ -8,6 +8,9 @@
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="6_scene_music"]
 [ext_resource type="Script" path="res://scripts/sewer_ladder.gd" id="7_ladder"]
 [ext_resource type="Script" path="res://scripts/sewer_encounters.gd" id="8_encounters"]
+[ext_resource type="Script" path="res://scripts/sewer_jorgan.gd" id="9_jorgan"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Troublemaker.png" id="10_troublemaker"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Troublemaker_light.png" id="11_jorgan_light"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
 size = Vector2(40, 8)
@@ -105,6 +108,86 @@ position = Vector2(48, 196)
 
 [node name="FromBelow" type="Marker2D" parent="Spawns"]
 position = Vector2(980, 560)
+
+[node name="JorganGang" type="Node2D" parent="."]
+script = ExtResource("9_jorgan")
+
+[node name="Jorgan" type="Sprite2D" parent="JorganGang"]
+position = Vector2(1110, 560)
+scale = Vector2(4, 4)
+texture = ExtResource("11_jorgan_light")
+hframes = 6
+frame = 2
+
+[node name="Goons" type="Node2D" parent="JorganGang"]
+
+[node name="Goon1" type="Sprite2D" parent="JorganGang/Goons"]
+position = Vector2(640, 560)
+scale = Vector2(4, 4)
+texture = ExtResource("10_troublemaker")
+hframes = 6
+frame = 2
+
+[node name="Goon2" type="Sprite2D" parent="JorganGang/Goons"]
+position = Vector2(690, 560)
+scale = Vector2(4, 4)
+texture = ExtResource("10_troublemaker")
+hframes = 6
+frame = 2
+
+[node name="Goon3" type="Sprite2D" parent="JorganGang/Goons"]
+position = Vector2(740, 560)
+scale = Vector2(4, 4)
+texture = ExtResource("10_troublemaker")
+hframes = 6
+frame = 2
+
+[node name="Goon4" type="Sprite2D" parent="JorganGang/Goons"]
+position = Vector2(790, 560)
+scale = Vector2(4, 4)
+texture = ExtResource("10_troublemaker")
+hframes = 6
+frame = 2
+
+[node name="Goon5" type="Sprite2D" parent="JorganGang/Goons"]
+position = Vector2(840, 560)
+scale = Vector2(4, 4)
+texture = ExtResource("10_troublemaker")
+hframes = 6
+frame = 2
+
+[node name="Goon6" type="Sprite2D" parent="JorganGang/Goons"]
+position = Vector2(890, 560)
+scale = Vector2(4, 4)
+texture = ExtResource("10_troublemaker")
+hframes = 6
+frame = 2
+
+[node name="Henchmen" type="Node2D" parent="JorganGang"]
+
+[node name="Henchman1" type="Sprite2D" parent="JorganGang/Henchmen"]
+visible = false
+position = Vector2(860, 560)
+scale = Vector2(4, 4)
+texture = ExtResource("10_troublemaker")
+hframes = 6
+frame = 2
+
+[node name="Henchman2" type="Sprite2D" parent="JorganGang/Henchmen"]
+visible = false
+position = Vector2(910, 560)
+scale = Vector2(4, 4)
+texture = ExtResource("10_troublemaker")
+hframes = 6
+frame = 2
+
+[node name="Henchman3" type="Sprite2D" parent="JorganGang/Henchmen"]
+visible = false
+position = Vector2(960, 560)
+scale = Vector2(4, 4)
+texture = ExtResource("10_troublemaker")
+hframes = 6
+frame = 2
 
 [node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
 position = Vector2(48, 196)

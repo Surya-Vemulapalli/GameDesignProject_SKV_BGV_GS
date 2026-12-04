@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://jt2m0dtc4n1a" path="res://scripts/sewer_ladder.gd" id="7_ladder"]
 [ext_resource type="Texture2D" uid="uid://c652g2h6g8urr" path="res://assets/sprites/Kid_boy.png" id="8_son"]
 [ext_resource type="Texture2D" uid="uid://drl0evfssxqqr" path="res://assets/sprites/Kid_girl.png" id="9_daughter"]
-[ext_resource type="Script" path="res://scripts/sewer_rescue.gd" id="10_rescue"]
+[ext_resource type="Script" uid="uid://bwijh5ubdcrey" path="res://scripts/sewer_rescue.gd" id="10_rescue"]
 [ext_resource type="SpriteFrames" path="res://assets/battle/enemies/rat_conglomerate_frames.tres" id="11_rat_frames"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_walkway"]
@@ -115,7 +115,7 @@ texture = ExtResource("9_daughter")
 hframes = 4
 frame = 2
 
-[node name="RatConglomerate" type="AnimatedSprite2D" parent="Rescue"]
+[node name="RatConglomerate" type="AnimatedSprite2D" parent="Rescue" unique_id=1562018275]
 visible = false
 position = Vector2(-312, 60)
 scale = Vector2(0.6, 0.6)
@@ -123,13 +123,13 @@ sprite_frames = ExtResource("11_rat_frames")
 animation = &"idle"
 offset = Vector2(0, -160)
 
-[node name="KidsCollision" type="StaticBody2D" parent="Rescue"]
+[node name="KidsCollision" type="StaticBody2D" parent="Rescue" unique_id=713429040]
 
-[node name="Son" type="CollisionShape2D" parent="Rescue/KidsCollision"]
+[node name="Son" type="CollisionShape2D" parent="Rescue/KidsCollision" unique_id=658679576]
 position = Vector2(-40, 36)
 shape = SubResource("RectangleShape2D_kid")
 
-[node name="Daughter" type="CollisionShape2D" parent="Rescue/KidsCollision"]
+[node name="Daughter" type="CollisionShape2D" parent="Rescue/KidsCollision" unique_id=64655877]
 position = Vector2(40, 36)
 shape = SubResource("RectangleShape2D_kid")
 
