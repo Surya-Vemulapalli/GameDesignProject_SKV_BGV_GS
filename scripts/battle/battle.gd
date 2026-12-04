@@ -24,6 +24,8 @@ const ACTIVE_COLOR := Color(1.0, 0.85, 0.3)
 
 ## Enemies used when this scene is run directly instead of through GameState.start_battle().
 @export var default_enemies: Array[FighterStats] = []
+## Preview party used only when running this scene directly (F6).
+@export var preview_party: Array[FighterStats] = []
 
 ## Emitted with the chosen value while the player is picking (null means "back").
 signal _picked(value: Variant)
@@ -31,9 +33,10 @@ signal _accepted
 
 @onready var enemy_row: HBoxContainer = %EnemyRow
 @onready var party_grid: GridContainer = %PartyGrid
-@onready var command_menu: VBoxContainer = %CommandMenu
+@onready var command_menu: HBoxContainer = %CommandMenu
 @onready var skill_menu: VBoxContainer = %SkillMenu
 @onready var message_label: Label = %MessageLabel
+@onready var description_label: Label = %DescriptionLabel
 @onready var command_buttons := {
 	&"attack": %AttackButton as Button,
 	&"skills": %SkillsButton as Button,
@@ -57,22 +60,26 @@ func _ready() -> void:
 	for command: StringName in command_buttons:
 		var button: Button = command_buttons[command]
 		button.pressed.connect(_on_pick.bind(command))
+		button.focus_entered.connect(_describe_command.bind(command))
+		button.mouse_entered.connect(_describe_command.bind(command))
 	_set_pickable(command_buttons.values(), false)
 	command_menu.hide()
 	skill_menu.hide()
 
 	var enemy_stats := default_enemies
 	var allow_run := true
+	var party_stats := preview_party if not preview_party.is_empty() else GameState.party
 	if not GameState.pending_enemies.is_empty():
+		party_stats = GameState.party
 		enemy_stats = GameState.pending_enemies
 		allow_run = GameState.can_run
 		GameState.pending_enemies = []
 	command_buttons[&"run"].disabled = not allow_run
 
-	if GameState.party.size() > GameState.MAX_PARTY_SIZE:
+	if party_stats.size() > GameState.MAX_PARTY_SIZE:
 		push_warning("Party has %d members; only the first %d will fight."
-			% [GameState.party.size(), GameState.MAX_PARTY_SIZE])
-	for stats in GameState.party.slice(0, GameState.MAX_PARTY_SIZE):
+			% [party_stats.size(), GameState.MAX_PARTY_SIZE])
+	for stats in party_stats.slice(0, GameState.MAX_PARTY_SIZE):
 		var member := Battler.new(stats, false)
 		party.append(member)
 		_build_party_view(member)
@@ -196,11 +203,11 @@ func _pick_skill(actor: Battler) -> Skill:
 		var button := _make_menu_button("%s  %d MP" % [skill.display_name, skill.mp_cost])
 		button.disabled = actor.mp < skill.mp_cost
 		button.pressed.connect(_on_pick.bind(skill))
-		button.focus_entered.connect(func() -> void: message_label.text = skill.description)
+		button.focus_entered.connect(func() -> void: description_label.text = skill.description)
 		buttons.append(button)
 	var back := _make_menu_button("Back")
 	back.pressed.connect(_on_pick.bind(null))
-	back.focus_entered.connect(func() -> void: message_label.text = "")
+	back.focus_entered.connect(func() -> void: description_label.text = "Return to commands.")
 	buttons.append(back)
 	for button: Button in buttons:
 		skill_menu.add_child(button)
@@ -411,6 +418,16 @@ func _set_pickable(buttons: Array, pickable: bool) -> void:
 		button.focus_mode = Control.FOCUS_ALL if pickable else Control.FOCUS_NONE
 
 
+func _describe_command(command: StringName) -> void:
+	var descriptions := {
+		&"attack": "Attack one enemy using offense against defense.",
+		&"skills": "Choose a move. Character move sets are still being designed.",
+		&"defend": "Halve incoming damage until this character's next turn.",
+		&"run": "Try to retreat with the entire party. Speed affects the chance of escape.",
+	}
+	description_label.text = descriptions[command]
+
+
 func _apply_font() -> void:
 	var font := FontFile.new()
 	if font.load_bitmap_font(FONT_PATH) != OK:
@@ -433,7 +450,7 @@ func _build_enemy_view(enemy: Battler) -> void:
 	if enemy.stats.texture:
 		button.icon = enemy.stats.texture
 		button.expand_icon = true
-		button.custom_minimum_size = enemy.stats.texture.get_size() * SPRITE_SCALE
+		button.custom_minimum_size = Vector2(230, 250)
 	else:
 		button.text = enemy.display_name
 		button.custom_minimum_size = Vector2(160, 160)
@@ -447,6 +464,8 @@ func _build_enemy_view(enemy: Battler) -> void:
 
 	var bar := _make_bar(HP_COLOR, enemy.stats.max_hp)
 	box.add_child(bar)
+	box.move_child(name_label, 0)
+	box.move_child(bar, 1)
 
 	enemy.view = box
 	enemy.button = button
@@ -459,39 +478,42 @@ func _build_enemy_view(enemy: Battler) -> void:
 
 
 func _build_party_view(member: Battler) -> void:
-	# The status panel is a button so it can be picked as a target for healing skills.
+	var box := VBoxContainer.new()
+	box.custom_minimum_size = Vector2(142, 0)
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.add_theme_constant_override("separation", 8)
 	var button := Button.new()
-	button.custom_minimum_size = Vector2(230, 150)
+	button.flat = true
+	button.custom_minimum_size = Vector2(142, 190)
+	if member.stats.texture:
+		button.icon = member.stats.texture
+		button.expand_icon = true
+	else:
+		button.text = member.display_name
 	button.pressed.connect(_on_pick.bind(member))
-
-	var margin := MarginContainer.new()
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for side in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 10)
-	button.add_child(margin)
-
-	var rows := VBoxContainer.new()
-	rows.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	margin.add_child(rows)
-
+	box.add_child(button)
 	var name_label := Label.new()
 	name_label.text = member.display_name
-	var hp_label := Label.new()
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(name_label)
 	var bar := _make_bar(HP_COLOR, member.stats.max_hp)
+	box.add_child(bar)
+	var hp_label := Label.new()
+	hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(hp_label)
 	var mp_label := Label.new()
+	mp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	mp_label.modulate = MP_COLOR.lightened(0.4)
-	for node in [name_label, hp_label, bar, mp_label]:
-		rows.add_child(node)
-
-	member.view = button
+	mp_label.visible = member.stats.max_mp > 0
+	box.add_child(mp_label)
+	member.view = box
 	member.button = button
 	member.name_label = name_label
 	member.hp_label = hp_label
 	member.mp_label = mp_label
 	member.hp_bar = bar
 	_set_pickable([button], false)
-	party_grid.add_child(button)
+	party_grid.add_child(box)
 	member.changed.connect(_refresh_view.bind(member))
 	_refresh_view(member)
 

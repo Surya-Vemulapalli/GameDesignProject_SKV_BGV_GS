@@ -7,7 +7,7 @@ extends Resource
 ## Available attack elements, not defensive weaknesses or damage multipliers.
 @export var attack_elements: PackedStringArray = []
 @export var display_name := "Fighter"
-## Shown in battle for enemies. Party members are shown as status panels and don't need one.
+## Sprite shown on the battlefield.
 @export var texture: Texture2D
 @export var max_hp := 30
 @export var max_mp := 0

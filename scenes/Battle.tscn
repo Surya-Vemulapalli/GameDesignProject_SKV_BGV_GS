@@ -4,13 +4,18 @@
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="2_stats"]
 [ext_resource type="Resource" path="res://assets/battle/enemies/rat_conglomerate.tres" id="3_rat"]
 
+[ext_resource type="Resource" path="res://assets/battle/characters/kelly.tres" id="party_kelly"]
+[ext_resource type="Resource" path="res://assets/battle/characters/elementa.tres" id="party_elementa"]
+[ext_resource type="Resource" path="res://assets/battle/characters/torchy.tres" id="party_torchy"]
+[ext_resource type="Resource" path="res://assets/battle/characters/oozui.tres" id="party_oozui"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
-bg_color = Color(0.07, 0.06, 0.1, 0.95)
+bg_color = Color(0.06, 0.10, 0.15, 0.98)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
 border_width_bottom = 4
-border_color = Color(0.86, 0.84, 0.9, 1)
+border_color = Color(0.45, 0.64, 0.60, 1)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
@@ -25,6 +30,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_battle")
+preview_party = Array[ExtResource("2_stats")]([ExtResource("party_kelly"), ExtResource("party_elementa"), ExtResource("party_torchy"), ExtResource("party_oozui")])
 default_enemies = Array[ExtResource("2_stats")]([ExtResource("3_rat")])
 
 [node name="Background" type="ColorRect" parent="."]
@@ -34,18 +40,19 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.17, 0.13, 0.21, 1)
+color = Color(0.10, 0.16, 0.20, 1)
 
 [node name="Field" type="HBoxContainer" parent="."]
 layout_mode = 1
 anchor_right = 1.0
-anchor_bottom = 0.62
-offset_left = 48.0
+anchor_top = 0.35
+anchor_bottom = 0.88
+offset_left = 24.0
 offset_top = 16.0
-offset_right = -48.0
+offset_right = -24.0
 offset_bottom = -16.0
 grow_horizontal = 2
-theme_override_constants/separation = 48
+theme_override_constants/separation = 24
 
 [node name="PartySide" type="CenterContainer" parent="Field"]
 layout_mode = 2
@@ -54,9 +61,9 @@ size_flags_horizontal = 3
 [node name="PartyGrid" type="GridContainer" parent="Field/PartySide"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/h_separation = 12
+theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 12
-columns = 2
+columns = 4
 
 [node name="EnemyRow" type="HBoxContainer" parent="Field"]
 unique_name_in_owner = true
@@ -67,9 +74,9 @@ alignment = 1
 
 [node name="BottomPanel" type="PanelContainer" parent="."]
 layout_mode = 1
-anchor_top = 0.62
 anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_bottom = 0.32
+offset_top = 16.0
 offset_left = 16.0
 offset_right = -16.0
 offset_bottom = -16.0
@@ -88,10 +95,11 @@ theme_override_constants/margin_bottom = 12
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="CommandMenu" type="VBoxContainer" parent="BottomPanel/Margin/Columns"]
+[node name="CommandMenu" type="HBoxContainer" parent="BottomPanel/Margin/Columns"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
+size_flags_vertical = 4
 
 [node name="AttackButton" type="Button" parent="BottomPanel/Margin/Columns/CommandMenu"]
 unique_name_in_owner = true
@@ -114,7 +122,7 @@ alignment = 0
 [node name="RunButton" type="Button" parent="BottomPanel/Margin/Columns/CommandMenu"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Run"
+text = "Retreat"
 alignment = 0
 
 [node name="SkillMenu" type="VBoxContainer" parent="BottomPanel/Margin/Columns"]
@@ -123,9 +131,28 @@ visible = false
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 
-[node name="MessageLabel" type="Label" parent="BottomPanel/Margin/Columns"]
+[node name="DescriptionLabel" type="Label" parent="BottomPanel/Margin/Columns"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
+autowrap_mode = 3
+text = "Choose a command to see its description."
+
+[node name="MessagePanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_top = 0.89
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_right = -16.0
+offset_bottom = -12.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="MessageLabel" type="Label" parent="MessagePanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+vertical_alignment = 1
+horizontal_alignment = 1
 autowrap_mode = 3
