@@ -52,6 +52,44 @@ region = Rect2(16, 160, 16, 16)
 atlas = ExtResource("6_ff6um")
 region = Rect2(69, 35, 22, 11)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_stall_roof"]
+atlas = ExtResource("6_ff6um")
+region = Rect2(512, 0, 128, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stall_post_left"]
+atlas = ExtResource("6_ff6um")
+region = Rect2(528, 48, 6, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stall_post_right"]
+atlas = ExtResource("6_ff6um")
+region = Rect2(730, 48, 6, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stall_counter"]
+atlas = ExtResource("6_ff6um")
+region = Rect2(304, 160, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_seed_bag_a"]
+atlas = ExtResource("10_decor")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_seed_bag_b"]
+atlas = ExtResource("10_decor")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_seed_sign"]
+atlas = ExtResource("10_decor")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stall_carrot"]
+atlas = ExtResource("10_decor")
+region = Rect2(64, 32, 16, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stall_counter"]
+size = Vector2(96, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_slime"]
+size = Vector2(10, 10)
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dysil"]
 texture = ExtResource("7_vvo0y")
 0:0/0 = 0
@@ -404,6 +442,88 @@ animation = &"idle_down"
 autoplay = "idle_down"
 script = ExtResource("npc_script")
 npc_id = "elementa"
+
+[node name="SeedStall" type="Node2D" parent="World" unique_id=1820550001]
+position = Vector2(700, 190)
+
+[node name="Canopy" type="Node2D" parent="World/SeedStall" unique_id=1820550002]
+position = Vector2(-64, -64)
+
+[node name="Roof" type="Sprite2D" parent="World/SeedStall/Canopy" unique_id=1820550003]
+position = Vector2(0, 0)
+texture = SubResource("AtlasTexture_stall_roof")
+centered = false
+
+[node name="PostLeft" type="Sprite2D" parent="World/SeedStall/Canopy" unique_id=1820550004]
+position = Vector2(2, 48)
+texture = SubResource("AtlasTexture_stall_post_left")
+centered = false
+
+[node name="PostRight" type="Sprite2D" parent="World/SeedStall/Canopy" unique_id=1820550005]
+position = Vector2(120, 48)
+texture = SubResource("AtlasTexture_stall_post_right")
+centered = false
+
+[node name="Counter" type="Node2D" parent="World/SeedStall" unique_id=1820550006]
+position = Vector2(-48, 0)
+
+[node name="Plank1" type="Sprite2D" parent="World/SeedStall/Counter" unique_id=1820550007]
+position = Vector2(0, 0)
+texture = SubResource("AtlasTexture_stall_counter")
+centered = false
+
+[node name="Plank2" type="Sprite2D" parent="World/SeedStall/Counter" unique_id=1820550008]
+position = Vector2(32, 0)
+texture = SubResource("AtlasTexture_stall_counter")
+centered = false
+
+[node name="Plank3" type="Sprite2D" parent="World/SeedStall/Counter" unique_id=1820550009]
+position = Vector2(64, 0)
+texture = SubResource("AtlasTexture_stall_counter")
+centered = false
+
+[node name="Goods" type="Node2D" parent="World/SeedStall" unique_id=1820550010]
+position = Vector2(-44, -10)
+
+[node name="Sign" type="Sprite2D" parent="World/SeedStall/Goods" unique_id=1820550011]
+position = Vector2(0, 0)
+texture = SubResource("AtlasTexture_seed_sign")
+centered = false
+
+[node name="BagA" type="Sprite2D" parent="World/SeedStall/Goods" unique_id=1820550012]
+position = Vector2(24, 0)
+texture = SubResource("AtlasTexture_seed_bag_a")
+centered = false
+
+[node name="Carrot" type="Sprite2D" parent="World/SeedStall/Goods" unique_id=1820550013]
+position = Vector2(48, 0)
+texture = SubResource("AtlasTexture_stall_carrot")
+centered = false
+
+[node name="BagB" type="Sprite2D" parent="World/SeedStall/Goods" unique_id=1820550014]
+position = Vector2(68, 0)
+texture = SubResource("AtlasTexture_seed_bag_b")
+centered = false
+
+[node name="SlimeVendor" type="Node2D" parent="World/SeedStall" unique_id=1820550015]
+position = Vector2(0, 24)
+script = ExtResource("npc_script")
+npc_id = "slime_vendor"
+
+[node name="Body" type="Sprite2D" parent="World/SeedStall/SlimeVendor" unique_id=1820550016]
+modulate = Color(0.4, 0.78, 0.5, 1)
+texture = ExtResource("10_decor")
+region_enabled = true
+region_rect = Rect2(16, 48, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/SeedStall/SlimeVendor" unique_id=1820550017]
+shape = SubResource("RectangleShape2D_slime")
+
+[node name="StallBody" type="StaticBody2D" parent="World/SeedStall" unique_id=1820550018]
+
+[node name="CounterCollision" type="CollisionShape2D" parent="World/SeedStall/StallBody" unique_id=1820550019]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_stall_counter")
 
 [node name="Trees" type="Node2D" parent="World" unique_id=1914614310]
 

@@ -52,6 +52,14 @@ const LINES := {
 		["Kelly", "TODO: in the meantime, could you take the kids to school?"],
 		["Wife", "TODO: wife agrees."],
 	],
+	# Seed stall vendor.
+	"slime_vendor_first": [
+		["Slime Vendor", "Welcome, welcome! Fresh seeds, best prices in town!"],
+		["Slime Vendor", "Carrot seeds, wheat seeds — you name it, I got it."],
+	],
+	"slime_vendor_again": [
+		["Slime Vendor", "Anything else catch your eye?"],
+	],
 	# Trying to leave the yard before the seed talk.
 	"yard_locked": [
 		["Kelly", "TODO: I should check on everyone first."],

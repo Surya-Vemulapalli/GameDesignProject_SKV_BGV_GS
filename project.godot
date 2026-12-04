@@ -17,10 +17,10 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-SaveManager="*res://scripts/save_manager.gd"
-PauseMenu="*res://scenes/PauseMenu.tscn"
 GameState="*res://scripts/game_state.gd"
 DialogueBox="*res://scenes/DialogueBox.tscn"
+SaveManager="*res://scripts/save_manager.gd"
+PauseMenu="*res://scenes/PauseMenu.tscn"
 
 [display]
 
