@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FighterStats" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
+[ext_resource type="Texture2D" path="res://assets/sprites/BarHumanYellow.png" id="sheet"]
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://assets/battle/skills/thunder_quill.tres" id="thunder_quill"]
+[ext_resource type="Resource" path="res://assets/battle/skills/static_field.tres" id="static_field"]
+
+[sub_resource type="AtlasTexture" id="Portrait"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 160, 160)
+
+[resource]
+script = ExtResource("stats")
+character_id = &"yellow"
+display_name = "Yellow"
+attack_elements = PackedStringArray("electric")
+offense = 55
+defense = 35
+speed = 55
+texture = SubResource("Portrait")
+max_hp = 150
+max_mp = 12
+skills = Array[ExtResource("skill_type")]([ExtResource("thunder_quill"), ExtResource("static_field")])

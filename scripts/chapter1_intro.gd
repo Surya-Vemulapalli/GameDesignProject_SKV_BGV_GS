@@ -150,8 +150,15 @@ const LINES := {
 	"bar_confrontation": [
 		["Green", "You!"],
 		["Kelly", "Huh?"],
-		["Yellow", "You disrespected my friend over at the seed market."],
+		["Yellow", "You stopped our friend's robbery over at the seed market."],
 		["Green", "You're gonna pay for this!"],
+	],
+	"bar_after_fight": [
+		["Dahlia", "Getting into fights in public? Kelly, grow up!"],
+		["Green", "Watch out bud, I’m gonna kill her too!"],
+	],
+	"bar_torchy_intervention": [
+		["Torchy", "Good seeing you again, Kelly. Been a long time since our war days, huh?"],
 	],
 }
 
