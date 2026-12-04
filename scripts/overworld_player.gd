@@ -19,6 +19,7 @@ var facing := "down"
 
 func _ready() -> void:
 	SceneDoor.place_arriving_player(self)
+	GameState.place_returning_player(self)
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -7,6 +7,9 @@ class_name Chapter1Intro
 const SEED_TALK_DONE := "seed_talk_done"
 ## Everyone Kelly must talk to first. These match each Npc's npc_id.
 const REQUIRED := ["wife", "son", "daughter", "elementa"]
+## The first fight, right after slime_vendor_first: Kelly alone against the market burglar.
+const KELLY := preload("res://assets/battle/characters/kelly.tres")
+const MARKET_BURGLAR := preload("res://assets/battle/enemies/jorgan_market.tres")
 ## These characters are gone from the house after the seed talk.
 const LEAVE_AFTER_SEED_TALK := ["wife", "son", "daughter"]
 
@@ -133,6 +136,10 @@ static func talk_to(npc: Node) -> void:
 	GameState.set_flag(flag)
 	if LINES.has(key):
 		await DialogueBox.show_lines(LINES[key])
+	# The burglar interrupts the purchase: Kelly fights them alone, with no running away.
+	if key == "slime_vendor_first":
+		GameState.start_battle([MARKET_BURGLAR], false, [KELLY])
+		return
 	# After the last required NPC is talked to, show Kelly's inner thought once.
 	if is_ready_for_seed_talk() and not GameState.has_flag("kelly_inner_thought_done"):
 		GameState.set_flag("kelly_inner_thought_done")

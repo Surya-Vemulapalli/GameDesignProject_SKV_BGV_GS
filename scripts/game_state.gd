@@ -24,6 +24,10 @@ var can_run := true
 var return_scene := DEFAULT_RETURN_SCENE
 var flags: Dictionary = {}
 
+# Where the player stood when the last battle started (null when there is nothing to restore).
+var _return_player_position: Variant = null
+var _return_player_facing := ""
+
 
 ## Returns false (and doesn't add them) if the party is already full.
 func add_party_member(member: FighterStats) -> bool:
@@ -33,8 +37,9 @@ func add_party_member(member: FighterStats) -> bool:
 	return true
 
 
-func start_battle(enemies: Array[FighterStats], allow_run := true) -> void:
-	pending_party.clear()
+## members: who fights for this battle only; empty uses the regular party.
+func start_battle(enemies: Array[FighterStats], allow_run := true, members: Array[FighterStats] = []) -> void:
+	pending_party.assign(members)
 	pending_enemies = enemies
 	can_run = allow_run
 	var current := get_tree().current_scene
@@ -42,7 +47,24 @@ func start_battle(enemies: Array[FighterStats], allow_run := true) -> void:
 		return_scene = current.scene_file_path
 	else:
 		return_scene = DEFAULT_RETURN_SCENE
+	# Remember where the player stood, so they come back to the same spot after the battle.
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	_return_player_position = player.global_position if player else null
+	_return_player_facing = str(player.get("facing")) if player and "facing" in player else ""
 	get_tree().change_scene_to_file(BATTLE_SCENE)
+
+
+## Called by the player when its scene starts: after a battle, puts it back where it stood.
+func place_returning_player(player: Node2D) -> void:
+	if _return_player_position == null or player.owner == null:
+		return
+	if player.owner.scene_file_path != return_scene:
+		return
+	player.global_position = _return_player_position
+	if not _return_player_facing.is_empty() and "facing" in player:
+		player.facing = _return_player_facing
+	_return_player_position = null
+	_return_player_facing = ""
 
 
 func remember_encounter(members: Array[FighterStats], foes: Array[FighterStats], allow_run: bool) -> void:
@@ -80,3 +102,5 @@ func set_flag(flag: String) -> void:
 ## Clears all progress, for a new game.
 func reset() -> void:
 	flags = {}
+	_return_player_position = null
+	_return_player_facing = ""
