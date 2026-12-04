@@ -61,6 +61,9 @@ var _last_command: StringName = &"attack"
 var _can_retreat := true
 var _planning := false
 var _queued_actions: Dictionary = {}
+## Size of regular (non-boss) fighter slots relative to normal; below 1 when there are too many
+## fighters to fit across the screen (e.g. Kelly's party against Jorgan's 6 goons).
+var _slot_scale := 1.0
 
 
 func _ready() -> void:
@@ -101,6 +104,7 @@ func _ready() -> void:
 	if party_stats.size() > GameState.MAX_PARTY_SIZE:
 		push_warning("Party has %d members; only the first %d will fight."
 			% [party_stats.size(), GameState.MAX_PARTY_SIZE])
+	_slot_scale = _fit_slot_scale(mini(party_stats.size(), GameState.MAX_PARTY_SIZE), enemy_stats)
 	for stats in party_stats.slice(0, GameState.MAX_PARTY_SIZE):
 		var member := Battler.new(stats, false)
 		party.append(member)
@@ -597,20 +601,34 @@ func _compact_label(size: int = 20) -> Label:
 	return label
 
 
+## How much to shrink regular fighter slots so every fighter fits across the screen (1 = normal).
+## Slots are 150px (bosses 320px) plus the gaps between them; this never goes below half size.
+func _fit_slot_scale(party_count: int, enemy_stats: Array[FighterStats]) -> float:
+	var bosses := enemy_stats.filter(func(stats: FighterStats) -> bool: return stats.is_boss).size()
+	var regular := party_count + enemy_stats.size() - bosses
+	if regular <= 0:
+		return 1.0
+	var field_width := get_viewport_rect().size.x - 48.0 - 24.0  # Field margins and the gap between sides.
+	var gaps := 10.0 * maxi(party_count - 1, 0) + 32.0 * maxi(enemy_stats.size() - 1, 0)
+	var room := field_width - gaps - 320.0 * bosses
+	return clampf(room / (150.0 * regular), 0.5, 1.0)
+
+
 func _build_combatant_view(battler: Battler, container: Container, large: bool) -> void:
+	var k := 1.0 if large else _slot_scale
 	var box := VBoxContainer.new()
-	box.custom_minimum_size.x = 320 if large else 150
+	box.custom_minimum_size.x = 320 if large else 150.0 * k
 	box.size_flags_vertical = Control.SIZE_SHRINK_END
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_theme_constant_override("separation", 3)
 	var button := Button.new()
 	button.flat = true
-	button.custom_minimum_size = Vector2(320 if large else 150, 300)
+	button.custom_minimum_size = Vector2(320 if large else 150.0 * k, 300)
 	battler.portrait = button
 	if battler.stats.animations:
 		var sprite := AnimatedSprite2D.new()
 		sprite.sprite_frames = battler.stats.animations
-		sprite.scale = Vector2.ONE * 0.94
+		sprite.scale = Vector2.ONE * 0.94 * k
 		button.add_child(sprite)
 		button.resized.connect(func() -> void: sprite.position = Vector2(button.size.x / 2.0, button.size.y - 150))
 		sprite.play("idle")
@@ -624,16 +642,17 @@ func _build_combatant_view(battler: Battler, container: Container, large: bool) 
 		portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		button.add_child(portrait)
 		portrait.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-		portrait.offset_left = -70
-		portrait.offset_right = 70
-		portrait.offset_top = -140
+		portrait.offset_left = -70 * k
+		portrait.offset_right = 70 * k
+		portrait.offset_top = -140 * k
 		portrait.offset_bottom = 0
 	else:
 		button.text = battler.display_name
 	button.pressed.connect(_on_pick.bind(battler))
 	_connect_menu_sound(button)
 	box.add_child(button)
-	var name_label := _compact_label(20)
+	var text_size := maxi(13, roundi(20 * k))
+	var name_label := _compact_label(text_size)
 	name_label.add_theme_color_override("font_shadow_color", Color(0.02, 0.04, 0.05, 0.9))
 	name_label.add_theme_constant_override("shadow_offset_x", 1)
 	name_label.add_theme_constant_override("shadow_offset_y", 2)
@@ -644,12 +663,12 @@ func _build_combatant_view(battler: Battler, container: Container, large: bool) 
 	box.add_child(bar)
 	var numbers := HBoxContainer.new()
 	numbers.alignment = BoxContainer.ALIGNMENT_CENTER
-	numbers.add_theme_constant_override("separation", 12)
+	numbers.add_theme_constant_override("separation", roundi(12 * k))
 	box.add_child(numbers)
-	var hp_label := _compact_label()
+	var hp_label := _compact_label(text_size)
 	hp_label.add_theme_color_override("font_color", Color("b5dfb1"))
 	numbers.add_child(hp_label)
-	var mp_label := _compact_label()
+	var mp_label := _compact_label(text_size)
 	mp_label.add_theme_color_override("font_color", Color("abc9ef"))
 	mp_label.visible = not large and battler.stats.max_mp > 0
 	numbers.add_child(mp_label)
