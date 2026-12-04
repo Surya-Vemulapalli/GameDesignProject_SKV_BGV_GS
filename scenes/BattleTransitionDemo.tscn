@@ -1,0 +1,41 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/transition_demo.gd" id="demo"]
+[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Sewers.mp3" id="music"]
+
+[node name="BattleTransitionDemo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+script = ExtResource("demo")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 900.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 28
+text = "PIXEL SHATTER — TRANSITION DEMO\nSewer walkway · Kelly encounters two rats"
+
+[node name="Start" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -95.0
+offset_right = 220.0
+offset_bottom = -35.0
+text = "Start encounter  [Z / A]"
+
+[node name="SewerMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("music")
+volume_db = -12.0
+autoplay = true

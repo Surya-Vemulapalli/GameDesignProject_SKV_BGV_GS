@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Corrosive Slime"
+description = "Poison | 1x power. Reduce one enemy's defense by 30% for 3 turns."
+mp_cost = 7
+power = 1.0
+element = "poison"
+effect = "defense_down"
+effect_strength = 0.3
+animation_style = &"corrosive_slime"

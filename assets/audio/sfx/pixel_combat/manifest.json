@@ -1,0 +1,178 @@
+{
+  "title": "FREE Pixel Combat SFX",
+  "author": "Helton Yan",
+  "source": "https://heltonyan.itch.io/pixelcombat",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "processing": "One variant (001) per selection. Converted to 48 kHz, 16-bit PCM WAV with original channels. Trimmed near-silent padding below -60 dBFS, retaining 10 ms pre-roll and 80 ms tail; applied a 5 ms end fade. No pitch randomization or looping.",
+  "sounds": [
+    {
+      "cue": "ui_move",
+      "file": "ui_move.wav",
+      "source_file": "UIClick_INTERFACE-Metallic Click_HY_PC-001.wav",
+      "purpose": "Menu navigation; dialogue advance"
+    },
+    {
+      "cue": "ui_confirm",
+      "file": "ui_confirm.wav",
+      "source_file": "UIClick_INTERFACE-Positive Click_HY_PC-001.wav",
+      "purpose": "Menu confirmation; interaction acceptance"
+    },
+    {
+      "cue": "ui_cancel",
+      "file": "ui_cancel.wav",
+      "source_file": "DSGNMisc_INTERFACE-Phasey Swipe_HY_PC-001.wav",
+      "purpose": "Back; close menu; cancel target selection"
+    },
+    {
+      "cue": "ui_denied",
+      "file": "ui_denied.wav",
+      "source_file": "UIMisc_INTERFACE-Denied_HY_PC-001.wav",
+      "purpose": "Unavailable action; locked option"
+    },
+    {
+      "cue": "neutral",
+      "file": "neutral.wav",
+      "source_file": "DSGNMisc_MELEE-Sword Slash_HY_PC-001.wav",
+      "purpose": "Neutral attacks; melee swings"
+    },
+    {
+      "cue": "hit",
+      "file": "hit.wav",
+      "source_file": "FGHTImpt_HIT-Smack_HY_PC-001.wav",
+      "purpose": "Damage impact"
+    },
+    {
+      "cue": "boom",
+      "file": "boom.wav",
+      "source_file": "DSGNImpt_EXPLOSION-Bit Bomb_HY_PC-001.wav",
+      "purpose": "Heavy Neutral impact; explosions"
+    },
+    {
+      "cue": "fire",
+      "file": "fire.wav",
+      "source_file": "DSGNMisc_SKILL RELEASE-Flame Ball_HY_PC-001.wav",
+      "purpose": "Fire skills"
+    },
+    {
+      "cue": "water",
+      "file": "water.wav",
+      "source_file": "DSGNMisc_PROJECTILE-Water Bolt_HY_PC-001.wav",
+      "purpose": "Water skills"
+    },
+    {
+      "cue": "ice",
+      "file": "ice.wav",
+      "source_file": "DSGNMisc_SKILL IMPACT-Glassy Sprites_HY_PC-001.wav",
+      "purpose": "Ice skills; crystalline effects"
+    },
+    {
+      "cue": "electric",
+      "file": "electric.wav",
+      "source_file": "DSGNTonl_SKILL RELEASE-Electric Sphere_HY_PC-001.wav",
+      "purpose": "Electric skills and counters"
+    },
+    {
+      "cue": "poison",
+      "file": "poison.wav",
+      "source_file": "DSGNMisc_CAST-Slime Ball_HY_PC-001.wav",
+      "purpose": "Poison skills; slime effects"
+    },
+    {
+      "cue": "heal",
+      "file": "heal.wav",
+      "source_file": "MAGAngl_BUFF-Simple Heal_HY_PC-001.wav",
+      "purpose": "Healing spells; restorative items"
+    },
+    {
+      "cue": "buff",
+      "file": "buff.wav",
+      "source_file": "DSGNSynth_BUFF-Generic Buff_HY_PC-001.wav",
+      "purpose": "Rally; charge; positive status effects"
+    },
+    {
+      "cue": "debuff",
+      "file": "debuff.wav",
+      "source_file": "DSGNSynth_BUFF-Enemy Debuff_HY_PC-001.wav",
+      "purpose": "Negative status; poison ticks"
+    },
+    {
+      "cue": "guard",
+      "file": "guard.wav",
+      "source_file": "FGHTImpt_MELEE-Kick Block_HY_PC-001.wav",
+      "purpose": "Defend; blocked impact; shields"
+    },
+    {
+      "cue": "knockout",
+      "file": "knockout.wav",
+      "source_file": "DSGNMisc_SKILL IMPACT-Energy Dissipate_HY_PC-001.wav",
+      "purpose": "Defeat of a combatant; disappearance"
+    },
+    {
+      "cue": "success",
+      "file": "success.wav",
+      "source_file": "MAGAngl_BUFF-Effect Success_HY_PC-001.wav",
+      "purpose": "Battle victory; quest completion"
+    },
+    {
+      "cue": "failure",
+      "file": "failure.wav",
+      "source_file": "DSGNSynth_BUFF-Failed Buff_HY_PC-001.wav",
+      "purpose": "Party defeat; failed encounter"
+    },
+    {
+      "cue": "movement",
+      "file": "movement.wav",
+      "source_file": "WHSH_MOVEMENT-Simple Whoosh_HY_PC-001.wav",
+      "purpose": "Retreat; dodge; quick movement"
+    },
+    {
+      "cue": "item_pickup",
+      "file": "item_pickup.wav",
+      "source_file": "DSGNTonl_USABLE-Generic Item_HY_PC-001.wav",
+      "purpose": "Loot; item pickup"
+    },
+    {
+      "cue": "item_use",
+      "file": "item_use.wav",
+      "source_file": "DSGNTonl_USABLE-Generic Consume_HY_PC-001.wav",
+      "purpose": "Consume item"
+    },
+    {
+      "cue": "coin",
+      "file": "coin.wav",
+      "source_file": "DSGNTonl_USABLE-Coin Toss_HY_PC-001.wav",
+      "purpose": "Currency pickup; purchase"
+    },
+    {
+      "cue": "equip",
+      "file": "equip.wav",
+      "source_file": "DSGNTonl_USABLE-Metallic Item_HY_PC-001.wav",
+      "purpose": "Equip or unequip gear"
+    },
+    {
+      "cue": "interact",
+      "file": "interact.wav",
+      "source_file": "UIMisc_INTERFACE-Lock_HY_PC-001.wav",
+      "purpose": "Chest; door; switch interaction"
+    },
+    {
+      "cue": "footstep_ground",
+      "file": "footstep_ground.wav",
+      "source_file": "FEETMisc_STEP-Boots on Generic Ground 1_HY_PC-001.wav",
+      "purpose": "General walking"
+    },
+    {
+      "cue": "footstep_grass",
+      "file": "footstep_grass.wav",
+      "source_file": "FEETMisc_STEP-Boots on Grass_HY_PC-001.wav",
+      "purpose": "Farm and outdoor walking"
+    },
+    {
+      "cue": "footstep_stone",
+      "file": "footstep_stone.wav",
+      "source_file": "FEETMisc_STEP-Boots on Concrete Dungeon_HY_PC-001.wav",
+      "purpose": "Sewer and stone-floor walking"
+    }
+  ]
+}

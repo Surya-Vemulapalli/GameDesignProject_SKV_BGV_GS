@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FighterStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
+
+[resource]
+resource_name = "Bar Thug"
+script = ExtResource("stats")
+character_id = &"bar_thug"
+display_name = "Bar Thug"
+max_hp = 150
+max_mp = 12
+offense = 55
+defense = 35
+speed = 55

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Burning Resolve"
+description = "Double your next damaging action. Does not stack."
+mp_cost = 6
+power = 0
+element = "fire"
+kind = 2
+target = 2
+effect = "charge"
+animation_style = &"burning_resolve"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Frost Breath"
+description = "Ice | 1.1x power. Reduce one enemy's speed by 25% for 3 turns."
+mp_cost = 7
+power = 1.1
+element = "ice"
+effect = "speed_down"
+effect_strength = 0.25
+animation_style = &"frost_breath"
