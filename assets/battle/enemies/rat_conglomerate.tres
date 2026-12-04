@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FighterStats" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="1_stats"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rat_conglomerate.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="3_skill"]
+[ext_resource type="Resource" path="res://assets/battle/skills/gnaw.tres" id="4_gnaw"]
+[ext_resource type="Resource" path="res://assets/battle/skills/regroup.tres" id="5_regroup"]
+
+[resource]
+script = ExtResource("1_stats")
+display_name = "Rat Conglomerate"
+texture = ExtResource("2_tex")
+max_hp = 45
+max_mp = 6
+offense = 8
+defense = 4
+speed = 5
+skills = Array[ExtResource("3_skill")]([ExtResource("4_gnaw"), ExtResource("5_regroup")])

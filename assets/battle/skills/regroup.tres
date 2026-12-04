@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+display_name = "Regroup"
+description = "The rats pull themselves back together."
+mp_cost = 3
+kind = 1
+target = 2
+heal_amount = 10

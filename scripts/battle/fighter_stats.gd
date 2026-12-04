@@ -1,0 +1,22 @@
+class_name FighterStats
+extends Resource
+## Shared definitions for party members and enemies under res://assets/battle/.
+## Battler holds temporary HP, MP, and defending state separately.
+
+@export var character_id: StringName
+## Available attack elements, not defensive weaknesses or damage multipliers.
+@export var attack_elements: PackedStringArray = []
+@export var display_name := "Fighter"
+## Shown in battle for enemies. Party members are shown as status panels and don't need one.
+@export var texture: Texture2D
+@export var max_hp := 30
+@export var max_mp := 0
+@export_range(1, 9999, 1) var offense: int = 5
+@export_range(1, 9999, 1) var defense: int = 3
+## Higher speed acts earlier in each round.
+@export_range(1, 9999, 1) var speed: int = 5
+@export var skills: Array[Skill] = []
+
+
+func get_stat_total() -> int:
+	return offense + defense + speed
