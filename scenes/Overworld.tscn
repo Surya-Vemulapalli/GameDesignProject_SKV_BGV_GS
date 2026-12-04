@@ -16,6 +16,12 @@
 [ext_resource type="SpriteFrames" path="res://assets/sprites/elementa_frames.tres" id="11_elementa"]
 [ext_resource type="Script" path="res://scripts/npc.gd" id="npc_script"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/slime_frames.tres" id="slime_frames"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Troublemaker.png" id="burglar_sheet"]
+[ext_resource type="Script" path="res://scripts/market_burglar.gd" id="burglar_script"]
+[ext_resource type="Script" path="res://scripts/depth_sort.gd" id="depth_sort"]
+[ext_resource type="Script" path="res://scripts/scene_music.gd" id="scene_music"]
+[ext_resource type="Script" path="res://scripts/garden_plot.gd" id="garden_plot"]
+[ext_resource type="Script" path="res://scripts/garden_hint.gd" id="garden_hint"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_carrot"]
 atlas = ExtResource("10_decor")
@@ -86,7 +92,7 @@ atlas = ExtResource("10_decor")
 region = Rect2(64, 32, 16, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_stall_counter"]
-size = Vector2(96, 10)
+size = Vector2(96, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_slime"]
 size = Vector2(10, 10)
@@ -158,37 +164,37 @@ texture = ExtResource("9_farmland")
 sources/0 = SubResource("TileSetAtlasSource_farmland")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_666lb"]
-size = Vector2(61.5, 82.5)
+size = Vector2(18, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ff6um"]
-size = Vector2(61.5, 82.5)
+size = Vector2(18, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vvo0y"]
-size = Vector2(61.5, 82.5)
+size = Vector2(18, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8xaq6"]
-size = Vector2(61.5, 82.5)
+size = Vector2(18, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dysil"]
-size = Vector2(61.5, 82.5)
+size = Vector2(18, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8wcqk"]
-size = Vector2(61.5, 82.5)
+size = Vector2(18, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_667vx"]
-size = Vector2(61.5, 82.5)
+size = Vector2(18, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ojbe6"]
-size = Vector2(61.5, 82.5)
+size = Vector2(18, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yb8sh"]
-size = Vector2(61.5, 82.5)
+size = Vector2(18, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r1q4c"]
-size = Vector2(61.5, 82.5)
+size = Vector2(18, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8gr22"]
-size = Vector2(61.5, 82.5)
+size = Vector2(18, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pv64x"]
 size = Vector2(134, 13)
@@ -246,6 +252,8 @@ tile_map_data = PackedByteArray("AAAIAAwAAAABAAEAAAAQAAwAAAADAAEAAAAJAAwAAAACAAA
 tile_set = SubResource("TileSet_8wcqk")
 
 [node name="House" type="Sprite2D" parent="World" unique_id=173504291]
+script = ExtResource("depth_sort")
+base_offset = 95
 position = Vector2(172.75, 381.16962)
 scale = Vector2(0.85, 0.85)
 texture = ExtResource("2_house")
@@ -445,6 +453,8 @@ script = ExtResource("npc_script")
 npc_id = "elementa"
 
 [node name="SeedStall" type="Node2D" parent="World" unique_id=1820550001]
+script = ExtResource("depth_sort")
+base_offset = 32
 position = Vector2(480, 560)
 
 [node name="Canopy" type="Node2D" parent="World/SeedStall" unique_id=1820550002]
@@ -464,6 +474,19 @@ centered = false
 position = Vector2(120, 48)
 texture = SubResource("AtlasTexture_stall_post_right")
 centered = false
+
+[node name="SlimeVendor" type="Node2D" parent="World/SeedStall" unique_id=1820550015]
+position = Vector2(0, -2)
+script = ExtResource("npc_script")
+npc_id = "slime_vendor"
+
+[node name="Body" type="AnimatedSprite2D" parent="World/SeedStall/SlimeVendor" unique_id=1820550016]
+sprite_frames = ExtResource("slime_frames")
+animation = &"idle_down"
+autoplay = "idle_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/SeedStall/SlimeVendor" unique_id=1820550017]
+shape = SubResource("RectangleShape2D_slime")
 
 [node name="Counter" type="Node2D" parent="World/SeedStall" unique_id=1820550006]
 position = Vector2(-48, 0)
@@ -506,78 +529,140 @@ position = Vector2(68, 0)
 texture = SubResource("AtlasTexture_seed_bag_b")
 centered = false
 
-[node name="SlimeVendor" type="Node2D" parent="World/SeedStall" unique_id=1820550015]
-position = Vector2(0, 24)
-script = ExtResource("npc_script")
-npc_id = "slime_vendor"
-
-[node name="Body" type="AnimatedSprite2D" parent="World/SeedStall/SlimeVendor" unique_id=1820550016]
-sprite_frames = ExtResource("slime_frames")
-animation = &"idle_down"
-autoplay = "idle_down"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/SeedStall/SlimeVendor" unique_id=1820550017]
-shape = SubResource("RectangleShape2D_slime")
-
 [node name="StallBody" type="StaticBody2D" parent="World/SeedStall" unique_id=1820550018]
 
 [node name="CounterCollision" type="CollisionShape2D" parent="World/SeedStall/StallBody" unique_id=1820550019]
-position = Vector2(0, 5)
+position = Vector2(0, 8)
 shape = SubResource("RectangleShape2D_stall_counter")
+
+[node name="MarketBurglar" type="Sprite2D" parent="World/SeedStall" unique_id=1720450501]
+visible = false
+position = Vector2(-28, 44)
+texture = ExtResource("burglar_sheet")
+hframes = 6
+script = ExtResource("burglar_script")
+
+[node name="GardenPlots" type="Node2D" parent="World" unique_id=1720450601]
+
+[node name="Plot1" type="Node2D" parent="World/GardenPlots" unique_id=1720450602]
+position = Vector2(168, 280)
+script = ExtResource("garden_plot")
+plot_index = 0
+
+[node name="Sprout" type="Sprite2D" parent="World/GardenPlots/Plot1" unique_id=1720450603]
+visible = false
+texture = ExtResource("10_decor")
+region_enabled = true
+region_rect = Rect2(48, 16, 16, 16)
+
+[node name="Plot2" type="Node2D" parent="World/GardenPlots" unique_id=1720450604]
+position = Vector2(184, 280)
+script = ExtResource("garden_plot")
+plot_index = 1
+
+[node name="Sprout" type="Sprite2D" parent="World/GardenPlots/Plot2" unique_id=1720450605]
+visible = false
+texture = ExtResource("10_decor")
+region_enabled = true
+region_rect = Rect2(48, 16, 16, 16)
+
+[node name="Plot3" type="Node2D" parent="World/GardenPlots" unique_id=1720450606]
+position = Vector2(200, 280)
+script = ExtResource("garden_plot")
+plot_index = 2
+
+[node name="Sprout" type="Sprite2D" parent="World/GardenPlots/Plot3" unique_id=1720450607]
+visible = false
+texture = ExtResource("10_decor")
+region_enabled = true
+region_rect = Rect2(48, 16, 16, 16)
+
+[node name="Plot4" type="Node2D" parent="World/GardenPlots" unique_id=1720450608]
+position = Vector2(216, 280)
+script = ExtResource("garden_plot")
+plot_index = 3
+
+[node name="Sprout" type="Sprite2D" parent="World/GardenPlots/Plot4" unique_id=1720450609]
+visible = false
+texture = ExtResource("10_decor")
+region_enabled = true
+region_rect = Rect2(48, 16, 16, 16)
 
 [node name="Trees" type="Node2D" parent="World" unique_id=1914614310]
 
 [node name="OakTree1" type="Sprite2D" parent="World/Trees" unique_id=2132464494]
+script = ExtResource("depth_sort")
+base_offset = 66
 position = Vector2(250, 64)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 
 [node name="OakTree2" type="Sprite2D" parent="World/Trees" unique_id=1073937104]
+script = ExtResource("depth_sort")
+base_offset = 66
 position = Vector2(480, 64)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 
 [node name="OakTree3" type="Sprite2D" parent="World/Trees" unique_id=711926464]
+script = ExtResource("depth_sort")
+base_offset = 66
 position = Vector2(850, 64)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 
 [node name="OakTree4" type="Sprite2D" parent="World/Trees" unique_id=1901315823]
+script = ExtResource("depth_sort")
+base_offset = 66
 position = Vector2(1060, 64)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 
 [node name="OakTree5" type="Sprite2D" parent="World/Trees" unique_id=422372413]
+script = ExtResource("depth_sort")
+base_offset = 66
 position = Vector2(470, 260)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 
 [node name="OakTree6" type="Sprite2D" parent="World/Trees" unique_id=1004748272]
+script = ExtResource("depth_sort")
+base_offset = 66
 position = Vector2(590, 350)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 
 [node name="OakTree7" type="Sprite2D" parent="World/Trees" unique_id=1236418792]
+script = ExtResource("depth_sort")
+base_offset = 66
 position = Vector2(790, 270)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 
 [node name="OakTree8" type="Sprite2D" parent="World/Trees" unique_id=310034854]
+script = ExtResource("depth_sort")
+base_offset = 66
 position = Vector2(990, 300)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 
 [node name="OakTree9" type="Sprite2D" parent="World/Trees" unique_id=316137995]
+script = ExtResource("depth_sort")
+base_offset = 66
 position = Vector2(890, 400)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 
 [node name="OakTree10" type="Sprite2D" parent="World/Trees" unique_id=1678599979]
+script = ExtResource("depth_sort")
+base_offset = 66
 position = Vector2(300, 585)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 
 [node name="OakTree11" type="Sprite2D" parent="World/Trees" unique_id=1885147482]
+script = ExtResource("depth_sort")
+base_offset = 66
 position = Vector2(880, 585)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
@@ -585,47 +670,47 @@ texture = ExtResource("8_oak_tree")
 [node name="Collision" type="StaticBody2D" parent="World" unique_id=1339373886]
 
 [node name="OakTree1" type="CollisionShape2D" parent="World/Collision" unique_id=1246540564]
-position = Vector2(249.25, 58.75)
+position = Vector2(250, 88)
 shape = SubResource("RectangleShape2D_666lb")
 
 [node name="OakTree2" type="CollisionShape2D" parent="World/Collision" unique_id=1762281749]
-position = Vector2(479.25, 58.75)
+position = Vector2(480, 88)
 shape = SubResource("RectangleShape2D_ff6um")
 
 [node name="OakTree3" type="CollisionShape2D" parent="World/Collision" unique_id=1273561398]
-position = Vector2(849.25, 58.75)
+position = Vector2(850, 88)
 shape = SubResource("RectangleShape2D_vvo0y")
 
 [node name="OakTree4" type="CollisionShape2D" parent="World/Collision" unique_id=2005591319]
-position = Vector2(1059.25, 58.75)
+position = Vector2(1060, 88)
 shape = SubResource("RectangleShape2D_8xaq6")
 
 [node name="OakTree5" type="CollisionShape2D" parent="World/Collision" unique_id=1074585518]
-position = Vector2(469.25, 254.75)
+position = Vector2(470, 284)
 shape = SubResource("RectangleShape2D_dysil")
 
 [node name="OakTree6" type="CollisionShape2D" parent="World/Collision" unique_id=1121508367]
-position = Vector2(589.25, 344.75)
+position = Vector2(590, 374)
 shape = SubResource("RectangleShape2D_8wcqk")
 
 [node name="OakTree7" type="CollisionShape2D" parent="World/Collision" unique_id=609820262]
-position = Vector2(789.25, 264.75)
+position = Vector2(790, 294)
 shape = SubResource("RectangleShape2D_667vx")
 
 [node name="OakTree8" type="CollisionShape2D" parent="World/Collision" unique_id=2017338340]
-position = Vector2(989.25, 294.75)
+position = Vector2(990, 324)
 shape = SubResource("RectangleShape2D_ojbe6")
 
 [node name="OakTree9" type="CollisionShape2D" parent="World/Collision" unique_id=1301311223]
-position = Vector2(889.25, 394.75)
+position = Vector2(890, 424)
 shape = SubResource("RectangleShape2D_yb8sh")
 
 [node name="OakTree10" type="CollisionShape2D" parent="World/Collision" unique_id=1457383990]
-position = Vector2(299.25, 579.75)
+position = Vector2(300, 609)
 shape = SubResource("RectangleShape2D_r1q4c")
 
 [node name="OakTree11" type="CollisionShape2D" parent="World/Collision" unique_id=2008123243]
-position = Vector2(879.25, 579.75)
+position = Vector2(880, 609)
 shape = SubResource("RectangleShape2D_8gr22")
 
 [node name="House" type="CollisionPolygon2D" parent="World/Collision" unique_id=110520658]
@@ -675,7 +760,7 @@ shape = SubResource("RectangleShape2D_kwuyf")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=145928461]
 stream = ExtResource("1_k4g30")
 volume_db = -10.0
-autoplay = true
+script = ExtResource("scene_music")
 
 [node name="PromptLayer" type="CanvasLayer" parent="." unique_id=48756739]
 
@@ -728,6 +813,30 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 text = "No"
+
+[node name="GardenHint" type="CanvasLayer" parent="." unique_id=1720450620]
+layer = 4
+script = ExtResource("garden_hint")
+
+[node name="Panel" type="PanelContainer" parent="GardenHint" unique_id=1720450621]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = -76.0
+offset_right = 330.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_prompt")
+
+[node name="HintLabel" type="Label" parent="GardenHint/Panel" unique_id=1720450622]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Spawns" type="Node2D" parent="." unique_id=1732192091]
 

@@ -7,10 +7,33 @@ class_name Chapter1Intro
 const SEED_TALK_DONE := "seed_talk_done"
 ## Everyone Kelly must talk to first. These match each Npc's npc_id.
 const REQUIRED := ["wife", "son", "daughter", "elementa"]
+## The first fight, right after slime_vendor_first: Kelly alone against the market burglar.
+const KELLY := preload("res://assets/battle/characters/kelly.tres")
+const MARKET_BURGLAR := preload("res://assets/battle/enemies/jorgan_market.tres")
+## Set when that fight starts / once Kelly has won it and the burglar has run off.
+const MARKET_FIGHT_STARTED := "market_fight_started"
+const MARKET_FIGHT_WON := "market_fight_won"
+## Set when the slime vendor gives Kelly the 3 free packets of wheat seeds.
+const GOT_FREE_WHEAT_SEEDS := "got_free_wheat_seeds"
 ## These characters are gone from the house after the seed talk.
 const LEAVE_AFTER_SEED_TALK := ["wife", "son", "daughter"]
+## Characters who only appear once a flag is set: Dahlia is back home in the kitchen after the
+## market fight.
+const ARRIVE_AFTER := {"wife_home": MARKET_FIGHT_WON}
 
-## All of the intro's dialogue. Each line is [speaker, text].
+## Back home: when Kelly talks to Dahlia in the kitchen, he explains how planting works, and can
+## then plant the seeds himself in the empty garden plots (GardenPlot). PLANTING_DONE is set once
+## every packet is planted.
+const PLANTING_STARTED := "planting_started"
+const PLANTING_DONE := "planting_done"
+## Seed packets Kelly has to plant: the carrot seeds he bought and the 3 free wheat packets.
+const SEED_PACKETS := {"carrot": 1, "wheat": 3}
+const SEED_NAMES := {"carrot": "Carrot", "wheat": "Wheat"}
+## Shown on screen in the backyard until all the seeds are planted.
+const PLANTING_HINT := "Stand next to an empty plot and press Z to plant."
+
+## All of the intro's dialogue. Each line is [speaker, text], or [speaker, text, pose] to put the
+## speaker in a pose for that line (e.g. "knife" for the burglar; see MarketBurglar).
 ## TODO: replace the placeholder lines below with the real dialogue.
 const LINES := {
 	# Talking to each character for the first time.
@@ -65,7 +88,7 @@ const LINES := {
 	],
 	# Talking to the wife after talking to all four.
 	"kelly_should_tell_dahlia": [
-		["Kelly", "I should tell Dahlia that I'll go to the store."],
+		["Kelly", "(I should tell Dahlia that I'll go to the store.)"],
 	],
 	# Talking to the wife after talking to all four.
 	"wife_seed_talk": [
@@ -84,19 +107,45 @@ const LINES := {
 		["Slime Vendor", "Have a great d-"],
 		["Burglar", "HAND OVER THE MONEY!!!!"],
 		["Slime Vendor", "Who are you?"],
-		["Burglar", "NO QUESTIONS!!!"],
+		["Burglar", "NO QUESTIONS!!!", "knife"],
 		["Burglar","HAND OVER THE MONEY OR ELSE I END YOU!!!"],
 		["Kelly", "Don't you have better things to do than-"],
 		["Burglar", "IF YOU DON'T SHUT UP, I WILL END YOU!!!"],
 		["Kelly", "Hey vendor, let me handle this for you, okay?"],
 		["Slime Vendor", "That would be great."]
 	],
+	# After Kelly wins the market fight (played by MarketBurglar in the Overworld).
+	"burglar_flees": [
+		["Burglar", "Drats, I gotta get out of here."],
+	],
+	"slime_vendor_thanks": [
+		["Slime Vendor", "Thank you so much!"],
+		["Slime Vendor", "Here, take 3 more packets of wheat seeds, free of charge."],
+		["", "Kelly received 3 packets of wheat seeds."],
+	],
 	"slime_vendor_again": [
 		["Slime Vendor", "Thank you so much"],
 	],
+	# Back home after the market, Dahlia in the kitchen.
+	"wife_home_first": [
+		["Dahlia", "Welcome back, what happened."],
+		["Kelly", "I got the seeds."],
+		["Kelly", "Planting the seeds is as simple as standing next to a plot, pressing Z, and picking a seed"],
+	],
+	"wife_home_planting": [
+		["Kelly", "I need to make sure to plot these seeds in the empty plot."],
+	],
+	"wife_home_done": [
+		["Dahlia", "Thanks for planting the seeds"],
+		["Kelly", "No problem."],
+		["Kelly", "Say, let's grab lunch at the bar."],
+		["Dahlia", "I am craving their barbecue wings so much, so let's go."]
+	],
+	# Choosing which seeds to plant in an empty plot.
+	"plant_which": ["", "Which seeds should Kelly plant here?"],
 	# Trying to leave the yard before the seed talk.
 	"yard_locked": [
-		["Kelly", "TODO: I should check on everyone first."],
+		["Kelly", "(I should check on everyone first.)"],
 	],
 }
 
@@ -108,13 +157,46 @@ static func is_ready_for_seed_talk() -> bool:
 	return true
 
 
-## True when this character should no longer be in the house.
+## True when this character shouldn't be in the scene: they've left, or haven't arrived yet.
 static func has_left(npc_id: String) -> bool:
+	if ARRIVE_AFTER.has(npc_id) and not GameState.has_flag(ARRIVE_AFTER[npc_id]):
+		return true
 	return npc_id in LEAVE_AFTER_SEED_TALK and GameState.has_flag(SEED_TALK_DONE)
+
+
+## What's planted in garden plot number plot_index ("" if nothing).
+static func planted_in(plot_index: int) -> String:
+	return str(GameState.get_value("garden_plot_%d" % plot_index, ""))
+
+
+## Packets of this kind of seed Kelly still has to plant.
+static func seeds_left(kind: String) -> int:
+	var used := 0
+	for key: String in GameState.flags:
+		if key.begins_with("garden_plot_") and str(GameState.flags[key]) == kind:
+			used += 1
+	return SEED_PACKETS.get(kind, 0) - used
+
+
+static func plant(plot_index: int, kind: String) -> void:
+	GameState.set_value("garden_plot_%d" % plot_index, kind)
+	for seed_kind: String in SEED_PACKETS:
+		if seeds_left(seed_kind) > 0:
+			return
+	GameState.set_flag(PLANTING_DONE)
 
 
 static func talk_to(npc: Node) -> void:
 	var npc_id: String = npc.npc_id
+	if npc_id == "wife_home":
+		var home_key := "wife_home_first"
+		if GameState.has_flag(PLANTING_DONE):
+			home_key = "wife_home_done"
+		elif GameState.has_flag(PLANTING_STARTED):
+			home_key = "wife_home_planting"
+		GameState.set_flag(PLANTING_STARTED)
+		await DialogueBox.show_lines(LINES[home_key])
+		return
 	if npc_id == "wife" and is_ready_for_seed_talk() and not GameState.has_flag(SEED_TALK_DONE):
 		GameState.set_flag(SEED_TALK_DONE)
 		await DialogueBox.show_lines(LINES.wife_seed_talk)
@@ -131,12 +213,33 @@ static func talk_to(npc: Node) -> void:
 	else:
 		key = npc_id + ("_again" if GameState.has_flag(flag) else "_first")
 	GameState.set_flag(flag)
+	if key == "slime_vendor_first":
+		await _play_burglar_interruption(npc)
+		return
 	if LINES.has(key):
 		await DialogueBox.show_lines(LINES[key])
 	# After the last required NPC is talked to, show Kelly's inner thought once.
 	if is_ready_for_seed_talk() and not GameState.has_flag("kelly_inner_thought_done"):
 		GameState.set_flag("kelly_inner_thought_done")
 		await DialogueBox.show_lines(LINES.kelly_should_tell_dahlia)
+
+
+## The seed purchase: just before the burglar's first line, he walks in from the right to the
+## stand. When the dialogue ends, Kelly fights him alone, with no running away.
+static func _play_burglar_interruption(vendor: Node) -> void:
+	var lines: Array = LINES.slime_vendor_first
+	var first_burglar_line := lines.size()
+	for i in lines.size():
+		if lines[i][0] == "Burglar":
+			first_burglar_line = i
+			break
+	await DialogueBox.show_lines(lines.slice(0, first_burglar_line))
+	var burglar := vendor.get_tree().get_first_node_in_group(MarketBurglar.GROUP) as MarketBurglar
+	if burglar:
+		await burglar.walk_in()
+	await DialogueBox.show_lines(lines.slice(first_burglar_line))
+	GameState.set_flag(MARKET_FIGHT_STARTED)
+	GameState.start_battle([MARKET_BURGLAR], false, [KELLY])
 
 
 ## Walks the wife and kids to the stairs, then removes them from the scene.

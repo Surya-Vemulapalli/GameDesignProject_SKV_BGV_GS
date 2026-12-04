@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/Wife.png" id="npc_Wife"]
 [ext_resource type="Script" path="res://scripts/npc.gd" id="npc_script"]
 [ext_resource type="AudioStream" path="res://assets/audio/Pristine_Overworld.ogg" id="music_overworld"]
+[ext_resource type="Script" path="res://scripts/scene_music.gd" id="scene_music"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7clf7"]
 atlas = ExtResource("2_b6pcl")
@@ -207,7 +208,7 @@ npc_id = "wife"
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1720450402]
 stream = ExtResource("music_overworld")
 volume_db = -10.0
-autoplay = true
+script = ExtResource("scene_music")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=919962410 groups=["player"]]
 position = Vector2(480, 488)
