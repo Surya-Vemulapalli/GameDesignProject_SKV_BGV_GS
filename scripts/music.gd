@@ -14,6 +14,11 @@ func _ready() -> void:
 	get_tree().scene_changed.connect(_on_scene_changed)
 
 
+## The shared music player while it's playing, otherwise null.
+func current_player() -> AudioStreamPlayer:
+	return _player if _player.playing else null
+
+
 func _on_scene_changed() -> void:
 	var scene := get_tree().current_scene
 	var wanted: AudioStreamPlayer = null

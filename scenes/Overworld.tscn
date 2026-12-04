@@ -846,6 +846,9 @@ position = Vector2(366.60428, 883.1202)
 [node name="FromLivingRoomBack" type="Marker2D" parent="Spawns" unique_id=1130106951]
 position = Vector2(322, 606)
 
+[node name="FromSewer" type="Marker2D" parent="Spawns" unique_id=1720450701]
+position = Vector2(2140, 880)
+
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1155783491 groups=["player"]]
 position = Vector2(480, 940)
 motion_mode = 1

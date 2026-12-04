@@ -14,6 +14,8 @@ Do not modify files inside the .godot/ directory.
 ### Audio Importing
 All music for backgrounds of scenes should loop by default
 For looping MP3 music, enable `loop=true` in the audio file's Godot import settings (Inspector > Import tab), then click **Reimport**. Godot writes this setting to the adjacent `.mp3.import` file; the scene's `AudioStreamPlayer` should then reference the imported stream. Do not assume MP3 streams loop by default.
+### Battles
+Every battle (story fights like Jorgan's, random encounters, retries) must open with the team's pixel-shatter battle transition (`scripts/battle/pixel_shatter_transition.gd`). Start battles with `GameState.start_battle()` (or `GameState.retry_battle()`), which plays the transition; do not switch to `Battle.tscn` with `change_scene_to_file` directly.
 ### Project Structure
 scenes/ — All Godot scene files (.tscn) should be stored here.
 assets/ — All game assets (except the game icon) should be stored here, including images, sprites, sound effects, music, and fonts.

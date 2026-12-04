@@ -7,6 +7,7 @@
 - **roads2W.png road tileset** from [Road Tiles by Kubi Games](https://kubigames.itch.io/road-tiles). Added to `assets/spritesheets/` as a 64×64 tile spritesheet (the source image is 512×192 pixels, forming an 8×3 grid).
 - **Manhole.png** from [Modern Manhole Cover Round Metal Street](https://freepixel.art/asset/modern-city/modern-manhole-cover-round-metal-street_20260217_074251/). Added as an overworld interaction sprite.
 - **SewerBackground.png** from [Pixel Art Sewer Background by Lil Cthulhu](https://lil-cthulhu.itch.io/pixel-art-sewer-background). Used as the Sewer scene background.
+- **crystal cave tiles.png** by Draconimous, from [Cavern Set](https://draconimous.itch.io/cavern-set). A 32×32 cave tile set in `assets/images/`. Licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/); usable in commercial and personal projects.
 
 - **Rat Conglomerate animation** supplied by the project team: [original GIF](assets/sprites/Rat-conglomerate.gif). Frames in `assets/sprites/battle/rat_conglomerate/` were exported from the supplied GIF at its original 0.25-second timing. Idle loops frames 0–3; death plays frames 4–8 once.
 
