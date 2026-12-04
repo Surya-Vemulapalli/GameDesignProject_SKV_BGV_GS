@@ -56,6 +56,18 @@ scale = Vector2(2, 2)
 tile_map_data = PackedByteArray("AAAQAAkAAAAJAAMAAAA=")
 tile_set = ExtResource("5_cave_tiles")
 
+[node name="SewerWater" type="TileMapLayer" parent="."]
+position = Vector2(0, 22)
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAKAAkAAAAKAAAAAAALAAkAAAAKAAAAAAAMAAkAAAAKAAAAAAANAAkAAAAKAAAAAAA=")
+tile_set = ExtResource("5_cave_tiles")
+
+[node name="Bridge" type="TileMapLayer" parent="."]
+position = Vector2(0, 44)
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAJAAgAAAAJAAUAAAAKAAgAAAAKAAUAAAANAAgAAAALAAUAAAAOAAgAAAAMAAUAAAAKAAkAAAAKAAYAAAALAAkAAAALAAYAAAAMAAkAAAAKAAYAAAANAAkAAAALAAYAAAA=")
+tile_set = ExtResource("5_cave_tiles")
+
 [node name="Collision" type="StaticBody2D" parent="."]
 
 [node name="Walkway" type="CollisionShape2D" parent="Collision"]

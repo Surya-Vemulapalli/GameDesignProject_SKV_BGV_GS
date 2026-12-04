@@ -82,7 +82,9 @@ func _initialize() -> void:
 			music_pos = music.current_player().get_playback_position()
 		for i in 3:
 			await process_frame
-		root.get_texture().get_image().save_png(SHOTS + "sewer_level_%d.png" % level)
+		var shot := root.get_texture().get_image()
+		if shot:
+			shot.save_png(SHOTS + "sewer_level_%d.png" % level)
 		# Down the stairs to the walkway, then to the down ladder.
 		await _walk_to_x(560)
 		check(p.is_on_floor() and absf(p.global_position.y - 560.0) < 2.0, "L%d: walked down the stairs to the walkway (y=%.1f)" % [level, p.global_position.y])
