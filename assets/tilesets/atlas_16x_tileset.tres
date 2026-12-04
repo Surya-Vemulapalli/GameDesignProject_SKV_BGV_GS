@@ -1,10 +1,9 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://bdby2e2s07blb"]
 
 [ext_resource type="Texture2D" uid="uid://cwtsalxq2wsxf" path="res://assets/images/atlas_16x.png" id="1_atlas"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_atlas16"]
 texture = ExtResource("1_atlas")
-texture_region_size = Vector2i(16, 16)
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -754,5 +753,4 @@ texture_region_size = Vector2i(16, 16)
 47:15/0 = 0
 
 [resource]
-tile_size = Vector2i(16, 16)
 sources/0 = SubResource("TileSetAtlasSource_atlas16")

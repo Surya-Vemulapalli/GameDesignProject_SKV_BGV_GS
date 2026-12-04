@@ -5,11 +5,48 @@
 [ext_resource type="Texture2D" path="res://assets/spritesheets/roads2W.png" id="3_puia7"]
 [ext_resource type="Texture2D" path="res://assets/images/Manhole.png" id="4_manhole"]
 [ext_resource type="Script" path="res://scripts/manhole.gd" id="5_manhole_script"]
+[ext_resource type="Texture2D" path="res://assets/images/atlas_16x.png" id="6_ff6um"]
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="6_player_script"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="7_player_frames"]
+[ext_resource type="Texture2D" path="res://assets/spritesheets/Fences.png" id="7_vvo0y"]
 [ext_resource type="Script" path="res://scripts/scene_door.gd" id="8_666lb"]
 [ext_resource type="Texture2D" path="res://assets/images/Oak_Tree.png" id="8_oak_tree"]
 [ext_resource type="Texture2D" path="res://assets/images/FarmLand_Tile.png" id="9_farmland"]
+[ext_resource type="Texture2D" path="res://assets/images/Outdoor_Decor_Free.png" id="10_decor"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_carrot"]
+atlas = ExtResource("10_decor")
+region = Rect2(64, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wheat"]
+atlas = ExtResource("10_decor")
+region = Rect2(96, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8xaq6"]
+atlas = ExtResource("6_ff6um")
+region = Rect2(69, 35, 22, 11)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dysil"]
+texture = ExtResource("7_vvo0y")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_8wcqk"]
+sources/0 = SubResource("TileSetAtlasSource_dysil")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_manhole"]
 radius = 12.0
@@ -55,6 +92,60 @@ texture = ExtResource("9_farmland")
 [sub_resource type="TileSet" id="TileSet_16px"]
 sources/0 = SubResource("TileSetAtlasSource_farmland")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_666lb"]
+size = Vector2(61.5, 82.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ff6um"]
+size = Vector2(61.5, 82.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vvo0y"]
+size = Vector2(61.5, 82.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8xaq6"]
+size = Vector2(61.5, 82.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dysil"]
+size = Vector2(61.5, 82.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8wcqk"]
+size = Vector2(61.5, 82.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_667vx"]
+size = Vector2(61.5, 82.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ojbe6"]
+size = Vector2(61.5, 82.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yb8sh"]
+size = Vector2(61.5, 82.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r1q4c"]
+size = Vector2(61.5, 82.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8gr22"]
+size = Vector2(61.5, 82.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pv64x"]
+size = Vector2(134, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2ltwc"]
+size = Vector2(8, 206)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1y5gq"]
+size = Vector2(8, 206)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bjogi"]
+size = Vector2(16, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8fu3b"]
+size = Vector2(69, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wbcx6"]
+size = Vector2(18, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kwuyf"]
+size = Vector2(11, 26)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prompt"]
 bg_color = Color(0.07, 0.06, 0.1, 0.95)
 border_width_left = 4
@@ -67,105 +158,267 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_m38k2"]
-size = Vector2(30, 22)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
 size = Vector2(20, 8)
 
 [node name="Overworld" type="Node2D" unique_id=950411929]
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1078133678]
+[node name="World" type="Node2D" parent="." unique_id=466024825]
+scale = Vector2(2, 2)
+
+[node name="ColorRect" type="ColorRect" parent="World" unique_id=1078133678]
 offset_right = 1152.0
 offset_bottom = 648.0
 color = Color(0.627451, 0.7529412, 0.4392157, 1)
 
-[node name="House" type="Sprite2D" parent="." unique_id=173504291]
-position = Vector2(172.75, 370.78482)
-scale = Vector2(0.664557, 0.664557)
+[node name="BackDoorMat" type="Sprite2D" parent="World" unique_id=1859563062]
+position = Vector2(161, 330)
+rotation = 1.5707964
+texture = SubResource("AtlasTexture_8xaq6")
+
+[node name="FenceLayer" type="TileMapLayer" parent="World" unique_id=1488086340]
+tile_map_data = PackedByteArray("AAAIAAwAAAABAAEAAAAQAAwAAAADAAEAAAAJAAwAAAACAAAAAAAKAAwAAAACAAAAAAALAAwAAAACAAAAAAAMAAwAAAACAAAAAAANAAwAAAACAAAAAAAOAAwAAAACAAAAAAAPAAwAAAACAAAAAAAIAA0AAAAAAAEAAAAQAA0AAAAAAAEAAAAIAA4AAAAAAAEAAAAQAA4AAAAAAAEAAAAIAA8AAAAAAAEAAAAQAA8AAAAAAAEAAAAIABAAAAAAAAEAAAAQABAAAAAAAAEAAAAIABEAAAAAAAEAAAAQABEAAAAAAAEAAAAIABIAAAAAAAEAAAAQABIAAAAAAAEAAAAIABMAAAAAAAEAAAAQABMAAAAAAAEAAAAIABQAAAAAAAEAAAAQABQAAAAAAAEAAAAIABUAAAAAAAEAAAAMABUA//////////8NABUA//////////8OABUA//////////8PABUA//////////8QABUAAAAAAAEAAAAIABYAAAAAAAEAAAAQABYAAAAAAAEAAAAIABcAAAAAAAEAAAAQABcAAAAAAAEAAAAIABgAAAABAAMAAAANABgAAAACAAAAAAAOABgAAAACAAAAAAAPABgAAAACAAAAAAAQABgAAAADAAMAAAAJABgAAAACAAAAAAAMABgAAAACAAAAAAA=")
+tile_set = SubResource("TileSet_8wcqk")
+
+[node name="House" type="Sprite2D" parent="World" unique_id=173504291]
+position = Vector2(172.75, 381.16962)
+scale = Vector2(0.85, 0.85)
 texture = ExtResource("2_house")
 
-[node name="Manhole" type="Area2D" parent="." unique_id=308558727]
+[node name="Manhole" type="Area2D" parent="World" unique_id=308558727]
 position = Vector2(1070, 410)
 script = ExtResource("5_manhole_script")
 
-[node name="Sprite2D" type="Sprite2D" parent="Manhole" unique_id=284981350]
+[node name="Sprite2D" type="Sprite2D" parent="World/Manhole" unique_id=284981350]
 scale = Vector2(-0.11999976, -0.11999976)
 texture = ExtResource("4_manhole")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Manhole" unique_id=851410341]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Manhole" unique_id=851410341]
 shape = SubResource("CircleShape2D_manhole")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="World" unique_id=1507108807]
+position = Vector2(0, -1)
+tile_map_data = PackedByteArray("AAACAAcAAAACAAAAAAADAAcAAAACAAAAAAAEAAcAAAACAAAAAAAFAAcAAAACAAAAAAAGAAcAAAACAAAAAAAHAAcAAAACAAAAAAAIAAcAAAACAAAAAAAJAAcAAAACAAAAAAAMAAcAAAACAAAAAAANAAcAAAACAAAAAAAOAAcAAAACAAAAAAAPAAcAAAACAAAAAAABAAcAAAAAAAIAAAABAAYAAAADAAAAAAABAAUAAAADAAAAAAABAAQAAAADAAAAAAABAAMAAAADAAAAAAABAAIAAAAAAAIAAAABAAEAAAADAAAAAAABAAAAAAADAAAAAAABAAgAAAADAAAAAAABAAkAAAADAAAAAAABAAoAAAADAAAAAAAAAAcAAAACAAAAAAAQAAcAAAACAAAAAAARAAcAAAACAAAAAAALAAcAAAACAAAAAAAKAAcAAAAAAAIAAAAKAAYAAAADAAAAAAAKAAUAAAADAAAAAAAKAAQAAAADAAAAAAAKAAMAAAADAAAAAAAKAAIAAAAAAAIAAAAKAAEAAAADAAAAAAAKAAAAAAADAAAAAAAKAAgAAAADAAAAAAAKAAkAAAADAAAAAAAKAAoAAAADAAAAAAAAAAIAAAACAAAAAAACAAIAAAACAAAAAAADAAIAAAACAAAAAAAEAAIAAAACAAAAAAAFAAIAAAACAAAAAAAGAAIAAAACAAAAAAAHAAIAAAACAAAAAAAIAAIAAAACAAAAAAAJAAIAAAACAAAAAAALAAIAAAACAAAAAAAMAAIAAAACAAAAAAANAAIAAAACAAAAAAAOAAIAAAACAAAAAAAPAAIAAAACAAAAAAAQAAIAAAACAAAAAAARAAIAAAACAAAAAAA=")
+tile_set = SubResource("TileSet_fbxfn")
+
+[node name="FarmlandLayer" type="TileMapLayer" parent="World" unique_id=455232301]
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray("AAAFAAYA//////////8GAAYA//////////8HAAYA//////////8IAAYA//////////8JAAYA//////////8KAAYA//////////8LAAYA//////////8MAAYA//////////8FAAcA//////////8GAAcA//////////8HAAcA//////////8IAAcA//////////8JAAcA//////////8KAAcA//////////8LAAcA//////////8MAAcA//////////8FAAgA//////////8GAAgA//////////8HAAgA//////////8IAAgA//////////8JAAgA//////////8KAAgA//////////8LAAgA//////////8MAAgA//////////8KAA4A//////////8LAA4A//////////8KAA8A//////////8LAA8A//////////8NAA4A//////////8OAA4A//////////8NAA8A//////////8OAA8A//////////8KABEA//////////8LABEA//////////8KABIA//////////8LABIA//////////8NABEA//////////8OABEA//////////8NABIA//////////8OABIA//////////8UABwAAAAAAAAAAAAVABwAAAACAAAAAAAUAB0AAAAAAAIAAAAVAB0AAAACAAIAAAAWABwAAAAAAAAAAAAXABwAAAACAAAAAAAWAB0AAAAAAAIAAAAXAB0AAAACAAIAAAAYABwAAAAAAAAAAAAZABwAAAACAAAAAAAYAB0AAAAAAAIAAAAZAB0AAAACAAIAAAAaABwAAAAAAAAAAAAbABwAAAACAAAAAAAaAB0AAAAAAAIAAAAbAB0AAAACAAIAAAAUAB4AAAAAAAAAAAAVAB4AAAACAAAAAAAUAB8AAAAAAAIAAAAVAB8AAAACAAIAAAAWAB4AAAAAAAAAAAAXAB4AAAACAAAAAAAWAB8AAAAAAAIAAAAXAB8AAAACAAIAAAAYAB4AAAAAAAAAAAAZAB4AAAACAAAAAAAYAB8AAAAAAAIAAAAZAB8AAAACAAIAAAAaAB4AAAAAAAAAAAAbAB4AAAACAAAAAAAaAB8AAAAAAAIAAAAbAB8AAAACAAIAAAAUACAAAAAAAAAAAAAVACAAAAACAAAAAAAUACEAAAAAAAIAAAAVACEAAAACAAIAAAAWACAAAAAAAAAAAAAXACAAAAACAAAAAAAWACEAAAAAAAIAAAAXACEAAAACAAIAAAAYACAAAAAAAAAAAAAZACAAAAACAAAAAAAYACEAAAAAAAIAAAAZACEAAAACAAIAAAAaACAAAAAAAAAAAAAbACAAAAACAAAAAAAaACEAAAAAAAIAAAAbACEAAAACAAIAAAAUACIAAAAAAAAAAAAVACIAAAACAAAAAAAUACMAAAAAAAIAAAAVACMAAAACAAIAAAAWACIAAAAAAAAAAAAXACIAAAACAAAAAAAWACMAAAAAAAIAAAAXACMAAAACAAIAAAAYACIAAAAAAAAAAAAZACIAAAACAAAAAAAYACMAAAAAAAIAAAAZACMAAAACAAIAAAAaACIAAAAAAAAAAAAbACIAAAACAAAAAAAaACMAAAAAAAIAAAAbACMAAAACAAIAAAA=")
+tile_set = SubResource("TileSet_16px")
+
+[node name="Crops" type="Node2D" parent="World" unique_id=1720450001]
+
+[node name="Carrot1" type="Sprite2D" parent="World/Crops" unique_id=1720450002]
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+position = Vector2(160, 224)
+
+[node name="Carrot2" type="Sprite2D" parent="World/Crops" unique_id=1720450003]
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+position = Vector2(176, 224)
+
+[node name="Carrot3" type="Sprite2D" parent="World/Crops" unique_id=1720450004]
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+position = Vector2(192, 224)
+
+[node name="Carrot4" type="Sprite2D" parent="World/Crops" unique_id=1720450005]
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+position = Vector2(208, 224)
+
+[node name="Wheat1" type="Sprite2D" parent="World/Crops" unique_id=1720450006]
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+position = Vector2(160, 240)
+
+[node name="Wheat2" type="Sprite2D" parent="World/Crops" unique_id=1720450007]
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+position = Vector2(176, 240)
+
+[node name="Wheat3" type="Sprite2D" parent="World/Crops" unique_id=1720450008]
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+position = Vector2(192, 240)
+
+[node name="Wheat4" type="Sprite2D" parent="World/Crops" unique_id=1720450009]
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+position = Vector2(208, 240)
+
+[node name="Wheat5" type="Sprite2D" parent="World/Crops" unique_id=1720450010]
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+position = Vector2(160, 256)
+
+[node name="Wheat6" type="Sprite2D" parent="World/Crops" unique_id=1720450011]
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+position = Vector2(176, 256)
+
+[node name="Wheat7" type="Sprite2D" parent="World/Crops" unique_id=1720450012]
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+position = Vector2(192, 256)
+
+[node name="Wheat8" type="Sprite2D" parent="World/Crops" unique_id=1720450013]
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+position = Vector2(208, 256)
+
+[node name="Trees" type="Node2D" parent="World" unique_id=1914614310]
+
+[node name="OakTree1" type="Sprite2D" parent="World/Trees" unique_id=2132464494]
+position = Vector2(250, 64)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+
+[node name="OakTree2" type="Sprite2D" parent="World/Trees" unique_id=1073937104]
+position = Vector2(480, 64)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+
+[node name="OakTree3" type="Sprite2D" parent="World/Trees" unique_id=711926464]
+position = Vector2(850, 64)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+
+[node name="OakTree4" type="Sprite2D" parent="World/Trees" unique_id=1901315823]
+position = Vector2(1060, 64)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+
+[node name="OakTree5" type="Sprite2D" parent="World/Trees" unique_id=422372413]
+position = Vector2(470, 260)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+
+[node name="OakTree6" type="Sprite2D" parent="World/Trees" unique_id=1004748272]
+position = Vector2(590, 350)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+
+[node name="OakTree7" type="Sprite2D" parent="World/Trees" unique_id=1236418792]
+position = Vector2(790, 270)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+
+[node name="OakTree8" type="Sprite2D" parent="World/Trees" unique_id=310034854]
+position = Vector2(990, 300)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+
+[node name="OakTree9" type="Sprite2D" parent="World/Trees" unique_id=316137995]
+position = Vector2(890, 400)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+
+[node name="OakTree10" type="Sprite2D" parent="World/Trees" unique_id=1678599979]
+position = Vector2(300, 585)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+
+[node name="OakTree11" type="Sprite2D" parent="World/Trees" unique_id=1885147482]
+position = Vector2(880, 585)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+
+[node name="Collision" type="StaticBody2D" parent="World" unique_id=1339373886]
+
+[node name="OakTree1" type="CollisionShape2D" parent="World/Collision" unique_id=1246540564]
+position = Vector2(249.25, 58.75)
+shape = SubResource("RectangleShape2D_666lb")
+
+[node name="OakTree2" type="CollisionShape2D" parent="World/Collision" unique_id=1762281749]
+position = Vector2(479.25, 58.75)
+shape = SubResource("RectangleShape2D_ff6um")
+
+[node name="OakTree3" type="CollisionShape2D" parent="World/Collision" unique_id=1273561398]
+position = Vector2(849.25, 58.75)
+shape = SubResource("RectangleShape2D_vvo0y")
+
+[node name="OakTree4" type="CollisionShape2D" parent="World/Collision" unique_id=2005591319]
+position = Vector2(1059.25, 58.75)
+shape = SubResource("RectangleShape2D_8xaq6")
+
+[node name="OakTree5" type="CollisionShape2D" parent="World/Collision" unique_id=1074585518]
+position = Vector2(469.25, 254.75)
+shape = SubResource("RectangleShape2D_dysil")
+
+[node name="OakTree6" type="CollisionShape2D" parent="World/Collision" unique_id=1121508367]
+position = Vector2(589.25, 344.75)
+shape = SubResource("RectangleShape2D_8wcqk")
+
+[node name="OakTree7" type="CollisionShape2D" parent="World/Collision" unique_id=609820262]
+position = Vector2(789.25, 264.75)
+shape = SubResource("RectangleShape2D_667vx")
+
+[node name="OakTree8" type="CollisionShape2D" parent="World/Collision" unique_id=2017338340]
+position = Vector2(989.25, 294.75)
+shape = SubResource("RectangleShape2D_ojbe6")
+
+[node name="OakTree9" type="CollisionShape2D" parent="World/Collision" unique_id=1301311223]
+position = Vector2(889.25, 394.75)
+shape = SubResource("RectangleShape2D_yb8sh")
+
+[node name="OakTree10" type="CollisionShape2D" parent="World/Collision" unique_id=1457383990]
+position = Vector2(299.25, 579.75)
+shape = SubResource("RectangleShape2D_r1q4c")
+
+[node name="OakTree11" type="CollisionShape2D" parent="World/Collision" unique_id=2008123243]
+position = Vector2(879.25, 579.75)
+shape = SubResource("RectangleShape2D_8gr22")
+
+[node name="House" type="CollisionPolygon2D" parent="World/Collision" unique_id=110520658]
+polygon = PackedVector2Array(166.375, 336.1196, 177.425, 336.1196, 202.925, 362.4696, 202.925, 387.9696, 198.675, 388.8196, 198.675, 408.36963, 188.475, 408.36963, 188.475, 416.01962, 175.725, 416.01962, 175.725, 408.36963, 145.975, 408.36963, 145.975, 388.8196, 141.725, 387.9696, 141.725, 361.6196, 146.825, 356.51962, 146.825, 347.16962, 157.02501, 347.16962, 157.02501, 345.4696)
+
+[node name="FenceTop" type="CollisionShape2D" parent="World/Collision" unique_id=240399418]
+position = Vector2(200, 199.5)
+shape = SubResource("RectangleShape2D_pv64x")
+
+[node name="FenceLeft" type="CollisionShape2D" parent="World/Collision" unique_id=532509851]
+position = Vector2(136, 296)
+shape = SubResource("RectangleShape2D_2ltwc")
+
+[node name="FenceRight" type="CollisionShape2D" parent="World/Collision" unique_id=27831450]
+position = Vector2(264, 296)
+shape = SubResource("RectangleShape2D_1y5gq")
+
+[node name="FenceBottomLeft" type="CollisionShape2D" parent="World/Collision" unique_id=1914190547]
+position = Vector2(140, 391.5)
+shape = SubResource("RectangleShape2D_bjogi")
+
+[node name="FenceBottomRight" type="CollisionShape2D" parent="World/Collision" unique_id=1491441400]
+position = Vector2(233.5, 391.5)
+shape = SubResource("RectangleShape2D_8fu3b")
+
+[node name="Doorways" type="Node2D" parent="World" unique_id=2083324607]
+
+[node name="HouseDoor" type="Area2D" parent="World/Doorways" unique_id=343817432]
+position = Vector2(182, 415.5)
+script = ExtResource("8_666lb")
+target_scene = "res://scenes/House.tscn"
+spawn_point = "FromFrontDoor"
+arrival_facing = "up"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Doorways/HouseDoor" unique_id=884408177]
+shape = SubResource("RectangleShape2D_wbcx6")
+
+[node name="HouseBackDoor" type="Area2D" parent="World/Doorways" unique_id=1565484612]
+position = Vector2(161, 332)
+script = ExtResource("8_666lb")
+target_scene = "res://scenes/House.tscn"
+spawn_point = "FromLivingRoomBack"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Doorways/HouseBackDoor" unique_id=1628895762]
+shape = SubResource("RectangleShape2D_kwuyf")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=145928461]
 stream = ExtResource("1_k4g30")
 volume_db = -10.0
 autoplay = true
-
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1507108807]
-position = Vector2(0, -1)
-tile_map_data = PackedByteArray("AAACAAcAAAACAAAAAAADAAcAAAACAAAAAAAEAAcAAAACAAAAAAAFAAcAAAACAAAAAAAGAAcAAAACAAAAAAAHAAcAAAACAAAAAAAIAAcAAAACAAAAAAAJAAcAAAACAAAAAAAMAAcAAAACAAAAAAANAAcAAAACAAAAAAAOAAcAAAACAAAAAAAPAAcAAAACAAAAAAABAAcAAAAAAAIAAAABAAYAAAADAAAAAAABAAUAAAADAAAAAAABAAQAAAADAAAAAAABAAMAAAADAAAAAAABAAIAAAAAAAIAAAABAAEAAAADAAAAAAABAAAAAAADAAAAAAABAAgAAAADAAAAAAABAAkAAAADAAAAAAABAAoAAAADAAAAAAAAAAcAAAACAAAAAAAQAAcAAAACAAAAAAARAAcAAAACAAAAAAALAAcAAAACAAAAAAAKAAcAAAAAAAIAAAAKAAYAAAADAAAAAAAKAAUAAAADAAAAAAAKAAQAAAADAAAAAAAKAAMAAAADAAAAAAAKAAIAAAAAAAIAAAAKAAEAAAADAAAAAAAKAAAAAAADAAAAAAAKAAgAAAADAAAAAAAKAAkAAAADAAAAAAAKAAoAAAADAAAAAAAAAAIAAAACAAAAAAACAAIAAAACAAAAAAADAAIAAAACAAAAAAAEAAIAAAACAAAAAAAFAAIAAAACAAAAAAAGAAIAAAACAAAAAAAHAAIAAAACAAAAAAAIAAIAAAACAAAAAAAJAAIAAAACAAAAAAALAAIAAAACAAAAAAAMAAIAAAACAAAAAAANAAIAAAACAAAAAAAOAAIAAAACAAAAAAAPAAIAAAACAAAAAAAQAAIAAAACAAAAAAARAAIAAAACAAAAAAA=")
-tile_set = SubResource("TileSet_fbxfn")
-
-[node name="FarmlandLayer" type="TileMapLayer" parent="." unique_id=455232301]
-scale = Vector2(2, 2)
-tile_set = SubResource("TileSet_16px")
-
-[node name="Trees" type="Node2D" parent="." unique_id=1914614310]
-
-[node name="OakTree1" type="Sprite2D" parent="Trees" unique_id=2132464494]
-position = Vector2(250, 64)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("8_oak_tree")
-
-[node name="OakTree2" type="Sprite2D" parent="Trees" unique_id=1073937104]
-position = Vector2(480, 64)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("8_oak_tree")
-
-[node name="OakTree3" type="Sprite2D" parent="Trees" unique_id=711926464]
-position = Vector2(850, 64)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("8_oak_tree")
-
-[node name="OakTree4" type="Sprite2D" parent="Trees" unique_id=1901315823]
-position = Vector2(1060, 64)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("8_oak_tree")
-
-[node name="OakTree5" type="Sprite2D" parent="Trees" unique_id=422372413]
-position = Vector2(470, 260)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("8_oak_tree")
-
-[node name="OakTree6" type="Sprite2D" parent="Trees" unique_id=1004748272]
-position = Vector2(590, 350)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("8_oak_tree")
-
-[node name="OakTree7" type="Sprite2D" parent="Trees" unique_id=1236418792]
-position = Vector2(790, 270)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("8_oak_tree")
-
-[node name="OakTree8" type="Sprite2D" parent="Trees" unique_id=310034854]
-position = Vector2(990, 300)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("8_oak_tree")
-
-[node name="OakTree9" type="Sprite2D" parent="Trees" unique_id=316137995]
-position = Vector2(890, 400)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("8_oak_tree")
-
-[node name="OakTree10" type="Sprite2D" parent="Trees" unique_id=1678599979]
-position = Vector2(300, 585)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("8_oak_tree")
-
-[node name="OakTree11" type="Sprite2D" parent="Trees" unique_id=1885147482]
-position = Vector2(880, 585)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("8_oak_tree")
 
 [node name="PromptLayer" type="CanvasLayer" parent="." unique_id=48756739]
 
@@ -222,24 +475,16 @@ text = "No"
 [node name="Spawns" type="Node2D" parent="." unique_id=1732192091]
 
 [node name="FromHouseFront" type="Marker2D" parent="Spawns" unique_id=596865496]
-position = Vector2(181, 418)
+position = Vector2(366.60428, 883.1202)
 
-[node name="Doorways" type="Node2D" parent="." unique_id=2083324607]
-
-[node name="HouseDoor" type="Area2D" parent="Doorways" unique_id=343817432]
-position = Vector2(181, 399)
-script = ExtResource("8_666lb")
-target_scene = "res://scenes/House.tscn"
-spawn_point = "FromFrontDoor"
-arrival_facing = "up"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/HouseDoor" unique_id=884408177]
-shape = SubResource("RectangleShape2D_m38k2")
+[node name="FromLivingRoomBack" type="Marker2D" parent="Spawns" unique_id=1130106951]
+position = Vector2(400, 585)
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1155783491 groups=["player"]]
-position = Vector2(240, 470)
+position = Vector2(480, 940)
 motion_mode = 1
 script = ExtResource("6_player_script")
+bounds = Rect2(0, 0, 2304, 1296)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1635657357]
 texture_filter = 1
@@ -250,3 +495,9 @@ animation = &"idle_down"
 [node name="Feet" type="CollisionShape2D" parent="Player" unique_id=387823128]
 position = Vector2(0, 26)
 shape = SubResource("RectangleShape2D_feet")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=870049510]
+limit_left = 0
+limit_top = 0
+limit_right = 2304
+limit_bottom = 1296

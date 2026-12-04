@@ -2,7 +2,9 @@ extends CharacterBody2D
 ## Top-down player movement for the overworld (arrow keys / d-pad).
 
 @export var speed: float = 150.0
-## Keeps the player this many pixels inside the screen edges.
+## The area the player can walk in. Defaults to the screen; set it larger in scenes that scroll.
+@export var bounds := Rect2(0, 0, 1152, 648)
+## Keeps the player this many pixels inside the bounds.
 @export var screen_margin: float = 32.0
 
 ## Set to false to freeze the player, e.g. while a prompt is open.
@@ -24,9 +26,8 @@ func _physics_process(_delta: float) -> void:
 	velocity = direction * speed
 	move_and_slide()
 
-	var screen := get_viewport_rect().size
-	global_position = global_position.clamp(
-		Vector2(screen_margin, screen_margin), screen - Vector2(screen_margin, screen_margin))
+	var margin := Vector2(screen_margin, screen_margin)
+	global_position = global_position.clamp(bounds.position + margin, bounds.end - margin)
 
 	if direction == Vector2.ZERO:
 		animated_sprite.play("idle_" + facing)
