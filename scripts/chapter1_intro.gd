@@ -16,7 +16,13 @@ const LINES := {
 	# Talking to each character for the first time.
 	"wife_first": [
 		["Dahlia", "Good morning honey, I hope for another wonderful day."],
-		["Dahlia", "I didn't wake you up earlier because you were exhausted last night trying to plant the crops."],
+		["Kelly", "Good morning honey."]
+		["Kelly", "What time is it?"]
+		["Dahlia", "It's 7:30 in the morning."]
+		["Kelly", "It seems like I overslept."]
+		["Kelly", "Sorry about that."]
+		["Dahlia", "Oh no problem."]
+		["Dahlia", "You were exhausted last night trying to plant the crops, so it makes sense why you overslept."],
 		["Kelly", "It did take me a while, but I managed to get them planted, but we need more carrots to plant."],
 		["Dahlia", "We will handle that soon."],
 	],
@@ -49,13 +55,13 @@ const LINES := {
 		["Dahlia", "Check on Elementa please."],
 	],
 	"son_again": [
-		["Michael", "TODO: son's repeat line."],
+		["Michael", "Didn't you already talk to me?"],
 	],
 	"daughter_again": [
-		["Michelle", "TODO: daughter's repeat line."],
+		["Michelle", "You talked to me already!"],
 	],
 	"elementa_again": [
-		["Elementa", "TODO: Elementa's repeat line."],
+		["Elementa", "We conversed already"],
 	],
 	# Talking to the wife after talking to all four.
 	"kelly_should_tell_dahlia": [
@@ -66,6 +72,7 @@ const LINES := {
 		["Kelly", "We ran out of carrot seeds, so I'll go buy some."],
 		["Kelly", "In the meantime, could you take the kids to school?"],
 		["Dahlia", "Of course, I'll get them ready."],
+		["Kelly", "Thanks honey."]
 	],
 	# Seed stall vendor.
 	"slime_vendor_first": [
