@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/scene_door.gd" id="3_u72e2"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="4_player_frames"]
 [ext_resource type="AudioStream" path="res://assets/audio/Pristine_Overworld.ogg" id="music_overworld"]
+[ext_resource type="Script" path="res://scripts/scene_music.gd" id="scene_music"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k73st"]
 atlas = ExtResource("2_nw3se")
@@ -242,7 +243,7 @@ shape = SubResource("RectangleShape2D_0r1kn")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1720450403]
 stream = ExtResource("music_overworld")
 volume_db = -10.0
-autoplay = true
+script = ExtResource("scene_music")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=211740615 groups=["player"]]
 position = Vector2(408, 272)

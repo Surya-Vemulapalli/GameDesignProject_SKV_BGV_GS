@@ -10,10 +10,16 @@ const REQUIRED := ["wife", "son", "daughter", "elementa"]
 ## The first fight, right after slime_vendor_first: Kelly alone against the market burglar.
 const KELLY := preload("res://assets/battle/characters/kelly.tres")
 const MARKET_BURGLAR := preload("res://assets/battle/enemies/jorgan_market.tres")
+## Set when that fight starts / once Kelly has won it and the burglar has run off.
+const MARKET_FIGHT_STARTED := "market_fight_started"
+const MARKET_FIGHT_WON := "market_fight_won"
+## Set when the slime vendor gives Kelly the 3 free packets of wheat seeds.
+const GOT_FREE_WHEAT_SEEDS := "got_free_wheat_seeds"
 ## These characters are gone from the house after the seed talk.
 const LEAVE_AFTER_SEED_TALK := ["wife", "son", "daughter"]
 
-## All of the intro's dialogue. Each line is [speaker, text].
+## All of the intro's dialogue. Each line is [speaker, text], or [speaker, text, pose] to put the
+## speaker in a pose for that line (e.g. "knife" for the burglar; see MarketBurglar).
 ## TODO: replace the placeholder lines below with the real dialogue.
 const LINES := {
 	# Talking to each character for the first time.
@@ -87,12 +93,21 @@ const LINES := {
 		["Slime Vendor", "Have a great d-"],
 		["Burglar", "HAND OVER THE MONEY!!!!"],
 		["Slime Vendor", "Who are you?"],
-		["Burglar", "NO QUESTIONS!!!"],
+		["Burglar", "NO QUESTIONS!!!", "knife"],
 		["Burglar","HAND OVER THE MONEY OR ELSE I END YOU!!!"],
 		["Kelly", "Don't you have better things to do than-"],
 		["Burglar", "IF YOU DON'T SHUT UP, I WILL END YOU!!!"],
 		["Kelly", "Hey vendor, let me handle this for you, okay?"],
 		["Slime Vendor", "That would be great."]
+	],
+	# After Kelly wins the market fight (played by MarketBurglar in the Overworld).
+	"burglar_flees": [
+		["Burglar", "Drats, I gotta get out of here."],
+	],
+	"slime_vendor_thanks": [
+		["Slime Vendor", "Thank you so much!"],
+		["Slime Vendor", "Here, take 3 more packets of wheat seeds, free of charge."],
+		["", "Kelly received 3 packets of wheat seeds."],
 	],
 	"slime_vendor_again": [
 		["Slime Vendor", "Thank you so much"],
@@ -134,16 +149,33 @@ static func talk_to(npc: Node) -> void:
 	else:
 		key = npc_id + ("_again" if GameState.has_flag(flag) else "_first")
 	GameState.set_flag(flag)
+	if key == "slime_vendor_first":
+		await _play_burglar_interruption(npc)
+		return
 	if LINES.has(key):
 		await DialogueBox.show_lines(LINES[key])
-	# The burglar interrupts the purchase: Kelly fights them alone, with no running away.
-	if key == "slime_vendor_first":
-		GameState.start_battle([MARKET_BURGLAR], false, [KELLY])
-		return
 	# After the last required NPC is talked to, show Kelly's inner thought once.
 	if is_ready_for_seed_talk() and not GameState.has_flag("kelly_inner_thought_done"):
 		GameState.set_flag("kelly_inner_thought_done")
 		await DialogueBox.show_lines(LINES.kelly_should_tell_dahlia)
+
+
+## The seed purchase: just before the burglar's first line, he walks in from the right to the
+## stand. When the dialogue ends, Kelly fights him alone, with no running away.
+static func _play_burglar_interruption(vendor: Node) -> void:
+	var lines: Array = LINES.slime_vendor_first
+	var first_burglar_line := lines.size()
+	for i in lines.size():
+		if lines[i][0] == "Burglar":
+			first_burglar_line = i
+			break
+	await DialogueBox.show_lines(lines.slice(0, first_burglar_line))
+	var burglar := vendor.get_tree().get_first_node_in_group(MarketBurglar.GROUP) as MarketBurglar
+	if burglar:
+		await burglar.walk_in()
+	await DialogueBox.show_lines(lines.slice(first_burglar_line))
+	GameState.set_flag(MARKET_FIGHT_STARTED)
+	GameState.start_battle([MARKET_BURGLAR], false, [KELLY])
 
 
 ## Walks the wife and kids to the stairs, then removes them from the scene.

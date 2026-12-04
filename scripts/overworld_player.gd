@@ -1,13 +1,16 @@
 extends CharacterBody2D
 ## Top-down player movement for the overworld (arrow keys / d-pad).
 
-@export var speed: float = 150.0
+@export var speed: float = 225.0
 ## The area the player can walk in. Defaults to the screen; set it larger in scenes that scroll.
 @export var bounds := Rect2(0, 0, 1152, 648)
 ## Keeps the player this many pixels inside the bounds.
 @export var screen_margin: float = 32.0
 ## How close (in pixels) the player must be to a character to talk to them.
 @export var talk_distance: float = 64.0
+
+## Distance from the player's position down to its feet, for drawing order (see DepthSort).
+const FEET_OFFSET := 30.0
 
 ## Set to false to freeze the player, e.g. while a prompt is open.
 var can_move := true
@@ -51,6 +54,7 @@ func _physics_process(_delta: float) -> void:
 
 	var margin := Vector2(screen_margin, screen_margin)
 	global_position = global_position.clamp(bounds.position + margin, bounds.end - margin)
+	DepthSort.apply(self, FEET_OFFSET)
 
 	if direction == Vector2.ZERO:
 		animated_sprite.play("idle_" + facing)

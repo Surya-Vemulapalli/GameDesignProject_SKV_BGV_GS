@@ -6,6 +6,13 @@ extends Node2D
 ## Which character this is; Chapter1Intro picks the dialogue by this id.
 @export var npc_id := ""
 
+## Distance in screen pixels from this character's position down to its feet. Used to draw it
+## in front of / behind the player (see DepthSort) and to place its feet collision.
+@export var feet_offset: float = 30.0
+## Size in screen pixels of the solid area, centred on the character's feet, that the player
+## can't walk through. Set to zero to let the player walk through this character.
+@export var feet_size := Vector2(28, 24)
+
 ## Frame order of the character sprite sheets (Wife.png, Kid_boy.png, Kid_girl.png).
 const DIRECTION_FRAMES := ["down", "right", "left", "up"]
 
@@ -15,11 +22,33 @@ func _ready() -> void:
 	if Chapter1Intro.has_left(npc_id):
 		queue_free()
 		return
+	_add_feet_collision()
 	# When Dahlia has come downstairs after the seed talk, start the walk to the front door.
 	if npc_id == "wife" and GameState.has_flag("dahlia_going_downstairs") and not GameState.has_flag("family_left_house"):
 		_start_exit_walk()
 	if npc_id in ["son", "daughter"] and GameState.has_flag("dahlia_going_downstairs") and not GameState.has_flag("family_left_house"):
 		_start_exit_walk()
+
+
+func _process(_delta: float) -> void:
+	DepthSort.apply(self, feet_offset)
+
+
+## Adds a small solid box at the character's feet so the player bumps into them.
+func _add_feet_collision() -> void:
+	if feet_size.x <= 0.0 or feet_size.y <= 0.0:
+		return
+	# Sizes are in screen pixels; undo any parent scaling (the Overworld's World node is 2x).
+	var scale_factor := global_scale.abs()
+	var rect := RectangleShape2D.new()
+	rect.size = feet_size / scale_factor
+	var shape := CollisionShape2D.new()
+	shape.shape = rect
+	shape.position = Vector2(0, feet_offset) / scale_factor
+	var body := StaticBody2D.new()
+	body.name = "FeetCollision"
+	body.add_child(shape)
+	add_child(body)
 
 
 ## Called on Dahlia and the kids when they appear downstairs after the seed talk.
