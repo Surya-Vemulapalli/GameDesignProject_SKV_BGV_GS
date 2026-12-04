@@ -14,3 +14,5 @@ func _animate_skill(_actor: Battler, _skill: Skill, _targets: Array[Battler]) ->
 	await get_tree().process_frame
 func _sound(_cue: StringName) -> void:
 	pass
+func _animate_stat_change(_recipient: Battler, _skill: Skill) -> void:
+	await get_tree().process_frame

@@ -6,7 +6,7 @@
 script = ExtResource("1")
 display_name = "Rally"
 description = "Raise one ally's offense by 25% for their next 3 turns."
-mp_cost = 6
+mp_cost = 0
 power = 0
 element = "neutral"
 kind = 2

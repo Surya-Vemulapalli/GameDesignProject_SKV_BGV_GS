@@ -5,11 +5,11 @@
 [resource]
 script = ExtResource("1")
 display_name = "Soothing Snow"
-description = "Restore 90 HP to one living ally."
+description = "Restore 120 HP to one living ally."
 mp_cost = 8
 power = 0
 element = "ice"
 kind = 1
 target = 1
-heal_amount = 90
+heal_amount = 120
 animation_style = &"soothing_snow"

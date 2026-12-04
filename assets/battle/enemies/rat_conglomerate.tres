@@ -15,7 +15,7 @@
 script = ExtResource("1_stats")
 display_name = "Rat Conglomerate"
 texture = ExtResource("2_tex")
-max_hp = 1800
+max_hp = 1500
 max_mp = 0
 offense = 110
 defense = 150

@@ -7,12 +7,13 @@
 [ext_resource type="Resource" path="res://assets/battle/characters/kelly.tres" id="party_kelly"]
 [ext_resource type="Resource" path="res://assets/battle/characters/elementa.tres" id="party_elementa"]
 [ext_resource type="Resource" path="res://assets/battle/characters/torchy.tres" id="party_torchy"]
-[ext_resource type="Resource" path="res://assets/battle/characters/oozui.tres" id="party_oozui"]
 
 [ext_resource type="Script" path="res://scripts/battle/battle_effects.gd" id="effects_script"]
 
 [ext_resource type="AudioStream" path="res://assets/audio/Pristine_Battle.mp3" id="music_normal"]
 [ext_resource type="AudioStream" path="res://assets/audio/Pristine_Boss.mp3" id="music_boss"]
+
+[ext_resource type="Texture2D" path="res://assets/images/SewerBackground.png" id="sewer_background"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 bg_color = Color(0.06, 0.10, 0.15, 0.98)
@@ -37,17 +38,20 @@ grow_vertical = 2
 script = ExtResource("1_battle")
 normal_music = ExtResource("music_normal")
 boss_music = ExtResource("music_boss")
-preview_party = Array[ExtResource("2_stats")]([ExtResource("party_kelly"), ExtResource("party_elementa"), ExtResource("party_torchy"), ExtResource("party_oozui")])
+preview_party = Array[ExtResource("2_stats")]([ExtResource("party_kelly"), ExtResource("party_elementa"), ExtResource("party_torchy")])
 default_enemies = Array[ExtResource("2_stats")]([ExtResource("3_rat")])
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.10, 0.16, 0.20, 1)
+mouse_filter = 2
+texture = ExtResource("sewer_background")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Field" type="HBoxContainer" parent="."]
 layout_mode = 1

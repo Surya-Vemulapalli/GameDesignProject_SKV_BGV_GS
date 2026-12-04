@@ -21,6 +21,7 @@ var sprite: AnimatedSprite2D
 var status_label: Label
 
 # UI nodes, built and owned by battle.gd.
+var portrait: CanvasItem
 var view: Control
 var button: Button
 var name_label: Label

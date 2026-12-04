@@ -34,7 +34,7 @@ func verify() -> void:
 		await process_frame
 		check(effects.get_child_count() == 0, "Effects clean up: " + file)
 		count += 1
-	check(styles.size() == 27, "All 27 approved skills have named choreography")
+	check(styles.size() == 28, "All 28 approved skills have named choreography")
 	var basic := Skill.new()
 	check(effects.symbol_for(basic) == "neutral", "Basic attack uses Neutral")
 	await effects.play(basic, Vector2(200, 350), destinations)
@@ -43,6 +43,13 @@ func verify() -> void:
 	counter.animation_style = &"static_counter"
 	var counter_targets: Array[Vector2] = [Vector2(200, 350)]
 	await effects.play(counter, Vector2(600, 350), counter_targets)
+	for effect in ["offense_up", "defense_down", "speed_down", "offense_down"]:
+		check(effects.stat_symbol_for(effect) == ("stat_up" if effect.ends_with("up") else "stat_down"), "Correct stat arrow")
+		await effects.play_stat_change(effect, Vector2(400, 350))
+		await process_frame
+		check(effects.get_child_count() == 0, "Stat arrows clean up")
+	for effect in ["", "poison", "shield", "charge", "counter", "fortify"]:
+		check(effects.stat_symbol_for(effect).is_empty(), "No stat arrow for " + effect)
 	effects.queue_free()
 	await process_frame
 	print("Animation checks: %d skill resources, %d failures" % [count, failures])

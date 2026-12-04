@@ -39,6 +39,7 @@ signal _accepted
 @onready var command_menu: HBoxContainer = %CommandMenu
 @onready var skill_menu: GridContainer = %SkillMenu
 @onready var message_label: Label = %MessageLabel
+@onready var action_panel: PanelContainer = $BottomPanel
 @onready var description_label: Label = %DescriptionLabel
 @onready var command_buttons := {
 	&"attack": %AttackButton as Button,
@@ -54,6 +55,7 @@ var _basic_attack := Skill.new()
 var _picking := false
 var _waiting_accept := false
 var _last_command: StringName = &"attack"
+var _can_retreat := true
 
 
 func _ready() -> void:
@@ -69,6 +71,7 @@ func _ready() -> void:
 	_set_pickable(command_buttons.values(), false)
 	command_menu.hide()
 	skill_menu.hide()
+	action_panel.hide()
 
 	var enemy_stats := default_enemies
 	var allow_run := true
@@ -78,8 +81,11 @@ func _ready() -> void:
 		enemy_stats = GameState.pending_enemies
 		allow_run = GameState.can_run
 		GameState.pending_enemies = []
-	command_buttons[&"run"].disabled = not allow_run
-	music_player.stream = boss_music if enemy_stats.any(func(stats: FighterStats) -> bool: return stats.is_boss) else normal_music
+	var boss_encounter := enemy_stats.any(func(stats: FighterStats) -> bool: return stats.is_boss)
+	_can_retreat = allow_run and not boss_encounter
+	command_buttons[&"run"].disabled = not _can_retreat
+	command_buttons[&"run"].tooltip_text = "Retreat is unavailable in this encounter." if not _can_retreat else ""
+	music_player.stream = boss_music if boss_encounter else normal_music
 	if music_player.stream:
 		music_player.play()
 
@@ -150,12 +156,23 @@ func _run_battle() -> void:
 
 
 func _plan_round() -> Dictionary:
+	action_panel.show()
 	var commands := {}
-	for member in party:
-		if member.is_alive():
-			commands[member] = await _player_command(member)
+	var members := _alive(party)
+	var index := 0
+	while index < members.size():
+		var member := members[index]
+		var command := await _player_command(member)
+		if command.action == &"back":
+			index = maxi(index - 1, 0)
+			commands.erase(members[index])
+			continue
+		commands[member] = command
+		index += 1
 	for enemy in _alive(enemies):
 		commands[enemy] = _enemy_command(enemy)
+	action_panel.hide()
+	description_label.text = ""
 	return commands
 
 
@@ -171,7 +188,7 @@ func _turn_order() -> Array[Battler]:
 
 func _end_battle(text: String, next_scene: String, cue: StringName) -> void:
 	_sound(cue)
-	message_label.text = text + "\n(Press Enter)"
+	message_label.text = text + "\n(Press Z / A)"
 	await get_tree().create_timer(0.5).timeout  # Don't let a held button skip the result.
 	await _wait_for_accept()
 	get_tree().change_scene_to_file(next_scene)
@@ -179,7 +196,7 @@ func _end_battle(text: String, next_scene: String, cue: StringName) -> void:
 
 # --- Choosing actions ---------------------------------------------------------------------------
 
-## Returns {action = &"defend"}, {action = &"run"}, or {action = &"skill", skill = ..., target = ...}.
+## Returns {action = &"back"}, {action = &"defend"}, {action = &"run"}, or {action = &"skill", skill = ..., target = ...}.
 func _player_command(actor: Battler) -> Dictionary:
 	actor.name_label.modulate = ACTIVE_COLOR
 	command_buttons[&"skills"].disabled = actor.stats.skills.is_empty()
@@ -193,7 +210,8 @@ func _player_command(actor: Battler) -> Dictionary:
 			focus = command_buttons[&"attack"]
 		var choice: Variant = await _pick_from(command_buttons.values(), focus)
 		if choice == null:
-			continue
+			result = {action = &"back"}
+			break
 		_last_command = choice
 
 		match choice:
@@ -210,7 +228,8 @@ func _player_command(actor: Battler) -> Dictionary:
 			&"defend":
 				result = {action = &"defend"}
 			&"run":
-				result = {action = &"run"}
+				if _can_retreat:
+					result = {action = &"run"}
 
 	command_menu.hide()
 	actor.name_label.modulate = Color.WHITE
@@ -289,6 +308,10 @@ func _perform(actor: Battler, command: Dictionary) -> bool:
 			_sound(&"guard")
 			await _say("%s is defending." % actor.display_name)
 		&"run":
+			if not _can_retreat:
+				_sound(&"ui_denied")
+				await _say("You cannot retreat from this encounter.")
+				return false
 			if randf() < _escape_chance(actor):
 				_sound(&"movement")
 				await _say("Got away safely!")
@@ -352,7 +375,12 @@ func _use_skill(actor: Battler, skill: Skill, target: Battler) -> void:
 			actor.apply_effect(skill)
 		elif recipient.is_alive() and skill.effect not in ["", "fortify"]:
 			recipient.apply_effect(skill)
+			await _animate_stat_change(recipient, skill)
 			await _say("%s: %s." % [recipient.display_name, skill.effect.replace("_", " ")])
+
+
+func _animate_stat_change(recipient: Battler, skill: Skill) -> void:
+	await battle_effects.play_stat_change(skill.effect, _effect_origin(recipient))
 
 
 func _animate_skill(actor: Battler, skill: Skill, targets: Array[Battler]) -> void:
@@ -529,6 +557,7 @@ func _build_combatant_view(battler: Battler, container: Container, large: bool) 
 	var button := Button.new()
 	button.flat = true
 	button.custom_minimum_size = Vector2(320 if large else 150, 300)
+	battler.portrait = button
 	if battler.stats.animations:
 		var sprite := AnimatedSprite2D.new()
 		sprite.sprite_frames = battler.stats.animations
@@ -540,6 +569,7 @@ func _build_combatant_view(battler: Battler, container: Container, large: bool) 
 	elif battler.stats.texture:
 		var portrait := TextureRect.new()
 		portrait.texture = battler.stats.texture
+		battler.portrait = portrait
 		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -611,8 +641,8 @@ func _refresh_view(battler: Battler) -> void:
 		battler.hp_label.text = "HP %d/%d" % [battler.hp, battler.stats.max_hp]
 	if battler.mp_label:
 		battler.mp_label.text = "MP %d/%d" % [battler.mp, battler.stats.max_mp]
-	if not battler.is_enemy:
-		battler.view.modulate = Color.WHITE if battler.is_alive() else Color(0.5, 0.5, 0.5)
+	if not battler.is_enemy and battler.portrait:
+		battler.portrait.modulate = Color.WHITE if battler.is_alive() else Color(0.15, 0.15, 0.15)
 
 
 func _make_bar(color: Color, max_value: int) -> ProgressBar:
@@ -681,7 +711,7 @@ func _knock_out(battler: Battler) -> void:
 		tween.tween_property(battler.view, "modulate:a", 0.0, 0.5)
 		await tween.finished
 	else:
-		battler.view.modulate = Color(0.5, 0.5, 0.5)  # Undo the hit flash's reset to white.
+		_refresh_view(battler)  # Keep only the portrait dark; names and HP remain readable.
 
 
 func _sound(cue: StringName) -> void:

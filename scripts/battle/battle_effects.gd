@@ -3,6 +3,8 @@ extends Node2D
 ## Symbol choreography is presentation only. A whole action animates before resolving damage.
 
 const SYMBOLS := {
+	"stat_up": preload("res://assets/sprites/battle/elements/stat_up.png"),
+	"stat_down": preload("res://assets/sprites/battle/elements/stat_down.png"),
 	"neutral": preload("res://assets/sprites/battle/elements/neutral.png"),
 	"fire": preload("res://assets/sprites/battle/elements/fire.png"),
 	"water": preload("res://assets/sprites/battle/elements/water.png"),
@@ -36,6 +38,32 @@ func play(skill: Skill, origin: Vector2, targets: Array[Vector2]) -> void:
 	layer.queue_free()
 
 
+func stat_symbol_for(effect: String) -> String:
+	if effect in ["offense_up", "defense_up", "speed_up"]:
+		return "stat_up"
+	if effect in ["offense_down", "defense_down", "speed_down"]:
+		return "stat_down"
+	return ""
+
+
+func play_stat_change(effect: String, target: Vector2) -> void:
+	var key := stat_symbol_for(effect)
+	if key.is_empty():
+		return
+	var layer := Node2D.new()
+	layer.z_index = 20
+	add_child(layer)
+	_finish_time = 0.0
+	var center := to_local(target)
+	var direction := -1.0 if key == "stat_up" else 1.0
+	for i in range(3):
+		var start := center + Vector2((i - 1) * 34, -direction * 30)
+		_symbol(layer, key, start, start + Vector2(0, direction * 70),
+			0.65, i * 0.07, 0.42, 0.58)
+	await get_tree().create_timer(_finish_time * duration_scale).timeout
+	layer.queue_free()
+
+
 func _symbol(layer: Node2D, key: String, start: Vector2, finish: Vector2,
 		duration := 0.5, delay := 0.0, size := 0.4, end_size := 0.4,
 		arc := 0.0, spin := 0.0) -> void:
@@ -55,7 +83,7 @@ func _symbol(layer: Node2D, key: String, start: Vector2, finish: Vector2,
 		var pulse := 1.0 + sin(progress * PI) * 0.65
 		sprite.scale = Vector2.ONE * lerpf(size, end_size, progress) * pulse
 		var rotation_amount := spin if not is_zero_approx(spin) else (0.5 if key in ["fire", "water", "heal"] else PI)
-		sprite.rotation = rotation_amount * progress
+		sprite.rotation = 0.0 if key in ["stat_up", "stat_down"] else rotation_amount * progress
 		sprite.modulate.a = minf(1.0, (1.0 - progress) * 5.0)
 	, 0.0, 1.0, duration * duration_scale)
 	tween.tween_callback(sprite.queue_free)
