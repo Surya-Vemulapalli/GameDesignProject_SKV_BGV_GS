@@ -83,7 +83,7 @@ func effective_stat(stat: String) -> float:
 	if stat == "offense":
 		multiplier += effect_value("offense_up") - effect_value("offense_down")
 	elif stat == "defense":
-		multiplier -= effect_value("defense_down")
+		multiplier += effect_value("defense_up") - effect_value("defense_down")
 	elif stat == "speed":
 		multiplier -= effect_value("speed_down")
 	return stats.get(stat) * multiplier

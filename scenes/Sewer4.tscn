@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://jt2m0dtc4n1a" path="res://scripts/sewer_ladder.gd" id="7_ladder"]
 [ext_resource type="Script" uid="uid://ch8yexjbsue04" path="res://scripts/sewer_encounters.gd" id="8_encounters"]
 
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_walkway"]
 size = Vector2(1152, 40)
 

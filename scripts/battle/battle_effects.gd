@@ -119,6 +119,24 @@ func _choreograph(layer: Node2D, skill: Skill, source: Vector2, target: Vector2)
 		_ring(layer, "heal", target, 6, 50, 25, 0.15)
 		return
 	match skill.animation_style:
+		&"gnaw", &"frenzied_bite", &"snap_shut":
+			var count := 3 if skill.animation_style == &"gnaw" else 5
+			for i in count:
+				var offset := Vector2((i - count / 2.0) * 15, 0)
+				_symbol(layer, key, target + offset + Vector2(0, -40), target + offset, 0.3, i * 0.07, 0.2, 0.45)
+				_symbol(layer, key, target + offset + Vector2(0, 40), target + offset, 0.3, i * 0.07, 0.2, 0.45)
+		&"lock_tight", &"hold_formation":
+			_ring(layer, key, target, 8, 70, 35, 0.0)
+		&"venom_fang", &"sludge_spit":
+			_stream(layer, key, source, target, 5, 20, 30)
+			_ring(layer, key, target, 5, 10, 40, 0.3)
+		&"dive_bite":
+			_stream(layer, key, source + Vector2(0, -80), target, 5, 15, 40)
+		&"disorienting_screech", &"intimidate":
+			for i in 3:
+				_ring(layer, key, target, 7, 15, 65, i * 0.15)
+		&"veterans_strike":
+			_stream(layer, key, source, target + Vector2(25 * direction, 0), 7, 8)
 		&"basic_attack":
 			var offsets := [Vector2(-24, -18), Vector2(23, 10), Vector2(0, -5)]
 			for i in offsets.size():

@@ -35,7 +35,7 @@ func _ready() -> void:
 	if GameState.has_flag(Chapter1Intro.MARKET_FIGHT_WON):
 		queue_free()
 		return
-	if GameState.has_flag(Chapter1Intro.MARKET_FIGHT_STARTED):
+	if GameState.has_flag("market_battle_won"):
 		await get_tree().process_frame  # Let the player be put back where it stood.
 		_play_aftermath()
 

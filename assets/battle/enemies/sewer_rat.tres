@@ -1,8 +1,14 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="FighterStats" load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/battle/sewer_rat.png" id="portrait"]
+
+[ext_resource type="SpriteFrames" path="res://assets/battle/enemies/sewer_rat_frames.tres" id="frames"]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://assets/battle/skills/gnaw.tres" id="gnaw"]
+[ext_resource type="Resource" path="res://assets/battle/skills/frenzied_bite.tres" id="frenzied_bite"]
 
 [resource]
 resource_name = "Sewer Rat"
@@ -11,7 +17,10 @@ character_id = &"sewer_rat"
 display_name = "Sewer Rat"
 texture = ExtResource("portrait")
 max_hp = 90
-max_mp = 0
+max_mp = 8
 offense = 55
 defense = 25
 speed = 85
+animations = ExtResource("frames")
+hide_on_defeat = false
+skills = Array[ExtResource("skill_type")]([ExtResource("gnaw"), ExtResource("frenzied_bite")])

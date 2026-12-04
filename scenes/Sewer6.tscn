@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://c652g2h6g8urr" path="res://assets/sprites/Kid_boy.png" id="8_son"]
 [ext_resource type="Texture2D" uid="uid://drl0evfssxqqr" path="res://assets/sprites/Kid_girl.png" id="9_daughter"]
 
+[ext_resource type="Script" path="res://scripts/sewer_story.gd" id="story"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_walkway"]
 size = Vector2(1152, 40)
 
@@ -138,3 +140,7 @@ animation = &"idle_right"
 [node name="Feet" type="CollisionShape2D" parent="Player" unique_id=1740215749]
 position = Vector2(0, 56)
 shape = SubResource("RectangleShape2D_feet")
+
+[node name="Story" type="Node2D" parent="."]
+script = ExtResource("story")
+stage = "rescue"

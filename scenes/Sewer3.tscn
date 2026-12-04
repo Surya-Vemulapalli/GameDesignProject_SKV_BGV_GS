@@ -9,6 +9,8 @@
 [ext_resource type="Script" uid="uid://jt2m0dtc4n1a" path="res://scripts/sewer_ladder.gd" id="7_ladder"]
 [ext_resource type="Script" uid="uid://ch8yexjbsue04" path="res://scripts/sewer_encounters.gd" id="8_encounters"]
 
+[ext_resource type="Script" path="res://scripts/sewer_story.gd" id="story"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_walkway"]
 size = Vector2(1152, 40)
 
@@ -80,6 +82,7 @@ shape = SubResource("RectangleShape2D_ladder_up")
 position = Vector2(1056, 600)
 script = ExtResource("7_ladder")
 target_scene = "res://scenes/Sewer4.tscn"
+required_flag = "jorgan_sewer_explained"
 spawn_point = "FromAbove"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ladders/LadderDown" unique_id=1144360901]
@@ -111,3 +114,8 @@ animation = &"idle_right"
 [node name="Feet" type="CollisionShape2D" parent="Player" unique_id=1695311733]
 position = Vector2(0, 56)
 shape = SubResource("RectangleShape2D_feet")
+
+
+[node name="Story" type="Node2D" parent="."]
+script = ExtResource("story")
+stage = "jorgan"

@@ -1,11 +1,11 @@
-[gd_resource type="SpriteFrames" load_steps=5 format=3]
+[gd_resource type="SpriteFrames" load_steps=4 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/battle/lootie/frame_00.png" id="f0"]
-[ext_resource type="Texture2D" path="res://assets/sprites/battle/lootie/frame_01.png" id="f1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/battle/lootie/frame_02.png" id="f2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/battle/lootie/frame_03.png" id="f3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/battle/lootie/frame_01.png" id="f0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/battle/lootie/frame_02.png" id="f1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/battle/lootie/frame_03.png" id="f2"]
 
 [resource]
 animations = [
-{ "name": &"idle", "speed": 4.0, "loop": true, "frames": [{"duration": 1.0, "texture": ExtResource("f0")}, {"duration": 1.0, "texture": ExtResource("f1")}, {"duration": 1.0, "texture": ExtResource("f2")}, {"duration": 1.0, "texture": ExtResource("f3")}] },
+{ "name": &"idle", "speed": 4.0, "loop": true, "frames": [{"duration": 1.0, "texture": ExtResource("f0")}, {"duration": 1.0, "texture": ExtResource("f1")}] },
+{ "name": &"death", "speed": 4.0, "loop": false, "frames": [{"duration": 1.0, "texture": ExtResource("f2")}] }
 ]

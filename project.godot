@@ -23,6 +23,8 @@ DialogueBox="*res://scenes/DialogueBox.tscn"
 SaveManager="*res://scripts/save_manager.gd"
 PauseMenu="*res://scenes/PauseMenu.tscn"
 Music="*res://scripts/music.gd"
+PartyFollowers="*res://scripts/party_followers.gd"
+StoryGuidance="*res://scripts/story_guidance.gd"
 
 [display]
 

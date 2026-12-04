@@ -32,7 +32,7 @@ func verify() -> void:
 		await process_frame
 		check(effects.get_child_count() == 0, "Effects clean up: " + file)
 		count += 1
-	check(styles.size() == 28, "All 28 approved skills have named choreography")
+	check(styles.size() == 39, "All 39 approved skills have named choreography")
 	var basic := Skill.new()
 	check(effects.symbol_for(basic) == "neutral", "Default neutral skill uses Neutral")
 	basic.animation_style = &"basic_attack"

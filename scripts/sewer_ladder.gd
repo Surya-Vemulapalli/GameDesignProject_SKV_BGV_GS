@@ -10,6 +10,8 @@ extends Area2D
 ## Which way the player faces on arrival.
 @export_enum("down", "up", "left", "right") var arrival_facing := "right"
 
+@export var required_flag := ""
+
 var _player: Node2D
 var _climbing := false
 
@@ -27,6 +29,8 @@ func _physics_process(_delta: float) -> void:
 	if _player == null or _climbing or target_scene.is_empty():
 		return
 	if "can_move" in _player and not _player.can_move:
+		return
+	if not required_flag.is_empty() and not GameState.has_flag(required_flag):
 		return
 	if Input.is_action_just_pressed("ui_" + direction):
 		_climbing = true

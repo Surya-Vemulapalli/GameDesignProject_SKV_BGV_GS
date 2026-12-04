@@ -29,6 +29,12 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_body_entered(body: Node) -> void:
 	if not body.is_in_group("player"):
 		return
+	if not GameState.has_flag("sewer_party_ready"):
+		var message := "I have no reason to go into the sewers."
+		if GameState.has_flag("school_note_read"):
+			message = "I need to ask Torchy and Elementa to come with me first."
+		DialogueBox.show_lines([["Kelly", message]])
+		return
 	_player = body
 	_player.can_move = false
 	prompt.show()
@@ -42,6 +48,9 @@ func _close_prompt() -> void:
 
 
 func _enter_sewer() -> void:
+	if not GameState.has_flag("sewer_party_ready"):
+		_close_prompt()
+		return
 	get_tree().change_scene_to_file(SEWER_SCENE)
 
 

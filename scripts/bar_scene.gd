@@ -1,7 +1,5 @@
 extends Node2D
 
-const TRANSITION := preload("res://scripts/battle/pixel_shatter_transition.gd")
-const BAR_BATTLE_SCENE := "res://scenes/BarBattleTest.tscn"
 const FIGHT_STARTED_FLAG := "bar_fight_started"
 const DAHLIA_SCOLDING_SHOWN_FLAG := "bar_dahlia_scolding_shown"
 const TORCHY_INTERVENTION_SHOWN_FLAG := "bar_torchy_intervention_shown"
@@ -12,32 +10,43 @@ const FIRE_BURST_OFFSETS := [
 ]
 
 
+var _busy := true
+
+func _process(_delta: float) -> void:
+	if _busy:
+		$Player.can_move = false
+
 func _ready() -> void:
 	if GameState.has_flag(TORCHY_INTERVENTION_SHOWN_FLAG):
+		GameState.set_flag("bar_fight_won")
 		_hide_the_thugs()
+		_busy = false
+		$Player.can_move = true
 		return
-	if GameState.has_flag(FIGHT_STARTED_FLAG):
+	if GameState.has_flag("bar_battle_won"):
 		if not GameState.has_flag(DAHLIA_SCOLDING_SHOWN_FLAG):
 			GameState.set_flag(DAHLIA_SCOLDING_SHOWN_FLAG)
 			await DialogueBox.show_lines(Chapter1Intro.LINES["bar_after_fight"])
 		if is_inside_tree():
 			await _play_torchy_intervention()
 			GameState.set_flag(TORCHY_INTERVENTION_SHOWN_FLAG)
+			GameState.set_flag("bar_fight_won")
+		_busy = false
+		$Player.can_move = true
 		return
 	await get_tree().create_timer(2.0).timeout
-	if not is_inside_tree() or GameState.has_flag(FIGHT_STARTED_FLAG):
+	if not is_inside_tree():
 		return
 	await DialogueBox.show_lines(Chapter1Intro.LINES["bar_confrontation"])
 	if not is_inside_tree():
 		return
 
 	GameState.set_flag(FIGHT_STARTED_FLAG)
-	GameState.pending_enemies.clear()
-	GameState.pending_party.clear()
-	GameState.return_scene = scene_file_path
-	var transition := TRANSITION.new()
-	get_tree().root.add_child(transition)
-	transition.play(BAR_BATTLE_SCENE, $BarMusic)
+	GameState.start_battle([
+		preload("res://assets/battle/enemies/bar_yellow.tres"),
+		preload("res://assets/battle/enemies/bar_green.tres"),
+	], false, [preload("res://assets/battle/characters/kelly.tres")], "bar_battle_won")
+
 
 
 func _play_torchy_intervention() -> void:

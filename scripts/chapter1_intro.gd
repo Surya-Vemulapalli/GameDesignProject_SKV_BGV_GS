@@ -155,7 +155,7 @@ const LINES := {
 	],
 	"bar_after_fight": [
 		["Dahlia", "Getting into fights in public? Kelly, grow up!"],
-		["Green", "Watch out bud, I’m gonna kill her too!"],
+		["Green", "Watch out bud, I'm gonna kill her too!"],
 	],
 	"bar_torchy_intervention": [
 		["Torchy", "Good seeing you again, Kelly. Been a long time since our war days, huh?"],
@@ -172,6 +172,8 @@ static func is_ready_for_seed_talk() -> bool:
 
 ## True when this character shouldn't be in the scene: they've left, or haven't arrived yet.
 static func has_left(npc_id: String) -> bool:
+	if npc_id == "elementa" and GameState.has_flag("recruited_elementa"):
+		return true
 	if ARRIVE_AFTER.has(npc_id) and not GameState.has_flag(ARRIVE_AFTER[npc_id]):
 		return true
 	return npc_id in LEAVE_AFTER_SEED_TALK and GameState.has_flag(SEED_TALK_DONE)
@@ -201,6 +203,9 @@ static func plant(plot_index: int, kind: String) -> void:
 
 static func talk_to(npc: Node) -> void:
 	var npc_id: String = npc.npc_id
+	if npc_id == "slime_vendor" and not GameState.has_flag(SEED_TALK_DONE):
+		await DialogueBox.show_lines(LINES.yard_locked)
+		return
 	if npc_id == "wife_home":
 		var home_key := "wife_home_first"
 		if GameState.has_flag(PLANTING_DONE):
@@ -209,6 +214,8 @@ static func talk_to(npc: Node) -> void:
 			home_key = "wife_home_planting"
 		GameState.set_flag(PLANTING_STARTED)
 		await DialogueBox.show_lines(LINES[home_key])
+		if home_key == "wife_home_done":
+			GameState.set_flag("bar_invited")
 		return
 	if npc_id == "wife" and is_ready_for_seed_talk() and not GameState.has_flag(SEED_TALK_DONE):
 		GameState.set_flag(SEED_TALK_DONE)
@@ -226,7 +233,7 @@ static func talk_to(npc: Node) -> void:
 	else:
 		key = npc_id + ("_again" if GameState.has_flag(flag) else "_first")
 	GameState.set_flag(flag)
-	if key == "slime_vendor_first":
+	if npc_id == "slime_vendor" and not GameState.has_flag(GOT_FREE_WHEAT_SEEDS):
 		await _play_burglar_interruption(npc)
 		return
 	if LINES.has(key):
@@ -252,7 +259,7 @@ static func _play_burglar_interruption(vendor: Node) -> void:
 		await burglar.walk_in()
 	await DialogueBox.show_lines(lines.slice(first_burglar_line))
 	GameState.set_flag(MARKET_FIGHT_STARTED)
-	GameState.start_battle([MARKET_BURGLAR], false, [KELLY])
+	GameState.start_battle([MARKET_BURGLAR], false, [KELLY], "market_battle_won")
 
 
 ## Walks the wife and kids to the stairs, then removes them from the scene.
