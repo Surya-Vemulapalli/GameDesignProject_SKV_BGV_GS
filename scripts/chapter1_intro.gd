@@ -21,14 +21,20 @@ const LINES := {
 		["Dahlia", "We will handle that soon."],
 	],
 	"son_first": [
-		["Michael", "TODO: son's first line."],
+		["Michael", "Good morning dad."],
+		["Kelly", "Good morning Michael. Are you ready for school?"],
 	],
 	"daughter_first": [
 		["Michelle", "Good morning dad."],
 		["Kelly", "Good morning Michelle. Are you ready for school?"],
+		["Michelle", I am dad, I have my presentation ready for my class."],
+		["Kelly", "Remeber to memorize your presentation instead of trying to read off of it. "],
 	],
 	"elementa_first": [
-		["Elementa", "TODO: Elementa's first line."],
+		["Kelly", "Good morning Elementa."],
+		["Elementa","Good morning Kelly!!!"],
+		["Kelly", "How is the bed of flowers for you?"],
+		["Elementa", "They are so beautiful, that I have a hard time leaving this place."],
 	],
 	# Talking to someone again before the seed talk.
 	"wife_again": [
@@ -47,10 +53,14 @@ const LINES := {
 		["Elementa", "TODO: Elementa's repeat line."],
 	],
 	# Talking to the wife after talking to all four.
+	"kelly_should_tell_dahlia": [
+		["Kelly", "I should tell Dahlia that I'll go to the store."],
+	],
+	# Talking to the wife after talking to all four.
 	"wife_seed_talk": [
-		["Kelly", "TODO: we ran out of carrot seeds, so I'll go buy some."],
-		["Kelly", "TODO: in the meantime, could you take the kids to school?"],
-		["Dahlia", "TODO: wife agrees."],
+		["Kelly", "We ran out of carrot seeds, so I'll go buy some."],
+		["Kelly", "In the meantime, could you take the kids to school?"],
+		["Dahlia", "Of course, I'll get them ready."],
 	],
 	# Seed stall vendor.
 	"slime_vendor_first": [
@@ -98,7 +108,11 @@ static func talk_to(npc: Node) -> void:
 		key = npc_id + ("_again" if GameState.has_flag(flag) else "_first")
 	GameState.set_flag(flag)
 	if LINES.has(key):
-		DialogueBox.show_lines(LINES[key])
+		await DialogueBox.show_lines(LINES[key])
+	# After the last required NPC is talked to, show Kelly's inner thought once.
+	if is_ready_for_seed_talk() and not GameState.has_flag("kelly_inner_thought_done"):
+		GameState.set_flag("kelly_inner_thought_done")
+		await DialogueBox.show_lines(LINES.kelly_should_tell_dahlia)
 
 
 ## Walks the wife and kids to the stairs, then removes them from the scene.
@@ -107,30 +121,24 @@ static func _walk_family_to_stairs(wife: Node) -> void:
 	if not tree:
 		wife.queue_free()
 		return
-	
+
 	var current_scene := tree.current_scene
 	if not current_scene:
 		wife.queue_free()
 		return
-	
+
 	var scene_name := current_scene.name
-	
-	# If we're upstairs, walk Dahlia to the stairs, then she'll appear downstairs later.
+
+	# If we're upstairs, walk Dahlia to the stairs tile by tile.
 	if scene_name == "HouseUpstairs":
 		GameState.set_flag("dahlia_going_downstairs")
-		var stairs_pos := Vector2(392, 488)
-		var walk_duration := 1.5
-		var tween := tree.create_tween()
-		tween.tween_property(wife, "global_position", stairs_pos, walk_duration)
-		await tween.finished
+		await _walk_tile_by_tile(wife, Vector2(392, 488))
 		wife.queue_free()
 		return
-	
-	# If we're downstairs (House scene), walk everyone to the front door.
+
+	# If we're downstairs (House scene), walk everyone to the front door tile by tile.
 	var front_door_pos := Vector2(476, 624)
-	var walk_duration := 2.0
-	
-	# Find son and daughter.
+
 	var son: Node2D = null
 	var daughter: Node2D = null
 	for n in tree.get_nodes_in_group("npc"):
@@ -138,21 +146,14 @@ static func _walk_family_to_stairs(wife: Node) -> void:
 			son = n
 		elif n.npc_id == "daughter":
 			daughter = n
-	
-	# Walk them all to the front door.
-	var tween := tree.create_tween()
-	tween.tween_property(wife, "global_position", front_door_pos, walk_duration)
-	
+
+	# Start all three walking simultaneously and wait for Dahlia to finish.
 	if son:
-		var son_tween := tree.create_tween()
-		son_tween.tween_property(son, "global_position", front_door_pos + Vector2(-30, 0), walk_duration)
+		_walk_tile_by_tile(son, front_door_pos + Vector2(-32, 0))
 	if daughter:
-		var daughter_tween := tree.create_tween()
-		daughter_tween.tween_property(daughter, "global_position", front_door_pos + Vector2(30, 0), walk_duration)
-	
-	await tween.finished
-	
-	# Remove them all.
+		_walk_tile_by_tile(daughter, front_door_pos + Vector2(32, 0))
+	await _walk_tile_by_tile(wife, front_door_pos)
+
 	wife.queue_free()
 	if son:
 		son.queue_free()
@@ -160,3 +161,27 @@ static func _walk_family_to_stairs(wife: Node) -> void:
 		daughter.queue_free()
 	GameState.set_flag("family_left_house")
 
+
+## Moves an NPC one 32px tile at a time toward destination, updating facing each step.
+static func _walk_tile_by_tile(npc: Node2D, destination: Vector2) -> void:
+	const TILE_SIZE := 32.0
+	const STEP_DURATION := 0.18
+
+	while npc.global_position.distance_to(destination) > 1.0:
+		var diff := destination - npc.global_position
+		var step := Vector2.ZERO
+
+		if absf(diff.x) >= absf(diff.y):
+			step.x = minf(TILE_SIZE, absf(diff.x)) * signf(diff.x)
+		else:
+			step.y = minf(TILE_SIZE, absf(diff.y)) * signf(diff.y)
+
+		var next_pos := npc.global_position + step
+
+		# Update facing direction before the step.
+		if npc.has_method("_face_toward"):
+			npc._face_toward(next_pos)
+
+		var tween := npc.create_tween()
+		tween.tween_property(npc, "global_position", next_pos, STEP_DURATION)
+		await tween.finished

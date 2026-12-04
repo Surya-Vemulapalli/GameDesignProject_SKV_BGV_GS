@@ -21,19 +21,36 @@ func _ready() -> void:
 
 ## Called on Dahlia and the kids when they appear downstairs after the seed talk.
 func _start_exit_walk() -> void:
+	const TILE_SIZE := 32.0
+	const STEP_DURATION := 0.18
 	var front_door_pos := Vector2(476, 624)
 	var offset := Vector2.ZERO
 	if npc_id == "son":
-		offset = Vector2(-30, 0)
+		offset = Vector2(-32, 0)
 	elif npc_id == "daughter":
-		offset = Vector2(30, 0)
-	var tween := create_tween()
-	tween.tween_property(self, "global_position", front_door_pos + offset, 2.0)
-	tween.tween_callback(func() -> void:
-		if npc_id == "wife":
-			GameState.set_flag("family_left_house")
-		queue_free()
-	)
+		offset = Vector2(32, 0)
+	
+	var destination := front_door_pos + offset
+	
+	while global_position.distance_to(destination) > 1.0:
+		var diff := destination - global_position
+		var step := Vector2.ZERO
+		
+		if absf(diff.x) >= absf(diff.y):
+			step.x = minf(TILE_SIZE, absf(diff.x)) * signf(diff.x)
+		else:
+			step.y = minf(TILE_SIZE, absf(diff.y)) * signf(diff.y)
+		
+		var next_pos := global_position + step
+		_face_toward(next_pos)
+		
+		var tween := create_tween()
+		tween.tween_property(self, "global_position", next_pos, STEP_DURATION)
+		await tween.finished
+	
+	if npc_id == "wife":
+		GameState.set_flag("family_left_house")
+	queue_free()
 
 
 func interact() -> void:
@@ -72,11 +89,16 @@ func _face_toward(target: Vector2) -> void:
 
 
 func _find_sprite_node(type_name: String) -> Node:
-	# Check if this node itself is the sprite type.
-	if get_class() == type_name:
+	# Check if this node itself is the right type.
+	# (get_class() returns the built-in class, so use `is` for Sprite2D/AnimatedSprite2D.)
+	if type_name == "AnimatedSprite2D" and self is AnimatedSprite2D:
+		return self
+	if type_name == "Sprite2D" and self is Sprite2D:
 		return self
 	# Otherwise look for a child of that type.
 	for child in get_children():
-		if child.get_class() == type_name:
+		if type_name == "AnimatedSprite2D" and child is AnimatedSprite2D:
+			return child
+		if type_name == "Sprite2D" and child is Sprite2D:
 			return child
 	return null
