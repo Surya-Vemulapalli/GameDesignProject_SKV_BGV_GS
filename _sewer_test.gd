@@ -25,6 +25,9 @@ func _wait_for(file: String, frames := 120) -> bool:
 
 
 func _player() -> CharacterBody2D:
+	var enc := current_scene.get_node_or_null("Encounters")
+	if enc:
+		enc.chance_per_step = 0.0  # Route test only: no random fights.
 	return current_scene.get_node("Player")
 
 
