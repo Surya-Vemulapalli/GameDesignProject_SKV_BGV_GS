@@ -11,7 +11,7 @@ func _initialize() -> void:
 
 func verify() -> void:
 	var sound = root.get_node("SoundEffects")
-	check(sound.CUES.size() == 28, "Compact 28-cue catalog")
+	check(sound.CUES.size() == 29, "Compact 29-cue catalog")
 	check(sound._voices.size() == 8, "Bounded voice pool")
 	check(AudioServer.get_bus_index("SFX") >= 0, "Separate SFX bus")
 	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/audio/sfx/pixel_combat/manifest.json"))

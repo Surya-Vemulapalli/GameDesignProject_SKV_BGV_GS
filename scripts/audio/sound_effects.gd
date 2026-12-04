@@ -31,6 +31,7 @@ const CUES := {
 	&"footstep_ground": preload("res://assets/audio/sfx/pixel_combat/footstep_ground.wav"),
 	&"footstep_grass": preload("res://assets/audio/sfx/pixel_combat/footstep_grass.wav"),
 	&"footstep_stone": preload("res://assets/audio/sfx/pixel_combat/footstep_stone.wav"),
+	&"click": preload("res://assets/audio/sfx/click.wav"),  # Advancing dialogue.
 }
 const VOICE_COUNT := 8
 const UI_COOLDOWN_MS := 80

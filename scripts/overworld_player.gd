@@ -1,13 +1,16 @@
 extends CharacterBody2D
 ## Top-down player movement for the overworld (arrow keys / d-pad).
 
-@export var speed: float = 150.0
+@export var speed: float = 225.0
 ## The area the player can walk in. Defaults to the screen; set it larger in scenes that scroll.
 @export var bounds := Rect2(0, 0, 1152, 648)
 ## Keeps the player this many pixels inside the bounds.
 @export var screen_margin: float = 32.0
 ## How close (in pixels) the player must be to a character to talk to them.
 @export var talk_distance: float = 64.0
+
+## Distance from the player's position down to its feet, for drawing order (see DepthSort).
+const FEET_OFFSET := 30.0
 
 ## Set to false to freeze the player, e.g. while a prompt is open.
 var can_move := true
@@ -19,6 +22,7 @@ var facing := "down"
 
 func _ready() -> void:
 	SceneDoor.place_arriving_player(self)
+	GameState.place_returning_player(self)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -30,10 +34,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		npc.interact()
 
 
+## The nearest character (group "npc") or usable object (group "interactable", with an
+## interact() method and optionally can_interact()) within talk_distance.
 func _nearest_npc() -> Node2D:
 	var nearest: Node2D = null
 	var nearest_distance := talk_distance
-	for npc: Node2D in get_tree().get_nodes_in_group("npc"):
+	var candidates := get_tree().get_nodes_in_group("npc") + get_tree().get_nodes_in_group("interactable")
+	for npc: Node2D in candidates:
+		if npc.has_method("can_interact") and not npc.can_interact():
+			continue
 		var distance := global_position.distance_to(npc.global_position)
 		if distance <= nearest_distance:
 			nearest = npc
@@ -50,6 +59,7 @@ func _physics_process(_delta: float) -> void:
 
 	var margin := Vector2(screen_margin, screen_margin)
 	global_position = global_position.clamp(bounds.position + margin, bounds.end - margin)
+	DepthSort.apply(self, FEET_OFFSET)
 
 	if direction == Vector2.ZERO:
 		animated_sprite.play("idle_" + facing)
