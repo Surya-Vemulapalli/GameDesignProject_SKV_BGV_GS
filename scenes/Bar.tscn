@@ -1,0 +1,58 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" path="res://assets/images/BarBackground.png" id="1_background"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="2_player_frames"]
+[ext_resource type="Script" path="res://scripts/overworld_player.gd" id="3_player_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Wife.png" id="4_wife"]
+[ext_resource type="Script" path="res://scripts/scene_door.gd" id="5_scene_door"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bar_exit"]
+size = Vector2(80, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player_feet"]
+size = Vector2(20, 8)
+
+[node name="Bar" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(576, 324)
+scale = Vector2(1.0817, 0.8213)
+texture = ExtResource("1_background")
+
+[node name="Wife" type="Sprite2D" parent="."]
+position = Vector2(520, 550)
+scale = Vector2(2, 2)
+texture = ExtResource("4_wife")
+hframes = 4
+frame = 0
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="FromOverworld" type="Marker2D" parent="Spawns"]
+position = Vector2(576, 548)
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(576, 548)
+script = ExtResource("3_player_script")
+bounds = Rect2(0, 0, 1152, 648)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("2_player_frames")
+animation = &"idle_down"
+
+[node name="Feet" type="CollisionShape2D" parent="Player"]
+position = Vector2(0, 26)
+shape = SubResource("RectangleShape2D_player_feet")
+
+[node name="Doorways" type="Node2D" parent="."]
+
+[node name="Exit" type="Area2D" parent="Doorways"]
+position = Vector2(576, 612)
+script = ExtResource("5_scene_door")
+target_scene = "res://scenes/Overworld.tscn"
+spawn_point = "FromBar"
+arrival_facing = "up"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/Exit"]
+shape = SubResource("RectangleShape2D_bar_exit")

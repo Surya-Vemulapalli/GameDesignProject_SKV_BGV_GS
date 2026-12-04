@@ -1,95 +1,26 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://curlqijs13lv3"]
 
-[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Overworld.ogg" id="1_k4g30"]
-[ext_resource type="Texture2D" path="res://assets/images/House.png" id="2_house"]
-[ext_resource type="Texture2D" path="res://assets/spritesheets/roads2W.png" id="3_puia7"]
-[ext_resource type="Texture2D" path="res://assets/images/Manhole.png" id="4_manhole"]
-[ext_resource type="Script" path="res://scripts/manhole.gd" id="5_manhole_script"]
-[ext_resource type="Texture2D" path="res://assets/images/atlas_16x.png" id="6_ff6um"]
-[ext_resource type="Script" path="res://scripts/overworld_player.gd" id="6_player_script"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="7_player_frames"]
-[ext_resource type="Texture2D" path="res://assets/spritesheets/Fences.png" id="7_vvo0y"]
-[ext_resource type="Script" path="res://scripts/scene_door.gd" id="8_666lb"]
-[ext_resource type="Texture2D" path="res://assets/images/Oak_Tree.png" id="8_oak_tree"]
-[ext_resource type="Texture2D" path="res://assets/images/FarmLand_Tile.png" id="9_farmland"]
-[ext_resource type="Texture2D" path="res://assets/images/Outdoor_Decor_Free.png" id="10_decor"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/elementa_frames.tres" id="11_elementa"]
-[ext_resource type="Script" path="res://scripts/npc.gd" id="npc_script"]
+[ext_resource type="AudioStream" uid="uid://bt8nv6u2jovwj" path="res://assets/audio/Pristine_Overworld.ogg" id="1_k4g30"]
+[ext_resource type="Texture2D" uid="uid://dun50ucpul4c0" path="res://assets/images/House.png" id="2_house"]
+[ext_resource type="Texture2D" uid="uid://c162370oytfax" path="res://assets/spritesheets/roads2W.png" id="3_puia7"]
+[ext_resource type="Texture2D" uid="uid://br7nm7mtbt4na" path="res://assets/images/Manhole.png" id="4_manhole"]
+[ext_resource type="Script" uid="uid://btefmvck5wvj6" path="res://scripts/manhole.gd" id="5_manhole_script"]
+[ext_resource type="Texture2D" uid="uid://cwtsalxq2wsxf" path="res://assets/images/atlas_16x.png" id="6_ff6um"]
+[ext_resource type="Script" uid="uid://ccitae8hau764" path="res://scripts/overworld_player.gd" id="6_player_script"]
+[ext_resource type="SpriteFrames" uid="uid://ye8f0jl7qrl4" path="res://assets/sprites/player_frames.tres" id="7_player_frames"]
+[ext_resource type="Texture2D" uid="uid://ian4l0x8twb1" path="res://assets/spritesheets/Fences.png" id="7_vvo0y"]
+[ext_resource type="Script" uid="uid://c71qep4vl6c48" path="res://scripts/scene_door.gd" id="8_666lb"]
+[ext_resource type="Texture2D" uid="uid://duwp63o2l0fvt" path="res://assets/images/Oak_Tree.png" id="8_oak_tree"]
+[ext_resource type="Texture2D" uid="uid://d1qrh83p6jhwy" path="res://assets/images/FarmLand_Tile.png" id="9_farmland"]
+[ext_resource type="Texture2D" uid="uid://d4ck7kcoj0qi6" path="res://assets/images/Outdoor_Decor_Free.png" id="10_decor"]
+[ext_resource type="SpriteFrames" uid="uid://y118mf7kp7bs" path="res://assets/sprites/elementa_frames.tres" id="11_elementa"]
+[ext_resource type="Texture2D" uid="uid://2tiwhrtssrgd" path="res://assets/images/BarEntrance.svg" id="bar_entrance"]
+[ext_resource type="Script" uid="uid://r6dn7bceli5g" path="res://scripts/npc.gd" id="npc_script"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/slime_frames.tres" id="slime_frames"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_carrot"]
-atlas = ExtResource("10_decor")
-region = Rect2(64, 32, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wheat"]
-atlas = ExtResource("10_decor")
-region = Rect2(96, 32, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_RedTulip"]
-atlas = ExtResource("10_decor")
-region = Rect2(0, 128, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_YellowRose"]
-atlas = ExtResource("10_decor")
-region = Rect2(16, 144, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_RedDaisy"]
-atlas = ExtResource("10_decor")
-region = Rect2(0, 160, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_YellowTulip"]
-atlas = ExtResource("10_decor")
-region = Rect2(16, 128, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_RedRose"]
-atlas = ExtResource("10_decor")
-region = Rect2(0, 144, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_YellowDaisy"]
-atlas = ExtResource("10_decor")
-region = Rect2(16, 160, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8xaq6"]
 atlas = ExtResource("6_ff6um")
 region = Rect2(69, 35, 22, 11)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_stall_roof"]
-atlas = ExtResource("6_ff6um")
-region = Rect2(512, 0, 128, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_stall_post_left"]
-atlas = ExtResource("6_ff6um")
-region = Rect2(528, 48, 6, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_stall_post_right"]
-atlas = ExtResource("6_ff6um")
-region = Rect2(730, 48, 6, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_stall_counter"]
-atlas = ExtResource("6_ff6um")
-region = Rect2(304, 160, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_seed_bag_a"]
-atlas = ExtResource("10_decor")
-region = Rect2(48, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_seed_bag_b"]
-atlas = ExtResource("10_decor")
-region = Rect2(80, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_seed_sign"]
-atlas = ExtResource("10_decor")
-region = Rect2(32, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_stall_carrot"]
-atlas = ExtResource("10_decor")
-region = Rect2(64, 32, 16, 32)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_stall_counter"]
-size = Vector2(96, 10)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_slime"]
-size = Vector2(10, 10)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dysil"]
 texture = ExtResource("7_vvo0y")
@@ -157,6 +88,76 @@ texture = ExtResource("9_farmland")
 [sub_resource type="TileSet" id="TileSet_16px"]
 sources/0 = SubResource("TileSetAtlasSource_farmland")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_carrot"]
+atlas = ExtResource("10_decor")
+region = Rect2(64, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wheat"]
+atlas = ExtResource("10_decor")
+region = Rect2(96, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_RedTulip"]
+atlas = ExtResource("10_decor")
+region = Rect2(0, 128, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_RedDaisy"]
+atlas = ExtResource("10_decor")
+region = Rect2(0, 160, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_RedRose"]
+atlas = ExtResource("10_decor")
+region = Rect2(0, 144, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_YellowTulip"]
+atlas = ExtResource("10_decor")
+region = Rect2(16, 128, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_YellowDaisy"]
+atlas = ExtResource("10_decor")
+region = Rect2(16, 160, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_YellowRose"]
+atlas = ExtResource("10_decor")
+region = Rect2(16, 144, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stall_roof"]
+atlas = ExtResource("6_ff6um")
+region = Rect2(512, 0, 128, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stall_post_left"]
+atlas = ExtResource("6_ff6um")
+region = Rect2(528, 48, 6, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stall_post_right"]
+atlas = ExtResource("6_ff6um")
+region = Rect2(730, 48, 6, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stall_counter"]
+atlas = ExtResource("6_ff6um")
+region = Rect2(304, 160, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_seed_sign"]
+atlas = ExtResource("10_decor")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_seed_bag_a"]
+atlas = ExtResource("10_decor")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stall_carrot"]
+atlas = ExtResource("10_decor")
+region = Rect2(64, 32, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_seed_bag_b"]
+atlas = ExtResource("10_decor")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_slime"]
+size = Vector2(10, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stall_counter"]
+size = Vector2(96, 10)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_666lb"]
 size = Vector2(61.5, 82.5)
 
@@ -211,6 +212,9 @@ size = Vector2(18, 13)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kwuyf"]
 size = Vector2(11, 26)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bar_door"]
+size = Vector2(32, 32)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prompt"]
 bg_color = Color(0.07, 0.06, 0.1, 0.95)
 border_width_left = 4
@@ -242,7 +246,7 @@ rotation = 1.5707964
 texture = SubResource("AtlasTexture_8xaq6")
 
 [node name="FenceLayer" type="TileMapLayer" parent="World" unique_id=1488086340]
-tile_map_data = PackedByteArray("AAAIAAwAAAABAAEAAAAQAAwAAAADAAEAAAAJAAwAAAACAAAAAAAKAAwAAAACAAAAAAALAAwAAAACAAAAAAAMAAwAAAACAAAAAAANAAwAAAACAAAAAAAOAAwAAAACAAAAAAAPAAwAAAACAAAAAAAIAA0AAAAAAAEAAAAQAA0AAAAAAAEAAAAIAA4AAAAAAAEAAAAQAA4AAAAAAAEAAAAIAA8AAAAAAAEAAAAQAA8AAAAAAAEAAAAIABAAAAAAAAEAAAAQABAAAAAAAAEAAAAIABEAAAAAAAEAAAAQABEAAAAAAAEAAAAIABIAAAAAAAEAAAAQABIAAAAAAAEAAAAIABMAAAAAAAEAAAAQABMAAAAAAAEAAAAIABQAAAAAAAEAAAAQABQAAAAAAAEAAAAIABUAAAAAAAEAAAAMABUA//////////8NABUA//////////8OABUA//////////8PABUA//////////8QABUAAAAAAAEAAAAIABYAAAAAAAEAAAAQABYAAAAAAAEAAAAIABcAAAAAAAEAAAAQABcAAAAAAAEAAAAIABgAAAABAAMAAAANABgAAAACAAAAAAAOABgAAAACAAAAAAAPABgAAAACAAAAAAAQABgAAAADAAMAAAAJABgAAAACAAAAAAAMABgAAAACAAAAAAA=")
+tile_map_data = PackedByteArray("AAAIAAwAAAABAAEAAAAQAAwAAAADAAEAAAAJAAwAAAACAAAAAAAKAAwAAAACAAAAAAALAAwAAAACAAAAAAAMAAwAAAACAAAAAAANAAwAAAACAAAAAAAOAAwAAAACAAAAAAAPAAwAAAACAAAAAAAIAA0AAAAAAAEAAAAQAA0AAAAAAAEAAAAIAA4AAAAAAAEAAAAQAA4AAAAAAAEAAAAIAA8AAAAAAAEAAAAQAA8AAAAAAAEAAAAIABAAAAAAAAEAAAAQABAAAAAAAAEAAAAIABEAAAAAAAEAAAAQABEAAAAAAAEAAAAIABIAAAAAAAEAAAAQABIAAAAAAAEAAAAIABMAAAAAAAEAAAAQABMAAAAAAAEAAAAIABQAAAAAAAEAAAAQABQAAAAAAAEAAAAIABUAAAAAAAEAAAAQABUAAAAAAAEAAAAIABYAAAAAAAEAAAAQABYAAAAAAAEAAAAIABcAAAAAAAEAAAAQABcAAAAAAAEAAAAIABgAAAABAAMAAAANABgAAAACAAAAAAAOABgAAAACAAAAAAAPABgAAAACAAAAAAAQABgAAAADAAMAAAAJABgAAAACAAAAAAAMABgAAAACAAAAAAA=")
 tile_set = SubResource("TileSet_8wcqk")
 
 [node name="House" type="Sprite2D" parent="World" unique_id=173504291]
@@ -268,76 +272,75 @@ tile_set = SubResource("TileSet_fbxfn")
 
 [node name="FarmlandLayer" type="TileMapLayer" parent="World" unique_id=455232301]
 scale = Vector2(0.5, 0.5)
-tile_map_data = PackedByteArray("AAAFAAYA//////////8GAAYA//////////8HAAYA//////////8IAAYA//////////8JAAYA//////////8KAAYA//////////8LAAYA//////////8MAAYA//////////8FAAcA//////////8GAAcA//////////8HAAcA//////////8IAAcA//////////8JAAcA//////////8KAAcA//////////8LAAcA//////////8MAAcA//////////8FAAgA//////////8GAAgA//////////8HAAgA//////////8IAAgA//////////8JAAgA//////////8KAAgA//////////8LAAgA//////////8MAAgA//////////8KAA4A//////////8LAA4A//////////8KAA8A//////////8LAA8A//////////8NAA4A//////////8OAA4A//////////8NAA8A//////////8OAA8A//////////8KABEA//////////8LABEA//////////8KABIA//////////8LABIA//////////8NABEA//////////8OABEA//////////8NABIA//////////8OABIA//////////8UABwAAAAAAAAAAAAVABwAAAACAAAAAAAUAB0AAAAAAAIAAAAVAB0AAAACAAIAAAAWABwAAAAAAAAAAAAXABwAAAACAAAAAAAWAB0AAAAAAAIAAAAXAB0AAAACAAIAAAAYABwAAAAAAAAAAAAZABwAAAACAAAAAAAYAB0AAAAAAAIAAAAZAB0AAAACAAIAAAAaABwAAAAAAAAAAAAbABwAAAACAAAAAAAaAB0AAAAAAAIAAAAbAB0AAAACAAIAAAAUAB4AAAAAAAAAAAAVAB4AAAACAAAAAAAUAB8AAAAAAAIAAAAVAB8AAAACAAIAAAAWAB4AAAAAAAAAAAAXAB4AAAACAAAAAAAWAB8AAAAAAAIAAAAXAB8AAAACAAIAAAAYAB4AAAAAAAAAAAAZAB4AAAACAAAAAAAYAB8AAAAAAAIAAAAZAB8AAAACAAIAAAAaAB4AAAAAAAAAAAAbAB4AAAACAAAAAAAaAB8AAAAAAAIAAAAbAB8AAAACAAIAAAAUACAAAAAAAAAAAAAVACAAAAACAAAAAAAUACEAAAAAAAIAAAAVACEAAAACAAIAAAAWACAAAAAAAAAAAAAXACAAAAACAAAAAAAWACEAAAAAAAIAAAAXACEAAAACAAIAAAAYACAAAAAAAAAAAAAZACAAAAACAAAAAAAYACEAAAAAAAIAAAAZACEAAAACAAIAAAAaACAAAAAAAAAAAAAbACAAAAACAAAAAAAaACEAAAAAAAIAAAAbACEAAAACAAIAAAAUACIAAAAAAAAAAAAVACIAAAACAAAAAAAUACMAAAAAAAIAAAAVACMAAAACAAIAAAAWACIAAAAAAAAAAAAXACIAAAACAAAAAAAWACMAAAAAAAIAAAAXACMAAAACAAIAAAAYACIAAAAAAAAAAAAZACIAAAACAAAAAAAYACMAAAAAAAIAAAAZACMAAAACAAIAAAAaACIAAAAAAAAAAAAbACIAAAACAAAAAAAaACMAAAAAAAIAAAAbACMAAAACAAIAAAA=")
+tile_map_data = PackedByteArray("AAAUABwAAAAAAAAAAAAVABwAAAACAAAAAAAUAB0AAAAAAAIAAAAVAB0AAAACAAIAAAAWABwAAAAAAAAAAAAXABwAAAACAAAAAAAWAB0AAAAAAAIAAAAXAB0AAAACAAIAAAAYABwAAAAAAAAAAAAZABwAAAACAAAAAAAYAB0AAAAAAAIAAAAZAB0AAAACAAIAAAAaABwAAAAAAAAAAAAbABwAAAACAAAAAAAaAB0AAAAAAAIAAAAbAB0AAAACAAIAAAAUAB4AAAAAAAAAAAAVAB4AAAACAAAAAAAUAB8AAAAAAAIAAAAVAB8AAAACAAIAAAAWAB4AAAAAAAAAAAAXAB4AAAACAAAAAAAWAB8AAAAAAAIAAAAXAB8AAAACAAIAAAAYAB4AAAAAAAAAAAAZAB4AAAACAAAAAAAYAB8AAAAAAAIAAAAZAB8AAAACAAIAAAAaAB4AAAAAAAAAAAAbAB4AAAACAAAAAAAaAB8AAAAAAAIAAAAbAB8AAAACAAIAAAAUACAAAAAAAAAAAAAVACAAAAACAAAAAAAUACEAAAAAAAIAAAAVACEAAAACAAIAAAAWACAAAAAAAAAAAAAXACAAAAACAAAAAAAWACEAAAAAAAIAAAAXACEAAAACAAIAAAAYACAAAAAAAAAAAAAZACAAAAACAAAAAAAYACEAAAAAAAIAAAAZACEAAAACAAIAAAAaACAAAAAAAAAAAAAbACAAAAACAAAAAAAaACEAAAAAAAIAAAAbACEAAAACAAIAAAAUACIAAAAAAAAAAAAVACIAAAACAAAAAAAUACMAAAAAAAIAAAAVACMAAAACAAIAAAAWACIAAAAAAAAAAAAXACIAAAACAAAAAAAWACMAAAAAAAIAAAAXACMAAAACAAIAAAAYACIAAAAAAAAAAAAZACIAAAACAAAAAAAYACMAAAAAAAIAAAAZACMAAAACAAIAAAAaACIAAAAAAAAAAAAbACIAAAACAAAAAAAaACMAAAAAAAIAAAAbACMAAAACAAIAAAA=")
 tile_set = SubResource("TileSet_16px")
 
 [node name="Crops" type="Node2D" parent="World" unique_id=1720450001]
 
 [node name="Carrot1" type="Sprite2D" parent="World/Crops" unique_id=1720450002]
+position = Vector2(160, 224)
 texture = SubResource("AtlasTexture_carrot")
 centered = false
-position = Vector2(160, 224)
 
 [node name="Carrot2" type="Sprite2D" parent="World/Crops" unique_id=1720450003]
+position = Vector2(176, 224)
 texture = SubResource("AtlasTexture_carrot")
 centered = false
-position = Vector2(176, 224)
 
 [node name="Carrot3" type="Sprite2D" parent="World/Crops" unique_id=1720450004]
+position = Vector2(192, 224)
 texture = SubResource("AtlasTexture_carrot")
 centered = false
-position = Vector2(192, 224)
 
 [node name="Carrot4" type="Sprite2D" parent="World/Crops" unique_id=1720450005]
+position = Vector2(208, 224)
 texture = SubResource("AtlasTexture_carrot")
 centered = false
-position = Vector2(208, 224)
 
 [node name="Wheat1" type="Sprite2D" parent="World/Crops" unique_id=1720450006]
+position = Vector2(160, 240)
 texture = SubResource("AtlasTexture_wheat")
 centered = false
-position = Vector2(160, 240)
 
 [node name="Wheat2" type="Sprite2D" parent="World/Crops" unique_id=1720450007]
+position = Vector2(176, 240)
 texture = SubResource("AtlasTexture_wheat")
 centered = false
-position = Vector2(176, 240)
 
 [node name="Wheat3" type="Sprite2D" parent="World/Crops" unique_id=1720450008]
+position = Vector2(192, 240)
 texture = SubResource("AtlasTexture_wheat")
 centered = false
-position = Vector2(192, 240)
 
 [node name="Wheat4" type="Sprite2D" parent="World/Crops" unique_id=1720450009]
+position = Vector2(208, 240)
 texture = SubResource("AtlasTexture_wheat")
 centered = false
-position = Vector2(208, 240)
 
 [node name="Wheat5" type="Sprite2D" parent="World/Crops" unique_id=1720450010]
+position = Vector2(160, 256)
 texture = SubResource("AtlasTexture_wheat")
 centered = false
-position = Vector2(160, 256)
 
 [node name="Wheat6" type="Sprite2D" parent="World/Crops" unique_id=1720450011]
+position = Vector2(176, 256)
 texture = SubResource("AtlasTexture_wheat")
 centered = false
-position = Vector2(176, 256)
 
 [node name="Wheat7" type="Sprite2D" parent="World/Crops" unique_id=1720450012]
+position = Vector2(192, 256)
 texture = SubResource("AtlasTexture_wheat")
 centered = false
-position = Vector2(192, 256)
 
 [node name="Wheat8" type="Sprite2D" parent="World/Crops" unique_id=1720450013]
+position = Vector2(208, 256)
 texture = SubResource("AtlasTexture_wheat")
 centered = false
-position = Vector2(208, 256)
 
 [node name="FlowerBed" type="Node2D" parent="World" unique_id=1720450101]
 position = Vector2(203, 342)
 
 [node name="Flower1" type="Sprite2D" parent="World/FlowerBed" unique_id=1720450102]
-position = Vector2(0, 0)
 texture = SubResource("AtlasTexture_RedTulip")
 centered = false
 
@@ -451,7 +454,6 @@ position = Vector2(480, 560)
 position = Vector2(-64, -64)
 
 [node name="Roof" type="Sprite2D" parent="World/SeedStall/Canopy" unique_id=1820550003]
-position = Vector2(0, 0)
 texture = SubResource("AtlasTexture_stall_roof")
 centered = false
 
@@ -469,7 +471,6 @@ centered = false
 position = Vector2(-48, 0)
 
 [node name="Plank1" type="Sprite2D" parent="World/SeedStall/Counter" unique_id=1820550007]
-position = Vector2(0, 0)
 texture = SubResource("AtlasTexture_stall_counter")
 centered = false
 
@@ -487,7 +488,6 @@ centered = false
 position = Vector2(-44, -10)
 
 [node name="Sign" type="Sprite2D" parent="World/SeedStall/Goods" unique_id=1820550011]
-position = Vector2(0, 0)
 texture = SubResource("AtlasTexture_seed_sign")
 centered = false
 
@@ -672,6 +672,18 @@ spawn_point = "FromLivingRoomBack"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Doorways/HouseBackDoor" unique_id=1628895762]
 shape = SubResource("RectangleShape2D_kwuyf")
 
+[node name="BarDoor" type="Area2D" parent="World/Doorways" unique_id=1046055728]
+position = Vector2(732.5, 420)
+script = ExtResource("8_666lb")
+target_scene = "res://scenes/Bar.tscn"
+spawn_point = "FromOverworld"
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Doorways/BarDoor" unique_id=523893198]
+texture = ExtResource("bar_entrance")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Doorways/BarDoor" unique_id=677674328]
+shape = SubResource("RectangleShape2D_bar_door")
+
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=145928461]
 stream = ExtResource("1_k4g30")
 volume_db = -10.0
@@ -733,6 +745,9 @@ text = "No"
 
 [node name="FromHouseFront" type="Marker2D" parent="Spawns" unique_id=596865496]
 position = Vector2(366.60428, 883.1202)
+
+[node name="FromBar" type="Marker2D" parent="Spawns" unique_id=1406457706]
+position = Vector2(1840, 930)
 
 [node name="FromLivingRoomBack" type="Marker2D" parent="Spawns" unique_id=1130106951]
 position = Vector2(322, 606)
