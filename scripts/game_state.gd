@@ -3,6 +3,7 @@ extends Node
 ##
 ## To start a fight from anywhere (e.g. an overworld encounter):
 ##     GameState.start_battle([preload("res://assets/battle/enemies/rat_conglomerate.tres")])
+## Story progress is stored as named flags and written into each save by SaveManager.
 
 const BATTLE_SCENE := "res://scenes/Battle.tscn"
 const DEFAULT_RETURN_SCENE := "res://scenes/Overworld.tscn"
@@ -21,6 +22,7 @@ var retry_can_run := true
 var retry_return_scene := DEFAULT_RETURN_SCENE
 var can_run := true
 var return_scene := DEFAULT_RETURN_SCENE
+var flags: Dictionary = {}
 
 
 ## Returns false (and doesn't add them) if the party is already full.
@@ -65,3 +67,16 @@ func clear_retry() -> void:
 	retry_enemies.clear()
 	pending_party.clear()
 	pending_enemies.clear()
+
+
+func has_flag(flag: String) -> bool:
+	return flags.get(flag, false)
+
+
+func set_flag(flag: String) -> void:
+	flags[flag] = true
+
+
+## Clears all progress, for a new game.
+func reset() -> void:
+	flags = {}

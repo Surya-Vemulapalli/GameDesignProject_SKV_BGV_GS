@@ -7,10 +7,10 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("start_game"):
+	if is_visible_in_tree() and event.is_action_pressed("start_game"):
 		get_viewport().set_input_as_handled()
 		_on_pressed()
 
 
 func _on_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/Overworld.tscn")
+	SaveManager.start_new_game("res://scenes/MasterBedroom.tscn")

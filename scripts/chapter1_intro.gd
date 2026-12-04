@@ -1,0 +1,199 @@
+class_name Chapter1Intro
+## The start of Chapter 1: Kelly has to talk to his wife, both kids and Elementa. After that,
+## talking to the wife again starts the carrot-seed talk: she takes the kids to school (they
+## leave the house) and Kelly may leave the yard.
+
+## Set once the seed talk is done. Doors that keep Kelly in the yard check this flag.
+const SEED_TALK_DONE := "seed_talk_done"
+## Everyone Kelly must talk to first. These match each Npc's npc_id.
+const REQUIRED := ["wife", "son", "daughter", "elementa"]
+## These characters are gone from the house after the seed talk.
+const LEAVE_AFTER_SEED_TALK := ["wife", "son", "daughter"]
+
+## All of the intro's dialogue. Each line is [speaker, text].
+## TODO: replace the placeholder lines below with the real dialogue.
+const LINES := {
+	# Talking to each character for the first time.
+	"wife_first": [
+		["Dahlia", "Good morning honey, I hope for another wonderful day."],
+		["Kelly", "Good morning honey."],
+		["Kelly", "What time is it?"],
+		["Dahlia", "It's 7:30 in the morning."],
+		["Kelly", "It seems like I overslept."],
+		["Kelly", "Sorry about that."],
+		["Dahlia", "Oh no problem."],
+		["Dahlia", "You were exhausted last night trying to plant the crops, so it makes sense why you overslept."],
+		["Kelly", "It did take me a while, but I managed to get them planted, but we need more carrots to plant."],
+		["Dahlia", "We will handle that soon."],
+	],
+	"son_first": [
+		["Michael", "Good morning dad."],
+		["Kelly", "Good morning Michael. Are you ready for school?"],
+		["Michael", "I am mostly ready, but I am worried about how well I am going to do on this exam."],
+		["Kelly", "Didn't you study for it?"],
+		["Michael", "Yes I did, but I feel like no matter how much I study, it never seems like enough?"],
+		["Kelly", "Remember, do the best you can."],
+		["Michael", "Yes dad."],
+	],
+	"daughter_first": [
+		["Michelle", "Good morning dad."],
+		["Kelly", "Good morning Michelle. Are you ready for school?"],
+		["Michelle", "Don't worry dad, I have my presentation ready for my class."],
+		["Kelly", "Remember to memorize your presentation instead of trying to read off of it."],
+	],
+	"elementa_first": [
+		["Kelly", "Good morning Elementa."],
+		["Elementa","Good morning Kelly!!!"],
+		["Kelly", "How is the bed of flowers for you?"],
+		["Elementa", "They are so beautiful, that I have a hard time leaving this place."],
+	],
+	# Talking to someone again before the seed talk.
+	"wife_again": [
+		["Dahlia", "Why not talk to the kids?"],
+	],
+	"wife_check_elementa": [
+		["Dahlia", "Check on Elementa please."],
+	],
+	"son_again": [
+		["Michael", "Didn't you already talk to me?"],
+	],
+	"daughter_again": [
+		["Michelle", "You talked to me already!"],
+	],
+	"elementa_again": [
+		["Elementa", "We conversed already"],
+	],
+	# Talking to the wife after talking to all four.
+	"kelly_should_tell_dahlia": [
+		["Kelly", "I should tell Dahlia that I'll go to the store."],
+	],
+	# Talking to the wife after talking to all four.
+	"wife_seed_talk": [
+		["Kelly", "We ran out of carrot seeds, so I'll go buy some."],
+		["Kelly", "In the meantime, could you take the kids to school?"],
+		["Dahlia", "Of course, I'll get them ready."],
+		["Kelly", "Thanks honey."],
+	],
+	# Seed stall vendor.
+	"slime_vendor_first": [
+		["Slime Vendor", "Welcome, welcome! Fresh seeds, best prices in Remi Town!"],
+		["Slime Vendor", "Carrot seeds, wheat seeds — you name it, I got it."],
+	],
+	"slime_vendor_again": [
+		["Slime Vendor", "Anything else catch your eye?"],
+	],
+	# Trying to leave the yard before the seed talk.
+	"yard_locked": [
+		["Kelly", "TODO: I should check on everyone first."],
+	],
+}
+
+
+static func is_ready_for_seed_talk() -> bool:
+	for npc_id in REQUIRED:
+		if not GameState.has_flag("talked_" + npc_id):
+			return false
+	return true
+
+
+## True when this character should no longer be in the house.
+static func has_left(npc_id: String) -> bool:
+	return npc_id in LEAVE_AFTER_SEED_TALK and GameState.has_flag(SEED_TALK_DONE)
+
+
+static func talk_to(npc: Node) -> void:
+	var npc_id: String = npc.npc_id
+	if npc_id == "wife" and is_ready_for_seed_talk() and not GameState.has_flag(SEED_TALK_DONE):
+		GameState.set_flag(SEED_TALK_DONE)
+		await DialogueBox.show_lines(LINES.wife_seed_talk)
+		# Walk wife to the stairs, then remove her.
+		await _walk_family_to_stairs(npc)
+		return
+
+	var flag := "talked_" + npc_id
+	var talked_kids := GameState.has_flag("talked_son") and GameState.has_flag("talked_daughter")
+	var talked_elementa := GameState.has_flag("talked_elementa")
+	var key: String
+	if npc_id == "wife" and GameState.has_flag(flag):
+		key = "wife_check_elementa" if talked_kids and not talked_elementa else "wife_again"
+	else:
+		key = npc_id + ("_again" if GameState.has_flag(flag) else "_first")
+	GameState.set_flag(flag)
+	if LINES.has(key):
+		await DialogueBox.show_lines(LINES[key])
+	# After the last required NPC is talked to, show Kelly's inner thought once.
+	if is_ready_for_seed_talk() and not GameState.has_flag("kelly_inner_thought_done"):
+		GameState.set_flag("kelly_inner_thought_done")
+		await DialogueBox.show_lines(LINES.kelly_should_tell_dahlia)
+
+
+## Walks the wife and kids to the stairs, then removes them from the scene.
+static func _walk_family_to_stairs(wife: Node) -> void:
+	var tree := wife.get_tree()
+	if not tree:
+		wife.queue_free()
+		return
+
+	var current_scene := tree.current_scene
+	if not current_scene:
+		wife.queue_free()
+		return
+
+	var scene_name := current_scene.name
+
+	# If we're upstairs, walk Dahlia to the stairs tile by tile.
+	if scene_name == "HouseUpstairs":
+		GameState.set_flag("dahlia_going_downstairs")
+		await _walk_tile_by_tile(wife, Vector2(392, 488))
+		wife.queue_free()
+		return
+
+	# If we're downstairs (House scene), walk everyone to the front door tile by tile.
+	var front_door_pos := Vector2(476, 624)
+
+	var son: Node2D = null
+	var daughter: Node2D = null
+	for n in tree.get_nodes_in_group("npc"):
+		if n.npc_id == "son":
+			son = n
+		elif n.npc_id == "daughter":
+			daughter = n
+
+	# Start all three walking simultaneously and wait for Dahlia to finish.
+	if son:
+		_walk_tile_by_tile(son, front_door_pos + Vector2(-32, 0))
+	if daughter:
+		_walk_tile_by_tile(daughter, front_door_pos + Vector2(32, 0))
+	await _walk_tile_by_tile(wife, front_door_pos)
+
+	wife.queue_free()
+	if son:
+		son.queue_free()
+	if daughter:
+		daughter.queue_free()
+	GameState.set_flag("family_left_house")
+
+
+## Moves an NPC one 32px tile at a time toward destination, updating facing each step.
+static func _walk_tile_by_tile(npc: Node2D, destination: Vector2) -> void:
+	const TILE_SIZE := 32.0
+	const STEP_DURATION := 0.18
+
+	while npc.global_position.distance_to(destination) > 1.0:
+		var diff := destination - npc.global_position
+		var step := Vector2.ZERO
+
+		if absf(diff.x) >= absf(diff.y):
+			step.x = minf(TILE_SIZE, absf(diff.x)) * signf(diff.x)
+		else:
+			step.y = minf(TILE_SIZE, absf(diff.y)) * signf(diff.y)
+
+		var next_pos := npc.global_position + step
+
+		# Update facing direction before the step.
+		if npc.has_method("_face_toward"):
+			npc._face_toward(next_pos)
+
+		var tween := npc.create_tween()
+		tween.tween_property(npc, "global_position", next_pos, STEP_DURATION)
+		await tween.finished
