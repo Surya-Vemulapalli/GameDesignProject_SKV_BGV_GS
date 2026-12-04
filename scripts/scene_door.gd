@@ -1,0 +1,41 @@
+class_name SceneDoor
+extends Area2D
+## A doorway: when the player walks into this area, loads target_scene and places the player
+## at the Marker2D named spawn_point under that scene's "Spawns" node, facing arrival_facing.
+
+@export_file("*.tscn") var target_scene := ""
+@export var spawn_point := ""
+@export_enum("down", "up", "left", "right") var arrival_facing := "down"
+
+# Remembered across the scene change; read by the arriving player.
+static var _pending_spawn := ""
+static var _pending_facing := ""
+
+
+func _ready() -> void:
+	body_entered.connect(_on_body_entered)
+
+
+func _on_body_entered(body: Node) -> void:
+	if not body.is_in_group("player") or target_scene.is_empty():
+		return
+	_pending_spawn = spawn_point
+	_pending_facing = arrival_facing
+	set_deferred("monitoring", false)  # Don't fire twice while the scene changes.
+	get_tree().change_scene_to_file.call_deferred(target_scene)
+
+
+## Called by the player when its scene starts: if it arrived through a door, moves it to that
+## door's spawn point.
+static func place_arriving_player(player: Node2D) -> void:
+	if _pending_spawn.is_empty():
+		return
+	var marker := player.owner.get_node_or_null("Spawns/" + _pending_spawn) as Node2D
+	if marker:
+		player.global_position = marker.global_position
+	else:
+		push_warning("Spawn point '%s' not found in %s." % [_pending_spawn, player.owner.scene_file_path])
+	if not _pending_facing.is_empty() and "facing" in player:
+		player.facing = _pending_facing
+	_pending_spawn = ""
+	_pending_facing = ""

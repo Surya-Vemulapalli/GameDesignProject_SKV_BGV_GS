@@ -17,7 +17,7 @@ stream = ExtResource("1_sewer_music")
 volume_db = -10.0
 autoplay = true
 
-[node name="Player" type="CharacterBody2D" parent="."]
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
 position = Vector2(576, 560)
 script = ExtResource("4_player_script")
 

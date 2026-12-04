@@ -1,0 +1,253 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://assets/tilesets/atlas_16x_tileset.tres" id="1_ht5a4"]
+[ext_resource type="Texture2D" path="res://assets/images/atlas_16x.png" id="2_nw3se"]
+[ext_resource type="Script" path="res://scripts/overworld_player.gd" id="3_player_script"]
+[ext_resource type="Script" path="res://scripts/scene_door.gd" id="3_u72e2"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="4_player_frames"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k73st"]
+atlas = ExtResource("2_nw3se")
+region = Rect2(176, 231, 16, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g27q0"]
+atlas = ExtResource("2_nw3se")
+region = Rect2(210, 241, 12, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4n0s5"]
+atlas = ExtResource("2_nw3se")
+region = Rect2(180, 8, 24, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bl5ui"]
+atlas = ExtResource("2_nw3se")
+region = Rect2(368, 178, 16, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vpgwc"]
+atlas = ExtResource("2_nw3se")
+region = Rect2(352, 208, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gp7tc"]
+atlas = ExtResource("2_nw3se")
+region = Rect2(264, 56, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fnf8f"]
+atlas = ExtResource("2_nw3se")
+region = Rect2(241, 233, 13, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7ofr"]
+atlas = ExtResource("2_nw3se")
+region = Rect2(257, 218, 14, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fu4hg"]
+atlas = ExtResource("2_nw3se")
+region = Rect2(399, 61, 18, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g27q0"]
+size = Vector2(72, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u72e2"]
+size = Vector2(512, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4n0s5"]
+size = Vector2(512, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bl5ui"]
+size = Vector2(12, 396)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vpgwc"]
+size = Vector2(12, 396)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gp7tc"]
+size = Vector2(512, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fnf8f"]
+size = Vector2(96, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u7ofr"]
+size = Vector2(24, 16.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fu4hg"]
+size = Vector2(32, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_edpir"]
+size = Vector2(64, 38.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a5rc8"]
+size = Vector2(26, 26.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0r1kn"]
+size = Vector2(28, 26.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
+size = Vector2(20, 8)
+
+[node name="MasterBedroom" type="Node2D" unique_id=1976709691]
+
+[node name="InteriorLayer" type="TileMapLayer" parent="." unique_id=144751932]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAKAAQAAAACAAgAAAALAAQAAAACAAgAAAAMAAQAAAACAAgAAAANAAQAAAACAAgAAAAOAAQAAAACAAgAAAAPAAQAAAACAAgAAAAQAAQAAAACAAgAAAARAAQAAAACAAgAAAASAAQAAAACAAgAAAATAAQAAAACAAgAAAAUAAQAAAACAAgAAAAVAAQAAAACAAgAAAAWAAQAAAACAAgAAAAXAAQAAAACAAgAAAAYAAQAAAACAAgAAAAZAAQAAAACAAgAAAAKAAUAAAACAAgAAAALAAUAAAACAAgAAAAMAAUAAAACAAgAAAANAAUAAAACAAgAAAAOAAUAAAACAAgAAAAPAAUAAAACAAgAAAAQAAUAAAACAAgAAAARAAUAAAACAAgAAAASAAUAAAACAAgAAAATAAUAAAACAAgAAAAUAAUAAAACAAgAAAAVAAUAAAACAAgAAAAWAAUAAAACAAgAAAAXAAUAAAACAAgAAAAYAAUAAAACAAgAAAAZAAUAAAACAAgAAAAKAAYAAAACAAgAAAALAAYAAAACAAgAAAAMAAYAAAACAAgAAAANAAYAAAACAAgAAAAOAAYAAAACAAgAAAAPAAYAAAACAAgAAAAQAAYAAAACAAgAAAARAAYAAAACAAgAAAASAAYAAAACAAgAAAATAAYAAAACAAgAAAAUAAYAAAACAAgAAAAVAAYAAAACAAgAAAAWAAYAAAACAAgAAAAXAAYAAAACAAgAAAAYAAYAAAACAAgAAAAZAAYAAAACAAgAAAAKAAcAAAACAAgAAAALAAcAAAACAAgAAAAMAAcAAAACAAgAAAANAAcAAAACAAgAAAAOAAcAAAACAAgAAAAPAAcAAAACAAgAAAAQAAcAAAACAAgAAAARAAcAAAACAAgAAAASAAcAAAACAAgAAAATAAcAAAACAAgAAAAUAAcAAAACAAgAAAAVAAcAAAACAAgAAAAWAAcAAAACAAgAAAAXAAcAAAACAAgAAAAYAAcAAAACAAgAAAAZAAcAAAACAAgAAAAKAAgAAAACAAgAAAALAAgAAAACAAgAAAAMAAgAAAACAAgAAAANAAgAAAACAAgAAAAOAAgAAAACAAgAAAAPAAgAAAACAAgAAAAQAAgAAAACAAgAAAARAAgAAAACAAgAAAASAAgAAAACAAgAAAATAAgAAAACAAgAAAAUAAgAAAACAAgAAAAVAAgAAAACAAgAAAAWAAgAAAACAAgAAAAXAAgAAAACAAgAAAAYAAgAAAACAAgAAAAZAAgAAAACAAgAAAAKAAkAAAACAAgAAAALAAkAAAACAAgAAAAMAAkAAAACAAgAAAANAAkAAAACAAgAAAAOAAkAAAACAAgAAAAPAAkAAAACAAgAAAAQAAkAAAACAAgAAAARAAkAAAACAAgAAAASAAkAAAACAAgAAAATAAkAAAACAAgAAAAUAAkAAAACAAgAAAAVAAkAAAACAAgAAAAWAAkAAAACAAgAAAAXAAkAAAACAAgAAAAYAAkAAAACAAgAAAAZAAkAAAACAAgAAAAKAAoAAAACAAgAAAALAAoAAAACAAgAAAAMAAoAAAACAAgAAAANAAoAAAACAAgAAAAOAAoAAAACAAgAAAAPAAoAAAACAAgAAAAQAAoAAAACAAgAAAARAAoAAAACAAgAAAASAAoAAAACAAgAAAATAAoAAAACAAgAAAAUAAoAAAACAAgAAAAVAAoAAAACAAgAAAAWAAoAAAACAAgAAAAXAAoAAAACAAgAAAAYAAoAAAACAAgAAAAZAAoAAAACAAgAAAAKAAsAAAACAAgAAAALAAsAAAACAAgAAAAMAAsAAAACAAgAAAANAAsAAAACAAgAAAAOAAsAAAACAAgAAAAPAAsAAAACAAgAAAAQAAsAAAACAAgAAAARAAsAAAACAAgAAAASAAsAAAACAAgAAAATAAsAAAACAAgAAAAUAAsAAAACAAgAAAAVAAsAAAACAAgAAAAWAAsAAAACAAgAAAAXAAsAAAACAAgAAAAYAAsAAAACAAgAAAAZAAsAAAACAAgAAAAKAAwAAAACAAgAAAALAAwAAAACAAgAAAAMAAwAAAACAAgAAAANAAwAAAACAAgAAAAOAAwAAAACAAgAAAAPAAwAAAACAAgAAAAQAAwAAAACAAgAAAARAAwAAAACAAgAAAASAAwAAAACAAgAAAATAAwAAAACAAgAAAAUAAwAAAACAAgAAAAVAAwAAAACAAgAAAAWAAwAAAACAAgAAAAXAAwAAAACAAgAAAAYAAwAAAACAAgAAAAZAAwAAAACAAgAAAAKAA0AAAACAAgAAAALAA0AAAACAAgAAAAMAA0AAAACAAgAAAANAA0AAAACAAgAAAAOAA0AAAACAAgAAAAPAA0AAAACAAgAAAAQAA0AAAACAAgAAAARAA0AAAACAAgAAAASAA0AAAACAAgAAAATAA0AAAACAAgAAAAUAA0AAAACAAgAAAAVAA0AAAACAAgAAAAWAA0AAAACAAgAAAAXAA0AAAACAAgAAAAYAA0AAAACAAgAAAAZAA0AAAACAAgAAAAKAA4AAAACAAgAAAALAA4AAAACAAgAAAAMAA4AAAACAAgAAAANAA4AAAACAAgAAAAOAA4AAAACAAgAAAAPAA4AAAACAAgAAAAQAA4AAAACAAgAAAARAA4AAAACAAgAAAASAA4AAAACAAgAAAATAA4AAAACAAgAAAAUAA4AAAACAAgAAAAVAA4AAAACAAgAAAAWAA4AAAACAAgAAAAXAA4AAAACAAgAAAAYAA4AAAACAAgAAAAZAA4AAAACAAgAAAAKAA8AAAACAAgAAAALAA8AAAACAAgAAAAMAA8AAAACAAgAAAANAA8AAAACAAgAAAAOAA8AAAACAAgAAAAPAA8AAAACAAgAAAAQAA8AAAACAAgAAAARAA8AAAACAAgAAAASAA8AAAACAAgAAAATAA8AAAACAAgAAAAUAA8AAAACAAgAAAAVAA8AAAACAAgAAAAWAA8AAAACAAgAAAAXAA8AAAACAAgAAAAYAA8AAAACAAgAAAAZAA8AAAACAAgAAAA=")
+tile_set = ExtResource("1_ht5a4")
+
+[node name="WallLayer" type="TileMapLayer" parent="." unique_id=359635241]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAKAAQAAAABAAAAAAAKAAUAAAABAAEAAAALAAQAAAABAAAAAAALAAUAAAABAAEAAAAMAAQAAAABAAAAAAAMAAUAAAABAAEAAAANAAQAAAABAAAAAAANAAUAAAABAAEAAAAOAAQAAAABAAAAAAAOAAUAAAABAAEAAAAPAAQAAAABAAAAAAAPAAUAAAABAAEAAAAQAAQAAAABAAAAAAAQAAUAAAABAAEAAAARAAQAAAABAAAAAAARAAUAAAABAAEAAAASAAQAAAABAAAAAAASAAUAAAABAAEAAAATAAQAAAABAAAAAAATAAUAAAABAAEAAAAUAAQAAAABAAAAAAAUAAUAAAABAAEAAAAVAAQAAAABAAAAAAAVAAUAAAABAAEAAAAWAAQAAAABAAAAAAAWAAUAAAABAAEAAAAXAAQAAAABAAAAAAAXAAUAAAABAAEAAAAYAAQAAAABAAAAAAAYAAUAAAABAAEAAAAZAAQAAAABAAAAAAAZAAUAAAABAAEAAAA=")
+tile_set = ExtResource("1_ht5a4")
+
+[node name="Walls" type="Node2D" parent="." unique_id=591060653]
+
+[node name="LeftWall" type="ColorRect" parent="Walls" unique_id=1457782592]
+offset_left = 308.0
+offset_top = 128.0
+offset_right = 320.0
+offset_bottom = 524.0
+mouse_filter = 2
+color = Color(0.47843137, 0.26666668, 0.2901961, 1)
+
+[node name="RightWall" type="ColorRect" parent="Walls" unique_id=1778834317]
+offset_left = 832.0
+offset_top = 128.0
+offset_right = 844.0
+offset_bottom = 524.0
+mouse_filter = 2
+color = Color(0.47843137, 0.26666668, 0.2901961, 1)
+
+[node name="BottomWall" type="ColorRect" parent="Walls" unique_id=193540901]
+offset_left = 320.0
+offset_top = 512.0
+offset_right = 832.0
+offset_bottom = 524.0
+mouse_filter = 2
+color = Color(0.47843137, 0.26666668, 0.2901961, 1)
+
+[node name="Furniture" type="Node2D" parent="." unique_id=1960444241]
+
+[node name="Bed" type="Sprite2D" parent="Furniture" unique_id=1690551874]
+position = Vector2(360, 188)
+scale = Vector2(6, 2)
+texture = SubResource("AtlasTexture_k73st")
+centered = false
+
+[node name="Nightstand" type="Sprite2D" parent="Furniture" unique_id=1667781266]
+position = Vector2(464, 198)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_g27q0")
+centered = false
+
+[node name="Window" type="Sprite2D" parent="Furniture" unique_id=173639536]
+position = Vector2(490, 144)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_4n0s5")
+centered = false
+
+[node name="Dresser" type="Sprite2D" parent="Furniture" unique_id=1767259971]
+position = Vector2(620, 168)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_bl5ui")
+centered = false
+
+[node name="Wardrobe" type="Sprite2D" parent="Furniture" unique_id=1315291325]
+position = Vector2(700, 152)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_vpgwc")
+centered = false
+
+[node name="Rug" type="Sprite2D" parent="Furniture" unique_id=542909016]
+position = Vector2(520, 328)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_gp7tc")
+centered = false
+
+[node name="CandleStool" type="Sprite2D" parent="Furniture" unique_id=1162358303]
+position = Vector2(340, 428)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_fnf8f")
+centered = false
+
+[node name="Plant" type="Sprite2D" parent="Furniture" unique_id=199085644]
+position = Vector2(760, 428)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_u7ofr")
+centered = false
+
+[node name="HallwayDoor" type="Sprite2D" parent="." unique_id=1376072647]
+position = Vector2(540, 432)
+scale = Vector2(4, 4)
+texture = SubResource("AtlasTexture_fu4hg")
+centered = false
+
+[node name="Spawns" type="Node2D" parent="." unique_id=1728339029]
+
+[node name="FromHallway" type="Marker2D" parent="Spawns" unique_id=1397886]
+position = Vector2(576, 400)
+
+[node name="Doorways" type="Node2D" parent="." unique_id=693252343]
+
+[node name="HallwayDoor" type="Area2D" parent="Doorways" unique_id=1697803598]
+position = Vector2(576, 508)
+script = ExtResource("3_u72e2")
+target_scene = "res://scenes/HouseUpstairs.tscn"
+spawn_point = "FromMasterBedroom"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/HallwayDoor" unique_id=1027980485]
+shape = SubResource("RectangleShape2D_g27q0")
+
+[node name="Collision" type="StaticBody2D" parent="." unique_id=42307406]
+
+[node name="WallRow4_10" type="CollisionShape2D" parent="Collision" unique_id=593183482]
+position = Vector2(576, 144)
+shape = SubResource("RectangleShape2D_u72e2")
+
+[node name="WallRow5_10" type="CollisionShape2D" parent="Collision" unique_id=979864089]
+position = Vector2(576, 176)
+shape = SubResource("RectangleShape2D_4n0s5")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Collision" unique_id=53499282]
+position = Vector2(314, 326)
+shape = SubResource("RectangleShape2D_bl5ui")
+
+[node name="RightWall" type="CollisionShape2D" parent="Collision" unique_id=1564686903]
+position = Vector2(838, 326)
+shape = SubResource("RectangleShape2D_vpgwc")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Collision" unique_id=1990587921]
+position = Vector2(576, 518)
+shape = SubResource("RectangleShape2D_gp7tc")
+
+[node name="Furniture_Bed" type="CollisionShape2D" parent="Collision" unique_id=138806348]
+position = Vector2(408, 223)
+shape = SubResource("RectangleShape2D_fnf8f")
+
+[node name="Furniture_Nightstand" type="CollisionShape2D" parent="Collision" unique_id=286036831]
+position = Vector2(476, 217.59999)
+shape = SubResource("RectangleShape2D_u7ofr")
+
+[node name="Furniture_Dresser" type="CollisionShape2D" parent="Collision" unique_id=317710040]
+position = Vector2(636, 210)
+shape = SubResource("RectangleShape2D_fu4hg")
+
+[node name="Furniture_Wardrobe" type="CollisionShape2D" parent="Collision" unique_id=1175795873]
+position = Vector2(732, 196.8)
+shape = SubResource("RectangleShape2D_edpir")
+
+[node name="Furniture_CandleStool" type="CollisionShape2D" parent="Collision" unique_id=869086726]
+position = Vector2(353, 458.80002)
+shape = SubResource("RectangleShape2D_a5rc8")
+
+[node name="Furniture_Plant" type="CollisionShape2D" parent="Collision" unique_id=1235398104]
+position = Vector2(774, 458.80002)
+shape = SubResource("RectangleShape2D_0r1kn")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=211740615 groups=["player"]]
+position = Vector2(408, 272)
+motion_mode = 1
+script = ExtResource("3_player_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1178311594]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("4_player_frames")
+animation = &"idle_down"
+
+[node name="Feet" type="CollisionShape2D" parent="Player" unique_id=191367638]
+position = Vector2(0, 26)
+shape = SubResource("RectangleShape2D_feet")

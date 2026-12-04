@@ -13,6 +13,10 @@ var facing := "down"
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 
+func _ready() -> void:
+	SceneDoor.place_arriving_player(self)
+
+
 func _physics_process(_delta: float) -> void:
 	var direction := Vector2.ZERO
 	if can_move:

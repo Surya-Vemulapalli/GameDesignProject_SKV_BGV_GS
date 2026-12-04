@@ -1,14 +1,15 @@
-[gd_scene format=4 uid="uid://ck2fkwbbiiex2"]
+[gd_scene format=4]
 
-[ext_resource type="AudioStream" uid="uid://bt8nv6u2jovwj" path="res://assets/audio/Pristine_Overworld.ogg" id="1_k4g30"]
-[ext_resource type="Texture2D" uid="uid://dun50ucpul4c0" path="res://assets/images/House.png" id="2_house"]
-[ext_resource type="Texture2D" uid="uid://c162370oytfax" path="res://assets/spritesheets/roads2W.png" id="3_puia7"]
-[ext_resource type="Texture2D" uid="uid://br7nm7mtbt4na" path="res://assets/images/Manhole.png" id="4_manhole"]
-[ext_resource type="Script" uid="uid://btefmvck5wvj6" path="res://scripts/manhole.gd" id="5_manhole_script"]
-[ext_resource type="Script" uid="uid://ccitae8hau764" path="res://scripts/overworld_player.gd" id="6_player_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Overworld.ogg" id="1_k4g30"]
+[ext_resource type="Texture2D" path="res://assets/images/House.png" id="2_house"]
+[ext_resource type="Texture2D" path="res://assets/spritesheets/roads2W.png" id="3_puia7"]
+[ext_resource type="Texture2D" path="res://assets/images/Manhole.png" id="4_manhole"]
+[ext_resource type="Script" path="res://scripts/manhole.gd" id="5_manhole_script"]
+[ext_resource type="Script" path="res://scripts/overworld_player.gd" id="6_player_script"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="7_player_frames"]
-[ext_resource type="Texture2D" uid="uid://duwp63o2l0fvt" path="res://assets/images/Oak_Tree.png" id="8_oak_tree"]
-[ext_resource type="Texture2D" uid="uid://d1qrh83p6jhwy" path="res://assets/images/FarmLand_Tile.png" id="9_farmland"]
+[ext_resource type="Script" path="res://scripts/scene_door.gd" id="8_666lb"]
+[ext_resource type="Texture2D" path="res://assets/images/Oak_Tree.png" id="8_oak_tree"]
+[ext_resource type="Texture2D" path="res://assets/images/FarmLand_Tile.png" id="9_farmland"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_manhole"]
 radius = 12.0
@@ -54,9 +55,6 @@ texture = ExtResource("9_farmland")
 [sub_resource type="TileSet" id="TileSet_16px"]
 sources/0 = SubResource("TileSetAtlasSource_farmland")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
-size = Vector2(20, 8)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prompt"]
 bg_color = Color(0.07, 0.06, 0.1, 0.95)
 border_width_left = 4
@@ -68,6 +66,12 @@ corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m38k2"]
+size = Vector2(30, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
+size = Vector2(20, 8)
 
 [node name="Overworld" type="Node2D" unique_id=950411929]
 
@@ -163,21 +167,6 @@ position = Vector2(880, 585)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1155783491 groups=["player"]]
-position = Vector2(240, 470)
-motion_mode = 1
-script = ExtResource("6_player_script")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1635657357]
-texture_filter = 1
-scale = Vector2(2, 2)
-sprite_frames = ExtResource("7_player_frames")
-animation = &"idle_down"
-
-[node name="Feet" type="CollisionShape2D" parent="Player" unique_id=387823128]
-position = Vector2(0, 26)
-shape = SubResource("RectangleShape2D_feet")
-
 [node name="PromptLayer" type="CanvasLayer" parent="." unique_id=48756739]
 
 [node name="EnterPrompt" type="PanelContainer" parent="PromptLayer" unique_id=556676465]
@@ -229,3 +218,35 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 text = "No"
+
+[node name="Spawns" type="Node2D" parent="." unique_id=1732192091]
+
+[node name="FromHouseFront" type="Marker2D" parent="Spawns" unique_id=596865496]
+position = Vector2(181, 418)
+
+[node name="Doorways" type="Node2D" parent="." unique_id=2083324607]
+
+[node name="HouseDoor" type="Area2D" parent="Doorways" unique_id=343817432]
+position = Vector2(181, 399)
+script = ExtResource("8_666lb")
+target_scene = "res://scenes/House.tscn"
+spawn_point = "FromFrontDoor"
+arrival_facing = "up"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/HouseDoor" unique_id=884408177]
+shape = SubResource("RectangleShape2D_m38k2")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1155783491 groups=["player"]]
+position = Vector2(240, 470)
+motion_mode = 1
+script = ExtResource("6_player_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1635657357]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("7_player_frames")
+animation = &"idle_down"
+
+[node name="Feet" type="CollisionShape2D" parent="Player" unique_id=387823128]
+position = Vector2(0, 26)
+shape = SubResource("RectangleShape2D_feet")
