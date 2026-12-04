@@ -1,0 +1,11 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Battle.tscn" id="battle"]
+[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
+[ext_resource type="Resource" path="res://assets/battle/characters/kelly.tres" id="kelly"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/bar_yellow.tres" id="yellow"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/bar_green.tres" id="green"]
+
+[node name="BarBattleTest" instance=ExtResource("battle")]
+preview_party = Array[ExtResource("stats")]([ExtResource("kelly")])
+default_enemies = Array[ExtResource("stats")]([ExtResource("yellow"), ExtResource("green")])
