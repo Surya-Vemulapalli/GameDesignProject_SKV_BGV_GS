@@ -77,9 +77,11 @@ position = Vector2(0, 26)
 shape = SubResource("RectangleShape2D_player_feet")
 
 [node name="Doorways" type="Node2D" parent="." unique_id=1344925982]
+position = Vector2(282, -12)
 
 [node name="Exit" type="Area2D" parent="Doorways" unique_id=488313312]
-position = Vector2(576, 612)
+position = Vector2(653, 617.00006)
+scale = Vector2(3.283469, 1.7633842)
 script = ExtResource("5_scene_door")
 target_scene = "res://scenes/Overworld.tscn"
 spawn_point = "FromBar"
