@@ -12,17 +12,21 @@ extends CharacterBody2D
 
 ## "left" or "right"; picks which idle/walk animation plays.
 var facing := "right"
+## Set to false to freeze Kelly, e.g. while a battle transition plays.
+var can_move := true
 
 
 func _ready() -> void:
-	# Arriving by ladder (or from the manhole) puts Kelly at that ladder's spawn point.
+	# Arriving by ladder (or from the manhole) puts Kelly at that ladder's spawn point;
+	# coming back from a battle puts him back where he stood.
 	SceneDoor.place_arriving_player(self)
+	GameState.place_returning_player(self)
 	if facing not in ["left", "right"]:
 		facing = "right"
 
 
 func _physics_process(delta: float) -> void:
-	var direction := Input.get_axis("ui_left", "ui_right")
+	var direction := Input.get_axis("ui_left", "ui_right") if can_move else 0.0
 	velocity.x = direction * speed
 	if is_on_floor():
 		velocity.y = 0.0

@@ -1,6 +1,6 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://beqipo5puua73"]
 
-[ext_resource type="Texture2D" path="res://assets/images/crystal cave tiles.png" id="1_tiles"]
+[ext_resource type="Texture2D" uid="uid://riai0ae6q86p" path="res://assets/images/crystal cave tiles.png" id="1_tiles"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_crystal_cave"]
 texture = ExtResource("1_tiles")

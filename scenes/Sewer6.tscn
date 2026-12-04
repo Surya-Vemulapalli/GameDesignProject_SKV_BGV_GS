@@ -7,6 +7,7 @@
 [ext_resource type="TileSet" path="res://assets/tilesets/crystal_cave_tileset.tres" id="5_cave_tiles"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="6_scene_music"]
 [ext_resource type="Script" path="res://scripts/sewer_ladder.gd" id="7_ladder"]
+[ext_resource type="Script" path="res://scripts/sewer_encounters.gd" id="8_encounters"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
 size = Vector2(40, 8)
@@ -76,6 +77,9 @@ arrival_facing = "left"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ladders/LadderUp"]
 shape = SubResource("RectangleShape2D_ladder_up")
+
+[node name="Encounters" type="Node" parent="."]
+script = ExtResource("8_encounters")
 
 [node name="Spawns" type="Node2D" parent="."]
 
