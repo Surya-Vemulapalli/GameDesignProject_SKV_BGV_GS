@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" path="res://assets/images/Outdoor_Decor_Free.png" id="10_decor"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/elementa_frames.tres" id="11_elementa"]
 [ext_resource type="Script" path="res://scripts/npc.gd" id="npc_script"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/slime_frames.tres" id="slime_frames"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_carrot"]
 atlas = ExtResource("10_decor")
@@ -444,7 +445,7 @@ script = ExtResource("npc_script")
 npc_id = "elementa"
 
 [node name="SeedStall" type="Node2D" parent="World" unique_id=1820550001]
-position = Vector2(700, 500)
+position = Vector2(480, 560)
 
 [node name="Canopy" type="Node2D" parent="World/SeedStall" unique_id=1820550002]
 position = Vector2(-64, -64)
@@ -510,11 +511,10 @@ position = Vector2(0, 24)
 script = ExtResource("npc_script")
 npc_id = "slime_vendor"
 
-[node name="Body" type="Sprite2D" parent="World/SeedStall/SlimeVendor" unique_id=1820550016]
-modulate = Color(0.4, 0.78, 0.5, 1)
-texture = ExtResource("10_decor")
-region_enabled = true
-region_rect = Rect2(16, 48, 16, 16)
+[node name="Body" type="AnimatedSprite2D" parent="World/SeedStall/SlimeVendor" unique_id=1820550016]
+sprite_frames = ExtResource("slime_frames")
+animation = &"idle_down"
+autoplay = "idle_down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/SeedStall/SlimeVendor" unique_id=1820550017]
 shape = SubResource("RectangleShape2D_slime")
@@ -735,7 +735,7 @@ text = "No"
 position = Vector2(366.60428, 883.1202)
 
 [node name="FromLivingRoomBack" type="Marker2D" parent="Spawns" unique_id=1130106951]
-position = Vector2(400, 585)
+position = Vector2(322, 606)
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1155783491 groups=["player"]]
 position = Vector2(480, 940)

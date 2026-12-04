@@ -78,9 +78,21 @@ const LINES := {
 	"slime_vendor_first": [
 		["Slime Vendor", "Welcome, welcome! Fresh seeds, best prices in Remi Town!"],
 		["Slime Vendor", "Carrot seeds, wheat seeds — you name it, I got it."],
+		["Kelly", "I would like to get some carrot seeds."],
+		["Slime Vendor", "That will be $5."],
+		["Kelly", "Here you go."],
+		["Slime Vendor", "Have a great d-"],
+		["Burglar", "HAND OVER THE MONEY!!!!"],
+		["Slime Vendor", "Who are you?"],
+		["Burglar", "NO QUESTIONS!!!"],
+		["Burglar","HAND OVER THE MONEY OR ELSE I END YOU!!!"],
+		["Kelly", "Don't you have better things to do than-"],
+		["Burglar", "IF YOU DON'T SHUT UP, I WILL END YOU!!!"],
+		["Kelly", "Hey vendor, let me handle this for you, okay?"],
+		["Slime Vendor", "That would be great."]
 	],
 	"slime_vendor_again": [
-		["Slime Vendor", "Anything else catch your eye?"],
+		["Slime Vendor", "Thank you so much"],
 	],
 	# Trying to leave the yard before the seed talk.
 	"yard_locked": [

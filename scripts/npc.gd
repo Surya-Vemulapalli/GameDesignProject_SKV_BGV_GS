@@ -6,6 +6,9 @@ extends Node2D
 ## Which character this is; Chapter1Intro picks the dialogue by this id.
 @export var npc_id := ""
 
+## Frame order of the character sprite sheets (Wife.png, Kid_boy.png, Kid_girl.png).
+const DIRECTION_FRAMES := ["down", "right", "left", "up"]
+
 
 func _ready() -> void:
 	add_to_group("npc")
@@ -82,17 +85,32 @@ func _face_toward(target: Vector2) -> void:
 			anim_sprite.flip_h = (dir == "left")
 		return
 
-	# Sprite2D: flip horizontally for left/right.
-	var sprite := _find_sprite_node("Sprite2D")
+	# Sprite2D: a 4-frame sheet (down, right, left, up) shows the matching frame;
+	# a single image just flips horizontally for left/right.
+	var sprite := _find_sprite_node("Sprite2D") as Sprite2D
 	if sprite:
-		sprite.flip_h = (dir == "left")
+		if sprite.hframes == DIRECTION_FRAMES.size():
+			sprite.frame = DIRECTION_FRAMES.find(dir)
+		else:
+			sprite.flip_h = (dir == "left")
 
 
 func _find_sprite_node(type_name: String) -> Node:
-	# Npc extends Node2D, so its visuals are expected to be child nodes.
+	# Check if this node itself is the requested sprite type. Going through a plain Node
+	# variable lets the check happen at runtime: the script is typed as Node2D, but it's
+	# attached to Sprite2D / AnimatedSprite2D nodes.
+	var this_node: Node = self
+	if type_name == "Sprite2D":
+		if this_node is Sprite2D:
+			return this_node
+	elif type_name == "AnimatedSprite2D":
+		if this_node is AnimatedSprite2D:
+			return this_node
+	
+	# Otherwise look for a child of that type.
 	for child in get_children():
-		if type_name == "AnimatedSprite2D" and child is AnimatedSprite2D:
-			return child
 		if type_name == "Sprite2D" and child is Sprite2D:
+			return child
+		if type_name == "AnimatedSprite2D" and child is AnimatedSprite2D:
 			return child
 	return null
