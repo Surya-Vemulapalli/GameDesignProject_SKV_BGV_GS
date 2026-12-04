@@ -164,37 +164,37 @@ texture = ExtResource("9_farmland")
 sources/0 = SubResource("TileSetAtlasSource_farmland")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_666lb"]
-size = Vector2(61.5, 82.5)
+size = Vector2(18, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ff6um"]
-size = Vector2(61.5, 82.5)
+size = Vector2(18, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vvo0y"]
-size = Vector2(61.5, 82.5)
+size = Vector2(18, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8xaq6"]
-size = Vector2(61.5, 82.5)
+size = Vector2(18, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dysil"]
-size = Vector2(61.5, 82.5)
+size = Vector2(18, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8wcqk"]
-size = Vector2(61.5, 82.5)
+size = Vector2(18, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_667vx"]
-size = Vector2(61.5, 82.5)
+size = Vector2(18, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ojbe6"]
-size = Vector2(61.5, 82.5)
+size = Vector2(18, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yb8sh"]
-size = Vector2(61.5, 82.5)
+size = Vector2(18, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r1q4c"]
-size = Vector2(61.5, 82.5)
+size = Vector2(18, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8gr22"]
-size = Vector2(61.5, 82.5)
+size = Vector2(18, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pv64x"]
 size = Vector2(134, 13)
@@ -592,77 +592,77 @@ region_rect = Rect2(48, 16, 16, 16)
 
 [node name="OakTree1" type="Sprite2D" parent="World/Trees" unique_id=2132464494]
 script = ExtResource("depth_sort")
-base_offset = 72
+base_offset = 66
 position = Vector2(250, 64)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 
 [node name="OakTree2" type="Sprite2D" parent="World/Trees" unique_id=1073937104]
 script = ExtResource("depth_sort")
-base_offset = 72
+base_offset = 66
 position = Vector2(480, 64)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 
 [node name="OakTree3" type="Sprite2D" parent="World/Trees" unique_id=711926464]
 script = ExtResource("depth_sort")
-base_offset = 72
+base_offset = 66
 position = Vector2(850, 64)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 
 [node name="OakTree4" type="Sprite2D" parent="World/Trees" unique_id=1901315823]
 script = ExtResource("depth_sort")
-base_offset = 72
+base_offset = 66
 position = Vector2(1060, 64)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 
 [node name="OakTree5" type="Sprite2D" parent="World/Trees" unique_id=422372413]
 script = ExtResource("depth_sort")
-base_offset = 72
+base_offset = 66
 position = Vector2(470, 260)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 
 [node name="OakTree6" type="Sprite2D" parent="World/Trees" unique_id=1004748272]
 script = ExtResource("depth_sort")
-base_offset = 72
+base_offset = 66
 position = Vector2(590, 350)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 
 [node name="OakTree7" type="Sprite2D" parent="World/Trees" unique_id=1236418792]
 script = ExtResource("depth_sort")
-base_offset = 72
+base_offset = 66
 position = Vector2(790, 270)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 
 [node name="OakTree8" type="Sprite2D" parent="World/Trees" unique_id=310034854]
 script = ExtResource("depth_sort")
-base_offset = 72
+base_offset = 66
 position = Vector2(990, 300)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 
 [node name="OakTree9" type="Sprite2D" parent="World/Trees" unique_id=316137995]
 script = ExtResource("depth_sort")
-base_offset = 72
+base_offset = 66
 position = Vector2(890, 400)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 
 [node name="OakTree10" type="Sprite2D" parent="World/Trees" unique_id=1678599979]
 script = ExtResource("depth_sort")
-base_offset = 72
+base_offset = 66
 position = Vector2(300, 585)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 
 [node name="OakTree11" type="Sprite2D" parent="World/Trees" unique_id=1885147482]
 script = ExtResource("depth_sort")
-base_offset = 72
+base_offset = 66
 position = Vector2(880, 585)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
@@ -670,47 +670,47 @@ texture = ExtResource("8_oak_tree")
 [node name="Collision" type="StaticBody2D" parent="World" unique_id=1339373886]
 
 [node name="OakTree1" type="CollisionShape2D" parent="World/Collision" unique_id=1246540564]
-position = Vector2(249.25, 58.75)
+position = Vector2(250, 88)
 shape = SubResource("RectangleShape2D_666lb")
 
 [node name="OakTree2" type="CollisionShape2D" parent="World/Collision" unique_id=1762281749]
-position = Vector2(479.25, 58.75)
+position = Vector2(480, 88)
 shape = SubResource("RectangleShape2D_ff6um")
 
 [node name="OakTree3" type="CollisionShape2D" parent="World/Collision" unique_id=1273561398]
-position = Vector2(849.25, 58.75)
+position = Vector2(850, 88)
 shape = SubResource("RectangleShape2D_vvo0y")
 
 [node name="OakTree4" type="CollisionShape2D" parent="World/Collision" unique_id=2005591319]
-position = Vector2(1059.25, 58.75)
+position = Vector2(1060, 88)
 shape = SubResource("RectangleShape2D_8xaq6")
 
 [node name="OakTree5" type="CollisionShape2D" parent="World/Collision" unique_id=1074585518]
-position = Vector2(469.25, 254.75)
+position = Vector2(470, 284)
 shape = SubResource("RectangleShape2D_dysil")
 
 [node name="OakTree6" type="CollisionShape2D" parent="World/Collision" unique_id=1121508367]
-position = Vector2(589.25, 344.75)
+position = Vector2(590, 374)
 shape = SubResource("RectangleShape2D_8wcqk")
 
 [node name="OakTree7" type="CollisionShape2D" parent="World/Collision" unique_id=609820262]
-position = Vector2(789.25, 264.75)
+position = Vector2(790, 294)
 shape = SubResource("RectangleShape2D_667vx")
 
 [node name="OakTree8" type="CollisionShape2D" parent="World/Collision" unique_id=2017338340]
-position = Vector2(989.25, 294.75)
+position = Vector2(990, 324)
 shape = SubResource("RectangleShape2D_ojbe6")
 
 [node name="OakTree9" type="CollisionShape2D" parent="World/Collision" unique_id=1301311223]
-position = Vector2(889.25, 394.75)
+position = Vector2(890, 424)
 shape = SubResource("RectangleShape2D_yb8sh")
 
 [node name="OakTree10" type="CollisionShape2D" parent="World/Collision" unique_id=1457383990]
-position = Vector2(299.25, 579.75)
+position = Vector2(300, 609)
 shape = SubResource("RectangleShape2D_r1q4c")
 
 [node name="OakTree11" type="CollisionShape2D" parent="World/Collision" unique_id=2008123243]
-position = Vector2(879.25, 579.75)
+position = Vector2(880, 609)
 shape = SubResource("RectangleShape2D_8gr22")
 
 [node name="House" type="CollisionPolygon2D" parent="World/Collision" unique_id=110520658]

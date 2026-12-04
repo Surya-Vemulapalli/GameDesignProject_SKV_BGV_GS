@@ -137,6 +137,9 @@ const LINES := {
 	],
 	"wife_home_done": [
 		["Dahlia", "Thanks for planting the seeds"],
+		["Kelly", "No problem."],
+		["Kelly", "Say, let's grab lunch at the bar."],
+		["Dahlia", "I am craving their barbecue wings so much, so let's go."]
 	],
 	# Choosing which seeds to plant in an empty plot.
 	"plant_which": ["", "Which seeds should Kelly plant here?"],

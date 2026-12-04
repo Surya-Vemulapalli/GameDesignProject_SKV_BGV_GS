@@ -14,7 +14,9 @@ func verify() -> void:
 		member.hp = 0
 		member.changed.emit()
 	await create_timer(1.65).timeout
-	var overlays := root.get_children().filter(func(n): return n is CanvasLayer)
+	# Only the defeat transition; autoloads like PauseMenu and DialogueBox are CanvasLayers too.
+	var transition_script := load("res://scripts/battle/defeat_transition.gd")
+	var overlays := root.get_children().filter(func(n): return n is CanvasLayer and n.get_script() == transition_script)
 	assert(overlays.size() == 1)
 	assert(overlays[0].get_children().any(func(n): return n is Sprite2D and not is_zero_approx(n.rotation)))
 	await create_timer(2.0).timeout
