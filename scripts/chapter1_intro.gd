@@ -147,6 +147,12 @@ const LINES := {
 	"yard_locked": [
 		["Kelly", "(I should check on everyone first.)"],
 	],
+	"bar_confrontation": [
+		["Green", "You!"],
+		["Kelly", "Huh?"],
+		["Yellow", "You disrespected my friend over at the seed market."],
+		["Green", "You're gonna pay for this!"],
+	],
 }
 
 
