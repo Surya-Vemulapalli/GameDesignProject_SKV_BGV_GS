@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://dn7rkogsu51i0"]
+
+[ext_resource type="Texture2D" uid="uid://cdw611sin3km0" path="res://assets/images/BarBackground.jpg" id="1_background"]
+[ext_resource type="Script" path="res://scripts/overworld_player.gd" id="2_player_script"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="3_player_frames"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Wife.png" id="4_wife"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Slime-default.gif" id="5_bartender"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Troublemaker.gif" id="6_troublemaker"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Bull_party.gif" id="7_torchy"]
+[ext_resource type="Script" path="res://scripts/bar_story.gd" id="8_story"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wife"]
+atlas = ExtResource("4_wife")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_troublemaker"]
+atlas = ExtResource("6_troublemaker")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bartender"]
+atlas = ExtResource("5_bartender")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_torchy"]
+atlas = ExtResource("7_torchy")
+region = Rect2(0, 0, 32, 32)
+
+[node name="Bar" type="Node2D" unique_id=284083593]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=20201161]
+position = Vector2(581.75, 342.49997)
+scale = Vector2(1.1313477, 0.67089844)
+texture = ExtResource("1_background")
+
+[node name="Cast" type="Node2D" parent="."]
+script = ExtResource("8_story")
+
+[node name="Kelly" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(560, 555)
+script = ExtResource("2_player_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Kelly"]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("3_player_frames")
+animation = &"idle_up"
+
+[node name="Wife" type="Sprite2D" parent="."]
+position = Vector2(620, 555)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_wife")
+
+[node name="Bartender" type="Sprite2D" parent="."]
+position = Vector2(530, 265)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_bartender")
+
+[node name="TroublemakerOne" type="Sprite2D" parent="."]
+position = Vector2(400, 390)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_troublemaker")
+
+[node name="TroublemakerTwo" type="Sprite2D" parent="."]
+position = Vector2(460, 390)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_troublemaker")
+
+[node name="Torchy" type="Sprite2D" parent="."]
+position = Vector2(740, 380)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_torchy")
+visible = false
