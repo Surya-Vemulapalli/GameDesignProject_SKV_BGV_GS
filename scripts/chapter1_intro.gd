@@ -45,14 +45,14 @@ const LINES := {
 		["Kelly", "It seems like I overslept."],
 		["Kelly", "Sorry about that."],
 		["Dahlia", "Oh no problem."],
-		["Dahlia", "You were exhausted last night trying to plant the crops, so it makes sense why you overslept."],
+		["Dahlia", "I bet you were exhausted last night from trying to plant the crops!"],
 		["Kelly", "It did take me a while, but I managed to get them planted, but we need more carrots to plant."],
 		["Dahlia", "We will handle that soon."],
 	],
 	"son_first": [
 		["Michael", "Good morning dad."],
 		["Kelly", "Good morning Michael. Are you ready for school?"],
-		["Michael", "I am mostly ready, but I am worried about how well I am going to do on this exam."],
+		["Michael", "I am mostly ready, but I'm kinda nervous about this exam."],
 		["Kelly", "Didn't you study for it?"],
 		["Michael", "Yes I did, but I feel like no matter how much I study, it never seems like enough?"],
 		["Kelly", "Remember, do the best you can."],
@@ -61,7 +61,7 @@ const LINES := {
 	"daughter_first": [
 		["Michelle", "Good morning dad."],
 		["Kelly", "Good morning Michelle. Are you ready for school?"],
-		["Michelle", "Don't worry dad, I have my presentation ready for my class."],
+		["Michelle", "Don't worry dad, I have my presentation ready."],
 		["Kelly", "Remember to memorize your presentation instead of trying to read off of it."],
 	],
 	"elementa_first": [
@@ -75,7 +75,7 @@ const LINES := {
 		["Dahlia", "Why not talk to the kids?"],
 	],
 	"wife_check_elementa": [
-		["Dahlia", "Check on Elementa please."],
+		["Dahlia", "Check on Elementa, please."],
 	],
 	"son_again": [
 		["Michael", "Didn't you already talk to me?"],
@@ -100,8 +100,8 @@ const LINES := {
 	# Seed stall vendor.
 	"slime_vendor_first": [
 		["Slime Vendor", "Welcome, welcome! Fresh seeds, best prices in Remi Town!"],
-		["Slime Vendor", "Carrot seeds, wheat seeds — you name it, I got it."],
-		["Kelly", "I would like to get some carrot seeds."],
+		["Slime Vendor", "Carrot seeds, wheat seeds - you name it, I got it."],
+		["Kelly", "Can I get some carrot seeds, please?"],
 		["Slime Vendor", "That will be $5."],
 		["Kelly", "Here you go."],
 		["Slime Vendor", "Have a great d-"],
@@ -128,18 +128,18 @@ const LINES := {
 	],
 	# Back home after the market, Dahlia in the kitchen.
 	"wife_home_first": [
-		["Dahlia", "Welcome back, what happened."],
+		["Dahlia", "Welcome back, what happened?"],
 		["Kelly", "I got the seeds."],
-		["Kelly", "Planting the seeds is as simple as standing next to a plot, pressing Z, and picking a seed"],
+		["Kelly", "I'm gonna go outside and plant them."],
 	],
 	"wife_home_planting": [
 		["Kelly", "I need to make sure to plot these seeds in the empty plot."],
 	],
 	"wife_home_done": [
-		["Dahlia", "Thanks for planting the seeds"],
+		["Dahlia", "Thanks for planting the seeds."],
 		["Kelly", "No problem."],
-		["Kelly", "Say, let's grab lunch at the bar."],
-		["Dahlia", "I am craving their barbecue wings so much, so let's go."]
+		["Kelly", "Let's grab lunch at the bar."],
+		["Dahlia", "Oh yes, I am craving their barbecue wings so much."]
 	],
 	# Choosing which seeds to plant in an empty plot.
 	"plant_which": ["", "Which seeds should Kelly plant here?"],

@@ -208,7 +208,7 @@ func _interact(kind: String) -> void:
 		return
 	_busy = true
 	if kind == "note" and not GameState.has_flag("school_note_read"):
-		await _say([["Note", "If you want to see your kids, go to the sewers and find them"], ["Kelly", "This is almost certainly a trap. But we have to find them."], ["Kelly", "Dahlia, stay at the bar where it's safe. I'll ask Torchy and Elementa to come with me."], ["Dahlia", "Please bring our children home."]])
+		await _say([["Note", "If you want to see your kids, go to the sewers and find them"], ["Kelly", "Surely this is a trap. But we have to find them."], ["Kelly", "Dahlia, stay at the bar where it's safe. I'll ask Torchy and Elementa to come with me."], ["Dahlia", "Please bring our children home."]])
 		await _fade_change(func():
 			GameState.set_flag("school_note_read")
 			_place_party(BAR_DOOR + Vector2(0, 110))

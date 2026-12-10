@@ -37,7 +37,7 @@ func _process(delta: float) -> void:
 			_reached[key] = true
 		if not _markers.has(key):
 			var label := Label.new()
-			label.text = "GO HERE"
+			label.text = "v"
 			label.add_theme_font_override("font", _font)
 			label.add_theme_font_size_override("font_size", 24)
 			label.add_theme_color_override("font_color", Color("fff0b5"))
