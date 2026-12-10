@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=7 format=3]
+[gd_resource type="Resource" script_class="FighterStats" format=3 uid="uid://cdxkl0jhbnnb7"]
 
-[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
-[ext_resource type="Texture2D" path="res://assets/sprites/BarHumanGreen.png" id="sheet"]
-[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
-[ext_resource type="Resource" path="res://assets/battle/skills/toxic_glob.tres" id="toxic_glob"]
 [ext_resource type="Resource" path="res://assets/battle/skills/corrosive_slime.tres" id="corrosive_slime"]
+[ext_resource type="Texture2D" uid="uid://dbarhuman0002" path="res://assets/sprites/BarHumanGreen.png" id="sheet"]
+[ext_resource type="Script" uid="uid://1mcfe0wtq16g" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="Script" uid="uid://boykrc2vh6eh4" path="res://scripts/battle/fighter_stats.gd" id="stats"]
+[ext_resource type="Resource" path="res://assets/battle/skills/toxic_glob.tres" id="toxic_glob"]
 
 [sub_resource type="AtlasTexture" id="Portrait"]
 atlas = ExtResource("sheet")
@@ -14,11 +14,10 @@ region = Rect2(0, 0, 160, 160)
 script = ExtResource("stats")
 character_id = &"green"
 display_name = "Green"
-attack_elements = PackedStringArray("poison")
-offense = 55
-defense = 35
-speed = 55
 texture = SubResource("Portrait")
 max_hp = 150
 max_mp = 12
+offense = 55
+defense = 35
+speed = 55
 skills = Array[ExtResource("skill_type")]([ExtResource("toxic_glob"), ExtResource("corrosive_slime")])
