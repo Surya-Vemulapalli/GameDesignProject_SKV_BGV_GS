@@ -2,9 +2,6 @@ extends Node2D
 ## Post-bar story owner. The bar team sets bar_fight_won before returning to Overworld.
 
 const INTERACTABLE := preload("res://scripts/chapter1_story_interactable.gd")
-const SCHOOL := preload("res://assets/images/town/House_Hay_2.png")
-const HOUSE := preload("res://assets/images/town/House_Hay_1.png")
-const BAR := preload("res://assets/images/town/House_Hay_4_Purple.png")
 const NOTE := preload("res://assets/images/town/note.svg")
 const BOOM := preload("res://assets/sprites/battle/elements/boom.png")
 const SCHOOL_DOOR := Vector2(1860, 570)
@@ -21,10 +18,6 @@ var _veil: ColorRect
 
 
 func _ready() -> void:
-	_building(SCHOOL, Vector2(1820, 520), "SCHOOL")
-	_building(BAR, BAR_DOOR, "BAR")
-	for spot in [Vector2(680, 270), Vector2(1160, 270), Vector2(1460, 270), Vector2(740, 1180), Vector2(1180, 1220)]:
-		_building(HOUSE, spot, "")
 	_note = _actor("note", NOTE, SCHOOL_DOOR + Vector2(0, 15), 1.5)
 	_torchy = _actor("torchy", preload("res://assets/sprites/battle/torchy.png"), BAR_DOOR + Vector2(-70, 90), 0.4)
 	_elementa = _actor("elementa", preload("res://assets/sprites/battle/elementa.png"), BAR_DOOR + Vector2(80, 90), 0.4)
@@ -57,34 +50,6 @@ func _ready() -> void:
 	_refresh_stage()
 	if GameState.has_flag("bar_fight_won") and not GameState.has_flag("school_arrived"):
 		_departure()
-
-
-func _building(texture: Texture2D, feet: Vector2, label_text: String) -> void:
-	var sprite := Sprite2D.new()
-	sprite.texture = texture
-	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sprite.scale = Vector2.ONE * 2
-	sprite.position = feet - Vector2(0, texture.get_height())
-	add_child(sprite)
-	DepthSort.apply(sprite, texture.get_height())
-	var body := StaticBody2D.new()
-	body.position = sprite.position
-	body.add_to_group("town_building")
-	var collision := CollisionShape2D.new()
-	var shape := RectangleShape2D.new()
-	shape.size = texture.get_size() * 2.0 - Vector2(12, 8)
-	collision.shape = shape
-	body.add_child(collision)
-	add_child(body)
-	if not label_text.is_empty():
-		var sign := Label.new()
-		sign.text = label_text
-		sign.position = feet + Vector2(-45, 10)
-		sign.add_theme_font_override("font", preload("res://assets/fonts/Tiny5.ttf"))
-		sign.add_theme_font_size_override("font_size", 24)
-		sign.add_theme_color_override("font_color", Color("fff1b8"))
-		add_child(sign)
-		DepthSort.apply(sign, 0)
 
 
 func _actor(kind: String, texture: Texture2D, spot: Vector2, size: float) -> Node2D:
