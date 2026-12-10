@@ -165,8 +165,8 @@ func _place_box() -> void:
 	if at_top:
 		box.anchor_top = 0.0
 		box.anchor_bottom = 0.0
-		box.offset_top = edge_margin
-		box.offset_bottom = edge_margin + box_height
+		box.offset_top = edge_margin + 20.0
+		box.offset_bottom = edge_margin + 20.0 + box_height
 	else:
 		box.anchor_top = 1.0
 		box.anchor_bottom = 1.0
