@@ -76,12 +76,11 @@ static func is_active() -> bool:
 	return GameState.has_flag(STARTED)
 
 
-## Starts Chapter 2: the next morning, Kelly wakes up on the living room couch (Dahlia made him
-## sleep there at the end of Chapter 1).
+## Starts Chapter 2 the next morning, with Kelly in the kitchen to speak with Dahlia.
 static func begin(tree: SceneTree) -> void:
 	GameState.set_flag(STARTED)
 	GameState.party.assign([preload("res://assets/battle/characters/kelly.tres")])  # Kelly on his own.
-	SceneDoor._pending_spawn = "FromCouch"
+	SceneDoor._pending_spawn = "FromKitchen"
 	SceneDoor._pending_facing = "down"
 	tree.change_scene_to_file("res://scenes/House.tscn")
 
