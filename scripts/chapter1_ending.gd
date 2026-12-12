@@ -52,6 +52,11 @@ func _ready() -> void:
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	layer.add_child(title)
 	title.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	# On to Chapter 2: its title card, then the next morning at home.
+	await get_tree().create_timer(3.0).timeout
+	title.text = "CHAPTER 2\nMeeting the squad"
+	await get_tree().create_timer(3.0).timeout
+	Chapter2Intro.begin(get_tree())
 
 func _family(file: String, spot: Vector2) -> void:
 	var sprite := Sprite2D.new()

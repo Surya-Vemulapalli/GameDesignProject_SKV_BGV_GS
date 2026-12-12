@@ -26,11 +26,17 @@ const SPEAKER := "Burglar"
 @export var run_time: float = 1.0
 ## Distance from his position down to his feet, for drawing order (see DepthSort).
 @export var feet_offset: float = 30.0
+## Solid area at his feet (screen pixels), like other characters' (see Npc). Only solid while he's
+## visible, so the hidden burglar never blocks the stall.
+@export var feet_size := Vector2(28, 24)
+
+var _feet: CollisionShape2D
 
 
 func _ready() -> void:
 	hide()
 	add_to_group(GROUP)
+	_add_feet_collision()
 	DialogueBox.line_started.connect(_on_line_started)
 	if GameState.has_flag(Chapter1Intro.MARKET_FIGHT_WON):
 		queue_free()
@@ -49,6 +55,22 @@ func _on_line_started(speaker: String, pose: String) -> void:
 
 func _process(_delta: float) -> void:
 	DepthSort.apply(self, feet_offset)
+
+
+func _add_feet_collision() -> void:
+	# Sizes are in screen pixels; undo the World node's 2x scale.
+	var scale_factor := global_scale.abs()
+	var rect := RectangleShape2D.new()
+	rect.size = feet_size / scale_factor
+	_feet = CollisionShape2D.new()
+	_feet.shape = rect
+	_feet.position = Vector2(0, feet_offset) / scale_factor
+	_feet.disabled = true
+	var body := StaticBody2D.new()
+	body.name = "FeetCollision"
+	body.add_child(_feet)
+	add_child(body)
+	visibility_changed.connect(func() -> void: _feet.set_deferred("disabled", not is_visible_in_tree()))
 
 
 ## Walks in from off-screen right to stand next to Kelly at the stand, facing him.

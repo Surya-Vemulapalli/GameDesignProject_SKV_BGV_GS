@@ -86,10 +86,13 @@ func _refresh_stage() -> void:
 	_wife.visible = arrived and not read_note
 	_wife.position = SCHOOL_DOOR + Vector2(-85, 25)
 	DepthSort.apply(_wife, 30)
-	if GameState.has_flag("recruited_torchy") and GameState.has_flag("recruited_elementa"):
+	# Chapter 2 starts with Kelly on his own; this only builds Chapter 1's sewer party.
+	if GameState.has_flag("recruited_torchy") and GameState.has_flag("recruited_elementa") and not Chapter2Intro.is_active():
 		GameState.set_flag("sewer_party_ready")
 		GameState.party.assign([preload("res://assets/battle/characters/kelly.tres"), preload("res://assets/battle/characters/elementa.tres"), preload("res://assets/battle/characters/torchy.tres")])
 	_objective.text = ""
+	if Chapter2Intro.is_active():
+		return  # Chapter2Town shows Chapter 2's objective.
 	if GameState.has_flag("sewer_party_ready"):
 		_objective.text = "Head to the sewer entrance on the east side of town."
 	elif read_note:

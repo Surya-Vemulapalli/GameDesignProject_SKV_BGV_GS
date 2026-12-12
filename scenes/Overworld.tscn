@@ -28,6 +28,10 @@
 [ext_resource type="Texture2D" uid="uid://coyyd3k0b1wv8" path="res://assets/images/town/House_Hay_4_Purple.png" id="town_bar"]
 [ext_resource type="Texture2D" uid="uid://w0l1t50v75hn" path="res://assets/images/town/House_Hay_1.png" id="town_house"]
 [ext_resource type="Texture2D" uid="uid://b7blf5msie8ws" path="res://assets/images/town/House_Hay_2.png" id="town_school"]
+[ext_resource type="Script" path="res://scripts/chapter2_town.gd" id="ch2_town"]
+[ext_resource type="Script" path="res://scripts/camp_spot.gd" id="ch2_camp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/battle/crystowl.png" id="ch2_crystowl"]
+[ext_resource type="SpriteFrames" path="res://assets/battle/enemies/sewer_rat_frames.tres" id="ch2_bramble_frames"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_town_school"]
 size = Vector2(302, 216)
@@ -1055,6 +1059,67 @@ unique_name_in_owner = true
 layout_mode = 2
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Chapter2Town" type="Node2D" parent="."]
+script = ExtResource("ch2_town")
+
+[node name="CampSpot" type="Node2D" parent="Chapter2Town"]
+position = Vector2(480, 620)
+script = ExtResource("ch2_camp")
+
+[node name="Thieves" type="Node2D" parent="Chapter2Town"]
+z_index = 2000
+z_as_relative = false
+position = Vector2(430, 340)
+
+[node name="Crystowl" type="Sprite2D" parent="Chapter2Town/Thieves"]
+texture_filter = 1
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("ch2_crystowl")
+
+[node name="Bramble" type="AnimatedSprite2D" parent="Chapter2Town/Thieves"]
+modulate = Color(0.62, 0.42, 0.26, 1)
+texture_filter = 1
+position = Vector2(46, 18)
+scale = Vector2(0.12, 0.12)
+sprite_frames = ExtResource("ch2_bramble_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Townsfolk" type="Node2D" parent="Chapter2Town"]
+
+[node name="NeighbourNorth" type="AnimatedSprite2D" parent="Chapter2Town/Townsfolk"]
+modulate = Color(1, 0.75, 0.8, 1)
+texture_filter = 1
+position = Vector2(800, 240)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("slime_frames")
+animation = &"idle_down"
+autoplay = "idle_down"
+script = ExtResource("npc_script")
+npc_id = "neighbour_north"
+
+[node name="NeighbourMiddle" type="AnimatedSprite2D" parent="Chapter2Town/Townsfolk"]
+modulate = Color(0.7, 0.85, 1, 1)
+texture_filter = 1
+position = Vector2(830, 520)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("slime_frames")
+animation = &"idle_down"
+autoplay = "idle_down"
+script = ExtResource("npc_script")
+npc_id = "neighbour_middle"
+
+[node name="NeighbourSouth" type="AnimatedSprite2D" parent="Chapter2Town/Townsfolk"]
+modulate = Color(1, 0.95, 0.6, 1)
+texture_filter = 1
+position = Vector2(1650, 1150)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("slime_frames")
+animation = &"idle_down"
+autoplay = "idle_down"
+script = ExtResource("npc_script")
+npc_id = "neighbour_south"
 
 [node name="Spawns" type="Node2D" parent="." unique_id=1732192091]
 

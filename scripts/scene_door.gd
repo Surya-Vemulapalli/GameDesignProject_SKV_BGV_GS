@@ -25,7 +25,7 @@ func _on_body_entered(body: Node) -> void:
 		return
 	if "can_move" in body and not body.can_move:
 		return
-	if target_scene == "res://scenes/Bar.tscn":
+	if target_scene == "res://scenes/Bar.tscn" and not Chapter2Intro.is_active():
 		if GameState.has_flag("bar_fight_won"):
 			DialogueBox.show_lines([["Kelly", "I need to find the kids. I can't stay at the bar."]])
 			return

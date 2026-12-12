@@ -49,6 +49,8 @@ func _process(delta: float) -> void:
 		marker.position = target + Vector2(-marker.size.x / 2, -105 + sin(_time * 3) * 8)
 
 func _goals(scene: Node) -> Dictionary:
+	if Chapter2Intro.is_active():
+		return Chapter2Intro.goals(scene)
 	var goals := {}
 	var town := scene.get_node_or_null("Chapter1Town")
 	if town:

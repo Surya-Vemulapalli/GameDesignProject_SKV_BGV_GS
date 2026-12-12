@@ -376,6 +376,9 @@ position = Vector2(-124, 120)
 [node name="FromKitchen" type="Marker2D" parent="Spawns" unique_id=1722884685]
 position = Vector2(590, 224)
 
+[node name="FromCouch" type="Marker2D" parent="Spawns"]
+position = Vector2(-192, 350)
+
 [node name="Doorways" type="Node2D" parent="." unique_id=957851001]
 
 [node name="StairsUp" type="Area2D" parent="Doorways" unique_id=1563278591]

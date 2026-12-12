@@ -172,6 +172,10 @@ static func is_ready_for_seed_talk() -> bool:
 
 ## True when this character shouldn't be in the scene: they've left, or haven't arrived yet.
 static func has_left(npc_id: String) -> bool:
+	if Chapter2Intro.is_active():
+		return Chapter2Intro.has_left(npc_id)
+	if npc_id.begins_with("neighbour_"):
+		return true  # Chapter 2's townsfolk.
 	if npc_id == "elementa" and GameState.has_flag("recruited_elementa"):
 		return true
 	if ARRIVE_AFTER.has(npc_id) and not GameState.has_flag(ARRIVE_AFTER[npc_id]):
@@ -202,6 +206,9 @@ static func plant(plot_index: int, kind: String) -> void:
 
 
 static func talk_to(npc: Node) -> void:
+	if Chapter2Intro.is_active():
+		await Chapter2Intro.talk_to(npc)
+		return
 	var npc_id: String = npc.npc_id
 	if npc_id == "slime_vendor" and not GameState.has_flag(SEED_TALK_DONE):
 		await DialogueBox.show_lines(LINES.yard_locked)
@@ -280,7 +287,8 @@ static func _walk_family_to_stairs(wife: Node) -> void:
 	if scene_name == "HouseUpstairs":
 		GameState.set_flag("dahlia_going_downstairs")
 		await _walk_tile_by_tile(wife, Vector2(392, 488))
-		wife.queue_free()
+		if is_instance_valid(wife):
+			wife.queue_free()
 		return
 
 	# If we're downstairs (House scene), walk everyone to the front door.
@@ -299,11 +307,10 @@ static func _walk_family_to_stairs(wife: Node) -> void:
 		walk_to_front_door(daughter, 32.0)
 	await walk_to_front_door(wife, 0.0)
 
-	wife.queue_free()
-	if son:
-		son.queue_free()
-	if daughter:
-		daughter.queue_free()
+	# Any of them may already be gone if the scene changed while they walked.
+	for member in [wife, son, daughter]:
+		if is_instance_valid(member):
+			member.queue_free()
 	GameState.set_flag("family_left_house")
 
 
@@ -320,6 +327,10 @@ static func walk_to_front_door(npc: Node2D, offset: float) -> void:
 
 ## Moves an NPC one 32px tile at a time toward destination, updating facing each step.
 static func _walk_tile_by_tile(npc: Node2D, destination: Vector2) -> void:
+	# Characters (Npc) wait for the player to step aside instead of walking through them.
+	if npc.has_method("walk_to"):
+		await npc.walk_to(destination)
+		return
 	const TILE_SIZE := 32.0
 	const STEP_DURATION := 0.18
 
