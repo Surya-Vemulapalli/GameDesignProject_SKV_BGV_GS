@@ -89,7 +89,7 @@ Create Skill `.tres` resources in `assets/battle/skills/` and assign them to the
 
 - `kind`: DAMAGE, HEAL, UTILITY. `target`: ENEMY, ALLY, SELF, relative to the acting side. `all_targets` affects every living eligible target.
 - `mp_cost`, `power`, `heal_amount`, `defense_ignore` control cost/damage/healing. Defense ignore is a fraction, e.g. 0.25.
-- `effect`, `effect_strength`, `effect_turns` describe a status. Existing effects include offense/defense up/down, speed down, poison, shield, charge, counter, and fortify. Consult Battler.apply_effect before adding a new effect.
+- `effect`, `effect_strength`, `effect_turns` describe a status. Existing effects include offense/defense up/down, speed down, poison, shield, charge, counter, and fortify. Consult Battler.apply_effect before adding a new effect. `effect_chance` (0-1, default 1) rolls once per target, or once per use with `effect_on_self`, which puts the effect on the user instead of the targets (e.g. Varkle's Sharp Claw).
 - `element` selects neutral/fire/water/ice/electric/poison presentation. Weakness/resistance multipliers are NOT implemented.
 - `animation_style` selects choreography in BattleEffects. Add a matching branch for new bespoke animations. Basic Attack alone uses `basic_attack` and Boom; neutral skills use Neutral; healing uses Heal. Stat arrows follow supported stat changes. Boom is also intentionally retained in the game-over transition.
 

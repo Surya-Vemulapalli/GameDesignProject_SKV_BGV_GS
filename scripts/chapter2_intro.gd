@@ -4,7 +4,10 @@ class_name Chapter2Intro
 ## 2. Townsfolk around town (and the slime vendor) tell him about goods going missing. Once he's
 ##    heard them all, he realises the thefts follow a path that leads to his farm.
 ## 3. He camps out in the backyard (Chapter2Town's camp spot). At night Crystowl and Bramble sneak
-##    in and steal from the garden; Kelly spots them and they run off. The chase comes next.
+##    in and steal from the garden; Kelly spots them and they flee to the right.
+## 4. A Varkle blocks the way; Kelly fights it alone.
+## 5. Kelly tracks them to their hideout behind the oak north of the road. When he gets close they
+##    flee east, off the right side of town, and the chase begins (not built yet).
 ## Chapter 1's flags stay set; while Chapter 2 is active, Chapter1Intro hands character
 ## behaviour to this file.
 
@@ -12,6 +15,14 @@ const STARTED := "chapter2_started"
 const PATH_FIGURED := "ch2_path_figured"
 const CAMPED := "ch2_camped"
 const THIEVES_SPOTTED := "ch2_thieves_spotted"
+## Set when Kelly finds the pair hiding behind the oak north of the road; they flee east and the
+## chase begins.
+const THIEVES_FOUND := "ch2_thieves_found"
+## Right after the thieves' first escape, a Varkle attacks Kelly. Set once Kelly beats it.
+const VARKLE_WON := "ch2_varkle_won"
+## TODO: Varkle's stats in this file are placeholders until the design is set.
+const VARKLE := preload("res://assets/battle/enemies/varkle.tres")
+const KELLY := preload("res://assets/battle/characters/kelly.tres")
 ## Everyone Kelly asks about the thefts. Each has an Npc with this npc_id in the Overworld.
 const TOWNSFOLK := ["neighbour_north", "neighbour_middle", "neighbour_south", "slime_vendor"]
 
@@ -59,6 +70,15 @@ const LINES := {
 	],
 	"ch2_after_spotted": [
 		["Kelly", "TODO: they got away. I have to follow them."],
+	],
+	# A Varkle attacks Kelly just after the thieves get away.
+	"ch2_varkle": [
+		["Kelly", "TODO: A Varkle charges out of the dark at Kelly."],
+	],
+	# Finding them hiding behind the oak north of the road, before they flee east.
+	"ch2_thieves_found": [
+		["Kelly", "TODO: There you are!"],
+		["Kelly", "TODO: Kelly calls out as they bolt to the right."],
 	],
 	"ch2_dahlia_after": [
 		["Dahlia", "TODO: Dahlia's line after the thieves got away."],
@@ -118,8 +138,10 @@ static func talk_to(npc: Node) -> void:
 
 ## The on-screen objective for the current step.
 static func objective() -> String:
+	if GameState.has_flag(THIEVES_FOUND):
+		return "Chase the thieves east, off the right side of town. (Not built yet.)"
 	if GameState.has_flag(THIEVES_SPOTTED):
-		return "TODO: chase the thieves (not built yet)."
+		return "Track down the thieves."
 	if GameState.has_flag(PATH_FIGURED):
 		return "Camp out by the farm in the backyard tonight. [Z / A]"
 	return "Ask around town about the missing goods. (%d/%d)" % [heard_count(), TOWNSFOLK.size()]
@@ -137,4 +159,6 @@ static func goals(scene: Node) -> Dictionary:
 				result[npc.npc_id] = npc.global_position
 	elif not GameState.has_flag(CAMPED):
 		result.camp = town.camp_spot.global_position
+	elif GameState.has_flag(THIEVES_SPOTTED) and not GameState.has_flag(THIEVES_FOUND):
+		result.hideout = town.hideout
 	return result

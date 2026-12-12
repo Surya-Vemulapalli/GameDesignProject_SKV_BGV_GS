@@ -416,12 +416,18 @@ func _use_skill(actor: Battler, skill: Skill, target: Battler) -> void:
 				await _say("%s counters for %d damage!" % [recipient.display_name, counter_damage])
 				if not actor.is_alive():
 					await _knock_out(actor)
+		if skill.effect_on_self:
+			continue
 		if skill.effect == "fortify" and actor.is_alive():
 			actor.apply_effect(skill)
-		elif recipient.is_alive() and skill.effect not in ["", "fortify"]:
+		elif recipient.is_alive() and skill.effect not in ["", "fortify"] and randf() < skill.effect_chance:
 			recipient.apply_effect(skill)
 			await _animate_stat_change(recipient, skill)
 			await _say("%s: %s." % [recipient.display_name, skill.effect.replace("_", " ")])
+	if skill.effect_on_self and skill.effect != "" and actor.is_alive() and randf() < skill.effect_chance:
+		actor.apply_effect(skill)
+		await _animate_stat_change(actor, skill)
+		await _say("%s: %s." % [actor.display_name, skill.effect.replace("_", " ")])
 
 
 func _animate_stat_change(recipient: Battler, skill: Skill) -> void:
