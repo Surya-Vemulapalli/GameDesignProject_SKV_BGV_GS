@@ -44,7 +44,8 @@ var _line_active := false
 @onready var camp_spot: Node2D = $CampSpot
 ## The pair: the Thieves node is Crystowl's position (she leads); Bramble trails behind her.
 @onready var thieves: Node2D = $Thieves
-@onready var crystowl: Sprite2D = $Thieves/Crystowl
+## TODO: crystowl_flap.png is a placeholder (frames made by folding the wing of her battle sprite).
+@onready var crystowl: AnimatedSprite2D = $Thieves/Crystowl
 @onready var bramble: AnimatedSprite2D = $Thieves/Bramble
 ## Attacks Kelly right after the thieves' first escape (see Chapter2Intro.VARKLE_WON).
 @onready var varkle: Sprite2D = $Varkle
@@ -77,6 +78,7 @@ func _process(_delta: float) -> void:
 		_objective.visible = not busy and not DialogueBox.is_open()
 	if _line_active:
 		_update_line()
+	crystowl.play(&"fly" if _line_active else &"idle")  # Flaps while the pair are on the move.
 	if varkle.visible:
 		DepthSort.apply(varkle, 0)
 	if _waiting_at_hideout() and not busy and is_instance_valid(_player):

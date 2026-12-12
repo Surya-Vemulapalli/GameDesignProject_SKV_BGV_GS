@@ -1,0 +1,43 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/crystowl_flap.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_up"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mid"]
+atlas = ExtResource("1_sheet")
+region = Rect2(160, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_down"]
+atlas = ExtResource("1_sheet")
+region = Rect2(320, 0, 160, 160)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_up")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mid")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_down")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mid")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mid")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]

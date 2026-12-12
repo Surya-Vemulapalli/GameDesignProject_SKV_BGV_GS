@@ -31,7 +31,7 @@
 [ext_resource type="Texture2D" uid="uid://b7blf5msie8ws" path="res://assets/images/town/House_Hay_2.png" id="town_school"]
 [ext_resource type="Script" path="res://scripts/chapter2_town.gd" id="ch2_town"]
 [ext_resource type="Script" path="res://scripts/camp_spot.gd" id="ch2_camp"]
-[ext_resource type="Texture2D" path="res://assets/sprites/battle/crystowl.png" id="ch2_crystowl"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/crystowl_flap_frames.tres" id="ch2_crystowl"]
 [ext_resource type="SpriteFrames" path="res://assets/battle/enemies/sewer_rat_frames.tres" id="ch2_bramble_frames"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/bull_default_frames.tres" id="ch2_bull_frames"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/lizard_default_frames.tres" id="ch2_lizard_frames"]
@@ -1598,10 +1598,12 @@ z_index = 2000
 z_as_relative = false
 position = Vector2(430, 340)
 
-[node name="Crystowl" type="Sprite2D" parent="Chapter2Town/Thieves"]
+[node name="Crystowl" type="AnimatedSprite2D" parent="Chapter2Town/Thieves"]
 texture_filter = 1
 scale = Vector2(0.4, 0.4)
-texture = ExtResource("ch2_crystowl")
+sprite_frames = ExtResource("ch2_crystowl")
+animation = &"idle"
+autoplay = "idle"
 
 [node name="Bramble" type="AnimatedSprite2D" parent="Chapter2Town/Thieves"]
 modulate = Color(0.62, 0.42, 0.26, 1)
