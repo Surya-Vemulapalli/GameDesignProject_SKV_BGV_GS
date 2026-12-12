@@ -283,9 +283,7 @@ static func _walk_family_to_stairs(wife: Node) -> void:
 		wife.queue_free()
 		return
 
-	# If we're downstairs (House scene), walk everyone to the front door tile by tile.
-	var front_door_pos := Vector2(476, 624)
-
+	# If we're downstairs (House scene), walk everyone to the front door.
 	var son: Node2D = null
 	var daughter: Node2D = null
 	for n in tree.get_nodes_in_group("npc"):
@@ -296,10 +294,10 @@ static func _walk_family_to_stairs(wife: Node) -> void:
 
 	# Start all three walking simultaneously and wait for Dahlia to finish.
 	if son:
-		_walk_tile_by_tile(son, front_door_pos + Vector2(-32, 0))
+		walk_to_front_door(son, -32.0)
 	if daughter:
-		_walk_tile_by_tile(daughter, front_door_pos + Vector2(32, 0))
-	await _walk_tile_by_tile(wife, front_door_pos)
+		walk_to_front_door(daughter, 32.0)
+	await walk_to_front_door(wife, 0.0)
 
 	wife.queue_free()
 	if son:
@@ -307,6 +305,21 @@ static func _walk_family_to_stairs(wife: Node) -> void:
 	if daughter:
 		daughter.queue_free()
 	GameState.set_flag("family_left_house")
+
+
+## The house's front door (in the room south of the kitchen), where the family walks out.
+const FRONT_DOOR := Vector2(880, 624)
+## The way there from the living room: through the gap into the kitchen, around the dining table,
+## then down through the gap into the room with the front door.
+const FRONT_DOOR_ROUTE := [Vector2(600, 190), Vector2(720, 190), Vector2(720, 330), Vector2(880, 330)]
+
+
+## Walks a character (living room or upstairs arrival) out to the front door, offset_x to the side
+## so several can line up at it.
+static func walk_to_front_door(npc: Node2D, offset_x: float) -> void:
+	for waypoint: Vector2 in FRONT_DOOR_ROUTE:
+		await _walk_tile_by_tile(npc, waypoint + Vector2(offset_x, 0))
+	await _walk_tile_by_tile(npc, FRONT_DOOR + Vector2(offset_x, 0))
 
 
 ## Moves an NPC one 32px tile at a time toward destination, updating facing each step.

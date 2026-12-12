@@ -384,6 +384,66 @@ position = Vector2(1180, 1117)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House5Collision" unique_id=1493532812]
 shape = SubResource("RectangleShape2D_town_house")
 
+[node name="House6" type="Sprite2D" parent="Chapter1Town"]
+z_index = 1
+texture_filter = 1
+position = Vector2(710, 470)
+scale = Vector2(2, 2)
+texture = ExtResource("town_house")
+script = ExtResource("depth_sort")
+base_offset = 103.0
+
+[node name="House6Collision" type="StaticBody2D" parent="Chapter1Town" groups=["town_building"]]
+position = Vector2(710, 470)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House6Collision"]
+shape = SubResource("RectangleShape2D_town_house")
+
+[node name="House7" type="Sprite2D" parent="Chapter1Town"]
+z_index = 1
+texture_filter = 1
+position = Vector2(1910, 167)
+scale = Vector2(2, 2)
+texture = ExtResource("town_house")
+script = ExtResource("depth_sort")
+base_offset = 103.0
+
+[node name="House7Collision" type="StaticBody2D" parent="Chapter1Town" groups=["town_building"]]
+position = Vector2(1910, 167)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House7Collision"]
+shape = SubResource("RectangleShape2D_town_house")
+
+[node name="House8" type="Sprite2D" parent="Chapter1Town"]
+z_index = 1
+texture_filter = 1
+position = Vector2(1520, 1117)
+scale = Vector2(2, 2)
+texture = ExtResource("town_house")
+script = ExtResource("depth_sort")
+base_offset = 103.0
+
+[node name="House8Collision" type="StaticBody2D" parent="Chapter1Town" groups=["town_building"]]
+position = Vector2(1520, 1117)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House8Collision"]
+shape = SubResource("RectangleShape2D_town_house")
+
+[node name="House9" type="Sprite2D" parent="Chapter1Town"]
+z_index = 1
+texture_filter = 1
+position = Vector2(2060, 1117)
+scale = Vector2(2, 2)
+texture = ExtResource("town_house")
+script = ExtResource("depth_sort")
+base_offset = 103.0
+
+[node name="House9Collision" type="StaticBody2D" parent="Chapter1Town" groups=["town_building"]]
+position = Vector2(2060, 1117)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House9Collision"]
+shape = SubResource("RectangleShape2D_town_house")
+
 [node name="World" type="Node2D" parent="." unique_id=466024825]
 scale = Vector2(2, 2)
 
