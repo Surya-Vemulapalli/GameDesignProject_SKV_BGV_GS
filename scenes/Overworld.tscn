@@ -33,15 +33,19 @@
 [ext_resource type="Script" uid="uid://bow3g73jnvsso" path="res://scripts/scene_music.gd" id="scene_music"]
 [ext_resource type="SpriteFrames" uid="uid://dfh53rmagq8lx" path="res://assets/sprites/slime_frames.tres" id="slime_frames"]
 [ext_resource type="FontFile" uid="uid://deniadk8un6n1" path="res://assets/fonts/Tiny5.ttf" id="tiny5_font"]
-[ext_resource type="Texture2D" uid="uid://coyyd3k0b1wv8" path="res://assets/images/town/House_Hay_4_Purple.png" id="town_bar"]
+[ext_resource type="Texture2D" path="res://assets/images/town/House_Hay_4_Brown.png" id="town_bar"]
 [ext_resource type="Texture2D" uid="uid://w0l1t50v75hn" path="res://assets/images/town/House_Hay_1.png" id="town_house"]
 [ext_resource type="Texture2D" uid="uid://b7blf5msie8ws" path="res://assets/images/town/House_Hay_2.png" id="town_school"]
+[ext_resource type="Texture2D" path="res://assets/images/town/House_Hay_2_Purple.png" id="town_hall"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_town_school"]
 size = Vector2(302, 216)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_town_bar"]
 size = Vector2(244, 248)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_to_outskirts"]
+size = Vector2(48, 128)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_town_house"]
 size = Vector2(164, 198)
@@ -320,6 +324,35 @@ theme_override_colors/font_color = Color(1, 0.945098, 0.721569, 1)
 theme_override_fonts/font = ExtResource("tiny5_font")
 theme_override_font_sizes/font_size = 24
 text = "BAR"
+
+[node name="TownHallGroup" type="Node2D" parent="Chapter1Town"]
+
+[node name="TownHall" type="Sprite2D" parent="Chapter1Town/TownHallGroup"]
+z_index = 1
+texture_filter = 1
+position = Vector2(850, 780)
+scale = Vector2(2, 2)
+texture = ExtResource("town_hall")
+script = ExtResource("depth_sort")
+base_offset = 112.0
+
+[node name="TownHallCollision" type="StaticBody2D" parent="Chapter1Town/TownHallGroup" groups=["town_building"]]
+position = Vector2(850, 780)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/TownHallGroup/TownHallCollision"]
+shape = SubResource("RectangleShape2D_town_school")
+
+[node name="TownHallSign" type="Label" parent="Chapter1Town/TownHallGroup"]
+z_index = 902
+z_as_relative = false
+offset_left = 785.0
+offset_top = 900.0
+offset_right = 785.0
+offset_bottom = 900.0
+theme_override_colors/font_color = Color(1, 0.945098, 0.721569, 1)
+theme_override_fonts/font = ExtResource("tiny5_font")
+theme_override_font_sizes/font_size = 24
+text = "TOWN HALL"
 
 [node name="House1Group" type="Node2D" parent="Chapter1Town" unique_id=1829152436]
 
@@ -1624,6 +1657,18 @@ scale = Vector2(1.5, 1.5)
 texture = ExtResource("ch2_varkle")
 offset = Vector2(0, -32)
 
+[node name="ToOutskirts" type="Area2D" parent="Chapter2Town"]
+position = Vector2(2290, 320)
+script = ExtResource("8_666lb")
+target_scene = "res://scenes/Outskirts.tscn"
+spawn_point = "FromTown"
+arrival_facing = "right"
+required_flag = "ch2_thieves_found"
+locked_lines = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter2Town/ToOutskirts"]
+shape = SubResource("RectangleShape2D_to_outskirts")
+
 [node name="Townsfolk" type="Node2D" parent="Chapter2Town" unique_id=1047142333]
 
 [node name="NeighbourNorth" type="AnimatedSprite2D" parent="Chapter2Town/Townsfolk" unique_id=1223056327]
@@ -1661,6 +1706,9 @@ npc_id = "neighbour_south"
 
 [node name="FromHouseFront" type="Marker2D" parent="Spawns" unique_id=596865496]
 position = Vector2(366.60428, 883.1202)
+
+[node name="FromOutskirts" type="Marker2D" parent="Spawns"]
+position = Vector2(2200, 320)
 
 [node name="FromBar" type="Marker2D" parent="Spawns" unique_id=1406457706]
 position = Vector2(1465, 940)

@@ -61,6 +61,8 @@ var _fence_grid: WalkGrid
 @onready var bramble: AnimatedSprite2D = $Thieves/Bramble
 ## Attacks Kelly right after the thieves' first escape (see Chapter2Intro.VARKLE_WON).
 @onready var varkle: Sprite2D = $Varkle
+## The way out east to the outskirts (open once the thieves have run off that way).
+@onready var outskirts_door: Area2D = $ToOutskirts
 
 
 func _ready() -> void:
