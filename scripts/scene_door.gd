@@ -35,6 +35,8 @@ func _on_body_entered(body: Node) -> void:
 	if not required_flag.is_empty() and not GameState.has_flag(required_flag):
 		DialogueBox.show_lines(Chapter1Intro.LINES.get(locked_lines, []))
 		return
+	if target_scene == "res://scenes/Bar.tscn":
+		GameState.set_value("dahlia_following", false)
 	set_deferred("monitoring", false)  # Don't fire twice while the scene changes.
 	SceneDoor.travel(get_tree(), target_scene, spawn_point, arrival_facing)
 

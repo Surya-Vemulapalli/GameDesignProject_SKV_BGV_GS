@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scripts/npc.gd" id="npc_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/Kid_boy.png" id="npc_Son"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="scene_music"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Wife.png" id="npc_Wife"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o0iuf"]
 atlas = ExtResource("2_atlas")
@@ -513,6 +514,14 @@ texture = ExtResource("npc_Daughter")
 hframes = 4
 script = ExtResource("npc_script")
 npc_id = "daughter"
+
+[node name="Dahlia" type="Sprite2D" parent="People"]
+position = Vector2(240, 220)
+scale = Vector2(2, 2)
+texture = ExtResource("npc_Wife")
+hframes = 4
+script = ExtResource("npc_script")
+npc_id = "wife_home"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1720450401]
 stream = ExtResource("music_overworld")

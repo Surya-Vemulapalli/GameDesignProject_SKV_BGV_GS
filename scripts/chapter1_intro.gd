@@ -141,14 +141,6 @@ const LINES := {
 		["Kelly", "Let's grab lunch at the bar."],
 		["Dahlia", "Oh yes, I am craving their barbecue wings so much."]
 	],
-	"chapter2_start": [
-		["Dahlia", "I heard there's a bunch of stuff going missing in the west side of town."],
-		["Kelly", "Missing, how?"],
-		["Dahlia", "Like someone - or something - is robbing those places."],
-		["Kelly", "Huh, interesting. What if I camped out there and caught them in the act?"],
-		["Dahlia", "You just got out of saving our kids from a sewer! Don't you want a break?!"],
-		["Kelly", "No, something weird's going on with this town and I have to get to the bottom of it."],
-	],
 	# Choosing which seeds to plant in an empty plot.
 	"plant_which": ["", "Which seeds should Kelly plant here?"],
 	# Trying to leave the yard before the seed talk.
@@ -185,6 +177,8 @@ static func has_left(npc_id: String) -> bool:
 	if npc_id.begins_with("neighbour_"):
 		return true  # Chapter 2's townsfolk.
 	if npc_id == "elementa" and GameState.has_flag("recruited_elementa"):
+		return true
+	if npc_id == "wife_home" and GameState.has_flag("dahlia_following"):
 		return true
 	if ARRIVE_AFTER.has(npc_id) and not GameState.has_flag(ARRIVE_AFTER[npc_id]):
 		return true
@@ -223,8 +217,9 @@ static func talk_to(npc: Node) -> void:
 		return
 	if npc_id == "wife_home":
 		if GameState.has_flag("chapter1_complete") and not GameState.has_flag("chapter2_started"):
-			await DialogueBox.show_lines(LINES.chapter2_start)
-			GameState.set_flag("chapter2_started")
+			GameState.set_flag(Chapter2Intro.STARTED)
+			await DialogueBox.show_lines(Chapter2Intro.LINES.ch2_dahlia_morning)
+			GameState.set_flag(Chapter2Intro.DAHLIA_MORNING_DONE)
 			return
 		var home_key := "wife_home_first"
 		if GameState.has_flag(PLANTING_DONE):
@@ -235,6 +230,8 @@ static func talk_to(npc: Node) -> void:
 		await DialogueBox.show_lines(LINES[home_key])
 		if home_key == "wife_home_done":
 			GameState.set_flag("bar_invited")
+			GameState.set_flag("dahlia_following")
+			npc.queue_free()
 		return
 	if npc_id == "wife" and is_ready_for_seed_talk() and not GameState.has_flag(SEED_TALK_DONE):
 		GameState.set_flag(SEED_TALK_DONE)

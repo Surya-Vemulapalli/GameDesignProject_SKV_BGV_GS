@@ -32,7 +32,8 @@ func _process(delta: float) -> void:
 			_trail.resize(100)
 		_last_position = player.global_position
 	var in_sewer: bool = player.get_script().resource_path == "res://scripts/sewer_player.gd"
-	var index := 0
+	var dahlia_enabled := GameState.has_flag("dahlia_following") and not Chapter2Intro.is_active()
+	var index := 1 if dahlia_enabled else 0
 	for id in ["elementa", "torchy"]:
 		# In Chapter 2 Kelly starts out alone, so Chapter 1's companions don't follow him.
 		if not GameState.has_flag("recruited_" + id) or Chapter2Intro.is_active():
@@ -70,6 +71,33 @@ func _process(delta: float) -> void:
 			_align_sewer_sprite(follower, player.get_node("AnimatedSprite2D"))
 		follower.position = target
 		DepthSort.apply(follower, 30)
+	# Dahlia follows after the barbecue-wings lunch conversation. Bar.tscn already has
+	# its own placed Wife sprite, so keep this trail follower out of that scene.
+	var scene_has_dahlia := scene.find_child("Wife", true, false) != null
+	if not dahlia_enabled or scene_has_dahlia:
+		if _followers.has("dahlia"):
+			_followers["dahlia"].queue_free()
+			_followers.erase("dahlia")
+	else:
+		if not _followers.has("dahlia"):
+			var dahlia := Sprite2D.new()
+			dahlia.texture = preload("res://assets/sprites/Wife.png")
+			dahlia.hframes = 4
+			dahlia.scale = Vector2.ONE * 2.0
+			dahlia.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			dahlia.position = player.global_position
+			add_child(dahlia)
+			_followers["dahlia"] = dahlia
+		var dahlia_follower: Sprite2D = _followers["dahlia"]
+		var dahlia_target: Vector2 = _trail[mini(18, _trail.size() - 1)]
+		var dahlia_movement := dahlia_target - dahlia_follower.position
+		var dahlia_facing := str(dahlia_follower.get_meta("facing", str(player.get("facing"))))
+		if dahlia_movement.length() > 0.1:
+			dahlia_facing = ("left" if dahlia_movement.x < 0 else "right") if absf(dahlia_movement.x) >= absf(dahlia_movement.y) else ("up" if dahlia_movement.y < 0 else "down")
+		dahlia_follower.set_meta("facing", dahlia_facing)
+		dahlia_follower.frame = {"down": 0, "right": 1, "left": 2, "up": 3}.get(dahlia_facing, 0)
+		dahlia_follower.position = dahlia_target
+		DepthSort.apply(dahlia_follower, 30)
 
 
 func sewer_companions_at_ground(ground_y: float) -> bool:
