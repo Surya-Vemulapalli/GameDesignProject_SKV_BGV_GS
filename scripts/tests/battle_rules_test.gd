@@ -18,7 +18,7 @@ func _initialize() -> void:
 	call_deferred("run_checks")
 
 func run_checks() -> void:
-	var totals := {"kelly": 227, "elementa": 220, "torchy": 239, "laminar": 236, "oozui": 212, "cristowl": 230, "bramble": 222}
+	var totals := {"kelly": 227, "elementa": 220, "torchy": 239, "laminar": 236, "oozui": 212, "crystowl": 230, "bramble": 222}
 	for id in totals:
 		var member := fighter(id)
 		check(member.hp == 300 and member.mp == 40, id + " shared HP/MP")
@@ -33,7 +33,7 @@ func run_checks() -> void:
 	var dummy := Battler.new(dummy_stats, true)
 	var battle = load("res://scripts/battle/battle.gd").new()
 	battle.damage_variance = 0.0
-	var examples := {"kelly": ["piercing_strike", 91], "elementa": ["flame_breath", 115], "torchy": ["blazing_horns", 141], "laminar": ["pressure_lance", 85], "oozui": ["toxic_glob", 17], "cristowl": ["ice_shard", 54], "bramble": ["thunder_quill", 71]}
+	var examples := {"kelly": ["piercing_strike", 91], "elementa": ["flame_breath", 115], "torchy": ["blazing_horns", 141], "laminar": ["pressure_lance", 85], "oozui": ["toxic_glob", 17], "crystowl": ["ice_shard", 54], "bramble": ["thunder_quill", 71]}
 	for id in examples:
 		check(battle._calc_damage(fighter(id), dummy, move(examples[id][0])).amount == examples[id][1], id + " approved damage example")
 	# Sample the real RNG with a fixed seed; check bounds and both sides of normal.
@@ -114,7 +114,7 @@ func run_checks() -> void:
 	var healer := fighter("kelly")
 	await encounter._use_skill(healer, move("rally"), healer)
 	check(healer.mp == 40 and healer.effects.has("offense_up"), "Rally applies its buff for zero MP")
-	var owl := fighter("cristowl")
+	var owl := fighter("crystowl")
 	encounter.party.assign([healer, owl, torchy])
 	torchy.hp = 100
 	await encounter._use_skill(healer, move("second_wind"), torchy)

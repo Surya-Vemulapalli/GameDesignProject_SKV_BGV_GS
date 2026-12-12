@@ -26,7 +26,7 @@ func verify() -> void:
 		check(stream.loop_mode == AudioStreamWAV.LOOP_DISABLED, "Non-looping cue: " + cue)
 		sound.play(cue)
 		check(sound._voices.any(func(voice): return voice.playing and voice.stream == stream), "Cue starts playback: " + cue)
-	for name in ["kelly", "elementa", "torchy", "laminar", "oozui", "cristowl", "bramble"]:
+	for name in ["kelly", "elementa", "torchy", "laminar", "oozui", "crystowl", "bramble"]:
 		var stats: FighterStats = load("res://assets/battle/characters/%s.tres" % name)
 		for skill in stats.skills:
 			check(sound.CUES.has(sound.cue_for_skill(skill)), "Skill has a sound: " + skill.display_name)

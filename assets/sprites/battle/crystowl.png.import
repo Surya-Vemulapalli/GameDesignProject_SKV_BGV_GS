@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dgvg2l7v2du0e"
-path="res://.godot/imported/cristowl.png-82163bc965d24deb102710322c6a0e94.ctex"
+path="res://.godot/imported/crystowl.png-a0386fcffe661bed0c5988a4d8345cdb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/battle/cristowl.png"
-dest_files=["res://.godot/imported/cristowl.png-82163bc965d24deb102710322c6a0e94.ctex"]
+source_file="res://assets/sprites/battle/crystowl.png"
+dest_files=["res://.godot/imported/crystowl.png-a0386fcffe661bed0c5988a4d8345cdb.ctex"]
 
 [params]
 

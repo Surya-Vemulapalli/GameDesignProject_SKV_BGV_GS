@@ -72,5 +72,25 @@ You see the leader of the group who tried to attack you multiple times. Turns ou
 After you defeat him, he says that his kids are being blocked off by a science experiment that he was working on, which was a project that was scrapped by the military. This would create a conglomerate animal that would fuse with each other and would cause a hive mind. After testing it, they realized that this was way too powerful and decided to scrap the plans altogether. You ratted him out before he even had the chance to leak this project. He decided to make one himself. 
 
 You then go to the deepest part of the sewers and find your kids; you are about to leave with them, but then suddenly you see some sewer rats, but they are a different color than normal, and they seem to be forming into one giant blob. Then the boss fight ensues. The issue is that most attacks get easily blocked by the blob, but the blob can’t do much damage in return. You would have to pierce through their defenses.
+
+### Chapter 2
+There’s missing goods in other people’s farms and stores
+
+They’ve been going in a certain path and your house is next and you do have a farm
+
+You camp out and see an owl (Crystowl) and hedgehog (Bramble) working together to steal things
+
+The rest of the chapter is a chase where you try to catch the owl and hedgehog and you fight enemies on the way
+
+When you catch them, you find this abusive old guy beating them who is their owner and has been making them go around and steal things for him (because he is fat and lazy but he is really strong)
+
+You defeat him with the hedgehog and owl on your side
+
+Final Boss of Chapter 2: Fat Dude (No elemental powers)
+Area: Fat Dude’s basement
+You then go back home and relax, while also having options to explore before this chapter ends
+
+At the end scene of the chapter, while you are playing with your kids, they start fading in and out of reality, until they disappear forever and turn into magenta dust.
+
 ## Battle System Integration
 Before creating or modifying encounters, read [docs/BATTLE_SYSTEM.md](docs/BATTLE_SYSTEM.md). It documents the shared scene and GameState handoff, party/enemy resources, sprite frame mappings, skill authoring, transitions, tests, and current limitations. Reuse this system rather than duplicating battle logic.

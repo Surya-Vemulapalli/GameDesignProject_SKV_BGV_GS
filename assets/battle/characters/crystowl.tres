@@ -7,12 +7,12 @@
 [ext_resource type="Resource" path="res://assets/battle/skills/winter_gust.tres" id="move_1"]
 [ext_resource type="Resource" path="res://assets/battle/skills/soothing_snow.tres" id="move_2"]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/battle/cristowl.png" id="portrait"]
+[ext_resource type="Texture2D" path="res://assets/sprites/battle/crystowl.png" id="portrait"]
 
 [resource]
 script = ExtResource("1")
-character_id = &"cristowl"
-display_name = "Cristowl"
+character_id = &"crystowl"
+display_name = "Crystowl"
 attack_elements = PackedStringArray("ice")
 offense = 57
 defense = 74

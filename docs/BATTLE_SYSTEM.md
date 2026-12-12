@@ -36,7 +36,7 @@ func encounter_jorgan() -> void:
 
 `start_battle()` records the current scene path and starts the transition. Its optional third argument, `members: Array[FighterStats]`, sets the party for this encounter only; an empty array uses `GameState.party`. Supply a nonempty enemy array. Repeated enemy resources are safe: each gets its own Battler, with letter suffixes for duplicate names.
 
-Kelly must be included in every story party. Maximum active party is four; this design rule is the caller's responsibility. The battle currently truncates excess members and warns; it does not enforce Kelly's presence or chapter unlocks. Available definitions: `kelly`, `elementa`, `torchy`, `laminar`, `oozui`, `cristowl`, `bramble`. The chapter-one final boss party is Kelly, Elementa, Torchy.
+Kelly must be included in every story party. Maximum active party is four; this design rule is the caller's responsibility. The battle currently truncates excess members and warns; it does not enforce Kelly's presence or chapter unlocks. Available definitions: `kelly`, `elementa`, `torchy`, `laminar`, `oozui`, `crystowl`, `bramble`. The chapter-one final boss party is Kelly, Elementa, Torchy.
 
 ## Automatic pixel-shatter transition
 
