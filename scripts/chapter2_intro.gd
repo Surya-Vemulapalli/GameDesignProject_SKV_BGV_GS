@@ -6,8 +6,9 @@ class_name Chapter2Intro
 ## 3. He camps out in the backyard (Chapter2Town's camp spot). At night Crystowl and Bramble sneak
 ##    in and steal from the garden; Kelly spots them and they flee to the right.
 ## 4. A Varkle blocks the way; Kelly fights it alone.
-## 5. Kelly tracks them to their hideout behind the oak north of the road. When he gets close they
-##    flee east, off the right side of town, and the chase begins (not built yet).
+## 5. Kelly tracks them to their hiding spots (Chapter2Town.hideouts): behind the oak north of the
+##    road, then behind the oak west of the bar. Each time he gets close they flee east; after the
+##    last spot the chase east, off the right side of town, begins (not built yet).
 ## Chapter 1's flags stay set; while Chapter 2 is active, Chapter1Intro hands character
 ## behaviour to this file.
 
@@ -16,8 +17,7 @@ const DAHLIA_MORNING_DONE := "ch2_dahlia_morning_done"
 const PATH_FIGURED := "ch2_path_figured"
 const CAMPED := "ch2_camped"
 const THIEVES_SPOTTED := "ch2_thieves_spotted"
-## Set when Kelly finds the pair hiding behind the oak north of the road; they flee east and the
-## chase begins.
+## Set when Kelly finds the pair at their last hiding spot; they flee east and the chase begins.
 const THIEVES_FOUND := "ch2_thieves_found"
 ## Right after the thieves' first escape, a Varkle attacks Kelly. Set once Kelly beats it.
 const VARKLE_WON := "ch2_varkle_won"
@@ -86,10 +86,20 @@ const LINES := {
 		["Kelly", "TODO: There you are!"],
 		["Kelly", "TODO: Kelly calls out as they bolt to the right."],
 	],
+	# Finding them again, behind the oak west of the bar.
+	"ch2_thieves_found_2": [
+		["Kelly", "TODO: Found you again!"],
+		["Kelly", "TODO: Kelly calls out as they bolt to the right again."],
+	],
 	"ch2_dahlia_after": [
 		["Dahlia", "TODO: Dahlia's line after the thieves got away."],
 	],
 }
+
+
+## Set when Kelly finds the pair at hiding spot index (0 = the first, see Chapter2Town.hideouts).
+static func hideout_flag(index: int) -> String:
+	return "ch2_hideout_found_%d" % index
 
 
 static func is_active() -> bool:
@@ -173,5 +183,5 @@ static func goals(scene: Node) -> Dictionary:
 	elif not GameState.has_flag(CAMPED):
 		result.camp = town.camp_spot.global_position
 	elif GameState.has_flag(THIEVES_SPOTTED) and not GameState.has_flag(THIEVES_FOUND):
-		result.hideout = town.hideout
+		result.hideout = town.current_hideout()
 	return result
