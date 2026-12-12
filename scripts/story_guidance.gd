@@ -37,7 +37,6 @@ func _process(delta: float) -> void:
 			_reached[key] = true
 		if not _markers.has(key):
 			var label := Label.new()
-			label.text = "v"
 			label.add_theme_font_override("font", _font)
 			label.add_theme_font_size_override("font_size", 24)
 			label.add_theme_color_override("font_color", Color("fff0b5"))
@@ -45,6 +44,7 @@ func _process(delta: float) -> void:
 			add_child(label)
 			_markers[key] = label
 		var marker: Label = _markers[key]
+		marker.text = ">" if key == "east" else "v"
 		marker.visible = not _reached.has(key)
 		marker.position = target + Vector2(-marker.size.x / 2, -105 + sin(_time * 3) * 8)
 
