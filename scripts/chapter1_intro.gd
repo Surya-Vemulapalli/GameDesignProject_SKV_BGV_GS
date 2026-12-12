@@ -172,6 +172,10 @@ static func is_ready_for_seed_talk() -> bool:
 
 ## True when this character shouldn't be in the scene: they've left, or haven't arrived yet.
 static func has_left(npc_id: String) -> bool:
+	if Chapter2Intro.is_active():
+		return Chapter2Intro.has_left(npc_id)
+	if npc_id.begins_with("neighbour_"):
+		return true  # Chapter 2's townsfolk.
 	if npc_id == "elementa" and GameState.has_flag("recruited_elementa"):
 		return true
 	if ARRIVE_AFTER.has(npc_id) and not GameState.has_flag(ARRIVE_AFTER[npc_id]):
@@ -202,6 +206,9 @@ static func plant(plot_index: int, kind: String) -> void:
 
 
 static func talk_to(npc: Node) -> void:
+	if Chapter2Intro.is_active():
+		await Chapter2Intro.talk_to(npc)
+		return
 	var npc_id: String = npc.npc_id
 	if npc_id == "slime_vendor" and not GameState.has_flag(SEED_TALK_DONE):
 		await DialogueBox.show_lines(LINES.yard_locked)

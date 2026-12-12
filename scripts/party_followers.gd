@@ -34,7 +34,8 @@ func _process(delta: float) -> void:
 	var in_sewer: bool = player.get_script().resource_path == "res://scripts/sewer_player.gd"
 	var index := 0
 	for id in ["elementa", "torchy"]:
-		if not GameState.has_flag("recruited_" + id):
+		# In Chapter 2 Kelly starts out alone, so Chapter 1's companions don't follow him.
+		if not GameState.has_flag("recruited_" + id) or Chapter2Intro.is_active():
 			if _followers.has(id):
 				_followers[id].queue_free()
 				_followers.erase(id)
