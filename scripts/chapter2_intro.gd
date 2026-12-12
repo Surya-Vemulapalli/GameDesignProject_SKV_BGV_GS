@@ -1,6 +1,6 @@
 class_name Chapter2Intro
 ## Chapter 2 (Meeting the squad), Part 1 opening:
-## 1. After Chapter 1's ending, Kelly wakes up at home the next morning (begin()).
+## 1. After Chapter 1's ending, Kelly wakes up on the living room couch the next morning (begin()).
 ## 2. Townsfolk around town (and the slime vendor) tell him about goods going missing. Once he's
 ##    heard them all, he realises the thefts follow a path that leads to his farm.
 ## 3. He camps out in the backyard (Chapter2Town's camp spot). At night Crystowl and Bramble sneak
@@ -70,13 +70,14 @@ static func is_active() -> bool:
 	return GameState.has_flag(STARTED)
 
 
-## Starts Chapter 2: the next morning, Kelly wakes up in the master bedroom.
+## Starts Chapter 2: the next morning, Kelly wakes up on the living room couch (Dahlia made him
+## sleep there at the end of Chapter 1).
 static func begin(tree: SceneTree) -> void:
 	GameState.set_flag(STARTED)
 	GameState.party.assign([preload("res://assets/battle/characters/kelly.tres")])  # Kelly on his own.
-	SceneDoor._pending_spawn = ""
-	SceneDoor._pending_facing = ""
-	tree.change_scene_to_file("res://scenes/MasterBedroom.tscn")
+	SceneDoor._pending_spawn = "FromCouch"
+	SceneDoor._pending_facing = "down"
+	tree.change_scene_to_file("res://scenes/House.tscn")
 
 
 static func heard_count() -> int:
