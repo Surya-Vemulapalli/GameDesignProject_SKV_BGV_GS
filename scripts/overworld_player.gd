@@ -14,6 +14,8 @@ const FEET_OFFSET := 30.0
 
 ## Set to false to freeze the player, e.g. while a prompt is open.
 var can_move := true
+## Multiplies speed; set by the ground underfoot (e.g. MudPatch).
+var speed_scale := 1.0
 ## "down", "up", "left" or "right"; picks which idle/walk animation plays.
 var facing := "down"
 
@@ -54,7 +56,7 @@ func _physics_process(_delta: float) -> void:
 	var direction := Vector2.ZERO
 	if can_move:
 		direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	velocity = direction * speed
+	velocity = direction * speed * speed_scale
 	move_and_slide()
 
 	var margin := Vector2(screen_margin, screen_margin)
