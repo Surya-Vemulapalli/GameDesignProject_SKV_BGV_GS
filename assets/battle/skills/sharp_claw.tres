@@ -1,15 +1,13 @@
-[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://dyg7jxuta84xg"]
 
-[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="script"]
+[ext_resource type="Script" uid="uid://1mcfe0wtq16g" path="res://scripts/battle/skill.gd" id="script"]
 
 [resource]
 script = ExtResource("script")
 display_name = "Sharp Claw"
 description = "Neutral | 1.1x power. 15% chance to raise the user's offense by 25% for 3 turns."
-mp_cost = 0
 power = 1.1
 effect = "offense_up"
 effect_strength = 0.25
-effect_turns = 3
 effect_chance = 0.15
 effect_on_self = true

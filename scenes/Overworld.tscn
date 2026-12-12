@@ -18,6 +18,13 @@
 [ext_resource type="Texture2D" uid="uid://2tiwhrtssrgd" path="res://assets/images/BarEntrance.svg" id="bar_entrance"]
 [ext_resource type="Script" uid="uid://c6bsxlk3ohl6j" path="res://scripts/market_burglar.gd" id="burglar_script"]
 [ext_resource type="Texture2D" uid="uid://b0ebnldqbpjwd" path="res://assets/sprites/Troublemaker.png" id="burglar_sheet"]
+[ext_resource type="SpriteFrames" path="res://assets/battle/enemies/sewer_rat_frames.tres" id="ch2_bramble_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/bull_default_frames.tres" id="ch2_bull_frames"]
+[ext_resource type="Script" uid="uid://cxcwgp216kh02" path="res://scripts/camp_spot.gd" id="ch2_camp"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/crystowl_flap_frames.tres" id="ch2_crystowl"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/lizard_default_frames.tres" id="ch2_lizard_frames"]
+[ext_resource type="Script" uid="uid://vvhcyrp4axrf" path="res://scripts/chapter2_town.gd" id="ch2_town"]
+[ext_resource type="Texture2D" uid="uid://ybclixp264sa" path="res://assets/sprites/battle/varkle.png" id="ch2_varkle"]
 [ext_resource type="Script" uid="uid://bqva3pvq578a3" path="res://scripts/chapter1_town.gd" id="chapter1_town"]
 [ext_resource type="Script" uid="uid://ckx8mp2pthbtm" path="res://scripts/depth_sort.gd" id="depth_sort"]
 [ext_resource type="Script" uid="uid://d2vvmk127kyfb" path="res://scripts/garden_hint.gd" id="garden_hint"]
@@ -26,22 +33,19 @@
 [ext_resource type="Script" uid="uid://bow3g73jnvsso" path="res://scripts/scene_music.gd" id="scene_music"]
 [ext_resource type="SpriteFrames" uid="uid://dfh53rmagq8lx" path="res://assets/sprites/slime_frames.tres" id="slime_frames"]
 [ext_resource type="FontFile" uid="uid://deniadk8un6n1" path="res://assets/fonts/Tiny5.ttf" id="tiny5_font"]
-[ext_resource type="Texture2D" uid="uid://coyyd3k0b1wv8" path="res://assets/images/town/House_Hay_4_Purple.png" id="town_bar"]
+[ext_resource type="Texture2D" path="res://assets/images/town/House_Hay_4_Brown.png" id="town_bar"]
 [ext_resource type="Texture2D" uid="uid://w0l1t50v75hn" path="res://assets/images/town/House_Hay_1.png" id="town_house"]
 [ext_resource type="Texture2D" uid="uid://b7blf5msie8ws" path="res://assets/images/town/House_Hay_2.png" id="town_school"]
-[ext_resource type="Script" path="res://scripts/chapter2_town.gd" id="ch2_town"]
-[ext_resource type="Script" path="res://scripts/camp_spot.gd" id="ch2_camp"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/crystowl_flap_frames.tres" id="ch2_crystowl"]
-[ext_resource type="SpriteFrames" path="res://assets/battle/enemies/sewer_rat_frames.tres" id="ch2_bramble_frames"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/bull_default_frames.tres" id="ch2_bull_frames"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/lizard_default_frames.tres" id="ch2_lizard_frames"]
-[ext_resource type="Texture2D" path="res://assets/sprites/battle/varkle.png" id="ch2_varkle"]
+[ext_resource type="Texture2D" path="res://assets/images/town/House_Hay_2_Purple.png" id="town_hall"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_town_school"]
 size = Vector2(302, 216)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_town_bar"]
 size = Vector2(244, 248)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_to_outskirts"]
+size = Vector2(48, 128)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_town_house"]
 size = Vector2(164, 198)
@@ -321,6 +325,35 @@ theme_override_fonts/font = ExtResource("tiny5_font")
 theme_override_font_sizes/font_size = 24
 text = "BAR"
 
+[node name="TownHallGroup" type="Node2D" parent="Chapter1Town"]
+
+[node name="TownHall" type="Sprite2D" parent="Chapter1Town/TownHallGroup"]
+z_index = 1
+texture_filter = 1
+position = Vector2(850, 780)
+scale = Vector2(2, 2)
+texture = ExtResource("town_hall")
+script = ExtResource("depth_sort")
+base_offset = 112.0
+
+[node name="TownHallCollision" type="StaticBody2D" parent="Chapter1Town/TownHallGroup" groups=["town_building"]]
+position = Vector2(850, 780)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/TownHallGroup/TownHallCollision"]
+shape = SubResource("RectangleShape2D_town_school")
+
+[node name="TownHallSign" type="Label" parent="Chapter1Town/TownHallGroup"]
+z_index = 902
+z_as_relative = false
+offset_left = 785.0
+offset_top = 900.0
+offset_right = 785.0
+offset_bottom = 900.0
+theme_override_colors/font_color = Color(1, 0.945098, 0.721569, 1)
+theme_override_fonts/font = ExtResource("tiny5_font")
+theme_override_font_sizes/font_size = 24
+text = "TOWN HALL"
+
 [node name="House1Group" type="Node2D" parent="Chapter1Town" unique_id=1829152436]
 
 [node name="House1" type="Sprite2D" parent="Chapter1Town/House1Group" unique_id=809256950]
@@ -443,7 +476,7 @@ position = Vector2(1180, 1117)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House5Group/House5Collision" unique_id=1493532812]
 shape = SubResource("RectangleShape2D_town_house")
 
-[node name="House6" type="Sprite2D" parent="Chapter1Town"]
+[node name="House6" type="Sprite2D" parent="Chapter1Town" unique_id=2054138248]
 z_index = 1
 texture_filter = 1
 position = Vector2(710, 470)
@@ -452,13 +485,13 @@ texture = ExtResource("town_house")
 script = ExtResource("depth_sort")
 base_offset = 103.0
 
-[node name="House6Collision" type="StaticBody2D" parent="Chapter1Town" groups=["town_building"]]
+[node name="House6Collision" type="StaticBody2D" parent="Chapter1Town" unique_id=2080134407 groups=["town_building"]]
 position = Vector2(710, 470)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House6Collision"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House6Collision" unique_id=1416066914]
 shape = SubResource("RectangleShape2D_town_house")
 
-[node name="House7" type="Sprite2D" parent="Chapter1Town"]
+[node name="House7" type="Sprite2D" parent="Chapter1Town" unique_id=1550768600]
 z_index = 1
 texture_filter = 1
 position = Vector2(1910, 167)
@@ -467,13 +500,13 @@ texture = ExtResource("town_house")
 script = ExtResource("depth_sort")
 base_offset = 103.0
 
-[node name="House7Collision" type="StaticBody2D" parent="Chapter1Town" groups=["town_building"]]
+[node name="House7Collision" type="StaticBody2D" parent="Chapter1Town" unique_id=1922437573 groups=["town_building"]]
 position = Vector2(1910, 167)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House7Collision"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House7Collision" unique_id=93851192]
 shape = SubResource("RectangleShape2D_town_house")
 
-[node name="House8" type="Sprite2D" parent="Chapter1Town"]
+[node name="House8" type="Sprite2D" parent="Chapter1Town" unique_id=95047958]
 z_index = 1
 texture_filter = 1
 position = Vector2(1520, 1117)
@@ -482,13 +515,13 @@ texture = ExtResource("town_house")
 script = ExtResource("depth_sort")
 base_offset = 103.0
 
-[node name="House8Collision" type="StaticBody2D" parent="Chapter1Town" groups=["town_building"]]
+[node name="House8Collision" type="StaticBody2D" parent="Chapter1Town" unique_id=903918407 groups=["town_building"]]
 position = Vector2(1520, 1117)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House8Collision"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House8Collision" unique_id=575833236]
 shape = SubResource("RectangleShape2D_town_house")
 
-[node name="House9" type="Sprite2D" parent="Chapter1Town"]
+[node name="House9" type="Sprite2D" parent="Chapter1Town" unique_id=1550224109]
 z_index = 1
 texture_filter = 1
 position = Vector2(2060, 1117)
@@ -497,17 +530,18 @@ texture = ExtResource("town_house")
 script = ExtResource("depth_sort")
 base_offset = 103.0
 
-[node name="House9Collision" type="StaticBody2D" parent="Chapter1Town" groups=["town_building"]]
+[node name="House9Collision" type="StaticBody2D" parent="Chapter1Town" unique_id=1045690519 groups=["town_building"]]
 position = Vector2(2060, 1117)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House9Collision"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House9Collision" unique_id=1682133689]
 shape = SubResource("RectangleShape2D_town_house")
 
 [node name="World" type="Node2D" parent="." unique_id=466024825]
 scale = Vector2(2, 2)
 
 [node name="ColorRect" type="ColorRect" parent="World" unique_id=1078133678]
-offset_right = 1930.0
+offset_left = 0.5
+offset_right = 1930.5
 offset_bottom = 648.0
 color = Color(0.627451, 0.7529412, 0.4392157, 1)
 
@@ -1586,26 +1620,26 @@ layout_mode = 2
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Chapter2Town" type="Node2D" parent="."]
+[node name="Chapter2Town" type="Node2D" parent="." unique_id=310410035]
 script = ExtResource("ch2_town")
 
-[node name="CampSpot" type="Node2D" parent="Chapter2Town"]
+[node name="CampSpot" type="Node2D" parent="Chapter2Town" unique_id=952308145]
 position = Vector2(480, 620)
 script = ExtResource("ch2_camp")
 
-[node name="Thieves" type="Node2D" parent="Chapter2Town"]
+[node name="Thieves" type="Node2D" parent="Chapter2Town" unique_id=581086036]
 z_index = 2000
 z_as_relative = false
 position = Vector2(430, 340)
 
-[node name="Crystowl" type="AnimatedSprite2D" parent="Chapter2Town/Thieves"]
+[node name="Crystowl" type="AnimatedSprite2D" parent="Chapter2Town/Thieves" unique_id=1108924040]
 texture_filter = 1
 scale = Vector2(0.4, 0.4)
 sprite_frames = ExtResource("ch2_crystowl")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="Bramble" type="AnimatedSprite2D" parent="Chapter2Town/Thieves"]
+[node name="Bramble" type="AnimatedSprite2D" parent="Chapter2Town/Thieves" unique_id=109122875]
 modulate = Color(0.62, 0.42, 0.26, 1)
 texture_filter = 1
 position = Vector2(46, 18)
@@ -1614,18 +1648,30 @@ sprite_frames = ExtResource("ch2_bramble_frames")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="Varkle" type="Sprite2D" parent="Chapter2Town"]
+[node name="Varkle" type="Sprite2D" parent="Chapter2Town" unique_id=627256261]
 visible = false
-texture_filter = 1
 z_as_relative = false
+texture_filter = 1
 position = Vector2(495, 250)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("ch2_varkle")
 offset = Vector2(0, -32)
 
-[node name="Townsfolk" type="Node2D" parent="Chapter2Town"]
+[node name="ToOutskirts" type="Area2D" parent="Chapter2Town"]
+position = Vector2(2290, 320)
+script = ExtResource("8_666lb")
+target_scene = "res://scenes/Outskirts.tscn"
+spawn_point = "FromTown"
+arrival_facing = "right"
+required_flag = "ch2_thieves_found"
+locked_lines = ""
 
-[node name="NeighbourNorth" type="AnimatedSprite2D" parent="Chapter2Town/Townsfolk"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter2Town/ToOutskirts"]
+shape = SubResource("RectangleShape2D_to_outskirts")
+
+[node name="Townsfolk" type="Node2D" parent="Chapter2Town" unique_id=1047142333]
+
+[node name="NeighbourNorth" type="AnimatedSprite2D" parent="Chapter2Town/Townsfolk" unique_id=1223056327]
 texture_filter = 1
 position = Vector2(800, 240)
 scale = Vector2(2, 2)
@@ -1635,7 +1681,7 @@ autoplay = "idle_down"
 script = ExtResource("npc_script")
 npc_id = "neighbour_north"
 
-[node name="NeighbourMiddle" type="AnimatedSprite2D" parent="Chapter2Town/Townsfolk"]
+[node name="NeighbourMiddle" type="AnimatedSprite2D" parent="Chapter2Town/Townsfolk" unique_id=1829981098]
 texture_filter = 1
 position = Vector2(830, 520)
 scale = Vector2(2, 2)
@@ -1645,7 +1691,7 @@ autoplay = "idle_down"
 script = ExtResource("npc_script")
 npc_id = "neighbour_middle"
 
-[node name="NeighbourSouth" type="AnimatedSprite2D" parent="Chapter2Town/Townsfolk"]
+[node name="NeighbourSouth" type="AnimatedSprite2D" parent="Chapter2Town/Townsfolk" unique_id=1707437195]
 modulate = Color(1, 0.95, 0.6, 1)
 texture_filter = 1
 position = Vector2(1650, 1150)
@@ -1660,6 +1706,9 @@ npc_id = "neighbour_south"
 
 [node name="FromHouseFront" type="Marker2D" parent="Spawns" unique_id=596865496]
 position = Vector2(366.60428, 883.1202)
+
+[node name="FromOutskirts" type="Marker2D" parent="Spawns"]
+position = Vector2(2200, 320)
 
 [node name="FromBar" type="Marker2D" parent="Spawns" unique_id=1406457706]
 position = Vector2(1465, 940)

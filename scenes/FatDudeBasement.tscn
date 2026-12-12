@@ -1,0 +1,147 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/scene_door.gd" id="1_xvfbg"]
+[ext_resource type="Script" path="res://scripts/chapter2_basement.gd" id="7_basement"]
+[ext_resource type="Script" path="res://scripts/chapter1_story_interactable.gd" id="8_talk"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/bar_human_yellow_frames.tres" id="2_k8yfx"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/crystowl_flap_frames.tres" id="3_q8725"]
+[ext_resource type="SpriteFrames" path="res://assets/battle/enemies/sewer_rat_frames.tres" id="4_5fk4j"]
+[ext_resource type="Script" path="res://scripts/overworld_player.gd" id="5_tufgw"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="6_umd4d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0s6sv"]
+size = Vector2(1152, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oivw1"]
+size = Vector2(96, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
+size = Vector2(20, 8)
+
+[node name="FatDudeBasement" type="Node2D" unique_id=1101631156]
+
+[node name="Floor" type="ColorRect" parent="." unique_id=1741224808]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.3, 0.25, 0.21, 1)
+
+[node name="BackWall" type="ColorRect" parent="." unique_id=1861673889]
+offset_right = 1152.0
+offset_bottom = 120.0
+mouse_filter = 2
+color = Color(0.17, 0.14, 0.13, 1)
+
+[node name="Step0" type="ColorRect" parent="." unique_id=1817702458]
+offset_left = 80.0
+offset_top = 40.0
+offset_right = 176.0
+offset_bottom = 58.0
+mouse_filter = 2
+color = Color(0.45, 0.36, 0.28, 1)
+
+[node name="Step1" type="ColorRect" parent="." unique_id=990565995]
+offset_left = 80.0
+offset_top = 62.0
+offset_right = 176.0
+offset_bottom = 80.0
+mouse_filter = 2
+color = Color(0.4775, 0.39200002, 0.316, 1)
+
+[node name="Step2" type="ColorRect" parent="." unique_id=91593565]
+offset_left = 80.0
+offset_top = 84.0
+offset_right = 176.0
+offset_bottom = 102.0
+mouse_filter = 2
+color = Color(0.505, 0.42400002, 0.352, 1)
+
+[node name="Step3" type="ColorRect" parent="." unique_id=693748067]
+offset_left = 80.0
+offset_top = 106.0
+offset_right = 176.0
+offset_bottom = 124.0
+mouse_filter = 2
+color = Color(0.53249997, 0.45600003, 0.388, 1)
+
+[node name="Collision" type="StaticBody2D" parent="." unique_id=2062228554]
+
+[node name="BackWall" type="CollisionShape2D" parent="Collision" unique_id=646244931]
+position = Vector2(576, 60)
+shape = SubResource("RectangleShape2D_0s6sv")
+
+[node name="Dim" type="CanvasModulate" parent="." unique_id=682692157]
+color = Color(0.8, 0.75, 0.85, 1)
+
+[node name="Doorways" type="Node2D" parent="." unique_id=790261497]
+
+[node name="ToOutskirts" type="Area2D" parent="Doorways" unique_id=936118796]
+position = Vector2(128, 150)
+script = ExtResource("1_xvfbg")
+target_scene = "res://scenes/Outskirts.tscn"
+spawn_point = "FromHouse"
+arrival_facing = "down"
+required_flag = ""
+locked_lines = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/ToOutskirts" unique_id=514172640]
+shape = SubResource("RectangleShape2D_oivw1")
+
+[node name="Spawns" type="Node2D" parent="." unique_id=2137370991]
+
+[node name="FromStairs" type="Marker2D" parent="Spawns" unique_id=334232089]
+position = Vector2(128, 230)
+
+[node name="Chapter2Basement" type="Node2D" parent="." unique_id=2001246020]
+script = ExtResource("7_basement")
+
+[node name="FatDude" type="AnimatedSprite2D" parent="Chapter2Basement" unique_id=714495302]
+texture_filter = 1
+position = Vector2(780, 380)
+scale = Vector2(0.62, 0.46)
+sprite_frames = ExtResource("2_k8yfx")
+animation = &"idle_left"
+
+[node name="Talk" type="Node2D" parent="Chapter2Basement/FatDude"]
+script = ExtResource("8_talk")
+kind = "harold"
+
+[node name="Crystowl" type="AnimatedSprite2D" parent="Chapter2Basement" unique_id=145948752]
+texture_filter = 1
+position = Vector2(660, 390)
+scale = Vector2(0.4, 0.4)
+sprite_frames = ExtResource("3_q8725")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Bramble" type="AnimatedSprite2D" parent="Chapter2Basement" unique_id=590706838]
+modulate = Color(0.62, 0.42, 0.26, 1)
+texture_filter = 1
+position = Vector2(670, 440)
+scale = Vector2(0.12, 0.12)
+sprite_frames = ExtResource("4_5fk4j")
+animation = &"idle"
+autoplay = "idle"
+flip_h = true
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=98191755 groups=["player"]]
+position = Vector2(128, 230)
+motion_mode = 1
+script = ExtResource("5_tufgw")
+bounds = Rect2(0, 96, 1152, 552)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=439924184]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("6_umd4d")
+animation = &"idle_down"
+
+[node name="Feet" type="CollisionShape2D" parent="Player" unique_id=178133145]
+position = Vector2(0, 26)
+shape = SubResource("RectangleShape2D_feet")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=794538650]
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 648

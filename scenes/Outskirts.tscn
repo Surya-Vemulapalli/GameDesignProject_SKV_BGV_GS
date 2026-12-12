@@ -1,0 +1,275 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" path="res://assets/spritesheets/roads2W.png" id="1_csby1"]
+[ext_resource type="Texture2D" path="res://assets/images/Oak_Tree.png" id="2_ir1ql"]
+[ext_resource type="Script" path="res://scripts/depth_sort.gd" id="3_afhc0"]
+[ext_resource type="Texture2D" path="res://assets/images/town/House_Hay_1.png" id="4_plrfs"]
+[ext_resource type="Script" path="res://scripts/scene_door.gd" id="5_b7j2y"]
+[ext_resource type="Script" path="res://scripts/field_encounters.gd" id="6_q6e7x"]
+[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="7_x7dv7"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/varkle.tres" id="8_sfgaq"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/colamus.tres" id="9_h34n8"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/woodall.tres" id="9_woodall"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/stoneskua.tres" id="9_stoneskua"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/sludge_snake.tres" id="9_sludge_snake"]
+[ext_resource type="Script" path="res://scripts/chapter2_chase.gd" id="10_bawf3"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/crystowl_flap_frames.tres" id="11_ogcbr"]
+[ext_resource type="SpriteFrames" path="res://assets/battle/enemies/sewer_rat_frames.tres" id="12_4dj7l"]
+[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Overworld.ogg" id="13_xh3f7"]
+[ext_resource type="Script" path="res://scripts/scene_music.gd" id="14_dun11"]
+[ext_resource type="Script" path="res://scripts/overworld_player.gd" id="15_406lj"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="16_q5pd8"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gacct"]
+texture = ExtResource("1_csby1")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_fbxfn"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_gacct")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_666lb"]
+size = Vector2(18, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_town_house"]
+size = Vector2(164, 198)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i8rc1"]
+size = Vector2(40, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ma6me"]
+size = Vector2(48, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
+size = Vector2(20, 8)
+
+[node name="Outskirts" type="Node2D" unique_id=625497162]
+
+[node name="World" type="Node2D" parent="." unique_id=131538636]
+scale = Vector2(2, 2)
+
+[node name="Grass" type="ColorRect" parent="World" unique_id=1152320151]
+offset_right = 1152.0
+offset_bottom = 324.0
+color = Color(0.627451, 0.7529412, 0.4392157, 1)
+
+[node name="Road" type="TileMapLayer" parent="World" unique_id=1755090034]
+position = Vector2(0, -1)
+tile_map_data = PackedByteArray("AAACAAcA//////////8DAAcA//////////8EAAcA//////////8FAAcA//////////8GAAcA//////////8HAAcA//////////8IAAcA//////////8JAAcA//////////8MAAcA//////////8NAAcA//////////8OAAcA//////////8PAAcA//////////8BAAcA//////////8BAAYA//////////8BAAUA//////////8BAAQA//////////8BAAMA//////////8BAAIAAAACAAAAAAABAAEA//////////8BAAAA//////////8BAAgA//////////8BAAkA//////////8BAAoA//////////8AAAcA//////////8QAAcA//////////8RAAcA//////////8LAAcA//////////8KAAcA//////////8KAAYA//////////8KAAUA//////////8KAAQA//////////8KAAMA//////////8KAAIAAAACAAAAAAAKAAEA//////////8KAAAA//////////8KAAgA//////////8KAAkA//////////8KAAoA//////////8AAAIAAAACAAAAAAACAAIAAAACAAAAAAADAAIAAAACAAAAAAAEAAIAAAACAAAAAAAFAAIAAAACAAAAAAAGAAIAAAACAAAAAAAHAAIAAAACAAAAAAAIAAIAAAACAAAAAAAJAAIAAAACAAAAAAALAAIAAAACAAAAAAAMAAIAAAACAAAAAAANAAIAAAACAAAAAAAOAAIAAAACAAAAAAAPAAIAAAACAAAAAAAQAAIAAAACAAAAAAARAAIAAAACAAAAAAASAAIA//////////8TAAIA//////////8UAAIA//////////8VAAIA//////////8WAAIA//////////8XAAIA//////////8SAAcA//////////8TAAcA//////////8UAAcA//////////8VAAcA//////////8WAAcA//////////8XAAcA//////////8TAAMA//////////8TAAQA//////////8TAAUA//////////8TAAYA//////////8TAAgA//////////8TAAkA//////////8TAAoA//////////8TAAEA//////////8TAAAA//////////8YAAIA//////////8ZAAIA//////////8aAAIA//////////8bAAIA//////////8cAAIA//////////8YAAcA//////////8ZAAcA//////////8aAAcA//////////8bAAcA//////////8cAAcA//////////8dAAcA//////////8cAAMA//////////8cAAQA//////////8cAAUA//////////8cAAYA//////////8cAAgA//////////8cAAkA//////////8cAAoA//////////8cAAEA//////////8cAAAA//////////8dAAIA//////////8eAAIA//////////8eAAcA//////////8=")
+tile_set = SubResource("TileSet_fbxfn")
+
+[node name="Trees" type="Node2D" parent="World" unique_id=736381765]
+
+[node name="OakTree1" type="Sprite2D" parent="World/Trees" unique_id=501305063]
+position = Vector2(130, 55)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_ir1ql")
+script = ExtResource("3_afhc0")
+base_offset = 66.0
+
+[node name="OakTree2" type="Sprite2D" parent="World/Trees" unique_id=1124595981]
+position = Vector2(320, 270)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_ir1ql")
+script = ExtResource("3_afhc0")
+base_offset = 66.0
+
+[node name="OakTree3" type="Sprite2D" parent="World/Trees" unique_id=993347950]
+position = Vector2(490, 50)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_ir1ql")
+script = ExtResource("3_afhc0")
+base_offset = 66.0
+
+[node name="OakTree4" type="Sprite2D" parent="World/Trees" unique_id=561050451]
+position = Vector2(660, 280)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_ir1ql")
+script = ExtResource("3_afhc0")
+base_offset = 66.0
+
+[node name="OakTree5" type="Sprite2D" parent="World/Trees" unique_id=1752466415]
+position = Vector2(790, 55)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_ir1ql")
+script = ExtResource("3_afhc0")
+base_offset = 66.0
+
+[node name="OakTree6" type="Sprite2D" parent="World/Trees" unique_id=238817654]
+position = Vector2(950, 270)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_ir1ql")
+script = ExtResource("3_afhc0")
+base_offset = 66.0
+
+[node name="OakTree7" type="Sprite2D" parent="World/Trees" unique_id=717214992]
+position = Vector2(75, 280)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_ir1ql")
+script = ExtResource("3_afhc0")
+base_offset = 66.0
+
+[node name="OakTree8" type="Sprite2D" parent="World/Trees" unique_id=278019823]
+position = Vector2(1120, 60)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_ir1ql")
+script = ExtResource("3_afhc0")
+base_offset = 66.0
+
+[node name="Collision" type="StaticBody2D" parent="World" unique_id=1886247595]
+
+[node name="OakTree1" type="CollisionShape2D" parent="World/Collision" unique_id=1145943144]
+position = Vector2(130, 79)
+shape = SubResource("RectangleShape2D_666lb")
+
+[node name="OakTree2" type="CollisionShape2D" parent="World/Collision" unique_id=262698881]
+position = Vector2(320, 294)
+shape = SubResource("RectangleShape2D_666lb")
+
+[node name="OakTree3" type="CollisionShape2D" parent="World/Collision" unique_id=1087990113]
+position = Vector2(490, 74)
+shape = SubResource("RectangleShape2D_666lb")
+
+[node name="OakTree4" type="CollisionShape2D" parent="World/Collision" unique_id=822777951]
+position = Vector2(660, 304)
+shape = SubResource("RectangleShape2D_666lb")
+
+[node name="OakTree5" type="CollisionShape2D" parent="World/Collision" unique_id=10223668]
+position = Vector2(790, 79)
+shape = SubResource("RectangleShape2D_666lb")
+
+[node name="OakTree6" type="CollisionShape2D" parent="World/Collision" unique_id=903639088]
+position = Vector2(950, 294)
+shape = SubResource("RectangleShape2D_666lb")
+
+[node name="OakTree7" type="CollisionShape2D" parent="World/Collision" unique_id=554746370]
+position = Vector2(75, 304)
+shape = SubResource("RectangleShape2D_666lb")
+
+[node name="OakTree8" type="CollisionShape2D" parent="World/Collision" unique_id=25166985]
+position = Vector2(1120, 84)
+shape = SubResource("RectangleShape2D_666lb")
+
+[node name="FatDudeHouse" type="Node2D" parent="." unique_id=229046291]
+
+[node name="House" type="Sprite2D" parent="FatDudeHouse" unique_id=1435428115]
+z_index = 1
+texture_filter = 1
+position = Vector2(2050, 150)
+scale = Vector2(2, 2)
+texture = ExtResource("4_plrfs")
+script = ExtResource("3_afhc0")
+base_offset = 103.0
+
+[node name="HouseCollision" type="StaticBody2D" parent="FatDudeHouse" unique_id=1075651175]
+position = Vector2(2050, 150)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FatDudeHouse/HouseCollision" unique_id=519096799]
+shape = SubResource("RectangleShape2D_town_house")
+
+[node name="Doorways" type="Node2D" parent="." unique_id=1333295518]
+
+[node name="ToTown" type="Area2D" parent="Doorways" unique_id=1530374047]
+position = Vector2(12, 320)
+script = ExtResource("5_b7j2y")
+target_scene = "res://scenes/Overworld.tscn"
+spawn_point = "FromOutskirts"
+arrival_facing = "left"
+required_flag = ""
+locked_lines = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/ToTown" unique_id=170487722]
+shape = SubResource("RectangleShape2D_i8rc1")
+
+[node name="HouseDoor" type="Area2D" parent="Doorways" unique_id=1591405447]
+position = Vector2(2050, 262)
+script = ExtResource("5_b7j2y")
+target_scene = "res://scenes/FatDudeBasement.tscn"
+spawn_point = "FromStairs"
+arrival_facing = "down"
+required_flag = "ch2_thieves_in_house"
+locked_lines = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/HouseDoor" unique_id=1775210901]
+shape = SubResource("RectangleShape2D_ma6me")
+
+[node name="Spawns" type="Node2D" parent="." unique_id=48121052]
+
+[node name="FromTown" type="Marker2D" parent="Spawns" unique_id=101093684]
+position = Vector2(90, 320)
+
+[node name="FromHouse" type="Marker2D" parent="Spawns" unique_id=411003876]
+position = Vector2(2050, 312)
+
+[node name="Encounters" type="Node" parent="." unique_id=934897475]
+script = ExtResource("6_q6e7x")
+enemy_pool = Array[ExtResource("7_x7dv7")]([ExtResource("8_sfgaq"), ExtResource("9_h34n8"), ExtResource("9_woodall"), ExtResource("9_stoneskua"), ExtResource("9_sludge_snake")])
+
+[node name="Chapter2Chase" type="Node2D" parent="." unique_id=1705953286]
+script = ExtResource("10_bawf3")
+
+[node name="Thieves" type="Node2D" parent="Chapter2Chase" unique_id=793119726]
+z_index = 2000
+z_as_relative = false
+position = Vector2(430, 340)
+
+[node name="Crystowl" type="AnimatedSprite2D" parent="Chapter2Chase/Thieves" unique_id=1334926643]
+texture_filter = 1
+scale = Vector2(0.4, 0.4)
+sprite_frames = ExtResource("11_ogcbr")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Bramble" type="AnimatedSprite2D" parent="Chapter2Chase/Thieves" unique_id=1246396634]
+modulate = Color(0.62, 0.42, 0.26, 1)
+texture_filter = 1
+position = Vector2(46, 18)
+scale = Vector2(0.12, 0.12)
+sprite_frames = ExtResource("12_4dj7l")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1968423143]
+stream = ExtResource("13_xh3f7")
+volume_db = -10.0
+script = ExtResource("14_dun11")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=2088979834 groups=["player"]]
+position = Vector2(90, 320)
+motion_mode = 1
+script = ExtResource("15_406lj")
+bounds = Rect2(0, 0, 2304, 648)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1715494272]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("16_q5pd8")
+animation = &"idle_down"
+
+[node name="Feet" type="CollisionShape2D" parent="Player" unique_id=1581717514]
+position = Vector2(0, 26)
+shape = SubResource("RectangleShape2D_feet")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=693920640]
+limit_left = 0
+limit_top = 0
+limit_right = 2304
+limit_bottom = 648

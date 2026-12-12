@@ -21,9 +21,10 @@ const SPEAKER := "Burglar"
 @export var distance_from_player: float = 56.0
 ## How far (screen pixels) off to the right he walks in from / runs off to.
 @export var offscreen_distance: float = 640.0
-## Seconds to walk in, and to run away.
-@export var walk_in_time: float = 1.6
-@export var run_time: float = 1.0
+## Speeds (pixels per second) to walk in and to run away. He goes around buildings and other solid
+## things on the way (see WalkGrid).
+@export var walk_in_speed: float = 400.0
+@export var run_speed: float = 640.0
 ## Distance from his position down to his feet, for drawing order (see DepthSort).
 @export var feet_offset: float = 30.0
 ## Solid area at his feet (screen pixels), like other characters' (see Npc). Only solid while he's
@@ -83,9 +84,8 @@ func walk_in() -> void:
 	global_position = spot + Vector2(offscreen_distance, 0)
 	frame = FRAME_FACE_LEFT
 	show()
-	var tween := create_tween()
-	tween.tween_property(self, "global_position", spot, walk_in_time)
-	await tween.finished
+	global_position = _walk_grid(player).find_path(spot + Vector2(0, feet_offset), global_position + Vector2(0, feet_offset))[-1] - Vector2(0, feet_offset)  # A spot he can walk from.
+	await WalkGrid.walk(self, _walk_grid(player), spot, walk_in_speed, Vector2(0, feet_offset))
 
 
 func _play_aftermath() -> void:
@@ -101,9 +101,8 @@ func _play_aftermath() -> void:
 	if player:
 		player.can_move = false
 	frame = FRAME_FACE_RIGHT
-	var tween := create_tween()
-	tween.tween_property(self, "global_position:x", global_position.x + offscreen_distance, run_time)
-	await tween.finished
+	if player:
+		await WalkGrid.walk(self, _walk_grid(player), global_position + Vector2(offscreen_distance, 0), run_speed, Vector2(0, feet_offset))
 	hide()
 
 	var vendor := _find_vendor()
@@ -112,6 +111,11 @@ func _play_aftermath() -> void:
 	GameState.set_flag(Chapter1Intro.GOT_FREE_WHEAT_SEEDS)
 	await DialogueBox.show_lines(Chapter1Intro.LINES.slime_vendor_thanks)
 	queue_free()
+
+
+## The walkable ground; neither Kelly nor the burglar himself counts as an obstacle.
+func _walk_grid(player: Node2D) -> WalkGrid:
+	return WalkGrid.new(self, player.bounds, [player.get_rid(), (get_node("FeetCollision") as StaticBody2D).get_rid()], [], feet_size)
 
 
 func _player() -> Node2D:

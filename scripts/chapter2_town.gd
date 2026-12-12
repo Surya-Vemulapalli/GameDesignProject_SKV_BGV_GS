@@ -8,25 +8,33 @@ extends Node2D
 ## Where the thieves come over the fence and where they head (a garden plot), in screen pixels.
 @export var thieves_enter := Vector2(430, 340)
 @export var thieves_target := Vector2(352, 500)
-@export var sneak_time: float = 2.5
-@export var flee_time: float = 1.6
+## Walking speeds (pixels per second). All movement goes around buildings, trees and other solid
+## things (see WalkGrid), except that the pair climb over the backyard fence (fence_shapes).
+@export var sneak_speed: float = 70.0
+@export var flee_speed: float = 560.0
 ## How far they run to the right (east, toward the edge of town) when Kelly spots them.
 @export var flee_distance: float = 900.0
+## The backyard fence's collision shapes, which the pair climb over on the camp-out night.
+@export var fence_shapes: Array[NodePath] = [^"../World/Collision/FenceTop", ^"../World/Collision/FenceLeft", ^"../World/Collision/FenceRight", ^"../World/Collision/FenceBottomLeft", ^"../World/Collision/FenceBottomRight"]
+## Where the pair's feet are, below Crystowl's position, for finding their way around things.
+@export var thieves_feet := Vector2(0, 14)
 ## How far behind Crystowl Bramble follows along her path, in screen pixels.
 @export var follow_gap: float = 52.0
-## After the camp-out: where the pair hide (behind the oak north of the road), how close Kelly
-## gets before they're found, and how far / how fast they run east from there.
-@export var hideout := Vector2(495, 45)
+## After the camp-out the pair hide at each of these spots in turn: first behind the oak north of
+## the road, then behind the oak west of the bar. When Kelly gets within found_distance they run
+## east (chase_flee_distance at chase_flee_speed) and move on to the next spot.
+@export var hideouts: Array[Vector2] = [Vector2(495, 45), Vector2(1180, 690)]
 @export var found_distance: float = 120.0
 ## While hiding, Bramble tucks in this close behind Crystowl so the oak hides them both.
 @export var hiding_gap: float = 28.0
 ## The Varkle that attacks after the thieves escape: where it charges in from (relative to Kelly),
-## where it stops (relative to Kelly), and how long the charge takes.
+## where it stops (relative to Kelly; it stops short if something's in the way), and how fast it
+## charges (pixels per second).
 @export var varkle_charge_from := Vector2(520, 0)
 @export var varkle_stop_at := Vector2(70, 0)
-@export var varkle_charge_time: float = 0.8
+@export var varkle_charge_speed: float = 560.0
 @export var chase_flee_distance: float = 1400.0
-@export var chase_flee_time: float = 2.2
+@export var chase_flee_speed: float = 640.0
 ## The crop they take (hidden from then on).
 @export var stolen_crop: NodePath = ^"../World/Crops/Carrot1"
 
@@ -40,6 +48,10 @@ var _night: CanvasModulate
 ## Where Crystowl has been, newest last; Bramble walks along it follow_gap behind her.
 var _trail: Array[Vector2] = []
 var _line_active := false
+## Walkable ground (see WalkGrid), built when first needed: everything solid, and the same but with
+## the backyard fence passable.
+var _grid: WalkGrid
+var _fence_grid: WalkGrid
 
 @onready var camp_spot: Node2D = $CampSpot
 ## The pair: the Thieves node is Crystowl's position (she leads); Bramble trails behind her.
@@ -49,6 +61,8 @@ var _line_active := false
 @onready var bramble: AnimatedSprite2D = $Thieves/Bramble
 ## Attacks Kelly right after the thieves' first escape (see Chapter2Intro.VARKLE_WON).
 @onready var varkle: Sprite2D = $Varkle
+## The way out east to the outskirts (open once the thieves have run off that way).
+@onready var outskirts_door: Area2D = $ToOutskirts
 
 
 func _ready() -> void:
@@ -81,10 +95,12 @@ func _process(_delta: float) -> void:
 	crystowl.play(&"fly" if _line_active else &"idle")  # Flaps while the pair are on the move.
 	if varkle.visible:
 		DepthSort.apply(varkle, 0)
-	if _waiting_at_hideout() and not busy and is_instance_valid(_player):
-		# Hiding behind the oak: drawn in depth order, so the canopy covers them like it does Kelly.
+	if thieves.visible:
+		# Drawn in depth order, so trees and buildings cover them like they do Kelly, whether they're
+		# hiding behind the oak or running past.
 		DepthSort.apply(thieves, 30)
-		if not _varkle_in_the_way() and _player.global_position.distance_to(hideout) <= found_distance:
+	if _waiting_at_hideout() and not busy and is_instance_valid(_player):
+		if not _varkle_in_the_way() and _player.global_position.distance_to(current_hideout()) <= found_distance:
 			_thieves_found()
 
 
@@ -102,42 +118,58 @@ func _varkle_attacks() -> void:
 	varkle.flip_h = stop.x > start.x  # Enemy art faces left.
 	varkle.show()
 	_player.facing = "right" if stop.x > _player.global_position.x else "left"
-	var charge := create_tween()
-	charge.tween_property(varkle, "global_position", stop, varkle_charge_time)
-	await charge.finished
+	await WalkGrid.walk(varkle, _walk_grid(false), stop, varkle_charge_speed)
 	await _say(Chapter2Intro.LINES.ch2_varkle)
 	var enemies: Array[FighterStats] = [Chapter2Intro.VARKLE]
 	var party: Array[FighterStats] = [Chapter2Intro.KELLY]
 	GameState.start_battle(enemies, false, party, Chapter2Intro.VARKLE_WON)
 
 
+## How many hiding spots Kelly has found them at so far.
+func _hideouts_found() -> int:
+	var count := 0
+	while count < hideouts.size() and GameState.has_flag(Chapter2Intro.hideout_flag(count)):
+		count += 1
+	return count
+
+
+## Where the pair are hiding now.
+func current_hideout() -> Vector2:
+	return hideouts[mini(_hideouts_found(), hideouts.size() - 1)]
+
+
 func _waiting_at_hideout() -> bool:
 	return GameState.has_flag(Chapter2Intro.THIEVES_SPOTTED) and not GameState.has_flag(Chapter2Intro.THIEVES_FOUND)
 
 
-## The pair at their hideout, single file, Crystowl in front (to the right, the way they'll run).
+## The pair at their current hiding spot, single file, Crystowl in front (to the right, the way
+## they'll run).
 func _place_at_hideout() -> void:
-	thieves.global_position = hideout
+	var spot := current_hideout()
+	thieves.global_position = spot
 	_start_line(Vector2.RIGHT)
 	_line_active = false
-	bramble.global_position = hideout + Vector2(-hiding_gap, 14)
+	bramble.global_position = spot + Vector2(-hiding_gap, 14)
 	thieves.show()
 
 
-## Kelly finds them; they bolt to the right, east off the edge of town, and the chase begins.
+## Kelly finds them; they bolt to the right, east. Off-screen they hide at the next spot; after the
+## last spot the chase east begins.
 func _thieves_found() -> void:
 	busy = true
-	await _say(Chapter2Intro.LINES.ch2_thieves_found)
-	thieves.z_index = 2000  # Above the scenery while they run.
+	var index := _hideouts_found()
+	await _say(Chapter2Intro.LINES["ch2_thieves_found" if index == 0 else "ch2_thieves_found_%d" % (index + 1)])
 	# Bramble starts from where he's tucked in and falls back to the usual gap as they run.
 	_trail = [bramble.global_position - Vector2(0, 14), thieves.global_position]
 	_line_active = true
-	var flee := create_tween()
-	flee.tween_property(thieves, "global_position:x", thieves.global_position.x + chase_flee_distance, chase_flee_time)
-	await flee.finished
+	await WalkGrid.walk(thieves, _walk_grid(false), thieves.global_position + Vector2(chase_flee_distance, 0), chase_flee_speed, thieves_feet)
 	_line_active = false
 	thieves.hide()
-	GameState.set_flag(Chapter2Intro.THIEVES_FOUND)
+	GameState.set_flag(Chapter2Intro.hideout_flag(index))
+	if index + 1 >= hideouts.size():
+		GameState.set_flag(Chapter2Intro.THIEVES_FOUND)
+	else:
+		_place_at_hideout()  # Already at the next spot, out of sight.
 	busy = false
 	_player.can_move = true
 
@@ -205,9 +237,7 @@ func start_camp_out() -> void:
 	thieves.global_position = thieves_enter
 	_start_line(thieves_target - thieves_enter)
 	thieves.show()
-	var sneak := create_tween()
-	sneak.tween_property(thieves, "global_position", thieves_target, sneak_time)
-	await sneak.finished
+	await WalkGrid.walk(thieves, _walk_grid(true), thieves_target, sneak_speed, thieves_feet)
 	await get_tree().create_timer(0.6).timeout
 	GameState.set_flag(STOLEN_CROP_FLAG)
 	_hide_stolen_crop()
@@ -222,9 +252,7 @@ func start_camp_out() -> void:
 	await regroup.finished
 	_start_line(Vector2.RIGHT)
 	# Then off to the right, over the side fence and east out of town; the chase starts here.
-	var flee := create_tween()
-	flee.tween_property(thieves, "global_position:x", thieves.global_position.x + flee_distance, flee_time)
-	await flee.finished
+	await WalkGrid.walk(thieves, _walk_grid(true), thieves.global_position + Vector2(flee_distance, 0), flee_speed, thieves_feet)
 	_line_active = false
 	thieves.hide()
 	GameState.set_flag(Chapter2Intro.CAMPED)
@@ -233,6 +261,19 @@ func start_camp_out() -> void:
 	# Then a Varkle attacks. After the battle Overworld reloads in daylight with the pair hiding
 	# behind the oak north of the road (see _ready).
 	_varkle_attacks()
+
+
+## The walkable ground, with the backyard fence passable or not. Kelly himself isn't an obstacle.
+func _walk_grid(fence_passable: bool) -> WalkGrid:
+	if fence_passable and _fence_grid == null:
+		var fence: Array[Node] = []
+		for path in fence_shapes:
+			if has_node(path):
+				fence.append(get_node(path))
+		_fence_grid = WalkGrid.new(self, _player.bounds, [_player.get_rid()], fence)
+	elif not fence_passable and _grid == null:
+		_grid = WalkGrid.new(self, _player.bounds, [_player.get_rid()])
+	return _fence_grid if fence_passable else _grid
 
 
 func _say(lines: Array) -> void:

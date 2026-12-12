@@ -6,8 +6,16 @@ class_name Chapter2Intro
 ## 3. He camps out in the backyard (Chapter2Town's camp spot). At night Crystowl and Bramble sneak
 ##    in and steal from the garden; Kelly spots them and they flee to the right.
 ## 4. A Varkle blocks the way; Kelly fights it alone.
-## 5. Kelly tracks them to their hideout behind the oak north of the road. When he gets close they
-##    flee east, off the right side of town, and the chase begins (not built yet).
+## 5. Kelly tracks them to their hiding spots (Chapter2Town.hideouts): behind the oak north of the
+##    road, then behind the oak west of the bar. Each time he gets close they flee east; after the
+##    last spot they run off the right side of town.
+## 6. In the outskirts east of town (Outskirts.tscn, random Varkle/Colamus/Woodall/Stoneskua/Sludge-snake encounters) Kelly sees
+##    them run into the house at the end of the road (Chapter2Chase), and follows them inside.
+## 7. In the basement (FatDudeBasement.tscn) Harold, the old man who owns them, is beating them.
+##    Kelly goes up to him, and Kelly, Crystowl and Bramble fight him together (Chapter2Basement);
+##    afterwards the pair join Kelly.
+## 8. When Kelly leaves Harold's house, Torchy calls: there's a hostile takeover in Remi Town.
+##    Part 2 is not built yet.
 ## Chapter 1's flags stay set; while Chapter 2 is active, Chapter1Intro hands character
 ## behaviour to this file.
 
@@ -16,14 +24,25 @@ const DAHLIA_MORNING_DONE := "ch2_dahlia_morning_done"
 const PATH_FIGURED := "ch2_path_figured"
 const CAMPED := "ch2_camped"
 const THIEVES_SPOTTED := "ch2_thieves_spotted"
-## Set when Kelly finds the pair hiding behind the oak north of the road; they flee east and the
-## chase begins.
+## Set when Kelly finds the pair at their last hiding spot; they flee east and the chase begins.
 const THIEVES_FOUND := "ch2_thieves_found"
 ## Right after the thieves' first escape, a Varkle attacks Kelly. Set once Kelly beats it.
 const VARKLE_WON := "ch2_varkle_won"
 ## TODO: Varkle's stats in this file are placeholders until the design is set.
 const VARKLE := preload("res://assets/battle/enemies/varkle.tres")
 const KELLY := preload("res://assets/battle/characters/kelly.tres")
+const CRYSTOWL := preload("res://assets/battle/characters/crystowl.tres")
+const BRAMBLE := preload("res://assets/battle/characters/bramble.tres")
+## Set once Kelly has seen the pair run into the house at the end of the outskirts road.
+const THIEVES_IN_HOUSE := "ch2_thieves_in_house"
+## The basement boss fight (Kelly, Crystowl and Bramble against the pair's owner).
+const FAT_DUDE_WON := "ch2_fat_dude_won"
+## Harold (the story's "Fat Dude"). TODO: his stats and battle sprite are placeholders.
+const FAT_DUDE := preload("res://assets/battle/enemies/fat_dude.tres")
+## Set after the fight, once Crystowl and Bramble have joined Kelly's party.
+const SQUAD_JOINED := "ch2_crystowl_bramble_joined"
+## Set after Torchy's call about the hostile takeover in Remi Town (on leaving Harold's house).
+const TORCHY_CALLED := "ch2_torchy_called"
 ## Everyone Kelly asks about the thefts. Each has an Npc with this npc_id in the Overworld.
 const TOWNSFOLK := ["neighbour_north", "neighbour_middle", "neighbour_south", "slime_vendor"]
 
@@ -86,10 +105,40 @@ const LINES := {
 		["Kelly", "TODO: There you are!"],
 		["Kelly", "TODO: Kelly calls out as they bolt to the right."],
 	],
+	# Finding them again, behind the oak west of the bar.
+	"ch2_thieves_found_2": [
+		["Kelly", "TODO: Found you again!"],
+		["Kelly", "TODO: Kelly calls out as they bolt to the right again."],
+	],
 	"ch2_dahlia_after": [
 		["Dahlia", "TODO: Dahlia's line after the thieves got away."],
 	],
+	# The outskirts: Kelly catches sight of them just before they run into the house.
+	"ch2_outskirts": [
+		["Kelly", "TODO: There they are! Where are they going?"],
+	],
+	# The basement: Kelly walks in on the old man beating them.
+	"ch2_basement": [
+		["Harold", "TODO: the old man yells at Crystowl and Bramble for coming back empty-handed."],
+		["Kelly", "TODO: Kelly steps in."],
+		["Harold", "TODO: the old man turns on Kelly."],
+	],
+	# Leaving Harold's house: Torchy calls Kelly.
+	"ch2_torchy_call": [
+		["Torchy", "Kelly! There's a hostile takeover going on in Remi Town!"],
+		["Kelly", "TODO: Kelly's reply."],
+	],
+	# After the fight: Crystowl and Bramble join Kelly.
+	"ch2_fat_dude_after": [
+		["Kelly", "TODO: Kelly talks to Crystowl and Bramble."],
+		["Crystowl", "TODO: Crystowl and Bramble decide to come with Kelly."],
+	],
 }
+
+
+## Set when Kelly finds the pair at hiding spot index (0 = the first, see Chapter2Town.hideouts).
+static func hideout_flag(index: int) -> String:
+	return "ch2_hideout_found_%d" % index
 
 
 static func is_active() -> bool:
@@ -145,8 +194,14 @@ static func talk_to(npc: Node) -> void:
 
 ## The on-screen objective for the current step.
 static func objective() -> String:
+	if GameState.has_flag(TORCHY_CALLED):
+		return "Head to Remi Town. (Part 2 is not built yet.)"
+	if GameState.has_flag(SQUAD_JOINED):
+		return "Leave Harold's house."
+	if GameState.has_flag(THIEVES_IN_HOUSE):
+		return "Follow the thieves into the house at the end of the road."
 	if GameState.has_flag(THIEVES_FOUND):
-		return "Chase the thieves east, off the right side of town. (Not built yet.)"
+		return "Chase the thieves east, off the right side of town."
 	if GameState.has_flag(THIEVES_SPOTTED):
 		return "Track down the thieves."
 	if GameState.has_flag(PATH_FIGURED):
@@ -157,6 +212,16 @@ static func objective() -> String:
 ## Where StoryGuidance draws its arrows in the Overworld for the current step.
 static func goals(scene: Node) -> Dictionary:
 	var result := {}
+	var basement := scene.get_node_or_null("Chapter2Basement")
+	if basement:
+		if basement.waiting_for_kelly:
+			result.harold = basement.fat_dude.global_position
+		return result
+	var chase := scene.get_node_or_null("Chapter2Chase")
+	if chase:
+		if not chase.busy and GameState.has_flag(THIEVES_IN_HOUSE) and not GameState.has_flag(FAT_DUDE_WON):
+			result.house = chase.house_door.global_position
+		return result
 	var town := scene.get_node_or_null("Chapter2Town")
 	if town == null:
 		if not GameState.has_flag(DAHLIA_MORNING_DONE):
@@ -173,5 +238,23 @@ static func goals(scene: Node) -> Dictionary:
 	elif not GameState.has_flag(CAMPED):
 		result.camp = town.camp_spot.global_position
 	elif GameState.has_flag(THIEVES_SPOTTED) and not GameState.has_flag(THIEVES_FOUND):
-		result.hideout = town.hideout
+		result.hideout = town.current_hideout()
+	elif GameState.has_flag(THIEVES_FOUND) and not GameState.has_flag(FAT_DUDE_WON):
+		result.east = town.outskirts_door.global_position
 	return result
+
+
+## The objective text in the corner of the screen, styled like the rest of the HUD. Its owner
+## keeps the text up to date.
+static func add_objective_label(owner_node: Node) -> Label:
+	var hud := CanvasLayer.new()
+	owner_node.add_child(hud)
+	var label := Label.new()
+	label.position = Vector2(24, 16)
+	label.add_theme_font_override("font", preload("res://assets/fonts/Tiny5.ttf"))
+	label.add_theme_font_size_override("font_size", 25)
+	label.add_theme_color_override("font_shadow_color", Color.BLACK)
+	label.add_theme_constant_override("shadow_offset_x", 2)
+	label.add_theme_constant_override("shadow_offset_y", 2)
+	hud.add_child(label)
+	return label

@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="FighterStats" format=3 uid="uid://dhxiajmulr0bc"]
 
-[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
-[ext_resource type="Texture2D" path="res://assets/sprites/battle/varkle.png" id="portrait"]
-[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
-[ext_resource type="Resource" path="res://assets/battle/skills/sharp_claw.tres" id="sharp_claw"]
+[ext_resource type="Texture2D" uid="uid://ybclixp264sa" path="res://assets/sprites/battle/varkle.png" id="portrait"]
+[ext_resource type="Resource" uid="uid://dyg7jxuta84xg" path="res://assets/battle/skills/sharp_claw.tres" id="sharp_claw"]
+[ext_resource type="Script" uid="uid://1mcfe0wtq16g" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="Script" uid="uid://boykrc2vh6eh4" path="res://scripts/battle/fighter_stats.gd" id="stats"]
 
 [resource]
 resource_name = "Varkle"
@@ -12,7 +12,6 @@ character_id = &"varkle"
 display_name = "Varkle"
 texture = ExtResource("portrait")
 max_hp = 120
-max_mp = 0
 offense = 55
 defense = 35
 speed = 70
