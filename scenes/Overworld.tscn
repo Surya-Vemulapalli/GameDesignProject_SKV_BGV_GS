@@ -33,6 +33,9 @@
 [ext_resource type="Script" path="res://scripts/camp_spot.gd" id="ch2_camp"]
 [ext_resource type="Texture2D" path="res://assets/sprites/battle/crystowl.png" id="ch2_crystowl"]
 [ext_resource type="SpriteFrames" path="res://assets/battle/enemies/sewer_rat_frames.tres" id="ch2_bramble_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/bull_default_frames.tres" id="ch2_bull_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/lizard_default_frames.tres" id="ch2_lizard_frames"]
+[ext_resource type="Texture2D" path="res://assets/sprites/battle/varkle.png" id="ch2_varkle"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_town_school"]
 size = Vector2(302, 216)
@@ -1609,25 +1612,32 @@ sprite_frames = ExtResource("ch2_bramble_frames")
 animation = &"idle"
 autoplay = "idle"
 
+[node name="Varkle" type="Sprite2D" parent="Chapter2Town"]
+visible = false
+texture_filter = 1
+z_as_relative = false
+position = Vector2(495, 250)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("ch2_varkle")
+offset = Vector2(0, -32)
+
 [node name="Townsfolk" type="Node2D" parent="Chapter2Town"]
 
 [node name="NeighbourNorth" type="AnimatedSprite2D" parent="Chapter2Town/Townsfolk"]
-modulate = Color(1, 0.75, 0.8, 1)
 texture_filter = 1
 position = Vector2(800, 240)
 scale = Vector2(2, 2)
-sprite_frames = ExtResource("slime_frames")
+sprite_frames = ExtResource("ch2_bull_frames")
 animation = &"idle_down"
 autoplay = "idle_down"
 script = ExtResource("npc_script")
 npc_id = "neighbour_north"
 
 [node name="NeighbourMiddle" type="AnimatedSprite2D" parent="Chapter2Town/Townsfolk"]
-modulate = Color(0.7, 0.85, 1, 1)
 texture_filter = 1
 position = Vector2(830, 520)
 scale = Vector2(2, 2)
-sprite_frames = ExtResource("slime_frames")
+sprite_frames = ExtResource("ch2_lizard_frames")
 animation = &"idle_down"
 autoplay = "idle_down"
 script = ExtResource("npc_script")

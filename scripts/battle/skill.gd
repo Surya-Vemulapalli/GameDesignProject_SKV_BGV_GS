@@ -23,6 +23,10 @@ enum Target { ENEMY, ALLY, SELF }
 @export var effect: String = ""
 @export var effect_strength := 0.0
 @export var effect_turns := 3
+## Chance (0 to 1) that the effect happens each time the skill is used. 1 means always.
+@export_range(0.0, 1.0) var effect_chance := 1.0
+## The effect lands on the user instead of the targets (e.g. a damaging move that buffs its user).
+@export var effect_on_self := false
 
 ## Visual choreography only; does not change damage or targeting.
 @export var animation_style: StringName = &"strike"
