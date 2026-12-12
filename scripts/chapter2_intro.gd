@@ -9,6 +9,7 @@ class_name Chapter2Intro
 ## behaviour to this file.
 
 const STARTED := "chapter2_started"
+const DAHLIA_MORNING_DONE := "ch2_dahlia_morning_done"
 const PATH_FIGURED := "ch2_path_figured"
 const CAMPED := "ch2_camped"
 const THIEVES_SPOTTED := "ch2_thieves_spotted"
@@ -20,7 +21,12 @@ const TOWNSFOLK := ["neighbour_north", "neighbour_middle", "neighbour_south", "s
 const LINES := {
 	# Morning at home.
 	"ch2_dahlia_morning": [
-		["Dahlia", "TODO: Dahlia mentions people in town are talking about missing goods."],
+		["Dahlia", "I heard there's a bunch of stuff going missing in the west side of town."],
+		["Kelly", "Missing, how?"],
+		["Dahlia", "Like someone - or something - is robbing those places."],
+		["Kelly", "Huh, interesting. What if I camped out there and caught them in the act?"],
+		["Dahlia", "You just got out of saving our kids from a sewer! Don't you want a break?!"],
+		["Kelly", "No, something weird's going on with this town and I have to get to the bottom of it."],
 	],
 	"ch2_son": [["Michael", "TODO: Michael's line."]],
 	"ch2_daughter": [["Michelle", "TODO: Michelle's line."]],
@@ -108,6 +114,8 @@ static func talk_to(npc: Node) -> void:
 			elif GameState.has_flag(PATH_FIGURED):
 				key = "ch2_dahlia_camp"
 			await DialogueBox.show_lines(LINES[key])
+			if key == "ch2_dahlia_morning":
+				GameState.set_flag(DAHLIA_MORNING_DONE)
 		"son":
 			await DialogueBox.show_lines(LINES.ch2_son)
 		"daughter":
@@ -129,7 +137,13 @@ static func objective() -> String:
 static func goals(scene: Node) -> Dictionary:
 	var result := {}
 	var town := scene.get_node_or_null("Chapter2Town")
-	if town == null or town.busy:
+	if town == null:
+		if not GameState.has_flag(DAHLIA_MORNING_DONE):
+			for npc in scene.get_tree().get_nodes_in_group("npc"):
+				if npc.npc_id == "wife_home" and scene.is_ancestor_of(npc):
+					result.dahlia = npc.global_position
+		return result
+	if town.busy:
 		return result
 	if not GameState.has_flag(PATH_FIGURED):
 		for npc in scene.get_tree().get_nodes_in_group("npc"):

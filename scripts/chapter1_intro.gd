@@ -75,7 +75,7 @@ const LINES := {
 		["Dahlia", "Why not talk to the kids?"],
 	],
 	"wife_check_elementa": [
-		["Dahlia", "Check on Elementa, please."],
+		["Dahlia", "Check on Elementa in the garden, please."],
 	],
 	"son_again": [
 		["Michael", "Didn't you already talk to me?"],
@@ -140,6 +140,14 @@ const LINES := {
 		["Kelly", "No problem."],
 		["Kelly", "Let's grab lunch at the bar."],
 		["Dahlia", "Oh yes, I am craving their barbecue wings so much."]
+	],
+	"chapter2_start": [
+		["Dahlia", "I heard there's a bunch of stuff going missing in the west side of town."],
+		["Kelly", "Missing, how?"],
+		["Dahlia", "Like someone - or something - is robbing those places."],
+		["Kelly", "Huh, interesting. What if I camped out there and caught them in the act?"],
+		["Dahlia", "You just got out of saving our kids from a sewer! Don't you want a break?!"],
+		["Kelly", "No, something weird's going on with this town and I have to get to the bottom of it."],
 	],
 	# Choosing which seeds to plant in an empty plot.
 	"plant_which": ["", "Which seeds should Kelly plant here?"],
@@ -214,6 +222,10 @@ static func talk_to(npc: Node) -> void:
 		await DialogueBox.show_lines(LINES.yard_locked)
 		return
 	if npc_id == "wife_home":
+		if GameState.has_flag("chapter1_complete") and not GameState.has_flag("chapter2_started"):
+			await DialogueBox.show_lines(LINES.chapter2_start)
+			GameState.set_flag("chapter2_started")
+			return
 		var home_key := "wife_home_first"
 		if GameState.has_flag(PLANTING_DONE):
 			home_key = "wife_home_done"

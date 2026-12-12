@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="FighterStats" format=3 uid="uid://cq5iobjjddoq4"]
 
-[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
-[ext_resource type="Texture2D" path="res://assets/sprites/BarHumanGreen.png" id="portrait"]
+[ext_resource type="Script" uid="uid://1mcfe0wtq16g" path="res://scripts/battle/skill.gd" id="2_b4nhg"]
+[ext_resource type="Texture2D" uid="uid://dbarhuman0002" path="res://assets/sprites/BarHumanGreen.png" id="portrait"]
+[ext_resource type="Script" uid="uid://boykrc2vh6eh4" path="res://scripts/battle/fighter_stats.gd" id="stats"]
 
 [sub_resource type="AtlasTexture" id="male"]
 atlas = ExtResource("portrait")
@@ -13,8 +14,8 @@ script = ExtResource("stats")
 character_id = &"jorgan_henchman"
 display_name = "Jorgan's Henchman"
 texture = SubResource("male")
-blocks_retreat = true
 battle_flip_h = true
+blocks_retreat = true
 max_hp = 150
 max_mp = 16
 offense = 60

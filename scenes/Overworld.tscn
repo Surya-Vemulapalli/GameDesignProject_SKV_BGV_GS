@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://d1qrh83p6jhwy" path="res://assets/images/FarmLand_Tile.png" id="9_farmland"]
 [ext_resource type="Texture2D" uid="uid://d4ck7kcoj0qi6" path="res://assets/images/Outdoor_Decor_Free.png" id="10_decor"]
 [ext_resource type="SpriteFrames" uid="uid://y118mf7kp7bs" path="res://assets/sprites/elementa_frames.tres" id="11_elementa"]
+[ext_resource type="Texture2D" uid="uid://yrtngghy11en" path="res://assets/images/town/House_Hay_3.png" id="24_wbcx6"]
 [ext_resource type="Texture2D" uid="uid://2tiwhrtssrgd" path="res://assets/images/BarEntrance.svg" id="bar_entrance"]
 [ext_resource type="Script" uid="uid://c6bsxlk3ohl6j" path="res://scripts/market_burglar.gd" id="burglar_script"]
 [ext_resource type="Texture2D" uid="uid://b0ebnldqbpjwd" path="res://assets/sprites/Troublemaker.png" id="burglar_sheet"]
@@ -259,7 +260,9 @@ size = Vector2(20, 8)
 [node name="Chapter1Town" type="Node2D" parent="." unique_id=1657376440]
 script = ExtResource("chapter1_town")
 
-[node name="School" type="Sprite2D" parent="Chapter1Town" unique_id=1421074176]
+[node name="SchoolGroup" type="Node2D" parent="Chapter1Town" unique_id=989274990]
+
+[node name="School" type="Sprite2D" parent="Chapter1Town/SchoolGroup" unique_id=1421074176]
 z_index = 1
 texture_filter = 1
 position = Vector2(1820, 408)
@@ -268,13 +271,13 @@ texture = ExtResource("town_school")
 script = ExtResource("depth_sort")
 base_offset = 112.0
 
-[node name="SchoolCollision" type="StaticBody2D" parent="Chapter1Town" unique_id=993629866 groups=["town_building"]]
+[node name="SchoolCollision" type="StaticBody2D" parent="Chapter1Town/SchoolGroup" unique_id=993629866 groups=["town_building"]]
 position = Vector2(1820, 408)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/SchoolCollision" unique_id=156237745]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/SchoolGroup/SchoolCollision" unique_id=156237745]
 shape = SubResource("RectangleShape2D_town_school")
 
-[node name="SchoolSign" type="Label" parent="Chapter1Town" unique_id=1446448400]
+[node name="SchoolSign" type="Label" parent="Chapter1Town/SchoolGroup" unique_id=1446448400]
 z_index = 530
 z_as_relative = false
 offset_left = 1775.0
@@ -286,7 +289,9 @@ theme_override_fonts/font = ExtResource("tiny5_font")
 theme_override_font_sizes/font_size = 24
 text = "SCHOOL"
 
-[node name="Bar" type="Sprite2D" parent="Chapter1Town" unique_id=1980849717]
+[node name="BarGroup" type="Node2D" parent="Chapter1Town" unique_id=815755858]
+
+[node name="Bar" type="Sprite2D" parent="Chapter1Town/BarGroup" unique_id=1980849717]
 z_index = 1
 texture_filter = 1
 position = Vector2(1465, 712)
@@ -295,13 +300,13 @@ texture = ExtResource("town_bar")
 script = ExtResource("depth_sort")
 base_offset = 128.0
 
-[node name="BarCollision" type="StaticBody2D" parent="Chapter1Town" unique_id=203586755 groups=["town_building"]]
+[node name="BarCollision" type="StaticBody2D" parent="Chapter1Town/BarGroup" unique_id=203586755 groups=["town_building"]]
 position = Vector2(1465, 712)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/BarCollision" unique_id=1134574049]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/BarGroup/BarCollision" unique_id=1134574049]
 shape = SubResource("RectangleShape2D_town_bar")
 
-[node name="BarSign" type="Label" parent="Chapter1Town" unique_id=718612660]
+[node name="BarSign" type="Label" parent="Chapter1Town/BarGroup" unique_id=718612660]
 z_index = 850
 z_as_relative = false
 offset_left = 1420.0
@@ -313,7 +318,9 @@ theme_override_fonts/font = ExtResource("tiny5_font")
 theme_override_font_sizes/font_size = 24
 text = "BAR"
 
-[node name="House1" type="Sprite2D" parent="Chapter1Town" unique_id=809256950]
+[node name="House1Group" type="Node2D" parent="Chapter1Town" unique_id=1829152436]
+
+[node name="House1" type="Sprite2D" parent="Chapter1Town/House1Group" unique_id=809256950]
 z_index = 1
 texture_filter = 1
 position = Vector2(680, 167)
@@ -322,13 +329,15 @@ texture = ExtResource("town_house")
 script = ExtResource("depth_sort")
 base_offset = 103.0
 
-[node name="House1Collision" type="StaticBody2D" parent="Chapter1Town" unique_id=494850753 groups=["town_building"]]
+[node name="House1Collision" type="StaticBody2D" parent="Chapter1Town/House1Group" unique_id=494850753 groups=["town_building"]]
 position = Vector2(680, 167)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House1Collision" unique_id=1922172326]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House1Group/House1Collision" unique_id=1922172326]
 shape = SubResource("RectangleShape2D_town_house")
 
-[node name="House2" type="Sprite2D" parent="Chapter1Town" unique_id=2054047429]
+[node name="House2Group" type="Node2D" parent="Chapter1Town" unique_id=1962576115]
+
+[node name="House2" type="Sprite2D" parent="Chapter1Town/House2Group" unique_id=2054047429]
 z_index = 1
 texture_filter = 1
 position = Vector2(1160, 167)
@@ -337,13 +346,52 @@ texture = ExtResource("town_house")
 script = ExtResource("depth_sort")
 base_offset = 103.0
 
-[node name="House2Collision" type="StaticBody2D" parent="Chapter1Town" unique_id=1515380819 groups=["town_building"]]
+[node name="House2Collision" type="StaticBody2D" parent="Chapter1Town/House2Group" unique_id=1515380819 groups=["town_building"]]
 position = Vector2(1160, 167)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House2Collision" unique_id=627083316]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House2Group/House2Collision" unique_id=627083316]
 shape = SubResource("RectangleShape2D_town_house")
 
-[node name="House3" type="Sprite2D" parent="Chapter1Town" unique_id=808425174]
+[node name="House2Group3" type="Node2D" parent="Chapter1Town" unique_id=1890921203]
+position = Vector2(1968, -32)
+
+[node name="House2" type="Sprite2D" parent="Chapter1Town/House2Group3" unique_id=1624077149]
+self_modulate = Color(0.7880531, 0.7880531, 0.78805304, 1)
+z_index = 1
+texture_filter = 1
+position = Vector2(1160, 167)
+scale = Vector2(2, 2)
+texture = ExtResource("town_house")
+script = ExtResource("depth_sort")
+base_offset = 103.0
+
+[node name="House2Collision" type="StaticBody2D" parent="Chapter1Town/House2Group3" unique_id=381857119 groups=["town_building"]]
+position = Vector2(1160, 167)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House2Group3/House2Collision" unique_id=673597141]
+shape = SubResource("RectangleShape2D_town_house")
+
+[node name="House2Group2" type="Node2D" parent="Chapter1Town" unique_id=12490790]
+position = Vector2(2144, 501)
+
+[node name="House2" type="Sprite2D" parent="Chapter1Town/House2Group2" unique_id=2130879532]
+z_index = 1
+texture_filter = 1
+position = Vector2(1160, 167)
+scale = Vector2(2, 2)
+texture = ExtResource("town_house")
+script = ExtResource("depth_sort")
+base_offset = 103.0
+
+[node name="House2Collision" type="StaticBody2D" parent="Chapter1Town/House2Group2" unique_id=1568469608 groups=["town_building"]]
+position = Vector2(1160, 167)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House2Group2/House2Collision" unique_id=413177591]
+shape = SubResource("RectangleShape2D_town_house")
+
+[node name="House3Group" type="Node2D" parent="Chapter1Town" unique_id=451734002]
+
+[node name="House3" type="Sprite2D" parent="Chapter1Town/House3Group" unique_id=808425174]
 z_index = 1
 texture_filter = 1
 position = Vector2(1460, 167)
@@ -352,13 +400,15 @@ texture = ExtResource("town_house")
 script = ExtResource("depth_sort")
 base_offset = 103.0
 
-[node name="House3Collision" type="StaticBody2D" parent="Chapter1Town" unique_id=1297905565 groups=["town_building"]]
+[node name="House3Collision" type="StaticBody2D" parent="Chapter1Town/House3Group" unique_id=1297905565 groups=["town_building"]]
 position = Vector2(1460, 167)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House3Collision" unique_id=1059984199]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House3Group/House3Collision" unique_id=1059984199]
 shape = SubResource("RectangleShape2D_town_house")
 
-[node name="House4" type="Sprite2D" parent="Chapter1Town" unique_id=91164153]
+[node name="House4Group" type="Node2D" parent="Chapter1Town" unique_id=1599106402]
+
+[node name="House4" type="Sprite2D" parent="Chapter1Town/House4Group" unique_id=91164153]
 z_index = 1
 texture_filter = 1
 position = Vector2(740, 1077)
@@ -367,13 +417,15 @@ texture = ExtResource("town_house")
 script = ExtResource("depth_sort")
 base_offset = 103.0
 
-[node name="House4Collision" type="StaticBody2D" parent="Chapter1Town" unique_id=1984808837 groups=["town_building"]]
+[node name="House4Collision" type="StaticBody2D" parent="Chapter1Town/House4Group" unique_id=1984808837 groups=["town_building"]]
 position = Vector2(740, 1077)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House4Collision" unique_id=122328058]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House4Group/House4Collision" unique_id=122328058]
 shape = SubResource("RectangleShape2D_town_house")
 
-[node name="House5" type="Sprite2D" parent="Chapter1Town" unique_id=714833864]
+[node name="House5Group" type="Node2D" parent="Chapter1Town" unique_id=306081577]
+
+[node name="House5" type="Sprite2D" parent="Chapter1Town/House5Group" unique_id=714833864]
 z_index = 1
 texture_filter = 1
 position = Vector2(1180, 1117)
@@ -382,10 +434,10 @@ texture = ExtResource("town_house")
 script = ExtResource("depth_sort")
 base_offset = 103.0
 
-[node name="House5Collision" type="StaticBody2D" parent="Chapter1Town" unique_id=773995283 groups=["town_building"]]
+[node name="House5Collision" type="StaticBody2D" parent="Chapter1Town/House5Group" unique_id=773995283 groups=["town_building"]]
 position = Vector2(1180, 1117)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House5Collision" unique_id=1493532812]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House5Group/House5Collision" unique_id=1493532812]
 shape = SubResource("RectangleShape2D_town_house")
 
 [node name="House6" type="Sprite2D" parent="Chapter1Town"]
@@ -490,7 +542,7 @@ tile_set = SubResource("TileSet_fbxfn")
 
 [node name="FarmlandLayer" type="TileMapLayer" parent="World" unique_id=455232301]
 scale = Vector2(0.5, 0.5)
-tile_map_data = PackedByteArray("AAAUABwAAAAAAAAAAAAVABwAAAACAAAAAAAUAB0AAAAAAAIAAAAVAB0AAAACAAIAAAAWABwAAAAAAAAAAAAXABwAAAACAAAAAAAWAB0AAAAAAAIAAAAXAB0AAAACAAIAAAAYABwAAAAAAAAAAAAZABwAAAACAAAAAAAYAB0AAAAAAAIAAAAZAB0AAAACAAIAAAAaABwAAAAAAAAAAAAbABwAAAACAAAAAAAaAB0AAAAAAAIAAAAbAB0AAAACAAIAAAAUAB4AAAAAAAAAAAAVAB4AAAACAAAAAAAUAB8AAAAAAAIAAAAVAB8AAAACAAIAAAAWAB4AAAAAAAAAAAAXAB4AAAACAAAAAAAWAB8AAAAAAAIAAAAXAB8AAAACAAIAAAAYAB4AAAAAAAAAAAAZAB4AAAACAAAAAAAYAB8AAAAAAAIAAAAZAB8AAAACAAIAAAAaAB4AAAAAAAAAAAAbAB4AAAACAAAAAAAaAB8AAAAAAAIAAAAbAB8AAAACAAIAAAAUACAAAAAAAAAAAAAVACAAAAACAAAAAAAUACEAAAAAAAIAAAAVACEAAAACAAIAAAAWACAAAAAAAAAAAAAXACAAAAACAAAAAAAWACEAAAAAAAIAAAAXACEAAAACAAIAAAAYACAAAAAAAAAAAAAZACAAAAACAAAAAAAYACEAAAAAAAIAAAAZACEAAAACAAIAAAAaACAAAAAAAAAAAAAbACAAAAACAAAAAAAaACEAAAAAAAIAAAAbACEAAAACAAIAAAAUACIAAAAAAAAAAAAVACIAAAACAAAAAAAUACMAAAAAAAIAAAAVACMAAAACAAIAAAAWACIAAAAAAAAAAAAXACIAAAACAAAAAAAWACMAAAAAAAIAAAAXACMAAAACAAIAAAAYACIAAAAAAAAAAAAZACIAAAACAAAAAAAYACMAAAAAAAIAAAAZACMAAAACAAIAAAAaACIAAAAAAAAAAAAbACIAAAACAAAAAAAaACMAAAAAAAIAAAAbACMAAAACAAIAAAA=")
+tile_map_data = PackedByteArray("AAAUABwAAAAAAAAAAAAVABwAAAACAAAAAAAUAB0AAAAAAAIAAAAVAB0AAAACAAIAAAAWABwAAAAAAAAAAAAXABwAAAACAAAAAAAWAB0AAAAAAAIAAAAXAB0AAAACAAIAAAAYABwAAAAAAAAAAAAZABwAAAACAAAAAAAYAB0AAAAAAAIAAAAZAB0AAAACAAIAAAAaABwAAAAAAAAAAAAbABwAAAACAAAAAAAaAB0AAAAAAAIAAAAbAB0AAAACAAIAAAAUAB4AAAAAAAAAAAAVAB4AAAACAAAAAAAUAB8AAAAAAAIAAAAVAB8AAAACAAIAAAAWAB4AAAAAAAAAAAAXAB4AAAACAAAAAAAWAB8AAAAAAAIAAAAXAB8AAAACAAIAAAAYAB4AAAAAAAAAAAAZAB4AAAACAAAAAAAYAB8AAAAAAAIAAAAZAB8AAAACAAIAAAAaAB4AAAAAAAAAAAAbAB4AAAACAAAAAAAaAB8AAAAAAAIAAAAbAB8AAAACAAIAAAAUACAAAAAAAAAAAAAVACAAAAACAAAAAAAUACEAAAAAAAIAAAAVACEAAAACAAIAAAAWACAAAAAAAAAAAAAXACAAAAACAAAAAAAWACEAAAAAAAIAAAAXACEAAAACAAIAAAAYACAAAAAAAAAAAAAZACAAAAACAAAAAAAYACEAAAAAAAIAAAAZACEAAAACAAIAAAAaACAAAAAAAAAAAAAbACAAAAACAAAAAAAaACEAAAAAAAIAAAAbACEAAAACAAIAAAAUACIAAAAAAAAAAAAVACIAAAACAAAAAAAUACMAAAAAAAIAAAAVACMAAAACAAIAAAAWACIAAAAAAAAAAAAXACIAAAACAAAAAAAWACMAAAAAAAIAAAAXACMAAAACAAIAAAAYACIAAAAAAAAAAAAZACIAAAACAAAAAAAYACMAAAAAAAIAAAAZACMAAAACAAIAAAAaACIAAAAAAAAAAAAbACIAAAACAAAAAAAaACMAAAAAAAIAAAAbACMAAAACAAIAAACqAB4AAAABAAEAAACrAB4AAAABAAEAAACsAB4AAAABAAEAAACtAB4AAAABAAEAAACuAB4AAAABAAEAAACvAB4AAAABAAEAAACvAB8AAAABAAEAAACvACAAAAABAAEAAACvACEAAAABAAEAAACvACIAAAABAAEAAACvACMAAAABAAEAAACuACMAAAABAAEAAACtACMAAAABAAEAAACsACMAAAABAAEAAACrACMAAAABAAEAAACqACMAAAABAAEAAACpACMAAAABAAEAAACpACIAAAABAAEAAACpACEAAAABAAEAAACpACAAAAABAAEAAACpAB8AAAABAAEAAACpAB0AAAABAAEAAACqAB0AAAABAAEAAACrAB0AAAABAAEAAACsAB0AAAABAAEAAACtAB0AAAABAAEAAACuAB0AAAABAAEAAACvAB0AAAABAAEAAACsACIAAAABAAEAAACtACIAAAABAAEAAACtACEAAAABAAEAAACuACEAAAABAAEAAACuAB8AAAABAAEAAACuACAAAAABAAEAAACuACIAAAABAAEAAACsACAAAAABAAEAAACsAB8AAAABAAEAAACsACEAAAABAAEAAACtAB8AAAABAAEAAACtACAAAAABAAEAAACrAB8AAAABAAEAAACrACAAAAABAAEAAACrACEAAAABAAEAAACrACIAAAABAAEAAACqACAAAAABAAEAAACqAB8AAAABAAEAAACqACEAAAABAAEAAACqACIAAAABAAEAAACoAB0AAAABAAEAAACoAB4AAAABAAEAAACoAB8AAAABAAEAAACoACAAAAABAAEAAACoACEAAAABAAEAAACoACIAAAABAAEAAACoACMAAAABAAEAAACwAB4AAAABAAEAAACwAB8AAAABAAEAAACwACAAAAABAAEAAACwACEAAAABAAEAAACwACIAAAABAAEAAACwACMAAAABAAEAAADBAB0AAAABAAEAAADBAB4AAAABAAEAAADBAB8AAAABAAEAAADBACAAAAABAAEAAADBACEAAAABAAEAAADBACIAAAABAAEAAADBACMAAAABAAEAAADBACQAAAABAAEAAACoACsAAAABAAEAAACoACoAAAABAAEAAACoACkAAAABAAEAAACoACgAAAABAAEAAACoACcAAAABAAEAAACoACYAAAABAAEAAACpACUAAAABAAEAAACpACQAAAABAAEAAACoACQAAAABAAEAAACoACUAAAABAAEAAACpACsAAAABAAEAAADBACsAAAABAAEAAADBACoAAAABAAEAAADBACkAAAABAAEAAADBACgAAAABAAEAAADBACcAAAABAAEAAADBACYAAAABAAEAAADBACUAAAABAAEAAACwAB0AAAABAAEAAACxAB0AAAABAAEAAACyAB0AAAABAAEAAACzAB0AAAABAAEAAAC0AB0AAAABAAEAAAC1AB0AAAABAAEAAAC2AB4AAAABAAEAAAC3AB4AAAABAAEAAAC4AB8AAAABAAEAAAC5AB8AAAABAAEAAAC6AB8AAAABAAEAAAC7ACAAAAABAAEAAAC8ACAAAAABAAEAAAC9ACAAAAABAAEAAAC+ACAAAAABAAEAAAC/ACAAAAABAAEAAAC/AB8AAAABAAEAAAC/AB4AAAABAAEAAAC/AB0AAAABAAEAAADAAB0AAAABAAEAAAC+AB0AAAABAAEAAAC9AB0AAAABAAEAAAC8AB0AAAABAAEAAAC7AB0AAAABAAEAAAC6AB0AAAABAAEAAAC5AB0AAAABAAEAAAC4AB0AAAABAAEAAAC3AB0AAAABAAEAAAC2AB0AAAABAAEAAAC9AB4AAAABAAEAAAC8AB4AAAABAAEAAAC7AB4AAAABAAEAAAC6AB4AAAABAAEAAAC5AB4AAAABAAEAAAC7AB8AAAABAAEAAAC8AB8AAAABAAEAAAC+AB4AAAABAAEAAAC9AB8AAAABAAEAAAC6ACAAAAABAAEAAAC+AB8AAAABAAEAAADAAB8AAAABAAEAAADAAB4AAAABAAEAAADAACAAAAABAAEAAADAACEAAAABAAEAAADAACIAAAABAAEAAADAACMAAAABAAEAAADAACQAAAABAAEAAADAACUAAAABAAEAAADAACYAAAABAAEAAADAACcAAAABAAEAAADAACgAAAABAAEAAADAACkAAAABAAEAAADAACoAAAABAAEAAADAACsAAAABAAEAAAC/ACQAAAABAAEAAAC/ACUAAAABAAEAAAC/ACYAAAABAAEAAAC/ACcAAAABAAEAAAC/ACMAAAABAAEAAAC+ACMAAAABAAEAAAC+ACQAAAABAAEAAAC+ACUAAAABAAEAAAC+ACYAAAABAAEAAAC+ACcAAAABAAEAAAC+ACgAAAABAAEAAAC+ACkAAAABAAEAAAC+ACoAAAABAAEAAAC/ACgAAAABAAEAAAC/ACkAAAABAAEAAAC/ACoAAAABAAEAAAC/ACsAAAABAAEAAAC+ACsAAAABAAEAAAC9ACsAAAABAAEAAAC8ACsAAAABAAEAAAC9ACoAAAABAAEAAAC+ACIAAAABAAEAAAC9ACkAAAABAAEAAAC/ACIAAAABAAEAAAC/ACEAAAABAAEAAAC+ACEAAAABAAEAAAC9ACEAAAABAAEAAAC9ACIAAAABAAEAAAC9ACMAAAABAAEAAAC9ACQAAAABAAEAAAC9ACUAAAABAAEAAAC9ACYAAAABAAEAAAC9ACcAAAABAAEAAAC9ACgAAAABAAEAAAC8ACoAAAABAAEAAAC8ACkAAAABAAEAAAC8ACgAAAABAAEAAAC8ACcAAAABAAEAAAC8ACYAAAABAAEAAAC8ACUAAAABAAEAAAC8ACQAAAABAAEAAAC8ACMAAAABAAEAAAC8ACIAAAABAAEAAAC8ACEAAAABAAEAAAC7ACQAAAABAAEAAAC7ACUAAAABAAEAAAC7ACYAAAABAAEAAAC7ACcAAAABAAEAAAC7ACgAAAABAAEAAAC7ACkAAAABAAEAAAC7ACoAAAABAAEAAAC7ACsAAAABAAEAAAC7ACEAAAABAAEAAAC7ACIAAAABAAEAAAC7ACMAAAABAAEAAAC6ACgAAAABAAEAAAC6ACkAAAABAAEAAAC6ACoAAAABAAEAAAC6ACsAAAABAAEAAAC6ACcAAAABAAEAAAC6ACYAAAABAAEAAAC6ACUAAAABAAEAAAC6ACQAAAABAAEAAAC6ACMAAAABAAEAAAC6ACIAAAABAAEAAAC6ACEAAAABAAEAAAC4AB4AAAABAAEAAAC5ACAAAAABAAEAAAC5ACEAAAABAAEAAAC5ACIAAAABAAEAAAC5ACMAAAABAAEAAAC5ACQAAAABAAEAAAC5ACUAAAABAAEAAAC5ACYAAAABAAEAAAC5ACcAAAABAAEAAAC5ACgAAAABAAEAAAC5ACkAAAABAAEAAAC5ACoAAAABAAEAAAC5ACsAAAABAAEAAAC4ACsAAAABAAEAAAC4ACoAAAABAAEAAAC4ACkAAAABAAEAAAC4ACgAAAABAAEAAAC4ACcAAAABAAEAAAC3ACYAAAABAAEAAAC3ACUAAAABAAEAAAC3ACQAAAABAAEAAAC3ACMAAAABAAEAAAC3ACIAAAABAAEAAAC3ACEAAAABAAEAAAC3ACAAAAABAAEAAAC3AB8AAAABAAEAAAC4ACEAAAABAAEAAAC4ACIAAAABAAEAAAC4ACMAAAABAAEAAAC4ACQAAAABAAEAAAC4ACUAAAABAAEAAAC4ACYAAAABAAEAAAC3ACsAAAABAAEAAAC3ACoAAAABAAEAAAC3ACkAAAABAAEAAAC3ACgAAAABAAEAAAC3ACcAAAABAAEAAAC4ACAAAAABAAEAAAC1AB4AAAABAAEAAAC0AB4AAAABAAEAAACzAB4AAAABAAEAAACyAB4AAAABAAEAAACxAB4AAAABAAEAAACxAB8AAAABAAEAAACyAB8AAAABAAEAAACzAB8AAAABAAEAAAC0AB8AAAABAAEAAAC1AB8AAAABAAEAAAC2AB8AAAABAAEAAAC2ACAAAAABAAEAAAC2ACEAAAABAAEAAAC1ACEAAAABAAEAAAC0ACEAAAABAAEAAACzACEAAAABAAEAAACyACEAAAABAAEAAACxACEAAAABAAEAAACxACAAAAABAAEAAACyACAAAAABAAEAAACzACAAAAABAAEAAAC0ACAAAAABAAEAAAC1ACAAAAABAAEAAAC2ACIAAAABAAEAAAC1ACIAAAABAAEAAAC0ACIAAAABAAEAAACzACIAAAABAAEAAACyACIAAAABAAEAAACxACIAAAABAAEAAACxACMAAAABAAEAAACyACMAAAABAAEAAACzACMAAAABAAEAAAC0ACMAAAABAAEAAAC1ACMAAAABAAEAAAC2ACMAAAABAAEAAAC2ACQAAAABAAEAAAC2ACUAAAABAAEAAAC2ACYAAAABAAEAAAC2ACcAAAABAAEAAAC2ACgAAAABAAEAAAC2ACkAAAABAAEAAAC2ACoAAAABAAEAAAC2ACsAAAABAAEAAAC1ACsAAAABAAEAAAC0ACsAAAABAAEAAACzACsAAAABAAEAAACyACsAAAABAAEAAACxACsAAAABAAEAAACwACsAAAABAAEAAACvACsAAAABAAEAAACuACsAAAABAAEAAACtACsAAAABAAEAAACsACsAAAABAAEAAACrACsAAAABAAEAAACqACsAAAABAAEAAACpACoAAAABAAEAAACpACkAAAABAAEAAACpACgAAAABAAEAAACpACcAAAABAAEAAACpACYAAAABAAEAAACqACUAAAABAAEAAACqACQAAAABAAEAAACrACQAAAABAAEAAACsACQAAAABAAEAAACtACQAAAABAAEAAACuACQAAAABAAEAAACvACQAAAABAAEAAACwACQAAAABAAEAAACxACQAAAABAAEAAACyACQAAAABAAEAAACzACQAAAABAAEAAAC0ACQAAAABAAEAAAC1ACQAAAABAAEAAAC1ACUAAAABAAEAAAC1ACYAAAABAAEAAAC1ACcAAAABAAEAAAC1ACgAAAABAAEAAAC1ACkAAAABAAEAAAC1ACoAAAABAAEAAAC0ACoAAAABAAEAAACzACoAAAABAAEAAACzACkAAAABAAEAAACyACkAAAABAAEAAACxACkAAAABAAEAAACxACgAAAABAAEAAACwACgAAAABAAEAAACvACgAAAABAAEAAACvACcAAAABAAEAAACuACcAAAABAAEAAACtACYAAAABAAEAAACsACYAAAABAAEAAACrACUAAAABAAEAAACqACYAAAABAAEAAACqACcAAAABAAEAAACqACoAAAABAAEAAACqACkAAAABAAEAAACqACgAAAABAAEAAACrACoAAAABAAEAAACrACkAAAABAAEAAACrACgAAAABAAEAAACrACcAAAABAAEAAACrACYAAAABAAEAAACsACgAAAABAAEAAACsACkAAAABAAEAAACsACoAAAABAAEAAACsACcAAAABAAEAAACsACUAAAABAAEAAACtACoAAAABAAEAAACtACkAAAABAAEAAACtACgAAAABAAEAAACtACcAAAABAAEAAACuACoAAAABAAEAAACuACkAAAABAAEAAACuACgAAAABAAEAAACtACUAAAABAAEAAACuACYAAAABAAEAAACuACUAAAABAAEAAACvACoAAAABAAEAAACvACkAAAABAAEAAACvACYAAAABAAEAAACvACUAAAABAAEAAACwACkAAAABAAEAAACwACoAAAABAAEAAACwACcAAAABAAEAAACxACoAAAABAAEAAACxACcAAAABAAEAAACxACYAAAABAAEAAACxACUAAAABAAEAAACyACoAAAABAAEAAAC0ACkAAAABAAEAAAC0ACgAAAABAAEAAAC0ACcAAAABAAEAAAC0ACYAAAABAAEAAAC0ACUAAAABAAEAAACzACgAAAABAAEAAACyACcAAAABAAEAAACzACcAAAABAAEAAACyACgAAAABAAEAAACzACYAAAABAAEAAACzACUAAAABAAEAAACyACYAAAABAAEAAACwACUAAAABAAEAAACwACYAAAABAAEAAACyACUAAAABAAEAAACpAB4AAAABAAEAAAA=")
 tile_set = SubResource("TileSet_16px")
 
 [node name="Crops" type="Node2D" parent="World" unique_id=1720450001]
@@ -552,6 +604,434 @@ centered = false
 
 [node name="Wheat8" type="Sprite2D" parent="World/Crops" unique_id=1720450013]
 position = Vector2(208, 256)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Crops2" type="Node2D" parent="World" unique_id=2017545974]
+position = Vector2(1188, 13)
+
+[node name="Carrot1" type="Sprite2D" parent="World/Crops2" unique_id=150136237]
+position = Vector2(160, 224)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot5" type="Sprite2D" parent="World/Crops2" unique_id=145701138]
+position = Vector2(160, 224)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot2" type="Sprite2D" parent="World/Crops2" unique_id=749930024]
+position = Vector2(176, 224)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot3" type="Sprite2D" parent="World/Crops2" unique_id=619424895]
+position = Vector2(192, 224)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot4" type="Sprite2D" parent="World/Crops2" unique_id=2014698151]
+position = Vector2(208, 224)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Wheat1" type="Sprite2D" parent="World/Crops2" unique_id=1094945670]
+position = Vector2(160, 240)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat2" type="Sprite2D" parent="World/Crops2" unique_id=341094009]
+position = Vector2(176, 240)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat3" type="Sprite2D" parent="World/Crops2" unique_id=1550653617]
+position = Vector2(192, 240)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat4" type="Sprite2D" parent="World/Crops2" unique_id=1895288290]
+position = Vector2(208, 240)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat5" type="Sprite2D" parent="World/Crops2" unique_id=617950841]
+position = Vector2(160, 256)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat6" type="Sprite2D" parent="World/Crops2" unique_id=1146245787]
+position = Vector2(176, 256)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat7" type="Sprite2D" parent="World/Crops2" unique_id=1361386085]
+position = Vector2(192, 256)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat8" type="Sprite2D" parent="World/Crops2" unique_id=1834410538]
+position = Vector2(208, 256)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Carrot6" type="Sprite2D" parent="World/Crops2" unique_id=754398227]
+position = Vector2(160.5, 274)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot7" type="Sprite2D" parent="World/Crops2" unique_id=533154650]
+position = Vector2(176.5, 274)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot8" type="Sprite2D" parent="World/Crops2" unique_id=354157334]
+position = Vector2(192.5, 274)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot9" type="Sprite2D" parent="World/Crops2" unique_id=417984108]
+position = Vector2(208.5, 274)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Wheat9" type="Sprite2D" parent="World/Crops2" unique_id=314952796]
+position = Vector2(160.5, 290)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat10" type="Sprite2D" parent="World/Crops2" unique_id=1393002880]
+position = Vector2(176.5, 290)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat11" type="Sprite2D" parent="World/Crops2" unique_id=302816273]
+position = Vector2(192.5, 290)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat12" type="Sprite2D" parent="World/Crops2" unique_id=12033503]
+position = Vector2(208.5, 290)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat13" type="Sprite2D" parent="World/Crops2" unique_id=1340868512]
+position = Vector2(160.5, 306)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat14" type="Sprite2D" parent="World/Crops2" unique_id=1279871653]
+position = Vector2(176.5, 306)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat15" type="Sprite2D" parent="World/Crops2" unique_id=2026028791]
+position = Vector2(192.5, 306)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat16" type="Sprite2D" parent="World/Crops2" unique_id=180285672]
+position = Vector2(208.5, 306)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Carrot10" type="Sprite2D" parent="World/Crops2" unique_id=550714972]
+position = Vector2(225, 223.5)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot11" type="Sprite2D" parent="World/Crops2" unique_id=1743174656]
+position = Vector2(241, 223.5)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot12" type="Sprite2D" parent="World/Crops2" unique_id=118448129]
+position = Vector2(257, 223.5)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot13" type="Sprite2D" parent="World/Crops2" unique_id=1823472506]
+position = Vector2(273, 223.5)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Wheat17" type="Sprite2D" parent="World/Crops2" unique_id=1219324152]
+position = Vector2(225, 239.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat18" type="Sprite2D" parent="World/Crops2" unique_id=1877188170]
+position = Vector2(241, 239.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat19" type="Sprite2D" parent="World/Crops2" unique_id=1134563477]
+position = Vector2(257, 239.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat20" type="Sprite2D" parent="World/Crops2" unique_id=1322055146]
+position = Vector2(273, 239.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat21" type="Sprite2D" parent="World/Crops2" unique_id=928743887]
+position = Vector2(225, 255.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat22" type="Sprite2D" parent="World/Crops2" unique_id=1770016725]
+position = Vector2(241, 255.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat23" type="Sprite2D" parent="World/Crops2" unique_id=887462317]
+position = Vector2(257, 255.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat24" type="Sprite2D" parent="World/Crops2" unique_id=1505372643]
+position = Vector2(273, 255.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Carrot14" type="Sprite2D" parent="World/Crops2" unique_id=29535112]
+position = Vector2(226.5, 273.5)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot15" type="Sprite2D" parent="World/Crops2" unique_id=14080263]
+position = Vector2(242.5, 273.5)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot16" type="Sprite2D" parent="World/Crops2" unique_id=1151172286]
+position = Vector2(258.5, 273.5)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot17" type="Sprite2D" parent="World/Crops2" unique_id=1584180089]
+position = Vector2(274.5, 273.5)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Wheat25" type="Sprite2D" parent="World/Crops2" unique_id=1066712926]
+position = Vector2(226.5, 289.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat26" type="Sprite2D" parent="World/Crops2" unique_id=905464402]
+position = Vector2(242.5, 289.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat27" type="Sprite2D" parent="World/Crops2" unique_id=1565324793]
+position = Vector2(258.5, 289.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat28" type="Sprite2D" parent="World/Crops2" unique_id=111909276]
+position = Vector2(274.5, 289.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat29" type="Sprite2D" parent="World/Crops2" unique_id=1308488711]
+position = Vector2(226.5, 305.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat30" type="Sprite2D" parent="World/Crops2" unique_id=950348731]
+position = Vector2(242.5, 305.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat31" type="Sprite2D" parent="World/Crops2" unique_id=1482607370]
+position = Vector2(258.5, 305.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat32" type="Sprite2D" parent="World/Crops2" unique_id=208734485]
+position = Vector2(274.5, 305.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Carrot18" type="Sprite2D" parent="World/Crops2" unique_id=985805500]
+position = Vector2(291, 222.5)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot19" type="Sprite2D" parent="World/Crops2" unique_id=253840758]
+position = Vector2(307, 222.5)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot20" type="Sprite2D" parent="World/Crops2" unique_id=2043493613]
+position = Vector2(323, 222.5)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot21" type="Sprite2D" parent="World/Crops2" unique_id=1318646975]
+position = Vector2(339, 222.5)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Wheat33" type="Sprite2D" parent="World/Crops2" unique_id=2088353841]
+position = Vector2(291, 238.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat34" type="Sprite2D" parent="World/Crops2" unique_id=1343781699]
+position = Vector2(307, 238.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat35" type="Sprite2D" parent="World/Crops2" unique_id=591978509]
+position = Vector2(323, 238.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat36" type="Sprite2D" parent="World/Crops2" unique_id=951276693]
+position = Vector2(339, 238.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat37" type="Sprite2D" parent="World/Crops2" unique_id=827207255]
+position = Vector2(291, 254.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat38" type="Sprite2D" parent="World/Crops2" unique_id=1754998259]
+position = Vector2(307, 254.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat39" type="Sprite2D" parent="World/Crops2" unique_id=1216133302]
+position = Vector2(323, 254.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat40" type="Sprite2D" parent="World/Crops2" unique_id=722901612]
+position = Vector2(339, 254.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Carrot22" type="Sprite2D" parent="World/Crops2" unique_id=1228742641]
+position = Vector2(292.5, 272.5)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot23" type="Sprite2D" parent="World/Crops2" unique_id=544409088]
+position = Vector2(308.5, 272.5)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot24" type="Sprite2D" parent="World/Crops2" unique_id=1145298621]
+position = Vector2(324.5, 272.5)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot25" type="Sprite2D" parent="World/Crops2" unique_id=956030237]
+position = Vector2(340.5, 272.5)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot26" type="Sprite2D" parent="World/Crops2" unique_id=528458344]
+position = Vector2(162, 323.5)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot27" type="Sprite2D" parent="World/Crops2" unique_id=1936197703]
+position = Vector2(178, 323.5)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot28" type="Sprite2D" parent="World/Crops2" unique_id=886563564]
+position = Vector2(194, 323.5)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot29" type="Sprite2D" parent="World/Crops2" unique_id=1598617413]
+position = Vector2(210, 323.5)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot30" type="Sprite2D" parent="World/Crops2" unique_id=1040795314]
+position = Vector2(228, 323)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot31" type="Sprite2D" parent="World/Crops2" unique_id=987475664]
+position = Vector2(244, 323)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot32" type="Sprite2D" parent="World/Crops2" unique_id=583549319]
+position = Vector2(260, 323)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot33" type="Sprite2D" parent="World/Crops2" unique_id=716645021]
+position = Vector2(276, 323)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot34" type="Sprite2D" parent="World/Crops2" unique_id=1526769112]
+position = Vector2(294, 322)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot35" type="Sprite2D" parent="World/Crops2" unique_id=2013008741]
+position = Vector2(310, 322)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot36" type="Sprite2D" parent="World/Crops2" unique_id=1040573784]
+position = Vector2(326, 322)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Carrot37" type="Sprite2D" parent="World/Crops2" unique_id=676570654]
+position = Vector2(342, 322)
+texture = SubResource("AtlasTexture_carrot")
+centered = false
+
+[node name="Wheat41" type="Sprite2D" parent="World/Crops2" unique_id=783455443]
+position = Vector2(292.5, 288.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat42" type="Sprite2D" parent="World/Crops2" unique_id=634411495]
+position = Vector2(308.5, 288.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat43" type="Sprite2D" parent="World/Crops2" unique_id=2091102499]
+position = Vector2(324.5, 288.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat44" type="Sprite2D" parent="World/Crops2" unique_id=1200066000]
+position = Vector2(340.5, 288.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat45" type="Sprite2D" parent="World/Crops2" unique_id=1406167640]
+position = Vector2(292.5, 304.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat46" type="Sprite2D" parent="World/Crops2" unique_id=654866057]
+position = Vector2(308.5, 304.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat47" type="Sprite2D" parent="World/Crops2" unique_id=1618682086]
+position = Vector2(324.5, 304.5)
+texture = SubResource("AtlasTexture_wheat")
+centered = false
+
+[node name="Wheat48" type="Sprite2D" parent="World/Crops2" unique_id=91365838]
+position = Vector2(340.5, 304.5)
 texture = SubResource("AtlasTexture_wheat")
 centered = false
 
@@ -827,6 +1307,34 @@ texture = ExtResource("8_oak_tree")
 script = ExtResource("depth_sort")
 base_offset = 66
 
+[node name="OakTree12" type="Sprite2D" parent="World/Trees" unique_id=663210859]
+position = Vector2(1413, 68)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+script = ExtResource("depth_sort")
+base_offset = 66
+
+[node name="OakTree13" type="Sprite2D" parent="World/Trees" unique_id=755295435]
+position = Vector2(1728, 580)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+script = ExtResource("depth_sort")
+base_offset = 66
+
+[node name="OakTree14" type="Sprite2D" parent="World/Trees" unique_id=758957942]
+position = Vector2(1356, 574)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+script = ExtResource("depth_sort")
+base_offset = 66
+
+[node name="OakTree15" type="Sprite2D" parent="World/Trees" unique_id=1332018406]
+position = Vector2(1760, 232)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_oak_tree")
+script = ExtResource("depth_sort")
+base_offset = 66
+
 [node name="OakTree5" type="Sprite2D" parent="World/Trees" unique_id=422372413]
 position = Vector2(470, 260)
 scale = Vector2(1.5, 1.5)
@@ -978,6 +1486,21 @@ texture = ExtResource("bar_entrance")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Doorways/BarDoor" unique_id=677674328]
 shape = SubResource("RectangleShape2D_bar_door")
+
+[node name="HouseHay3" type="Sprite2D" parent="World" unique_id=1849258003]
+position = Vector2(1564, 572)
+scale = Vector2(0.9140625, 0.9140625)
+texture = ExtResource("24_wbcx6")
+
+[node name="Label" type="Label" parent="World" unique_id=239710060]
+offset_left = 1408.0
+offset_top = 528.0
+offset_right = 1496.0
+offset_bottom = 603.0
+theme_override_fonts/font = ExtResource("tiny5_font")
+text = "MIKE'S
+DISCOUNT
+EMPORIUM"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=145928461]
 stream = ExtResource("1_k4g30")

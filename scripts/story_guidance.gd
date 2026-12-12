@@ -79,7 +79,9 @@ func _goals(scene: Node) -> Dictionary:
 		for npc in get_tree().get_nodes_in_group("npc"):
 			if not scene.is_ancestor_of(npc):
 				continue
-			if npc.npc_id == "wife_home" and not GameState.has_flag("bar_invited"):
+			if npc.npc_id == "wife_home" and GameState.has_flag("chapter1_complete") and not GameState.has_flag("chapter2_started"):
+				goals.dahlia_chapter2 = npc.global_position
+			elif npc.npc_id == "wife_home" and not GameState.has_flag("bar_invited"):
 				goals.wife = npc.global_position
 			elif npc.npc_id in Chapter1Intro.REQUIRED and not GameState.has_flag("seed_talk_done"):
 				if not GameState.has_flag("talked_" + npc.npc_id) or (npc.npc_id == "wife" and Chapter1Intro.is_ready_for_seed_talk()):
