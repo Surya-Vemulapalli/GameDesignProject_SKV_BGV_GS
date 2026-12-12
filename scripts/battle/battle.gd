@@ -122,7 +122,10 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _picking and event.is_action_pressed("ui_cancel"):
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F8:
+		get_viewport().set_input_as_handled()
+		_defeat_all_enemies()
+	elif _picking and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_sound(&"ui_cancel")
 		_picked.emit(null)
@@ -132,6 +135,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	):
 		get_viewport().set_input_as_handled()
 		_accepted.emit()
+
+
+func _defeat_all_enemies() -> void:
+	for enemy in enemies:
+		if enemy.is_alive():
+			enemy.take_damage(enemy.hp, true)
+			_knock_out(enemy)
 
 
 # --- Battle flow --------------------------------------------------------------------------------
