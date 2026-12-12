@@ -946,7 +946,7 @@ shape = SubResource("RectangleShape2D_8fu3b")
 [node name="HouseDoor" type="Area2D" parent="World/Doorways" unique_id=343817432]
 position = Vector2(182, 415.5)
 script = ExtResource("8_666lb")
-target_scene = "res://scenes/House.tscn"
+target_scene = "res://scenes/Entrance.tscn"
 spawn_point = "FromFrontDoor"
 arrival_facing = "up"
 

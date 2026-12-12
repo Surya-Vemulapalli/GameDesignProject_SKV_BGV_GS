@@ -10,7 +10,7 @@ func verify() -> void:
 	await create_timer(0.3).timeout
 	var space: PhysicsDirectSpaceState2D = current_scene.get_world_2d().direct_space_state
 	var buildings := get_nodes_in_group("town_building")
-	assert(buildings.size() == 7)
+	assert(buildings.size() == 11)  # School, bar, and 9 houses.
 	for body in buildings:
 		var size: Vector2 = body.get_child(0).shape.size
 		for offset in [Vector2.ZERO, Vector2(-0.45, -0.45), Vector2(0.45, -0.45), Vector2(-0.45, 0.45), Vector2(0.45, 0.45)]:

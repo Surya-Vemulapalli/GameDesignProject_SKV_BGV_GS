@@ -1,61 +1,68 @@
 [gd_scene format=4]
 
-[ext_resource type="TileSet" path="res://assets/tilesets/atlas_16x_tileset.tres" id="1_jmce5"]
-[ext_resource type="Texture2D" path="res://assets/images/atlas_16x.png" id="2_ud40p"]
-[ext_resource type="Texture2D" path="res://assets/sprites/Wife.png" id="3_20l34"]
-[ext_resource type="Script" path="res://scripts/npc.gd" id="4_4fgkg"]
-[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Overworld.ogg" id="5_sgiek"]
-[ext_resource type="Script" path="res://scripts/scene_music.gd" id="6_8vo35"]
-[ext_resource type="Script" path="res://scripts/overworld_player.gd" id="7_5n0yj"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="8_p2cec"]
+[ext_resource type="TileSet" path="res://assets/tilesets/atlas_16x_tileset.tres" id="1_ud40p"]
+[ext_resource type="Texture2D" path="res://assets/images/atlas_16x.png" id="2_20l34"]
+[ext_resource type="Script" path="res://scripts/scene_door.gd" id="3_4fgkg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Wife.png" id="4_sgiek"]
+[ext_resource type="Script" path="res://scripts/npc.gd" id="5_8vo35"]
+[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Overworld.ogg" id="6_5n0yj"]
+[ext_resource type="Script" path="res://scripts/scene_music.gd" id="7_p2cec"]
+[ext_resource type="Script" path="res://scripts/overworld_player.gd" id="8_cleeo"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="9_ssrmk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nxnkv"]
-atlas = ExtResource("2_ud40p")
+atlas = ExtResource("2_20l34")
 region = Rect2(288, 236, 16, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hrmh6"]
-atlas = ExtResource("2_ud40p")
+atlas = ExtResource("2_20l34")
 region = Rect2(304, 236, 16, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_71mv0"]
-atlas = ExtResource("2_ud40p")
+atlas = ExtResource("2_20l34")
 region = Rect2(336, 236, 16, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_byxdd"]
-atlas = ExtResource("2_ud40p")
+atlas = ExtResource("2_20l34")
 region = Rect2(320, 228, 16, 28)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ryul8"]
-atlas = ExtResource("2_ud40p")
+atlas = ExtResource("2_20l34")
 region = Rect2(129, 202, 14, 22)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_867yp"]
-atlas = ExtResource("2_ud40p")
+atlas = ExtResource("2_20l34")
 region = Rect2(338, 113, 27, 31)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_247n2"]
-atlas = ExtResource("2_ud40p")
+atlas = ExtResource("2_20l34")
 region = Rect2(227, 8, 25, 15)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jjxvr"]
-atlas = ExtResource("2_ud40p")
+atlas = ExtResource("2_20l34")
 region = Rect2(306, 76, 28, 19)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_myv26"]
-atlas = ExtResource("2_ud40p")
+atlas = ExtResource("2_20l34")
 region = Rect2(194, 75, 43, 30)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nequ0"]
-atlas = ExtResource("2_ud40p")
+atlas = ExtResource("2_20l34")
 region = Rect2(226, 196, 27, 15)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uh6ed"]
-atlas = ExtResource("2_ud40p")
+atlas = ExtResource("2_20l34")
 region = Rect2(226, 196, 27, 15)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wwk8k"]
-atlas = ExtResource("2_ud40p")
+atlas = ExtResource("2_20l34")
 region = Rect2(273, 218, 14, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4mwfy"]
+size = Vector2(24, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fyksq"]
+size = Vector2(96, 24)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_adyam"]
 size = Vector2(1408, 32)
@@ -119,7 +126,7 @@ size = Vector2(20, 8)
 
 [node name="Kitchen" type="Node2D" unique_id=114527897]
 
-[node name="Darkness" type="ColorRect" parent="." unique_id=82247971]
+[node name="Darkness" type="ColorRect" parent="." unique_id=108638208]
 offset_left = -1600.0
 offset_top = -1200.0
 offset_right = 2800.0
@@ -130,12 +137,12 @@ color = Color(0, 0, 0, 1)
 [node name="InteriorLayer" type="TileMapLayer" parent="." unique_id=2137090473]
 scale = Vector2(2, 2)
 tile_map_data = PackedByteArray("AAAAAAAA//////////8BAAAA//////////8CAAAA//////////8DAAAA//////////8EAAAA//////////8FAAAA//////////8GAAAA//////////8HAAAA//////////8IAAAA//////////8JAAAA//////////8KAAAA//////////8LAAAA//////////8MAAAA//////////8NAAAA//////////8OAAAA//////////8PAAAA//////////8QAAAA//////////8RAAAA//////////8SAAAA//////////8TAAAA//////////8AAAEA//////////8BAAEA//////////8CAAEA//////////8DAAEA//////////8EAAEA//////////8FAAEA//////////8GAAEA//////////8HAAEA//////////8IAAEA//////////8JAAEA//////////8KAAEA//////////8LAAEA//////////8MAAEA//////////8NAAEA//////////8OAAEA//////////8PAAEA//////////8QAAEA//////////8RAAEA//////////8SAAEA//////////8TAAEA//////////8AAAIA//////////8BAAIA//////////8CAAIA//////////8DAAIA//////////8EAAIA//////////8FAAIA//////////8GAAIA//////////8HAAIA//////////8IAAIA//////////8JAAIA//////////8KAAIA//////////8LAAIA//////////8MAAIA//////////8NAAIA//////////8OAAIA//////////8PAAIA//////////8QAAIA//////////8RAAIA//////////8SAAIA//////////8TAAIA//////////8AAAMA//////////8BAAMA//////////8CAAMA//////////8DAAMA//////////8EAAMA//////////8FAAMA//////////8GAAMA//////////8HAAMA//////////8IAAMA//////////8JAAMA//////////8KAAMA//////////8LAAMA//////////8MAAMA//////////8NAAMA//////////8OAAMA//////////8PAAMA//////////8QAAMA//////////8RAAMA//////////8SAAMA//////////8TAAMA//////////8AAAQA//////////8BAAQA//////////8CAAQA//////////8DAAQA//////////8EAAQA//////////8FAAQA//////////8GAAQA//////////8HAAQA//////////8IAAQA//////////8JAAQA//////////8KAAQA//////////8LAAQA//////////8MAAQA//////////8NAAQA//////////8OAAQA//////////8PAAQA//////////8QAAQA//////////8RAAQA//////////8SAAQA//////////8TAAQA//////////8AAAUA//////////8BAAUA//////////8CAAUA//////////8DAAUA//////////8EAAUA//////////8FAAUA//////////8GAAUA//////////8HAAUA//////////8IAAUA//////////8JAAUA//////////8KAAUA//////////8LAAUA//////////8MAAUA//////////8NAAUA//////////8OAAUA//////////8PAAUA//////////8QAAUA//////////8RAAUA//////////8SAAUA//////////8TAAUA//////////8AAAYA//////////8BAAYA//////////8CAAYA//////////8DAAYA//////////8EAAYA//////////8FAAYA//////////8GAAYA//////////8HAAYA//////////8IAAYA//////////8JAAYA//////////8KAAYA//////////8LAAYA//////////8MAAYA//////////8NAAYA//////////8OAAYA//////////8PAAYA//////////8QAAYA//////////8RAAYA//////////8SAAYA//////////8TAAYA//////////8AAAcA//////////8BAAcA//////////8CAAcA//////////8DAAcA//////////8EAAcA//////////8FAAcA//////////8GAAcA//////////8HAAcA//////////8IAAcA//////////8JAAcA//////////8KAAcA//////////8LAAcA//////////8MAAcA//////////8NAAcA//////////8OAAcA//////////8PAAcA//////////8QAAcA//////////8RAAcA//////////8SAAcA//////////8TAAcA//////////8AAAgA//////////8BAAgA//////////8CAAgA//////////8DAAgA//////////8EAAgA//////////8FAAgA//////////8GAAgA//////////8HAAgA//////////8IAAgA//////////8JAAgA//////////8KAAgA//////////8LAAgA//////////8MAAgA//////////8NAAgA//////////8OAAgA//////////8PAAgA//////////8QAAgA//////////8RAAgA//////////8SAAgA//////////8TAAgA//////////8AAAkA//////////8BAAkA//////////8CAAkA//////////8DAAkA//////////8EAAkA//////////8FAAkA//////////8GAAkA//////////8HAAkA//////////8IAAkA//////////8JAAkA//////////8KAAkA//////////8LAAkA//////////8MAAkA//////////8NAAkA//////////8OAAkA//////////8PAAkA//////////8QAAkA//////////8RAAkA//////////8SAAkA//////////8TAAkA//////////8AAAoA//////////8BAAoA//////////8CAAoA//////////8DAAoA//////////8EAAoA//////////8FAAoA//////////8GAAoA//////////8HAAoA//////////8IAAoA//////////8JAAoA//////////8KAAoA//////////8LAAoA//////////8MAAoA//////////8NAAoA//////////8OAAoA//////////8PAAoA//////////8QAAoA//////////8RAAoA//////////8SAAoA//////////8TAAoA//////////8AAAsA//////////8BAAsA//////////8CAAsA//////////8DAAsA//////////8EAAsA//////////8FAAsA//////////8GAAsA//////////8HAAsA//////////8IAAsA//////////8JAAsA//////////8KAAsA//////////8LAAsA//////////8MAAsA//////////8NAAsA//////////8OAAsA//////////8PAAsA//////////8QAAsA//////////8RAAsA//////////8SAAsA//////////8TAAsA//////////8AAAwA//////////8BAAwA//////////8CAAwA//////////8DAAwA//////////8EAAwA//////////8FAAwA//////////8GAAwA//////////8HAAwA//////////8IAAwA//////////8JAAwA//////////8KAAwA//////////8LAAwA//////////8MAAwA//////////8NAAwA//////////8OAAwA//////////8PAAwA//////////8QAAwA//////////8RAAwA//////////8SAAwA//////////8TAAwA//////////8AAA0A//////////8BAA0A//////////8CAA0A//////////8DAA0A//////////8EAA0A//////////8FAA0A//////////8GAA0A//////////8HAA0A//////////8IAA0A//////////8JAA0A//////////8KAA0A//////////8LAA0A//////////8MAA0A//////////8NAA0A//////////8OAA0A//////////8PAA0A//////////8QAA0A//////////8RAA0A//////////8SAA0A//////////8TAA0A//////////8AAA4A//////////8BAA4A//////////8CAA4A//////////8DAA4A//////////8EAA4A//////////8FAA4A//////////8GAA4A//////////8HAA4A//////////8IAA4A//////////8JAA4A//////////8KAA4A//////////8LAA4A//////////8MAA4A//////////8NAA4A//////////8OAA4A//////////8PAA4A//////////8QAA4A//////////8RAA4A//////////8SAA4A//////////8TAA4A//////////8AAA8A//////////8BAA8A//////////8CAA8A//////////8DAA8A//////////8EAA8A//////////8FAA8A//////////8GAA8A//////////8HAA8A//////////8IAA8A//////////8JAA8A//////////8KAA8A//////////8LAA8A//////////8MAA8A//////////8NAA8A//////////8OAA8A//////////8PAA8A//////////8QAA8A//////////8RAA8A//////////8SAA8A//////////8TAA8A//////////8AABAA//////////8BABAA//////////8CABAA//////////8DABAA//////////8EABAA//////////8FABAA//////////8GABAA//////////8HABAA//////////8IABAA//////////8JABAA//////////8KABAA//////////8LABAA//////////8MABAA//////////8NABAA//////////8OABAA//////////8PABAA//////////8QABAA//////////8RABAA//////////8SABAA//////////8TABAA//////////8AABEA//////////8BABEA//////////8CABEA//////////8DABEA//////////8EABEA//////////8FABEA//////////8GABEA//////////8HABEA//////////8IABEA//////////8JABEA//////////8KABEA//////////8LABEA//////////8MABEA//////////8NABEA//////////8OABEA//////////8PABEA//////////8QABEA//////////8RABEA//////////8SABEA//////////8TABEA//////////8AABIA//////////8BABIA//////////8CABIA//////////8DABIA//////////8EABIA//////////8FABIA//////////8GABIA//////////8HABIA//////////8IABIA//////////8JABIA//////////8KABIA//////////8LABIA//////////8MABIA//////////8NABIA//////////8OABIA//////////8PABIA//////////8QABIA//////////8RABIA//////////8SABIA//////////8TABIA//////////8AABMA//////////8BABMA//////////8CABMA//////////8DABMA//////////8EABMA//////////8FABMA//////////8GABMA//////////8HABMA//////////8IABMA//////////8JABMA//////////8KABMA//////////8LABMA//////////8MABMA//////////8NABMA//////////8OABMA//////////8PABMA//////////8QABMA//////////8RABMA//////////8SABMA//////////8TABMA//////////8UAAAAAAAEAAYAAAAVAAAAAAAEAAYAAAAWAAAAAAAEAAYAAAAXAAAAAAAEAAYAAAAYAAAAAAAEAAYAAAAZAAAAAAAEAAYAAAAaAAAAAAAEAAYAAAAbAAAAAAAEAAYAAAAcAAAAAAAEAAYAAAAdAAAAAAAEAAYAAAAeAAAAAAAEAAYAAAAfAAAAAAAEAAYAAAAgAAAAAAAEAAYAAAAhAAAAAAAEAAYAAAAiAAAAAAAEAAYAAAAjAAAAAAAEAAYAAAAUAAEAAAAEAAYAAAAVAAEAAAAEAAYAAAAWAAEAAAAEAAYAAAAXAAEAAAAEAAYAAAAYAAEAAAAEAAYAAAAZAAEAAAAEAAYAAAAaAAEAAAAEAAYAAAAbAAEAAAAEAAYAAAAcAAEAAAAEAAYAAAAdAAEAAAAEAAYAAAAeAAEAAAAEAAYAAAAfAAEAAAAEAAYAAAAgAAEAAAAEAAYAAAAhAAEAAAAEAAYAAAAiAAEAAAAEAAYAAAAjAAEAAAAEAAYAAAAUAAIAAAAEAAYAAAAVAAIAAAAEAAYAAAAWAAIAAAAEAAYAAAAXAAIAAAAEAAYAAAAYAAIAAAAEAAYAAAAZAAIAAAAEAAYAAAAaAAIAAAAEAAYAAAAbAAIAAAAEAAYAAAAcAAIAAAAEAAYAAAAdAAIAAAAEAAYAAAAeAAIAAAAEAAYAAAAfAAIAAAAEAAYAAAAgAAIAAAAEAAYAAAAhAAIAAAAEAAYAAAAiAAIAAAAEAAYAAAAjAAIAAAAEAAYAAAAUAAMAAAAEAAYAAAAVAAMAAAAEAAYAAAAWAAMAAAAEAAYAAAAXAAMAAAAEAAYAAAAYAAMAAAAEAAYAAAAZAAMAAAAEAAYAAAAaAAMAAAAEAAYAAAAbAAMAAAAEAAYAAAAcAAMAAAAEAAYAAAAdAAMAAAAEAAYAAAAeAAMAAAAEAAYAAAAfAAMAAAAEAAYAAAAgAAMAAAAEAAYAAAAhAAMAAAAEAAYAAAAiAAMAAAAEAAYAAAAjAAMAAAAEAAYAAAAUAAQAAAAEAAYAAAAVAAQAAAAEAAYAAAAWAAQAAAAEAAYAAAAXAAQAAAAEAAYAAAAYAAQAAAAEAAYAAAAZAAQAAAAEAAYAAAAaAAQAAAAEAAYAAAAbAAQAAAAEAAYAAAAcAAQAAAAEAAYAAAAdAAQAAAAEAAYAAAAeAAQAAAAEAAYAAAAfAAQAAAAEAAYAAAAgAAQAAAAEAAYAAAAhAAQAAAAEAAYAAAAiAAQAAAAEAAYAAAAjAAQAAAAEAAYAAAAUAAUAAAAEAAYAAAAVAAUAAAAEAAYAAAAWAAUAAAAEAAYAAAAXAAUAAAAEAAYAAAAYAAUAAAAEAAYAAAAZAAUAAAAEAAYAAAAaAAUAAAAEAAYAAAAbAAUAAAAEAAYAAAAcAAUAAAAEAAYAAAAdAAUAAAAEAAYAAAAeAAUAAAAEAAYAAAAfAAUAAAAEAAYAAAAgAAUAAAAEAAYAAAAhAAUAAAAEAAYAAAAiAAUAAAAEAAYAAAAjAAUAAAAEAAYAAAAUAAYAAAAEAAYAAAAVAAYAAAAEAAYAAAAWAAYAAAAEAAYAAAAXAAYAAAAEAAYAAAAYAAYAAAAEAAYAAAAZAAYAAAAEAAYAAAAaAAYAAAAEAAYAAAAbAAYAAAAEAAYAAAAcAAYAAAAEAAYAAAAdAAYAAAAEAAYAAAAeAAYAAAAEAAYAAAAfAAYAAAAEAAYAAAAgAAYAAAAEAAYAAAAhAAYAAAAEAAYAAAAiAAYAAAAEAAYAAAAjAAYAAAAEAAYAAAAUAAcAAAAEAAYAAAAVAAcAAAAEAAYAAAAWAAcAAAAEAAYAAAAXAAcAAAAEAAYAAAAYAAcAAAAEAAYAAAAZAAcAAAAEAAYAAAAaAAcAAAAEAAYAAAAbAAcAAAAEAAYAAAAcAAcAAAAEAAYAAAAdAAcAAAAEAAYAAAAeAAcAAAAEAAYAAAAfAAcAAAAEAAYAAAAgAAcAAAAEAAYAAAAhAAcAAAAEAAYAAAAiAAcAAAAEAAYAAAAjAAcAAAAEAAYAAAAUAAgAAAAEAAYAAAAVAAgAAAAEAAYAAAAWAAgAAAAEAAYAAAAXAAgAAAAEAAYAAAAYAAgAAAAEAAYAAAAZAAgAAAAEAAYAAAAaAAgAAAAEAAYAAAAbAAgAAAAEAAYAAAAcAAgAAAAEAAYAAAAdAAgAAAAEAAYAAAAeAAgAAAAEAAYAAAAfAAgAAAAEAAYAAAAgAAgAAAAEAAYAAAAhAAgAAAAEAAYAAAAiAAgAAAAEAAYAAAAjAAgAAAAEAAYAAAAUAAkAAAAEAAYAAAAVAAkAAAAEAAYAAAAWAAkAAAAEAAYAAAAXAAkAAAAEAAYAAAAYAAkAAAAEAAYAAAAZAAkAAAAEAAYAAAAaAAkAAAAEAAYAAAAbAAkAAAAEAAYAAAAcAAkAAAAEAAYAAAAdAAkAAAAEAAYAAAAeAAkAAAAEAAYAAAAfAAkAAAAEAAYAAAAgAAkAAAAEAAYAAAAhAAkAAAAEAAYAAAAiAAkAAAAEAAYAAAAjAAkAAAAEAAYAAAAUAAoAAAAEAAYAAAAVAAoAAAAEAAYAAAAWAAoAAAAEAAYAAAAXAAoAAAAEAAYAAAAYAAoAAAAEAAYAAAAZAAoAAAAEAAYAAAAaAAoAAAAEAAYAAAAbAAoAAAAEAAYAAAAcAAoAAAAEAAYAAAAdAAoAAAAEAAYAAAAeAAoAAAAEAAYAAAAfAAoAAAAEAAYAAAAgAAoAAAAEAAYAAAAhAAoAAAAEAAYAAAAiAAoAAAAEAAYAAAAjAAoAAAAEAAYAAAAUAAsAAAAEAAYAAAAVAAsAAAAEAAYAAAAWAAsAAAAEAAYAAAAXAAsAAAAEAAYAAAAYAAsAAAAEAAYAAAAZAAsAAAAEAAYAAAAaAAsAAAAEAAYAAAAbAAsAAAAEAAYAAAAcAAsAAAAEAAYAAAAdAAsAAAAEAAYAAAAeAAsAAAAEAAYAAAAfAAsAAAAEAAYAAAAgAAsAAAAEAAYAAAAhAAsAAAAEAAYAAAAiAAsAAAAEAAYAAAAjAAsAAAAEAAYAAAAUAAwA//////////8VAAwA//////////8WAAwA//////////8XAAwA//////////8YAAwA//////////8ZAAwA//////////8aAAwA//////////8bAAwA//////////8cAAwA//////////8dAAwA//////////8eAAwA//////////8fAAwA//////////8gAAwA//////////8hAAwA//////////8iAAwA//////////8jAAwA//////////8UAA0A//////////8VAA0A//////////8WAA0A//////////8XAA0A//////////8YAA0A//////////8ZAA0A//////////8aAA0A//////////8bAA0A//////////8cAA0A//////////8dAA0A//////////8eAA0A//////////8fAA0A//////////8gAA0A//////////8hAA0A//////////8iAA0A//////////8jAA0A//////////8UAA4A//////////8VAA4A//////////8WAA4A//////////8XAA4A//////////8YAA4A//////////8ZAA4A//////////8aAA4A//////////8bAA4A//////////8cAA4A//////////8dAA4A//////////8eAA4A//////////8fAA4A//////////8gAA4A//////////8hAA4A//////////8iAA4A//////////8jAA4A//////////8UAA8A//////////8VAA8A//////////8WAA8A//////////8XAA8A//////////8YAA8A//////////8ZAA8A//////////8aAA8A//////////8bAA8A//////////8cAA8A//////////8dAA8A//////////8eAA8A//////////8fAA8A//////////8gAA8A//////////8hAA8A//////////8iAA8A//////////8jAA8A//////////8UABAA//////////8VABAA//////////8WABAA//////////8XABAA//////////8YABAA//////////8ZABAA//////////8aABAA//////////8bABAA//////////8cABAA//////////8dABAA//////////8eABAA//////////8fABAA//////////8gABAA//////////8hABAA//////////8iABAA//////////8jABAA//////////8UABEA//////////8VABEA//////////8WABEA//////////8XABEA//////////8YABEA//////////8ZABEA//////////8aABEA//////////8bABEA//////////8cABEA//////////8dABEA//////////8eABEA//////////8fABEA//////////8gABEA//////////8hABEA//////////8iABEA//////////8jABEA//////////8UABIA//////////8VABIA//////////8WABIA//////////8XABIA//////////8YABIA//////////8ZABIA//////////8aABIA//////////8bABIA//////////8cABIA//////////8dABIA//////////8eABIA//////////8fABIA//////////8gABIA//////////8hABIA//////////8iABIA//////////8jABIA//////////8UABMA//////////8VABMA//////////8WABMA//////////8XABMA//////////8YABMA//////////8ZABMA//////////8aABMA//////////8bABMA//////////8cABMA//////////8dABMA//////////8eABMA//////////8fABMA//////////8gABMA//////////8hABMA//////////8iABMA//////////8jABMA///////////4/wAA///////////4/wEA///////////4/wIA///////////4/wMA///////////4/wQA///////////4/wUA///////////4/wYA///////////4/wcA///////////4/wgA///////////4/wkA///////////4/woA///////////4/wsA///////////4/wwA///////////4/w0A///////////4/w4A///////////4/w8A///////////4/xAA///////////4/xEA///////////4/xIA///////////4/xMA///////////5/wAA///////////5/wEA///////////5/wIA///////////5/wMA///////////5/wQA///////////5/wUA///////////5/wYA///////////5/wcA///////////5/wgA///////////5/wkA///////////5/woA///////////5/wsA///////////5/wwA///////////5/w0A///////////5/w4A///////////5/w8A///////////5/xAA///////////5/xEA///////////5/xIA///////////5/xMA///////////6/wAA///////////6/wEA///////////6/wIA///////////6/wMA///////////6/wQA///////////6/wUA///////////6/wYA///////////6/wcA///////////6/wgA///////////6/wkA///////////6/woA///////////6/wsA///////////6/wwA///////////6/w0A///////////6/w4A///////////6/w8A///////////6/xAA///////////6/xEA///////////6/xIA///////////6/xMA///////////7/wAA///////////7/wEA///////////7/wIA///////////7/wMA///////////7/wQA///////////7/wUA///////////7/wYA///////////7/wcA///////////7/wgA///////////7/wkA///////////7/woA///////////7/wsA///////////7/wwA///////////7/w0A///////////7/w4A///////////7/w8A///////////7/xAA///////////7/xEA///////////7/xIA///////////7/xMA///////////8/wAA///////////8/wEA///////////8/wIA///////////8/wMA///////////8/wQA///////////8/wUA///////////8/wYA///////////8/wcA///////////8/wgA///////////8/wkA///////////8/woA///////////8/wsA///////////8/wwA///////////8/w0A///////////8/w4A///////////8/w8A///////////8/xAA///////////8/xEA///////////8/xIA///////////8/xMA///////////9/wAA///////////9/wEA///////////9/wIA///////////9/wMA///////////9/wQA///////////9/wUA///////////9/wYA///////////9/wcA///////////9/wgA///////////9/wkA///////////9/woA///////////9/wsA///////////9/wwA///////////9/w0A///////////9/w4A///////////9/w8A///////////9/xAA///////////9/xEA///////////9/xIA///////////9/xMA///////////+/wAA///////////+/wEA///////////+/wIA///////////+/wMA///////////+/wQA///////////+/wUA///////////+/wYA///////////+/wcA///////////+/wgA///////////+/wkA///////////+/woA///////////+/wsA///////////+/wwA///////////+/w0A///////////+/w4A///////////+/w8A///////////+/xAA///////////+/xEA///////////+/xIA///////////+/xMA/////////////wAA/////////////wEA/////////////wIA/////////////wMA/////////////wQA/////////////wUA/////////////wYA/////////////wcA/////////////wgA/////////////wkA/////////////woA/////////////wsA/////////////wwA/////////////w0A/////////////w4A/////////////w8A/////////////xAA/////////////xEA/////////////xIA/////////////xMA//////////8=")
-tile_set = ExtResource("1_jmce5")
+tile_set = ExtResource("1_ud40p")
 
 [node name="WallLayer" type="TileMapLayer" parent="." unique_id=1149324837]
 scale = Vector2(2, 2)
 tile_map_data = PackedByteArray("AAAAAAAA//////////8AAAEA//////////8BAAAA//////////8BAAEA//////////8CAAAA//////////8CAAEA//////////8DAAAA//////////8DAAEA//////////8EAAAA//////////8EAAEA//////////8FAAAA//////////8FAAEA//////////8GAAAA//////////8GAAEA//////////8HAAAA//////////8HAAEA//////////8IAAAA//////////8IAAEA//////////8JAAAA//////////8JAAEA//////////8KAAAA//////////8KAAEA//////////8LAAAA//////////8LAAEA//////////8MAAAA//////////8MAAEA//////////8NAAAA//////////8NAAEA//////////8OAAAA//////////8OAAEA//////////8PAAAA//////////8PAAEA//////////8QAAAA//////////8QAAEA//////////8RAAAA//////////8RAAEA//////////8SAAAA//////////8SAAEA//////////8TAAAA//////////8TAAEA//////////8UAAAAAAABAAIAAAAUAAEAAAABAAMAAAAVAAAAAAABAAIAAAAVAAEAAAABAAMAAAAWAAAAAAABAAIAAAAWAAEAAAABAAMAAAAXAAAAAAABAAIAAAAXAAEAAAABAAMAAAAYAAAAAAABAAIAAAAYAAEAAAABAAMAAAAZAAAAAAABAAIAAAAZAAEAAAABAAMAAAAaAAAAAAABAAIAAAAaAAEAAAABAAMAAAAbAAAAAAABAAIAAAAbAAEAAAABAAMAAAAcAAAAAAABAAIAAAAcAAEAAAABAAMAAAAdAAAAAAABAAIAAAAdAAEAAAABAAMAAAAeAAAAAAABAAIAAAAeAAEAAAABAAMAAAAfAAAAAAABAAIAAAAfAAEAAAABAAMAAAAgAAAAAAABAAIAAAAgAAEAAAABAAMAAAAhAAAAAAABAAIAAAAhAAEAAAABAAMAAAAiAAAAAAABAAIAAAAiAAEAAAABAAMAAAAjAAAAAAABAAIAAAAjAAEAAAABAAMAAAAUAAwA//////////8UAA0A//////////8VAAwA//////////8VAA0A//////////8WAAwA//////////8WAA0A//////////8XAAwA//////////8XAA0A//////////8YAAwA//////////8YAA0A//////////8ZAAwA//////////8ZAA0A//////////8dAAwA//////////8dAA0A//////////8eAAwA//////////8eAA0A//////////8fAAwA//////////8fAA0A//////////8gAAwA//////////8gAA0A//////////8hAAwA//////////8hAA0A//////////8iAAwA//////////8iAA0A//////////8jAAwA//////////8jAA0A///////////4/wAA///////////4/wEA///////////5/wAA///////////5/wEA///////////6/wAA///////////6/wEA///////////7/wAA///////////7/wEA///////////8/wAA///////////8/wEA///////////9/wAA///////////9/wEA///////////+/wAA///////////+/wEA/////////////wAA/////////////wEA//////////8=")
-tile_set = ExtResource("1_jmce5")
+tile_set = ExtResource("1_ud40p")
 
 [node name="Walls" type="Node2D" parent="." unique_id=1310860466]
 
@@ -150,7 +157,7 @@ color = Color(0.47843137, 0.26666668, 0.2901961, 1)
 offset_left = 634.0
 offset_top = 288.0
 offset_right = 646.0
-offset_bottom = 640.0
+offset_bottom = 384.0
 mouse_filter = 2
 color = Color(0.47843137, 0.26666668, 0.2901961, 1)
 
@@ -232,13 +239,32 @@ centered = false
 
 [node name="Spawns" type="Node2D" parent="." unique_id=1724456382]
 
-[node name="FromLivingRoom" type="Marker2D" parent="Spawns" unique_id=2129179590]
+[node name="FromLivingRoom" type="Marker2D" parent="Spawns" unique_id=1381116210]
 position = Vector2(690, 224)
 
-[node name="FromEntrance" type="Marker2D" parent="Spawns" unique_id=161003677]
+[node name="FromEntrance" type="Marker2D" parent="Spawns" unique_id=521944487]
 position = Vector2(880, 330)
 
 [node name="Doorways" type="Node2D" parent="." unique_id=957851001]
+
+[node name="ToLivingRoom" type="Area2D" parent="Doorways" unique_id=1181568138]
+position = Vector2(650, 224)
+script = ExtResource("3_4fgkg")
+target_scene = "res://scenes/House.tscn"
+spawn_point = "FromKitchen"
+arrival_facing = "left"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/ToLivingRoom" unique_id=1544839271]
+shape = SubResource("RectangleShape2D_4mwfy")
+
+[node name="ToEntrance" type="Area2D" parent="Doorways" unique_id=988714743]
+position = Vector2(880, 380)
+script = ExtResource("3_4fgkg")
+target_scene = "res://scenes/Entrance.tscn"
+spawn_point = "FromKitchen"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/ToEntrance" unique_id=1217825951]
+shape = SubResource("RectangleShape2D_fyksq")
 
 [node name="Collision" type="StaticBody2D" parent="." unique_id=936753631]
 
@@ -323,26 +349,26 @@ shape = SubResource("RectangleShape2D_4lmvt")
 [node name="DahliaKitchen" type="Sprite2D" parent="People" unique_id=1720450630]
 position = Vector2(760, 150)
 scale = Vector2(2, 2)
-texture = ExtResource("3_20l34")
+texture = ExtResource("4_sgiek")
 hframes = 4
-script = ExtResource("4_4fgkg")
+script = ExtResource("5_8vo35")
 npc_id = "wife_home"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1720450401]
-stream = ExtResource("5_sgiek")
+stream = ExtResource("6_5n0yj")
 volume_db = -10.0
-script = ExtResource("6_8vo35")
+script = ExtResource("7_p2cec")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=2126394820 groups=["player"]]
 position = Vector2(690, 224)
 motion_mode = 1
-script = ExtResource("7_5n0yj")
+script = ExtResource("8_cleeo")
 bounds = Rect2(608, 0, 544, 400)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1004741494]
 texture_filter = 1
 scale = Vector2(2, 2)
-sprite_frames = ExtResource("8_p2cec")
+sprite_frames = ExtResource("9_ssrmk")
 animation = &"idle_down"
 
 [node name="Feet" type="CollisionShape2D" parent="Player" unique_id=1309154687]

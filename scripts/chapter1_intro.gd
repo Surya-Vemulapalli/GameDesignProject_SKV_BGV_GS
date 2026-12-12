@@ -307,19 +307,15 @@ static func _walk_family_to_stairs(wife: Node) -> void:
 	GameState.set_flag("family_left_house")
 
 
-## The house's front door (in the room south of the kitchen), where the family walks out.
-const FRONT_DOOR := Vector2(880, 624)
-## The way there from the living room: through the gap into the kitchen, around the dining table,
-## then down through the gap into the room with the front door.
-const FRONT_DOOR_ROUTE := [Vector2(600, 190), Vector2(720, 190), Vector2(720, 330), Vector2(880, 330)]
+## Where the family leaves the living room on their way out of the house: its doorway to the
+## kitchen (the front door is in Entrance.tscn, past the kitchen).
+const FRONT_DOOR := Vector2(620, 224)
 
 
-## Walks a character (living room or upstairs arrival) out to the front door, offset_x to the side
-## so several can line up at it.
-static func walk_to_front_door(npc: Node2D, offset_x: float) -> void:
-	for waypoint: Vector2 in FRONT_DOOR_ROUTE:
-		await _walk_tile_by_tile(npc, waypoint + Vector2(offset_x, 0))
-	await _walk_tile_by_tile(npc, FRONT_DOOR + Vector2(offset_x, 0))
+## Walks a character in the living room out through the kitchen doorway, offset up or down so
+## several can go through it side by side.
+static func walk_to_front_door(npc: Node2D, offset: float) -> void:
+	await _walk_tile_by_tile(npc, FRONT_DOOR + Vector2(0, offset))
 
 
 ## Moves an NPC one 32px tile at a time toward destination, updating facing each step.

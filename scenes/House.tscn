@@ -2,6 +2,7 @@
 
 [ext_resource type="TileSet" path="res://assets/tilesets/atlas_16x_tileset.tres" id="1_interior_tiles"]
 [ext_resource type="Texture2D" path="res://assets/images/atlas_16x.png" id="2_atlas"]
+[ext_resource type="Script" path="res://scripts/scene_door.gd" id="3_etd6b"]
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="4_lr155"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="5_cmj1i"]
 [ext_resource type="AudioStream" path="res://assets/audio/Pristine_Overworld.ogg" id="music_overworld"]
@@ -68,6 +69,9 @@ size = Vector2(52, 36)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j56hj"]
 size = Vector2(72, 36)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kjlmf"]
+size = Vector2(24, 128)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_adyam"]
 size = Vector2(1408, 32)
 
@@ -110,9 +114,77 @@ size = Vector2(28, 44)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l6do8"]
 size = Vector2(20, 8)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_lr_ReadingShelf"]
+atlas = ExtResource("2_atlas")
+region = Rect2(306, 113, 27, 31)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lr_ReadingShelf"]
+size = Vector2(54, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lr_Window"]
+atlas = ExtResource("2_atlas")
+region = Rect2(227, 8, 25, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lr_GreenRug"]
+atlas = ExtResource("2_atlas")
+region = Rect2(264, 104, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lr_Sofa"]
+atlas = ExtResource("2_atlas")
+region = Rect2(386, 182, 28, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lr_Sofa"]
+size = Vector2(56, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lr_LampTable"]
+atlas = ExtResource("2_atlas")
+region = Rect2(225, 163, 14, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lr_LampTable"]
+size = Vector2(28, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lr_BookCabinet"]
+atlas = ExtResource("2_atlas")
+region = Rect2(306, 96, 28, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lr_BookCabinet"]
+size = Vector2(56, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lr_TreeByFireplace"]
+atlas = ExtResource("2_atlas")
+region = Rect2(272, 151, 16, 25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lr_TreeByFireplace"]
+size = Vector2(32, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lr_Picture"]
+atlas = ExtResource("2_atlas")
+region = Rect2(160, 166, 16, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lr_TreeBottomLeft"]
+atlas = ExtResource("2_atlas")
+region = Rect2(256, 151, 16, 25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lr_TreeBottomLeft"]
+size = Vector2(32, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lr_TreeBottomRight"]
+atlas = ExtResource("2_atlas")
+region = Rect2(272, 183, 16, 25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lr_TreeBottomRight"]
+size = Vector2(32, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lr_DisplayCabinet"]
+atlas = ExtResource("2_atlas")
+region = Rect2(338, 96, 28, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lr_DisplayCabinet"]
+size = Vector2(56, 30)
+
 [node name="House" type="Node2D" unique_id=114527897]
 
-[node name="Darkness" type="ColorRect" parent="." unique_id=1246043177]
+[node name="Darkness" type="ColorRect" parent="." unique_id=1287002925]
 offset_left = -1600.0
 offset_top = -1200.0
 offset_right = 2800.0
@@ -160,6 +232,12 @@ mouse_filter = 2
 color = Color(0.47843137, 0.26666668, 0.2901961, 1)
 
 [node name="LivingRoom" type="Node2D" parent="." unique_id=1103022988]
+
+[node name="GreenRug" type="Sprite2D" parent="LivingRoom"]
+position = Vector2(-224, 300)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_lr_GreenRug")
+centered = false
 
 [node name="Fireplace" type="Sprite2D" parent="LivingRoom" unique_id=1150848431]
 position = Vector2(80, 10)
@@ -227,6 +305,66 @@ scale = Vector2(2, 2)
 texture = SubResource("AtlasTexture_jilip")
 centered = false
 
+[node name="ReadingShelf" type="Sprite2D" parent="LivingRoom"]
+position = Vector2(-250, 20)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_lr_ReadingShelf")
+centered = false
+
+[node name="Window" type="Sprite2D" parent="LivingRoom"]
+position = Vector2(-60, 12)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_lr_Window")
+centered = false
+
+[node name="Sofa" type="Sprite2D" parent="LivingRoom"]
+position = Vector2(-220, 292)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_lr_Sofa")
+centered = false
+
+[node name="LampTable" type="Sprite2D" parent="LivingRoom"]
+position = Vector2(-152, 290)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_lr_LampTable")
+centered = false
+
+[node name="BookCabinet" type="Sprite2D" parent="LivingRoom"]
+position = Vector2(356, 34)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_lr_BookCabinet")
+centered = false
+
+[node name="TreeByFireplace" type="Sprite2D" parent="LivingRoom"]
+position = Vector2(-40, 50)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_lr_TreeByFireplace")
+centered = false
+
+[node name="Picture" type="Sprite2D" parent="LivingRoom"]
+position = Vector2(585, 18)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_lr_Picture")
+centered = false
+
+[node name="TreeBottomLeft" type="Sprite2D" parent="LivingRoom"]
+position = Vector2(-252, 560)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_lr_TreeBottomLeft")
+centered = false
+
+[node name="TreeBottomRight" type="Sprite2D" parent="LivingRoom"]
+position = Vector2(586, 560)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_lr_TreeBottomRight")
+centered = false
+
+[node name="DisplayCabinet" type="Sprite2D" parent="LivingRoom"]
+position = Vector2(230, 590)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_lr_DisplayCabinet")
+centered = false
+
 [node name="Spawns" type="Node2D" parent="." unique_id=1724456382]
 
 [node name="FromUpstairs" type="Marker2D" parent="Spawns" unique_id=484759944]
@@ -235,22 +373,39 @@ position = Vector2(320, 120)
 [node name="FromLivingRoomBack" type="Marker2D" parent="Spawns" unique_id=1835812215]
 position = Vector2(-124, 120)
 
-[node name="FromKitchen" type="Marker2D" parent="Spawns" unique_id=77323451]
+[node name="FromKitchen" type="Marker2D" parent="Spawns" unique_id=1722884685]
 position = Vector2(590, 224)
 
 [node name="Doorways" type="Node2D" parent="." unique_id=957851001]
 
 [node name="StairsUp" type="Area2D" parent="Doorways" unique_id=1563278591]
 position = Vector2(320, 68)
+script = ExtResource("3_etd6b")
+target_scene = "res://scenes/HouseUpstairs.tscn"
+spawn_point = "FromDownstairs"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/StairsUp" unique_id=625709195]
 shape = SubResource("RectangleShape2D_nwrc1")
 
 [node name="LivingRoomBackDoor" type="Area2D" parent="Doorways" unique_id=333865218]
 position = Vector2(-124, 68)
+script = ExtResource("3_etd6b")
+target_scene = "res://scenes/Overworld.tscn"
+spawn_point = "FromLivingRoomBack"
+arrival_facing = "up"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/LivingRoomBackDoor" unique_id=1987221444]
 shape = SubResource("RectangleShape2D_j56hj")
+
+[node name="ToKitchen" type="Area2D" parent="Doorways" unique_id=736626490]
+position = Vector2(630, 224)
+script = ExtResource("3_etd6b")
+target_scene = "res://scenes/Kitchen.tscn"
+spawn_point = "FromLivingRoom"
+arrival_facing = "right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/ToKitchen" unique_id=891438428]
+shape = SubResource("RectangleShape2D_kjlmf")
 
 [node name="Collision" type="StaticBody2D" parent="." unique_id=936753631]
 
@@ -305,6 +460,38 @@ shape = SubResource("RectangleShape2D_mpsiv")
 [node name="LivingRoom_PlantRight" type="CollisionShape2D" parent="Collision" unique_id=1359681671]
 position = Vector2(594, 118)
 shape = SubResource("RectangleShape2D_spxyd")
+
+[node name="LivingRoom_ReadingShelf" type="CollisionShape2D" parent="Collision"]
+position = Vector2(-223, 51)
+shape = SubResource("RectangleShape2D_lr_ReadingShelf")
+
+[node name="LivingRoom_Sofa" type="CollisionShape2D" parent="Collision"]
+position = Vector2(-192, 316)
+shape = SubResource("RectangleShape2D_lr_Sofa")
+
+[node name="LivingRoom_LampTable" type="CollisionShape2D" parent="Collision"]
+position = Vector2(-138, 312)
+shape = SubResource("RectangleShape2D_lr_LampTable")
+
+[node name="LivingRoom_BookCabinet" type="CollisionShape2D" parent="Collision"]
+position = Vector2(384, 49)
+shape = SubResource("RectangleShape2D_lr_BookCabinet")
+
+[node name="LivingRoom_TreeByFireplace" type="CollisionShape2D" parent="Collision"]
+position = Vector2(-24, 75)
+shape = SubResource("RectangleShape2D_lr_TreeByFireplace")
+
+[node name="LivingRoom_TreeBottomLeft" type="CollisionShape2D" parent="Collision"]
+position = Vector2(-236, 585)
+shape = SubResource("RectangleShape2D_lr_TreeBottomLeft")
+
+[node name="LivingRoom_TreeBottomRight" type="CollisionShape2D" parent="Collision"]
+position = Vector2(602, 585)
+shape = SubResource("RectangleShape2D_lr_TreeBottomRight")
+
+[node name="LivingRoom_DisplayCabinet" type="CollisionShape2D" parent="Collision"]
+position = Vector2(258, 605)
+shape = SubResource("RectangleShape2D_lr_DisplayCabinet")
 
 [node name="People" type="Node2D" parent="." unique_id=1720450301]
 

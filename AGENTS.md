@@ -73,7 +73,7 @@ After you defeat him, he says that his kids are being blocked off by a science e
 
 You then go to the deepest part of the sewers and find your kids; you are about to leave with them, but then suddenly you see some sewer rats, but they are a different color than normal, and they seem to be forming into one giant blob. Then the boss fight ensues. The issue is that most attacks get easily blocked by the blob, but the blob can’t do much damage in return. You would have to pierce through their defenses.
 
-### Chapter 2
+### Chapter 2 (Meeting the squad)
 There’s missing goods in other people’s farms and stores
 
 They’ve been going in a certain path and your house is next and you do have a farm
@@ -86,11 +86,18 @@ When you catch them, you find this abusive old guy beating them who is their own
 
 You defeat him with the hedgehog and owl on your side
 
-Final Boss of Chapter 2: Fat Dude (No elemental powers)
+Final Boss of Chapter 2 P1: Fat Dude (No elemental powers)
 Area: Fat Dude’s basement
-You then go back home and relax, while also having options to explore before this chapter ends
 
-At the end scene of the chapter, while you are playing with your kids, they start fading in and out of reality, until they disappear forever and turn into magenta dust.
+P2:
+Make it so you meet the bullman, lizardman, and slimeman here (in three separate encounters) (You already meet the Bullman (Torchy))
+Idea: There is a group of criminals causing trouble in town and you find the three race party members through this
+You fight a poisoned criminal part of a criminal group and find the slimeman is responsible for poisoning them, he/she tells you about what they are doing
+You find their base and its on fire, the bullman being responsible for it because he’s pissed and you fight some criminals with him
+The lizardman is with the criminals and is brainwashed by the boss, the leader of the criminal group, and when you convince him how terrible they are and he joins your side
+
+Final boss of Chapter 2 P2: Unnamed Criminal Group leader (Electricity user)
+Area: Their burning base
 
 ## Battle System Integration
 Before creating or modifying encounters, read [docs/BATTLE_SYSTEM.md](docs/BATTLE_SYSTEM.md). It documents the shared scene and GameState handoff, party/enemy resources, sprite frame mappings, skill authoring, transitions, tests, and current limitations. Reuse this system rather than duplicating battle logic.

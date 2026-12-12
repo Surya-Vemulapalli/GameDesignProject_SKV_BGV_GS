@@ -66,7 +66,7 @@ func run() -> void:
 	check(not root.get_node("SaveManager").can_save(), "Battle saves blocked")
 	await win()
 	await until(func(): return state.has_flag("got_free_wheat_seeds") and not dialogue.is_open(), "Market aftermath awards seeds")
-	await enter("House")
+	await enter("Kitchen")
 	await talk("wife_home")
 	check(state.has_flag("planting_started"), "Planting unlocked")
 	intro.plant(0, "carrot")
