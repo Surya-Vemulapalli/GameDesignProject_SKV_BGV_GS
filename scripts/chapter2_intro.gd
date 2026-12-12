@@ -149,9 +149,9 @@ static func is_active() -> bool:
 static func begin(tree: SceneTree) -> void:
 	GameState.set_flag(STARTED)
 	GameState.party.assign([preload("res://assets/battle/characters/kelly.tres")])  # Kelly on his own.
-	SceneDoor._pending_spawn = "FromKitchen"
+	SceneDoor._pending_spawn = "FromLivingRoom"
 	SceneDoor._pending_facing = "down"
-	tree.change_scene_to_file("res://scenes/House.tscn")
+	tree.change_scene_to_file("res://scenes/Kitchen.tscn")
 
 
 static func heard_count() -> int:
