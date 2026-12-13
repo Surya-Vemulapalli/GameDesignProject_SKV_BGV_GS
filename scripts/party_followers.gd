@@ -81,17 +81,23 @@ func _process(delta: float) -> void:
 			_followers["dahlia"].queue_free()
 			_followers.erase("dahlia")
 	else:
+		var dahlia_target: Vector2 = _trail[mini(18, _trail.size() - 1)]
 		if not _followers.has("dahlia"):
 			var dahlia := Sprite2D.new()
 			dahlia.texture = preload("res://assets/sprites/Wife.png")
 			dahlia.hframes = 4
 			dahlia.scale = Vector2.ONE * 2.0
 			dahlia.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			dahlia.position = player.global_position
+			# Spawn directly at her trail spot so she doesn't face backward while catching up
+			# from Kelly's current position on her first frame.
+			dahlia.position = dahlia_target
+			var facing := str(player.get("facing"))
+			var initial_facing: String = facing if facing in ["down", "up", "left", "right"] else "down"
+			dahlia.set_meta("facing", initial_facing)
+			dahlia.frame = {"down": 0, "right": 1, "left": 2, "up": 3}.get(initial_facing, 3)
 			add_child(dahlia)
 			_followers["dahlia"] = dahlia
 		var dahlia_follower: Sprite2D = _followers["dahlia"]
-		var dahlia_target: Vector2 = _trail[mini(18, _trail.size() - 1)]
 		var dahlia_movement := dahlia_target - dahlia_follower.position
 		var dahlia_facing := str(dahlia_follower.get_meta("facing", str(player.get("facing"))))
 		if dahlia_movement.length() > 0.1:

@@ -68,7 +68,7 @@ const LINES := {
 		["Kelly", "Good morning Elementa."],
 		["Elementa","Good morning Kelly!!!"],
 		["Kelly", "How is the bed of flowers for you?"],
-		["Elementa", "They are so beautiful, that I have a hard time leaving this place."],
+		["Elementa", "They are so beautiful! I never want to leave."],
 	],
 	# Talking to someone again before the seed talk.
 	"wife_again": [
@@ -84,7 +84,7 @@ const LINES := {
 		["Michelle", "You talked to me already!"],
 	],
 	"elementa_again": [
-		["Elementa", "We conversed already"],
+		["Elementa", "You again?"],
 	],
 	# Talking to the wife after talking to all four.
 	"kelly_should_tell_dahlia": [
@@ -112,7 +112,6 @@ const LINES := {
 		["Kelly", "Don't you have better things to do than-"],
 		["Burglar", "IF YOU DON'T SHUT UP, I WILL END YOU!!!"],
 		["Kelly", "Hey vendor, let me handle this for you, okay?"],
-		["Slime Vendor", "That would be great."]
 	],
 	# After Kelly wins the market fight (played by MarketBurglar in the Overworld).
 	"burglar_flees": [

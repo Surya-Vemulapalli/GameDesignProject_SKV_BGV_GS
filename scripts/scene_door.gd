@@ -50,7 +50,8 @@ func _on_body_entered(body: Node) -> void:
 	if target_scene == "res://scenes/Bar.tscn":
 		GameState.set_value("dahlia_following", false)
 	set_deferred("monitoring", false)  # Don't fire twice while the scene changes.
-	SceneDoor.travel(get_tree(), target_scene, spawn_point, arrival_facing)
+	var facing := "" if target_scene == "res://scenes/Bar.tscn" else arrival_facing
+	SceneDoor.travel(get_tree(), target_scene, spawn_point, facing)
 
 
 ## Loads target_scene and has the arriving player placed at Spawns/<spawn_point>, facing facing.
@@ -61,16 +62,20 @@ static func travel(tree: SceneTree, target_scene: String, spawn_point: String, f
 	tree.change_scene_to_file.call_deferred(target_scene)
 
 
+static func clear_pending_arrival() -> void:
+	_pending_spawn = ""
+	_pending_facing = ""
+
+
 ## Called by the player when its scene starts: if it arrived through a door, moves it to that
 ## door's spawn point.
 static func place_arriving_player(player: Node2D) -> void:
-	if _pending_spawn.is_empty():
-		return
-	var marker := player.owner.get_node_or_null("Spawns/" + _pending_spawn) as Node2D
-	if marker:
-		player.global_position = marker.global_position
-	else:
-		push_warning("Spawn point '%s' not found in %s." % [_pending_spawn, player.owner.scene_file_path])
+	if not _pending_spawn.is_empty():
+		var marker := player.owner.get_node_or_null("Spawns/" + _pending_spawn) as Node2D
+		if marker:
+			player.global_position = marker.global_position
+		else:
+			push_warning("Spawn point '%s' not found in %s." % [_pending_spawn, player.owner.scene_file_path])
 	if not _pending_facing.is_empty() and "facing" in player:
 		player.facing = _pending_facing
 	_pending_spawn = ""

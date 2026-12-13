@@ -49,12 +49,12 @@ size = Vector2(244, 248)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_town_house"]
 size = Vector2(164, 198)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hideout_doorway"]
-size = Vector2(72, 48)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_hideout_door"]
 atlas = ExtResource("town_house")
 region = Rect2(34, 81, 21, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hideout_doorway"]
+size = Vector2(72, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8xaq6"]
 atlas = ExtResource("6_ff6um")
@@ -184,10 +184,6 @@ region = Rect2(32, 0, 16, 16)
 [sub_resource type="AtlasTexture" id="AtlasTexture_seed_bag_a"]
 atlas = ExtResource("10_decor")
 region = Rect2(48, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_stall_carrot"]
-atlas = ExtResource("10_decor")
-region = Rect2(64, 32, 16, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_seed_bag_b"]
 atlas = ExtResource("10_decor")
@@ -549,10 +545,10 @@ z_index = 2
 position = Vector2(0, -58)
 emitting = false
 
-[node name="EntranceMarker" type="Marker2D" parent="Chapter1Town/House9"]
+[node name="EntranceMarker" type="Marker2D" parent="Chapter1Town/House9" unique_id=801446962]
 position = Vector2(0, 156)
 
-[node name="EntranceVisual" type="Sprite2D" parent="Chapter1Town/House9/EntranceMarker"]
+[node name="EntranceVisual" type="Sprite2D" parent="Chapter1Town/House9/EntranceMarker" unique_id=717637918]
 z_index = 2
 texture_filter = 1
 position = Vector2(0, -75)
@@ -560,11 +556,11 @@ scale = Vector2(2, 2)
 texture = SubResource("AtlasTexture_hideout_door")
 
 [node name="Doorway" type="Area2D" parent="Chapter1Town/House9/EntranceMarker" unique_id=2057781965]
+monitoring = false
 script = ExtResource("8_666lb")
 target_scene = "res://scenes/CriminalHideout.tscn"
 spawn_point = "FromTown"
 arrival_facing = "up"
-monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House9/EntranceMarker/Doorway" unique_id=2057781966]
 shape = SubResource("RectangleShape2D_hideout_doorway")
@@ -1285,11 +1281,6 @@ position = Vector2(24, 0)
 texture = SubResource("AtlasTexture_seed_bag_a")
 centered = false
 
-[node name="Carrot" type="Sprite2D" parent="World/SeedStall/Goods" unique_id=1820550013]
-position = Vector2(48, 0)
-texture = SubResource("AtlasTexture_stall_carrot")
-centered = false
-
 [node name="BagB" type="Sprite2D" parent="World/SeedStall/Goods" unique_id=1820550014]
 position = Vector2(68, 0)
 texture = SubResource("AtlasTexture_seed_bag_b")
@@ -1554,7 +1545,6 @@ shape = SubResource("RectangleShape2D_kwuyf")
 position = Vector2(792, 426.5)
 script = ExtResource("8_666lb")
 target_scene = "res://scenes/Bar.tscn"
-spawn_point = "FromOverworld"
 
 [node name="Sprite2D" type="Sprite2D" parent="World/Doorways/BarDoor" unique_id=523893198]
 visible = false
@@ -1773,7 +1763,7 @@ position = Vector2(1465, 940)
 [node name="FromTownHall" type="Marker2D" parent="Spawns" unique_id=1134073139]
 position = Vector2(917, 950)
 
-[node name="FromHideout" type="Marker2D" parent="Spawns"]
+[node name="FromHideout" type="Marker2D" parent="Spawns" unique_id=10878996]
 position = Vector2(1960, 1260)
 
 [node name="FromLivingRoomBack" type="Marker2D" parent="Spawns" unique_id=1130106951]

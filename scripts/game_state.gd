@@ -99,6 +99,11 @@ func place_returning_player(player: Node2D) -> void:
 	_return_player_facing = ""
 
 
+func clear_returning_player() -> void:
+	_return_player_position = null
+	_return_player_facing = ""
+
+
 func remember_encounter(members: Array[FighterStats], foes: Array[FighterStats], allow_run: bool) -> void:
 	retry_party.assign(members)
 	retry_enemies.assign(foes)
