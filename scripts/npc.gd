@@ -21,7 +21,7 @@ func _ready() -> void:
 	add_to_group("npc")
 	if npc_id == "wife_home":
 		var scene := get_tree().current_scene
-		if scene and scene.scene_file_path == "res://scenes/Kitchen.tscn" and GameState.has_flag(Chapter2Intro.P2_BOSS_WON):
+		if scene and scene.scene_file_path == "res://scenes/Kitchen.tscn" and GameState.has_flag(Chapter2Intro.P2_BOSS_WON) and not Chapter3Intro.is_active():
 			queue_free()
 			return
 		if scene and scene.scene_file_path == "res://scenes/Kitchen.tscn" and GameState.has_flag(Chapter1Intro.PLANTING_DONE):

@@ -18,6 +18,7 @@ var _objective: Label
 var _poisoned_criminal: AnimatedSprite2D
 var _base_entry_armed := false
 var _time := 0.0
+var _lizard_blocker: CollisionShape2D
 @onready var _hideout_doorway: Area2D = $"../Chapter1Town/House9/Doorway"
 @onready var _hideout_fire: CPUParticles2D = $"../Chapter1Town/House9/Fire"
 
@@ -93,6 +94,19 @@ func _spawn_actor(kind: String, texture: Texture2D, spot: Vector2, scale_value: 
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	sprite.scale = Vector2.ONE * scale_value
 	actor.add_child(sprite)
+	if kind == "lizard":
+		var blocker := StaticBody2D.new()
+		blocker.name = "TalkBlocker"
+		var shape := CollisionShape2D.new()
+		shape.name = "CollisionShape2D"
+		shape.disabled = true
+		var rectangle := RectangleShape2D.new()
+		rectangle.size = Vector2(24, 20)
+		shape.shape = rectangle
+		shape.position = Vector2(0, 24)
+		blocker.add_child(shape)
+		actor.add_child(blocker)
+		_lizard_blocker = shape
 	add_child(actor)
 	_actors[kind] = actor
 
@@ -111,6 +125,8 @@ func _refresh() -> void:
 	_hideout_fire.visible = _hideout_fire.emitting
 	var laminar_objective_active := GameState.has_flag(Chapter2Intro.P2_TORCHY_MET) and not GameState.has_flag(Chapter2Intro.P2_LIZARD_MET) and not GameState.has_flag(Chapter2Intro.P2_BOSS_WON)
 	_actors.lizard.visible = laminar_objective_active
+	if is_instance_valid(_lizard_blocker):
+		_lizard_blocker.disabled = not laminar_objective_active
 	var hideout_open := GameState.has_flag(Chapter2Intro.P2_LIZARD_MET) and not GameState.has_flag(Chapter2Intro.P2_BOSS_WON)
 	_hideout_doorway.monitoring = hideout_open
 	_hideout_doorway.enabled = hideout_open

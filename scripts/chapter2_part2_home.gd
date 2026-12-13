@@ -12,11 +12,18 @@ func _ready() -> void:
 	if player == null:
 		return
 	player.can_move = false
+	player.facing = "left"
+	(player.get_node("AnimatedSprite2D") as AnimatedSprite2D).play("idle_left")
+	for member_name in ["Son", "Daughter", "Dahlia"]:
+		var member := people.get_node(member_name) as Sprite2D
+		member.frame = 1 # Sprite sheet frame order: down, right, left, up.
 	await DialogueBox.show_lines(Chapter2Intro.LINES.ch2_p2_home)
 	player.can_move = false
 	var son := people.get_node("Son") as CanvasItem
 	var daughter := people.get_node("Daughter") as CanvasItem
 	var children: Array[CanvasItem] = [son, daughter]
+	var dahlia := people.get_node("Dahlia") as Sprite2D
+	dahlia.frame = 2 # Turn toward the children as they begin to fade.
 	for i in 5:
 		for child in children:
 			child.visible = i % 2 == 0
