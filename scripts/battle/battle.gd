@@ -179,6 +179,9 @@ func _run_battle() -> void:
 	while true:
 		var commands := await _plan_round()
 		message_label.text = "Actions ready - resolving round!"
+		for battler in party + enemies:
+			battler.acted = false
+			battler.flinched = false
 		for actor in _turn_order():
 			if not actor.is_alive():
 				continue  # Knocked out earlier this round.
@@ -186,7 +189,13 @@ func _run_battle() -> void:
 
 			var command: Dictionary = commands[actor]
 
-			var escaped: bool = await _perform(actor, command)
+			var escaped := false
+			if actor.flinched:
+				actor.flinched = false
+				await _say("%s flinched and couldn't move!" % actor.display_name)
+			else:
+				escaped = await _perform(actor, command)
+			actor.acted = true
 			if escaped:
 				get_tree().change_scene_to_file(GameState.return_scene)
 				return
@@ -197,6 +206,7 @@ func _run_battle() -> void:
 				await _say("%s takes %d poison damage." % [actor.display_name, poison_damage])
 				if not actor.is_alive():
 					await _knock_out(actor)
+				await _update_form(actor)
 			if _alive(enemies).is_empty():
 				GameState.complete_battle_victory()
 				await _end_battle("Victory!", GameState.return_scene, &"success")
@@ -358,7 +368,7 @@ func _pick_target(actor: Battler, skill: Skill) -> Battler:
 
 func _enemy_command(actor: Battler) -> Dictionary:
 	var usable: Array[Skill] = []
-	for candidate in actor.stats.skills:
+	for candidate in actor.usable_skills():
 		if not actor.can_afford(candidate):
 			continue
 		if candidate.kind == Skill.Kind.HEAL and _most_hurt(_targets_for(actor, candidate)) == null:
@@ -435,6 +445,7 @@ func _use_skill(actor: Battler, skill: Skill, target: Battler) -> void:
 			_hit_effect(recipient)
 			_float_text(recipient, str(dealt), Color.WHITE)
 			await _say("%s takes %d damage." % [recipient.display_name, dealt])
+			await _update_form(recipient)
 			if not recipient.is_alive():
 				await _knock_out(recipient)
 				await _say("%s is defeated!" % recipient.display_name)
@@ -450,18 +461,53 @@ func _use_skill(actor: Battler, skill: Skill, target: Battler) -> void:
 				await _say("%s counters for %d damage!" % [recipient.display_name, counter_damage])
 				if not actor.is_alive():
 					await _knock_out(actor)
+				await _update_form(actor)
 		if skill.effect_on_self:
 			continue
-		if skill.effect == "fortify" and actor.is_alive():
+		if skill.effect == "flinch":
+			# Flinch only stops a target that hasn't acted yet this round.
+			if recipient.is_alive() and not recipient.acted and randf() < _flinch_chance(actor, recipient, skill):
+				recipient.flinched = true
+				await _say("%s flinched!" % recipient.display_name)
+		elif skill.effect == "fortify" and actor.is_alive():
 			actor.apply_effect(skill)
 		elif recipient.is_alive() and skill.effect not in ["", "fortify"] and randf() < skill.effect_chance:
-			recipient.apply_effect(skill)
+			var cancelled := recipient.apply_effect(skill)
 			await _animate_stat_change(recipient, skill)
-			await _say("%s: %s." % [recipient.display_name, skill.effect.replace("_", " ")])
+			await _say(_effect_text(recipient, skill, cancelled))
 	if skill.effect_on_self and skill.effect != "" and actor.is_alive() and randf() < skill.effect_chance:
-		actor.apply_effect(skill)
+		var cancelled := actor.apply_effect(skill)
 		await _animate_stat_change(actor, skill)
-		await _say("%s: %s." % [actor.display_name, skill.effect.replace("_", " ")])
+		await _say(_effect_text(actor, skill, cancelled))
+
+
+## The line shown when skill's effect lands on battler (or cancels out an opposite effect).
+func _effect_text(battler: Battler, skill: Skill, cancelled: String) -> String:
+	if cancelled.is_empty():
+		return "%s: %s." % [battler.display_name, skill.effect.replace("_", " ")]
+	return "%s: %s and %s cancel out." % [battler.display_name, skill.effect.replace("_", " "), cancelled.replace("_", " ")]
+
+
+## A flinching move's chance to flinch recipient (some attackers flinch Kelly more easily).
+func _flinch_chance(attacker: Battler, recipient: Battler, skill: Skill) -> float:
+	var chance := skill.effect_chance
+	if recipient.stats.character_id == &"kelly":
+		chance *= attacker.stats.flinch_kelly_multiplier
+	return minf(chance, 1.0)
+
+
+## Shows a boss's new form (and says so) once it has lost enough HP to change.
+func _update_form(battler: Battler) -> void:
+	if battler.stats.form_textures.is_empty() or not battler.is_alive():
+		return
+	var form := battler.form()
+	if form == battler.shown_form:
+		return
+	battler.shown_form = form
+	if battler.portrait is TextureRect:
+		battler.portrait.texture = battler.stats.form_textures[form]
+	_hit_effect(battler)
+	await _say("%s changes form!" % battler.display_name)
 
 
 func _animate_stat_change(recipient: Battler, skill: Skill) -> void:

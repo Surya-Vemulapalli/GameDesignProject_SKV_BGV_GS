@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Skill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Plating"
+description = "Raise own defense by 30% for 3 turns."
+power = 0.0
+kind = 2
+target = 2
+effect = "defense_up"
+effect_strength = 0.3

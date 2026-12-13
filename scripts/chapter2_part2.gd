@@ -23,7 +23,7 @@ var _lizard_blocker: CollisionShape2D
 
 func _ready() -> void:
 	_configure_hideout_fire()
-	if not Chapter2Intro.is_active() or not GameState.has_flag(Chapter2Intro.TORCHY_CALLED):
+	if not Chapter2Intro.is_active() or not GameState.has_flag(Chapter2Intro.TORCHY_CALLED) or Chapter3Intro.is_active():
 		return
 	_objective = Chapter2Intro.add_objective_label(self)
 	_spawn_actor("slime", preload("res://assets/sprites/battle/oozui.png"), Vector2(1780, 740), 0.45)

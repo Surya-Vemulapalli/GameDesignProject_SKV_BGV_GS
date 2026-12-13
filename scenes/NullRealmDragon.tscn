@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/null_realm.gd" id="1_realm"]
+[ext_resource type="Script" path="res://scripts/chapter3_objective.gd" id="2_objective"]
+[ext_resource type="Script" path="res://scripts/overworld_player.gd" id="3_player"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="4_frames"]
+[ext_resource type="Script" path="res://scripts/scene_door.gd" id="5_door"]
+[ext_resource type="Script" path="res://scripts/nightmare_dragon.gd" id="6_dragon"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/nightmare_dragon.tres" id="7_stats"]
+[ext_resource type="Texture2D" path="res://assets/sprites/battle/nightmare_dragon.png" id="8_tex"]
+[ext_resource type="Script" path="res://scripts/chapter1_story_interactable.gd" id="9_talk"]
+[ext_resource type="Texture2D" path="res://assets/images/town/House_Hay_1.png" id="d0"]
+[ext_resource type="Texture2D" path="res://assets/images/town/House_Hay_4_Brown.png" id="d2"]
+[ext_resource type="Texture2D" path="res://assets/images/town/House_Hay_3.png" id="d3"]
+[ext_resource type="Texture2D" path="res://assets/images/town/House_Hay_2.png" id="d4"]
+[ext_resource type="Texture2D" path="res://assets/images/Oak_Tree.png" id="d5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
+size = Vector2(20, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rift"]
+size = Vector2(70, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_block"]
+size = Vector2(74, 70)
+
+[node name="NullRealmDragon" type="Node2D"]
+script = ExtResource("1_realm")
+island = PackedVector2Array(200, 840, 1300, 760, 1600, 1210, 3000, 1210, 3300, 760, 4400, 840, 4440, 1760, 3300, 1840, 3000, 1390, 1600, 1390, 1300, 1840, 200, 1760)
+holes = Array[Rect2]([Rect2(500, 1000, 300, 200), Rect2(3800, 1450, 320, 200)])
+debris = [[ExtResource("d2"), Vector2(276, 83), 1.05, 7], [ExtResource("d5"), Vector2(1910, 1605), 1.17, 16.9], [ExtResource("d5"), Vector2(2480, 437), 0.89, -6.8], [ExtResource("d0"), Vector2(813, 2014), 1.19, 22.4], [ExtResource("d0"), Vector2(1824, 981), 0.78, -21.3], [ExtResource("d3"), Vector2(2577, 2532), 0.98, -0.2], [ExtResource("d0"), Vector2(3182, 2038), 0.73, -11.7], [ExtResource("d5"), Vector2(2966, 216), 1.19, 12.1], [ExtResource("d0"), Vector2(625, 601), 0.89, -9.7], [ExtResource("d4"), Vector2(4513, 378), 1.07, -23.1], [ExtResource("d4"), Vector2(4233, 2170), 0.71, -15.2], [ExtResource("d0"), Vector2(3570, 422), 1.01, -1.2], [ExtResource("d5"), Vector2(1669, 2373), 1.05, -15.5], [ExtResource("d0"), Vector2(2377, 1907), 0.92, -20.5]]
+crystals = PackedVector2Array(1173, 1341, 3310, 1283, 3123, 1462, 3472, 926, 4184, 1608, 3830, 1238, 3871, 1709, 969, 897, 3589, 1742, 332, 1121, 247, 1419, 1412, 1120, 1148, 1773, 1335, 1638, 249, 1639, 3825, 880, 3230, 1051, 4366, 1077, 3315, 1561, 689, 885)
+scenery_seed = 51
+realm_size = Vector2(4608, 2592)
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="FromBack" type="Marker2D" parent="Spawns"]
+position = Vector2(550, 1300)
+
+[node name="FromForward" type="Marker2D" parent="Spawns"]
+position = Vector2(4050, 1300)
+
+[node name="Rifts" type="Node2D" parent="."]
+
+[node name="Back" type="Area2D" parent="Rifts"]
+position = Vector2(440, 1300)
+script = ExtResource("5_door")
+target_scene = "res://scenes/NullRealm4.tscn"
+spawn_point = "FromForward"
+arrival_facing = "left"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rifts/Back"]
+shape = SubResource("RectangleShape2D_rift")
+
+[node name="Forward" type="Area2D" parent="Rifts"]
+position = Vector2(4160, 1300)
+script = ExtResource("5_door")
+target_scene = "res://scenes/NullRealm5.tscn"
+spawn_point = "FromBack"
+arrival_facing = "right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rifts/Forward"]
+shape = SubResource("RectangleShape2D_rift")
+
+[node name="NightmareDragon" type="Sprite2D" parent="."]
+position = Vector2(2300, 1250)
+scale = Vector2(3, 3)
+texture = ExtResource("8_tex")
+script = ExtResource("6_dragon")
+boss_stats = ExtResource("7_stats")
+
+[node name="Talk" type="Node2D" parent="NightmareDragon"]
+position = Vector2(-46, 10)
+script = ExtResource("9_talk")
+kind = "nightmare_dragon"
+
+[node name="Blocker" type="StaticBody2D" parent="NightmareDragon"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NightmareDragon/Blocker"]
+position = Vector2(3.3, 18.3)
+shape = SubResource("RectangleShape2D_block")
+
+[node name="Objective" type="Node" parent="."]
+script = ExtResource("2_objective")
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(550, 1300)
+motion_mode = 1
+script = ExtResource("3_player")
+bounds = Rect2(0, 0, 4608, 2592)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("4_frames")
+animation = &"idle_right"
+
+[node name="Feet" type="CollisionShape2D" parent="Player"]
+position = Vector2(0, 26)
+shape = SubResource("RectangleShape2D_feet")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+limit_left = 0
+limit_top = 0
+limit_right = 4608
+limit_bottom = 2592

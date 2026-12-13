@@ -17,6 +17,13 @@ const DAHLIA_MORNING_DONE := "ch3_dahlia_morning_done"
 ## Set when Kelly (and Dahlia) first arrive at the town hall.
 const ARRIVED_HALL := "ch3_arrived_town_hall"
 const MEETING_DONE := "ch3_meeting_done"
+## Set once Kelly has seen what's left of Remi Town after all five bosses (Chapter3Ruins).
+const SAW_RUINS := "ch3_saw_ruined_town"
+## Set once Dahlia, grieving at home, has faded away too (Chapter3Grief).
+const DAHLIA_FADED := "ch3_dahlia_faded"
+## Set on going into the null realm: stepping out of the house after Dahlia fades (NullRealmWarning).
+const ENTERED_NULL_REALM := "ch3_entered_null_realm"
+const NULL_REALM := "res://scenes/NullRealm1.tscn"
 ## The other parents at the town hall. Each has an Npc with this npc_id in TownHall.tscn.
 const PARENTS := ["parent_1", "parent_2", "parent_3", "parent_4"]
 const CROSSROADS := "res://scenes/Crossroads.tscn"
@@ -109,6 +116,28 @@ const LINES := {
 	"ch3_fork_not_yet": [
 		["Kelly", "There's nothing up that way for me right now."],
 	],
+	# Back in Remi Town with all five treasures.
+	"ch3_ruined_town": [
+		["Kelly", "...Where is everyone?"],
+		["Kelly", "The houses, the market, the town hall... they're gone. All of it."],
+		["Kelly", "And these cracks in the ground... they're glowing, just like the kids did."],
+		["Kelly", "Dahlia... I have to get home!"],
+	],
+	# At home: Dahlia, grieving, and then fading too.
+	"ch3_dahlia_grief": [
+		["Dahlia", "Kelly... you came back."],
+		["Dahlia", "Everyone is gone. The neighbors, the other parents... I watched them fade, one after another."],
+		["Kelly", "I found all five treasures. Whatever is doing this, I'm going to stop it."],
+		["Dahlia", "I keep hearing Michael and Michelle calling for help."],
+	],
+	"ch3_dahlia_fading": [
+		["Dahlia", "Kelly... it's happening to me too."],
+		["Kelly", "No. No, Dahlia, stay with me!"],
+		["Dahlia", "Find them, Kelly. Bring our family back."],
+	],
+	"ch3_dahlia_gone": [
+		["Kelly", "...Dahlia."],
+	],
 }
 
 
@@ -117,7 +146,7 @@ static func is_active() -> bool:
 
 
 ## Starts Chapter 3 the morning after the kids faded, with Kelly in the kitchen to speak with
-## Dahlia. TODO: Chapter 2 Part 2's ending should call this once it's built.
+## Dahlia. Chapter 2 Part 2's ending in the living room (Chapter2Ending) calls this.
 static func begin(tree: SceneTree) -> void:
 	GameState.set_flag(STARTED)
 	SceneDoor._pending_spawn = "FromLivingRoom"
@@ -132,6 +161,22 @@ static func dahlia_follows() -> bool:
 
 static func heard_count() -> int:
 	return PARENTS.filter(func(id: String) -> bool: return GameState.has_flag("ch3_heard_" + id)).size()
+
+
+## True once Dahlia has faded and Kelly hasn't gone in yet: stepping out of the house takes him
+## into the null realm.
+static func null_realm_next() -> bool:
+	return is_active() and GameState.has_flag(DAHLIA_FADED) and not GameState.has_flag(ENTERED_NULL_REALM)
+
+
+## The squad walks with Kelly (PartyFollowers) once he's in the null realm.
+static func squad_follows() -> bool:
+	return is_active() and GameState.has_flag(ENTERED_NULL_REALM)
+
+
+## True once all five treasures are found: Remi Town is in ruins (Chapter3Ruins).
+static func town_ruined() -> bool:
+	return is_active() and treasure_count() >= AREAS.size()
 
 
 static func treasure_count() -> int:
@@ -182,6 +227,18 @@ static func talk_to(npc: Node) -> void:
 
 ## The on-screen objective for the current step.
 static func objective() -> String:
+	if GameState.has_flag(CortexaBoss.BOSS_WON):
+		return "Cortexa is beaten."
+	if GameState.has_flag(NightmareDragon.BOSS_WON):
+		return "Go deeper into the null realm and find the cause of all this."
+	if GameState.has_flag(ENTERED_NULL_REALM):
+		return "Go deeper into the null realm."
+	if GameState.has_flag(DAHLIA_FADED):
+		return "Step outside."
+	if GameState.has_flag(SAW_RUINS):
+		return "Go home to Dahlia."
+	if town_ruined():
+		return "All five treasures found. Return to Remi Town."
 	if GameState.has_flag(MEETING_DONE):
 		return "Explore the five roads at the fork north of the outskirts. (Treasures: %d/%d)" % [treasure_count(), AREAS.size()]
 	if GameState.has_flag(ARRIVED_HALL):
@@ -194,6 +251,33 @@ static func objective() -> String:
 ## Where StoryGuidance draws its markers for the current step.
 static func goals(scene: Node) -> Dictionary:
 	var result := {}
+	# In the null realm: the rift onward, or the Nightmare Dragon blocking the way.
+	if GameState.has_flag(ENTERED_NULL_REALM):
+		var dragon := scene.get_node_or_null("NightmareDragon") as Node2D
+		var cortexa := scene.get_node_or_null("Cortexa") as Node2D
+		if dragon and dragon.visible:
+			result.dragon = dragon.global_position
+		elif cortexa and cortexa.visible:
+			result.cortexa = cortexa.global_position
+		else:
+			var rift := scene.get_node_or_null("Rifts/Forward") as Node2D
+			if rift:
+				result.deeper = rift.global_position
+		return result
+	# After Dahlia fades: out of the house (into the null realm).
+	if GameState.has_flag(DAHLIA_FADED) and not GameState.has_flag(ENTERED_NULL_REALM):
+		var way_out := {"res://scenes/House.tscn": "Doorways/LivingRoomBackDoor", "res://scenes/Kitchen.tscn": "Doorways/ToEntrance", "res://scenes/Entrance.tscn": "Doorways/FrontDoor"}
+		var door := scene.get_node_or_null(way_out.get(scene.scene_file_path, "")) as Node2D
+		if door:
+			result.outside = door.global_position
+		return result
+	# After the town falls: home to Dahlia, through the front door and kitchen to the living room.
+	if GameState.has_flag(SAW_RUINS) and not GameState.has_flag(DAHLIA_FADED):
+		var way_home := {"res://scenes/Overworld.tscn": "World/Doorways/HouseDoor", "res://scenes/Entrance.tscn": "Doorways/ToKitchen", "res://scenes/Kitchen.tscn": "Doorways/ToLivingRoom", "res://scenes/House.tscn": "Chapter3Grief/Dahlia"}
+		var target := scene.get_node_or_null(way_home.get(scene.scene_file_path, "")) as Node2D
+		if target:
+			result.home = target.global_position
+		return result
 	match scene.scene_file_path:
 		"res://scenes/Kitchen.tscn":
 			if not GameState.has_flag(DAHLIA_MORNING_DONE):
@@ -201,7 +285,9 @@ static func goals(scene: Node) -> Dictionary:
 					if npc.npc_id == "wife_home" and scene.is_ancestor_of(npc):
 						result.dahlia = npc.global_position
 		"res://scenes/Overworld.tscn":
-			if GameState.has_flag(MEETING_DONE):
+			if town_ruined():
+				pass
+			elif GameState.has_flag(MEETING_DONE):
 				var east := scene.get_node_or_null("Chapter2Town/ToOutskirts") as Node2D
 				if east:
 					result.east = east.global_position
@@ -214,8 +300,17 @@ static func goals(scene: Node) -> Dictionary:
 				for npc in scene.get_tree().get_nodes_in_group("npc"):
 					if npc.npc_id in PARENTS and not GameState.has_flag("ch3_heard_" + npc.npc_id) and scene.is_ancestor_of(npc):
 						result[npc.npc_id] = npc.global_position
+		"res://scenes/Crossroads.tscn":
+			if town_ruined() and not GameState.has_flag(SAW_RUINS):
+				var south := scene.get_node_or_null("Doorways/ToOutskirts") as Node2D
+				if south:
+					result.town = south.global_position + Vector2(0, -60)
 		"res://scenes/Outskirts.tscn":
-			if GameState.has_flag(MEETING_DONE):
+			if town_ruined() and not GameState.has_flag(SAW_RUINS):
+				var west := scene.get_node_or_null("Doorways/ToTown") as Node2D
+				if west:
+					result.town = west.global_position + Vector2(60, 0)
+			elif GameState.has_flag(MEETING_DONE):
 				var north := scene.get_node_or_null("Doorways/ToCrossroads") as Node2D
 				if north:
 					result.fork = north.global_position + Vector2(0, 60)

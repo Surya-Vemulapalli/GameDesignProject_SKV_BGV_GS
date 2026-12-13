@@ -28,6 +28,7 @@
 [ext_resource type="Texture2D" uid="uid://ybclixp264sa" path="res://assets/sprites/battle/varkle.png" id="ch2_varkle"]
 [ext_resource type="Script" uid="uid://bqva3pvq578a3" path="res://scripts/chapter1_town.gd" id="chapter1_town"]
 [ext_resource type="Script" uid="uid://cwslcb5rv4jq1" path="res://scripts/chapter3_sky.gd" id="chapter3_sky"]
+[ext_resource type="Script" path="res://scripts/chapter3_ruins.gd" id="chapter3_ruins"]
 [ext_resource type="Script" uid="uid://ckx8mp2pthbtm" path="res://scripts/depth_sort.gd" id="depth_sort"]
 [ext_resource type="Script" uid="uid://d2vvmk127kyfb" path="res://scripts/garden_hint.gd" id="garden_hint"]
 [ext_resource type="Script" uid="uid://i8lb5ep4etld" path="res://scripts/garden_plot.gd" id="garden_plot"]
@@ -1740,6 +1741,9 @@ animation = &"idle_down"
 autoplay = "idle_down"
 script = ExtResource("npc_script")
 npc_id = "neighbour_south"
+
+[node name="Chapter3Ruins" type="Node2D" parent="."]
+script = ExtResource("chapter3_ruins")
 
 [node name="Chapter3Sky" type="CanvasModulate" parent="." unique_id=369569613]
 visible = false

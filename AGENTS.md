@@ -118,18 +118,21 @@ Mountain Boss: Cryogenic Vulture
 
 You collect 5 treasures, one from each boss.
 
-Then when you go back to the town, you see that everyone died and there is a pile of magenta mist where the town is. There is a giant rift there and you see an ominous message where it says "ONCE YOU GO IN, YOU CAN NEVER COME BACK". You enter in with your squad. They, along with you, are the only ones left. You traverse through this area known as the null realm. There the enemies are incredibly strong.
+Then when you go back to Remi Town, most of the town has disappeared: only Kelly's house is left (even its fence is gone), and there are holes and glowing magenta cracks in the ground. Everyone died and there is a pile of magenta mist where the town is. Dahlia is still in the house, grieving; after Kelly talks to her, she fades away too. When Kelly steps out of the house, he enters the null realm, and that is when the ominous message appears: "ONCE YOU GO IN, YOU CAN NEVER COME BACK". You enter in with your squad, who walk with you there. They, along with you, are the only ones left. You traverse through this area known as the null realm. There the enemies are incredibly strong. Its random encounters are corrupted versions of earlier enemies (Corrupted Sewer Bat, Corrupted Sewer Rat, Corrupted Varkle), covered in corruption patches.
 
 There is a mini-boss in the middle:
 
 Nightmare Dragon
 
+The null realm is eight scenes of floating, cracked islands with pink crystals, joined by portals. The Nightmare Dragon has its own arena between the fourth and fifth scenes, blocking the bridge onward until it is beaten.
+
 There you will find the cause of all of this. A mysterious creature that looks like a brain, but it seems to be equipped with military grade artillery. All of its attacks have a doubled chance to flinch Kelly.
 
-Final boss: Nexora
-Nexora has an attack called Short Circuit, which can cause flinching (10%). Because Nexora's attacks have a doubled chance to flinch Kelly, Short Circuit's flinch chance is 20% against Kelly and 10% against everyone else.
+Final boss: Cortexa
+Cortexa has an attack called Short Circuit, which can cause flinching (10%). Because Cortexa's attacks have a doubled chance to flinch Kelly, Short Circuit's flinch chance is 20% against Kelly and 10% against everyone else.
+Cortexa's art (assets/images/Cortexa piskel): the first frame, the plain brain, is its overworld sprite; the other five frames are its forms in battle, one per phase of the fight.
 
-Then after you defeat the boss, you see a bright colored door, and you and the party think they are going back to their fixed world, however, when they all enter the door, everyone but Kelly turns to dust and then Kelly is confronted with a voice right as he is fading away. The voice reveals the truth about this entire world, that none of this was real. This was all a dream he was having, and the reason why the dream is ending is that the real Kelly is right about to pass away and this entire dream sequence was happening as he was slowly dying from his wounds in battle. His friend wasn't the one who died in battle, he did. Jorgan betrayed the army and was the one who killed Kelly. Then the voice says to Kelly right when he is about to fade away "Goodbye Kelly". And there is a The End screen with Kelly's dead body.
+Then after you defeat the boss, the whole squad (all six companions, not just the battle party) is out with Kelly and celebrates. Then you see a bright colored door, and you and the party think they are going back to their fixed world, however, as they reach the door they all start fading away and everyone but Kelly turns to dust. Then Kelly is confronted with an ominous voice. The voice reveals the truth about this entire world, that none of this was real. This was all a dream he was having, and the reason why the dream is ending is that the real Kelly is right about to pass away and this entire dream sequence was happening as he was slowly dying from his wounds in battle. His friend wasn't the one who died in battle, he did. Jorgan betrayed the army and was the one who killed Kelly. The world itself then fades away, and then Kelly is fading away; the voice says to Kelly right when he is about to fade away "Goodbye Kelly". And there is a The End screen with Kelly's dead body.
 
 ## Battle System Integration
 Before creating or modifying encounters, read [docs/BATTLE_SYSTEM.md](docs/BATTLE_SYSTEM.md). It documents the shared scene and GameState handoff, party/enemy resources, sprite frame mappings, skill authoring, transitions, tests, and current limitations. Reuse this system rather than duplicating battle logic.
