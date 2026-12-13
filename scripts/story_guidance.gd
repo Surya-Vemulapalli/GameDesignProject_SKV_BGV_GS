@@ -4,6 +4,7 @@ extends Node2D
 var _scene: Node
 var _markers: Dictionary = {}
 var _reached: Dictionary = {}
+var _marker_targets: Dictionary = {}
 var _font: FontFile
 var _time := 0.0
 
@@ -20,6 +21,7 @@ func _process(delta: float) -> void:
 			marker.queue_free()
 		_markers.clear()
 		_reached.clear()
+		_marker_targets.clear()
 		_scene = scene
 	var player := get_tree().get_first_node_in_group("player") as Node2D
 	if not is_instance_valid(scene) or not is_instance_valid(player) or not scene.is_ancestor_of(player):
@@ -31,8 +33,13 @@ func _process(delta: float) -> void:
 		if not goals.has(key):
 			_markers[key].queue_free()
 			_markers.erase(key)
+			_marker_targets.erase(key)
+			_reached.erase(key)
 	for key in goals:
 		var target: Vector2 = goals[key]
+		if _marker_targets.has(key) and _marker_targets[key].distance_to(target) > 1.0:
+			_reached.erase(key)
+		_marker_targets[key] = target
 		if player.global_position.distance_to(target) < 65:
 			_reached[key] = true
 		if not _markers.has(key):

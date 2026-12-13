@@ -21,6 +21,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F6:
 		get_viewport().set_input_as_handled()
 		GameState.set_flag("chapter1_complete")
+		GameState.set_flag(Chapter1Intro.SEED_TALK_DONE)
 		get_tree().change_scene_to_file("res://scenes/Chapter1Ending.tscn")
 
 

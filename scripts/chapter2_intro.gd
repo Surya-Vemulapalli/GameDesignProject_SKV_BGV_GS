@@ -58,29 +58,36 @@ const LINES := {
 		["Dahlia", "You just got out of saving our kids from a sewer! Don't you want a break?!"],
 		["Kelly", "No, something weird's going on with this town and I have to get to the bottom of it."],
 	],
+	"ch2_talk_to_dahlia_first": [
+		["Kelly", "I should talk to Dahlia before leaving the house."],
+	],
+	"ch2_bar_closed": [
+		["Kelly", "I don't have time to stop at the bar while the thieves are still out there."],
+	],
 	"ch2_son": [["Michael", "TODO: Michael's line."]],
 	"ch2_daughter": [["Michelle", "TODO: Michelle's line."]],
 	"ch2_elementa": [["Elementa", "TODO: Elementa's line, back in the flower bed."]],
 	# Asking around town.
 	"ch2_neighbour_north": [
-		["Neighbour", "TODO: crops went missing from their farm."],
+		["Neighbour", "Crazy thing just happened - some crops from my farm went missing last night."],
 	],
 	"ch2_neighbour_middle": [
-		["Neighbour", "TODO: goods were stolen from their store."],
+		["Neighbour", "Yeah, some goods were stolen from my store, and even crazier, our security cameras look like they were bitten off."],
 	],
 	"ch2_neighbour_south": [
-		["Neighbour", "TODO: their farm was hit too, a few nights ago."],
+		["Neighbour", "My farm was hit a few nights ago, and I have no idea who - or what - did it."],
 	],
 	"ch2_slime_vendor": [
-		["Slime Vendor", "TODO: the vendor lost seeds from the stall."],
+		["Kelly", "Hey, anything weird happen lately?"],
+		["Slime Vendor", "Yeah, it's the most bizarre thing, I lost some seeds from my stall!"],
 	],
 	"ch2_townsfolk_again": [
 		["Neighbour", "TODO: repeat line."],
 	],
 	# Once Kelly has heard everyone.
 	"ch2_path_figured": [
-		["Kelly", "TODO: the thefts are moving along a path... and our farm is next."],
-		["Kelly", "TODO: I'll camp out in the backyard tonight and catch them."],
+		["Kelly", "The thefts are moving along a path... and our farm is next."],
+		["Kelly", "I'll camp out in the backyard tonight and catch them."],
 	],
 	"ch2_dahlia_camp": [
 		["Dahlia", "TODO: Dahlia's reaction to Kelly's plan to camp out."],
@@ -90,11 +97,11 @@ const LINES := {
 		["Kelly", "TODO: Kelly settles in to keep watch."],
 	],
 	"ch2_thieves_spotted": [
-		["Kelly", "TODO: an owl and a hedgehog... working together?!"],
-		["Kelly", "TODO: Hey! Stop right there!"],
+		["Kelly", "An owl and a hedgehog... working together?!"],
+		["Kelly", "Hey! Stop right there!"],
 	],
 	"ch2_after_spotted": [
-		["Kelly", "TODO: they got away. I have to follow them."],
+		["Kelly", "They got away. I have to follow them."],
 	],
 	# A Varkle attacks Kelly just after the thieves get away.
 	"ch2_varkle": [
@@ -102,7 +109,7 @@ const LINES := {
 	],
 	# Finding them hiding behind the oak north of the road, before they flee east.
 	"ch2_thieves_found": [
-		["Kelly", "TODO: There you are!"],
+		["Kelly", "There you are!"],
 		["Kelly", "TODO: Kelly calls out as they bolt to the right."],
 	],
 	# Finding them again, behind the oak west of the bar.
