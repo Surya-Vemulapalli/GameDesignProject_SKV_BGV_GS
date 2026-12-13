@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FighterStats" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
+[ext_resource type="Texture2D" path="res://assets/sprites/battle/lightning_tapir.png" id="portrait"]
+
+[resource]
+resource_name = "Lightning Tapir"
+script = ExtResource("stats")
+character_id = &"lightning_tapir"
+display_name = "Lightning Tapir"
+texture = ExtResource("portrait")
+is_boss = true
+max_hp = 600
+max_mp = 0
+offense = 75
+defense = 50
+speed = 30
