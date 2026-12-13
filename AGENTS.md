@@ -118,7 +118,7 @@ Mountain Boss: Cryogenic Vulture
 
 You collect 5 treasures, one from each boss.
 
-Then when you go back to the town, you see that everyone died and there is a pile of magenta mist where the town is. There is a giant rift there and you see an ominous message where it says "ONCE YOU GO IN, YOU CAN NEVER COME BACK". You enter in with your squad. They, along with you, are the only ones left. You traverse through this area known as the null realm. There the enemies are incredibly strong.
+Then when you go back to Remi Town, most of the town has disappeared: only Kelly's house is left (even its fence is gone), and there are holes and glowing magenta cracks in the ground. Everyone died and there is a pile of magenta mist where the town is. Dahlia is still in the house, grieving; after Kelly talks to her, she fades away too. When Kelly steps out of the house, he enters the null realm, and that is when the ominous message appears: "ONCE YOU GO IN, YOU CAN NEVER COME BACK". You enter in with your squad, who walk with you there. They, along with you, are the only ones left. You traverse through this area known as the null realm. There the enemies are incredibly strong.
 
 There is a mini-boss in the middle:
 

@@ -17,22 +17,18 @@ var _busy := false
 var _objective: Label
 
 func _ready() -> void:
-	if not Chapter2Intro.is_active() or not GameState.has_flag(Chapter2Intro.TORCHY_CALLED):
+	if not Chapter2Intro.is_active() or not GameState.has_flag(Chapter2Intro.TORCHY_CALLED) or Chapter3Intro.is_active():
 		return
 	_objective = Chapter2Intro.add_objective_label(self)
 	_spawn_actor("slime", preload("res://assets/sprites/battle/oozui.png"), Vector2(1680, 740), 0.45)
 	_spawn_actor("torchy", preload("res://assets/sprites/battle/torchy.png"), Vector2(1730, 830), 0.45)
 	_spawn_actor("lizard", preload("res://assets/sprites/battle/laminar.png"), Vector2(1820, 760), 0.45)
 	_spawn_actor("base", preload("res://assets/images/town/House_Hay_4_Brown.png"), Vector2(1950, 720), 0.85)
-	_spawn_actor("home", preload("res://assets/sprites/_dbg_kid_boy.png"), Vector2(640, 700), 1.4)
-	_spawn_actor("home_girl", preload("res://assets/sprites/_dbg_kid_girl.png"), Vector2(700, 700), 1.4)
 	for kind: String in _actors:
 		_actors[kind].interacted.connect(_on_interact)
 	await get_tree().process_frame
 	_player = get_tree().get_first_node_in_group("player")
 	_refresh()
-	if GameState.has_flag(Chapter2Intro.P2_BOSS_WON) and not GameState.has_flag(Chapter2Intro.P2_ENDING_DONE):
-		_play_ending()
 
 func _process(_delta: float) -> void:
 	if _busy and is_instance_valid(_player): _player.can_move = false
@@ -75,8 +71,6 @@ func _refresh() -> void:
 	_actors.torchy.visible = GameState.has_flag(Chapter2Intro.P2_SLIME_MET) and not GameState.has_flag(Chapter2Intro.P2_TORCHY_MET)
 	_actors.lizard.visible = GameState.has_flag(Chapter2Intro.P2_TORCHY_MET) and not GameState.has_flag(Chapter2Intro.P2_LIZARD_MET)
 	_actors.base.visible = GameState.has_flag(Chapter2Intro.P2_LIZARD_MET) and not GameState.has_flag(Chapter2Intro.P2_BOSS_WON)
-	_actors.home.visible = GameState.has_flag(Chapter2Intro.P2_BOSS_WON) and not GameState.has_flag(Chapter2Intro.P2_ENDING_DONE)
-	_actors.home_girl.visible = _actors.home.visible
 
 func _on_interact(kind: String) -> void:
 	if _busy: return
@@ -86,7 +80,6 @@ func _on_interact(kind: String) -> void:
 		"torchy": await _torchy_encounter()
 		"lizard": await _lizard_encounter()
 		"base": await _boss_encounter()
-		"home", "home_girl": await _play_ending()
 	_busy = false
 	if is_instance_valid(_player): _player.can_move = true
 	_refresh()
@@ -111,24 +104,5 @@ func _boss_encounter() -> void:
 	var party: Array[FighterStats] = [KELLY, TORCHY, OOZUI, LAMINAR]
 	GameState.start_battle([LEADER], false, party, Chapter2Intro.P2_BOSS_WON)
 
-func _play_ending() -> void:
-	_busy = true
-	await DialogueBox.show_lines(Chapter2Intro.LINES.ch2_p2_home)
-	# The children flicker, then dissolve into magenta dust as the chapter closes.
-	for i in 4:
-		for kind in ["home", "home_girl"]:
-			var child: CanvasItem = _actors[kind].get_child(0)
-			child.visible = (i % 2 == 0)
-		await get_tree().create_timer(0.22).timeout
-	for kind in ["home", "home_girl"]:
-		var dust := CPUParticles2D.new()
-		dust.position = _actors[kind].position
-		dust.amount = 36
-		dust.lifetime = 1.2
-		dust.explosiveness = 0.95
-		dust.emitting = true
-		dust.color = Color(1.0, 0.0, 0.85)
-		add_child(dust)
-		_actors[kind].hide()
-	GameState.set_flag(Chapter2Intro.P2_ENDING_DONE)
-	await DialogueBox.show_lines([["Dahlia", "Michael? Michelle?"], ["Kelly", "No..." ]])
+
+## The ending (the kids fading away at home) is in the living room: see chapter2_ending.gd.

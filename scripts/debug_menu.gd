@@ -98,12 +98,14 @@ func _story_points() -> Array:
 	points.append({label = "Harold beaten - leave his house", scene = "res://scenes/FatDudeBasement.tscn", spawn = "FromStairs", flags = found + ["ch2_thieves_in_house", "ch2_fat_dude_won", "ch2_crystowl_bramble_joined"], planted = true, squad = true})
 	points.append({label = "Torchy called - head to Remi Town", scene = "res://scenes/Outskirts.tscn", spawn = "FromHouse", flags = found + ["ch2_thieves_in_house", "ch2_fat_dude_won", "ch2_crystowl_bramble_joined", "ch2_torchy_called"], planted = true, squad = true})
 	points.append({header = "Chapter 3"})
-	var ch3_start := found + ["ch2_thieves_in_house", "ch2_fat_dude_won", "ch2_crystowl_bramble_joined", "ch2_torchy_called", "chapter3_started"]
+	var ch3_start := found + ["ch2_thieves_in_house", "ch2_fat_dude_won", "ch2_crystowl_bramble_joined", "ch2_torchy_called", "ch2_p2_slime_met", "ch2_p2_torchy_met", "ch2_p2_lizard_met", "ch2_p2_boss_won", "ch2_p2_ending_done", "chapter3_started"]
 	var at_hall := ch3_start + ["ch3_dahlia_morning_done", "ch3_arrived_town_hall"]
 	var ch3_met := at_hall + ["ch3_heard_parent_1", "ch3_heard_parent_2", "ch3_heard_parent_3", "ch3_heard_parent_4", "ch3_meeting_done"]
 	points.append({label = "Morning under the pink sky (Chapter 3 start)", scene = "res://scenes/Kitchen.tscn", spawn = "FromLivingRoom", flags = ch3_start, planted = true, squad = true})
 	points.append({label = "Town hall - talk to the parents", scene = "res://scenes/TownHall.tscn", spawn = "FromOverworld", flags = at_hall, planted = true, squad = true})
 	points.append({label = "Meeting done - the fork", scene = "res://scenes/Crossroads.tscn", spawn = "FromOutskirts", flags = ch3_met, planted = true, squad = true})
+	var all_treasures := ch3_met + ["ch3_jungle_treasure", "ch3_desert_treasure", "ch3_canyon_treasure", "ch3_swamp_treasure", "ch3_mountain_treasure"]
+	points.append({label = "All five treasures - back to Remi Town", scene = "res://scenes/Outskirts.tscn", spawn = "FromCrossroads", flags = all_treasures, planted = true, squad = true})
 	points.append({header = "Chapter 3 - Jungle"})
 	for level in range(1, 7):
 		points.append({label = "Jungle %d" % level, scene = "res://scenes/Jungle%d.tscn" % level, spawn = "FromEast", flags = ch3_met, squad = true})

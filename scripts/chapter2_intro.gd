@@ -181,6 +181,8 @@ static func heard_count() -> int:
 static func has_left(npc_id: String) -> bool:
 	if Chapter3Intro.is_active():
 		return Chapter3Intro.has_left(npc_id)
+	if npc_id == "wife_home" and GameState.has_flag(P2_BOSS_WON) and not GameState.has_flag(P2_ENDING_DONE):
+		return true  # Waiting with the kids in the living room for the ending (Chapter2Ending).
 	return npc_id == "wife" or npc_id.begins_with("parent_") or npc_id == "dahlia_town_hall"
 
 
@@ -253,6 +255,13 @@ static func goals(scene: Node) -> Dictionary:
 	if chase:
 		if not chase.busy and GameState.has_flag(THIEVES_IN_HOUSE) and not GameState.has_flag(FAT_DUDE_WON):
 			result.house = chase.house_door.global_position
+		return result
+	# After the leader is beaten: head home to the living room for the ending (Chapter2Ending).
+	if GameState.has_flag(P2_BOSS_WON) and not GameState.has_flag(P2_ENDING_DONE):
+		var way_home := {"res://scenes/Overworld.tscn": "World/Doorways/HouseDoor", "res://scenes/Entrance.tscn": "Doorways/ToKitchen", "res://scenes/Kitchen.tscn": "Doorways/ToLivingRoom"}
+		var door := scene.get_node_or_null(way_home.get(scene.scene_file_path, "")) as Node2D
+		if door:
+			result.home = door.global_position
 		return result
 	var town := scene.get_node_or_null("Chapter2Town")
 	if town == null:
