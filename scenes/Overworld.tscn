@@ -27,7 +27,7 @@
 [ext_resource type="Script" uid="uid://vvhcyrp4axrf" path="res://scripts/chapter2_town.gd" id="ch2_town"]
 [ext_resource type="Texture2D" uid="uid://ybclixp264sa" path="res://assets/sprites/battle/varkle.png" id="ch2_varkle"]
 [ext_resource type="Script" uid="uid://bqva3pvq578a3" path="res://scripts/chapter1_town.gd" id="chapter1_town"]
-[ext_resource type="Script" path="res://scripts/chapter3_sky.gd" id="chapter3_sky"]
+[ext_resource type="Script" uid="uid://cwslcb5rv4jq1" path="res://scripts/chapter3_sky.gd" id="chapter3_sky"]
 [ext_resource type="Script" uid="uid://ckx8mp2pthbtm" path="res://scripts/depth_sort.gd" id="depth_sort"]
 [ext_resource type="Script" uid="uid://d2vvmk127kyfb" path="res://scripts/garden_hint.gd" id="garden_hint"]
 [ext_resource type="Script" uid="uid://i8lb5ep4etld" path="res://scripts/garden_plot.gd" id="garden_plot"]
@@ -48,6 +48,9 @@ size = Vector2(244, 248)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_town_house"]
 size = Vector2(164, 198)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hideout_doorway"]
+size = Vector2(72, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8xaq6"]
 atlas = ExtResource("6_ff6um")
@@ -264,9 +267,6 @@ size = Vector2(48, 128)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
 size = Vector2(20, 8)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hideout_doorway"]
-size = Vector2(72, 48)
-
 [node name="Overworld" type="Node2D" unique_id=950411929]
 
 [node name="Chapter1Town" type="Node2D" parent="." unique_id=1657376440]
@@ -302,6 +302,7 @@ theme_override_font_sizes/font_size = 24
 text = "SCHOOL"
 
 [node name="BarGroup" type="Node2D" parent="Chapter1Town" unique_id=815755858]
+position = Vector2(56, 15)
 
 [node name="Bar" type="Sprite2D" parent="Chapter1Town/BarGroup" unique_id=1980849717]
 z_index = 1
@@ -321,16 +322,17 @@ shape = SubResource("RectangleShape2D_town_bar")
 [node name="BarSign" type="Label" parent="Chapter1Town/BarGroup" unique_id=718612660]
 z_index = 850
 z_as_relative = false
-offset_left = 1420.0
-offset_top = 850.0
-offset_right = 1420.0
-offset_bottom = 850.0
+offset_left = 1361.0
+offset_top = 638.0
+offset_right = 1406.0
+offset_bottom = 665.0
 theme_override_colors/font_color = Color(1, 0.945098, 0.721569, 1)
 theme_override_fonts/font = ExtResource("tiny5_font")
 theme_override_font_sizes/font_size = 24
 text = "BAR"
 
 [node name="TownHallGroup" type="Node2D" parent="Chapter1Town" unique_id=453141409]
+position = Vector2(1, -60)
 
 [node name="TownHall" type="Sprite2D" parent="Chapter1Town/TownHallGroup" unique_id=1357954190]
 z_index = 1
@@ -350,10 +352,10 @@ shape = SubResource("RectangleShape2D_town_school")
 [node name="TownHallSign" type="Label" parent="Chapter1Town/TownHallGroup" unique_id=1065868350]
 z_index = 902
 z_as_relative = false
-offset_left = 785.0
-offset_top = 900.0
-offset_right = 785.0
-offset_bottom = 900.0
+offset_left = 710.0
+offset_top = 737.0
+offset_right = 836.0
+offset_bottom = 764.0
 theme_override_colors/font_color = Color(1, 0.945098, 0.721569, 1)
 theme_override_fonts/font = ExtResource("tiny5_font")
 theme_override_font_sizes/font_size = 24
@@ -538,8 +540,8 @@ scale = Vector2(2, 2)
 texture = ExtResource("town_house")
 
 [node name="Fire" type="CPUParticles2D" parent="Chapter1Town/House9" unique_id=2057781964]
-z_index = 2
 visible = false
+z_index = 2
 position = Vector2(0, -58)
 emitting = false
 
@@ -1406,7 +1408,7 @@ script = ExtResource("depth_sort")
 base_offset = 66
 
 [node name="OakTree7" type="Sprite2D" parent="World/Trees" unique_id=1236418792]
-position = Vector2(790, 270)
+position = Vector2(779, 251)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 script = ExtResource("depth_sort")
@@ -1467,7 +1469,7 @@ position = Vector2(590, 374)
 shape = SubResource("RectangleShape2D_8wcqk")
 
 [node name="OakTree7" type="CollisionShape2D" parent="World/Collision" unique_id=609820262]
-position = Vector2(790, 294)
+position = Vector2(778.5, 277)
 shape = SubResource("RectangleShape2D_667vx")
 
 [node name="OakTree8" type="CollisionShape2D" parent="World/Collision" unique_id=2017338340]
@@ -1531,7 +1533,7 @@ spawn_point = "FromLivingRoomBack"
 shape = SubResource("RectangleShape2D_kwuyf")
 
 [node name="BarDoor" type="Area2D" parent="World/Doorways" unique_id=1046055728]
-position = Vector2(732.5, 420)
+position = Vector2(792, 426.5)
 script = ExtResource("8_666lb")
 target_scene = "res://scenes/Bar.tscn"
 spawn_point = "FromOverworld"
@@ -1543,14 +1545,14 @@ texture = ExtResource("bar_entrance")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Doorways/BarDoor" unique_id=677674328]
 shape = SubResource("RectangleShape2D_bar_door")
 
-[node name="TownHallDoor" type="Area2D" parent="World/Doorways"]
-position = Vector2(458.5, 444)
+[node name="TownHallDoor" type="Area2D" parent="World/Doorways" unique_id=2031557960]
+position = Vector2(459, 413)
 script = ExtResource("8_666lb")
 target_scene = "res://scenes/TownHall.tscn"
 spawn_point = "FromOverworld"
 arrival_facing = "up"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Doorways/TownHallDoor"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Doorways/TownHallDoor" unique_id=1769034153]
 shape = SubResource("RectangleShape2D_bar_door")
 
 [node name="HouseHay3" type="Sprite2D" parent="World" unique_id=1849258003]
@@ -1731,7 +1733,7 @@ autoplay = "idle_down"
 script = ExtResource("npc_script")
 npc_id = "neighbour_south"
 
-[node name="Chapter3Sky" type="CanvasModulate" parent="."]
+[node name="Chapter3Sky" type="CanvasModulate" parent="." unique_id=369569613]
 visible = false
 color = Color(1, 0.8, 0.9, 1)
 script = ExtResource("chapter3_sky")
@@ -1750,7 +1752,7 @@ position = Vector2(2200, 320)
 [node name="FromBar" type="Marker2D" parent="Spawns" unique_id=1406457706]
 position = Vector2(1465, 940)
 
-[node name="FromTownHall" type="Marker2D" parent="Spawns"]
+[node name="FromTownHall" type="Marker2D" parent="Spawns" unique_id=1134073139]
 position = Vector2(917, 950)
 
 [node name="FromLivingRoomBack" type="Marker2D" parent="Spawns" unique_id=1130106951]

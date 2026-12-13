@@ -8,7 +8,8 @@ const BRAMBLE := preload("res://assets/battle/characters/bramble.tres")
 const TORCHY := preload("res://assets/battle/characters/torchy.tres")
 const OOZUI := preload("res://assets/battle/characters/oozui.tres")
 const LAMINAR := preload("res://assets/battle/characters/laminar.tres")
-const HENCHMAN := preload("res://assets/battle/enemies/criminal_henchman.tres")
+const GREEN_HENCHMAN := preload("res://assets/battle/enemies/criminal_henchman_green.tres")
+const YELLOW_HENCHMAN := preload("res://assets/battle/enemies/criminal_henchman_yellow.tres")
 const LEADER := preload("res://assets/battle/enemies/criminal_leader.tres")
 
 var _player: CharacterBody2D
@@ -149,17 +150,17 @@ func _on_interact(kind: String) -> void:
 func _slime_encounter() -> void:
 	await DialogueBox.show_lines([["Kelly", "What happened to you?"], ["Criminal", "That slime... poisoned me!"], ["Oozui", "They forced me to brew poison for their gang. I finally fought back."]])
 	var party: Array[FighterStats] = [KELLY, CRYSTOWL, BRAMBLE, OOZUI]
-	GameState.start_battle([HENCHMAN], false, party, Chapter2Intro.P2_SLIME_MET)
+	GameState.start_battle([GREEN_HENCHMAN], false, party, Chapter2Intro.P2_SLIME_MET)
 
 func _torchy_encounter() -> void:
 	await DialogueBox.show_lines(Chapter2Intro.LINES.ch2_p2_torchy)
 	var party: Array[FighterStats] = [KELLY, CRYSTOWL, BRAMBLE, TORCHY]
-	GameState.start_battle([HENCHMAN, HENCHMAN], false, party, Chapter2Intro.P2_TORCHY_MET)
+	GameState.start_battle([GREEN_HENCHMAN, YELLOW_HENCHMAN], false, party, Chapter2Intro.P2_TORCHY_MET)
 
 func _lizard_encounter() -> void:
 	await DialogueBox.show_lines(Chapter2Intro.LINES.ch2_p2_lizard)
 	var party: Array[FighterStats] = [KELLY, TORCHY, OOZUI, LAMINAR]
-	GameState.start_battle([HENCHMAN, HENCHMAN], false, party, Chapter2Intro.P2_LIZARD_MET)
+	GameState.start_battle([GREEN_HENCHMAN, YELLOW_HENCHMAN], false, party, Chapter2Intro.P2_LIZARD_MET)
 
 func _boss_encounter() -> void:
 	await DialogueBox.show_lines(Chapter2Intro.LINES.ch2_p2_finale)

@@ -546,6 +546,7 @@ npc_id = "parent_3"
 texture_filter = 1
 position = Vector2(480, 150)
 scale = Vector2(0.4, 0.4)
+flip_h = true
 sprite_frames = ExtResource("human_green")
 animation = &"idle_up"
 autoplay = "idle_up"
