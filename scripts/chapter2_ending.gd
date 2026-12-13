@@ -86,12 +86,12 @@ func _play() -> void:
 	for kid in [son, daughter]:
 		if kid:
 			kids.append(kid)
-	var flicker := create_tween().set_loops()
+	var flicker := create_tween().set_loops().set_parallel()
 	for kid in kids:
-		flicker.parallel().tween_property(kid, "modulate", Color(fade_color, 0.15), 0.35)
-	flicker.chain()
+		flicker.tween_property(kid, "modulate", Color(fade_color, 0.15), 0.35)
+	flicker.chain()  # Then all fade back in together.
 	for kid in kids:
-		flicker.parallel().tween_property(kid, "modulate", Color.WHITE, 0.35)
+		flicker.tween_property(kid, "modulate", Color.WHITE, 0.35)
 	await get_tree().create_timer(0.8).timeout
 	await DialogueBox.show_lines([["Michael", "Mom, Dad, help me!"], ["Michelle", "Mom, Dad, help me!"]])
 	await get_tree().create_timer(flicker_time).timeout
