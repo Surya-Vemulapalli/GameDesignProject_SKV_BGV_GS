@@ -12,15 +12,6 @@
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="10_wb053"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="11_4otwt"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_idrly"]
-size = Vector2(24, 192)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e5isf"]
-size = Vector2(108, 192)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ohnj0"]
-size = Vector2(60, 166)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_08267"]
 size = Vector2(14, 324)
 
@@ -132,9 +123,20 @@ size = Vector2(18.2, 8)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u1dsr"]
 size = Vector2(18.2, 8)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_xccms"]
-atlas = ExtResource("2_6ffk8")
-region = Rect2(80, 176, 64, 64)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3dn4k"]
+size = Vector2(82, 112)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ffk8"]
+size = Vector2(82, 112)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epfjn"]
+size = Vector2(60, 90)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3qqf5"]
+size = Vector2(36, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y8kgh"]
+size = Vector2(36, 8)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iutnb"]
 atlas = ExtResource("1_3dn4k")
@@ -235,6 +237,18 @@ region = Rect2(1059, 164, 24, 26)
 [sub_resource type="AtlasTexture" id="AtlasTexture_a8mbt"]
 atlas = ExtResource("1_3dn4k")
 region = Rect2(1155, 228, 27, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5va0r"]
+atlas = ExtResource("1_3dn4k")
+region = Rect2(704, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ke8r"]
+atlas = ExtResource("1_3dn4k")
+region = Rect2(582, 456, 55, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kn6mt"]
+atlas = ExtResource("1_3dn4k")
+region = Rect2(582, 456, 55, 43)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5eu2f"]
 size = Vector2(48, 36)
@@ -381,18 +395,6 @@ axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
 [node name="Collision" type="StaticBody2D" parent="World" unique_id=1586328817]
-
-[node name="CliffWest" type="CollisionShape2D" parent="World/Collision" unique_id=2143288540]
-position = Vector2(194, 36)
-shape = SubResource("RectangleShape2D_idrly")
-
-[node name="CliffEast" type="CollisionShape2D" parent="World/Collision" unique_id=2047355299]
-position = Vector2(68, 36)
-shape = SubResource("RectangleShape2D_e5isf")
-
-[node name="CliffTop" type="CollisionShape2D" parent="World/Collision" unique_id=888857424]
-position = Vector2(152, 23)
-shape = SubResource("RectangleShape2D_ohnj0")
 
 [node name="EastEdge" type="CollisionShape2D" parent="World/Collision" unique_id=887511805]
 position = Vector2(7, 162)
@@ -542,16 +544,27 @@ shape = SubResource("RectangleShape2D_de5jf")
 position = Vector2(1124.1132, 263.50037)
 shape = SubResource("RectangleShape2D_u1dsr")
 
-[node name="Props" type="Node2D" parent="World" unique_id=2079559868]
+[node name="EntranceWest" type="CollisionShape2D" parent="World/Collision" unique_id=32008882]
+position = Vector2(81, 76)
+shape = SubResource("RectangleShape2D_3dn4k")
 
-[node name="Cliff" type="Sprite2D" parent="World/Props" unique_id=1268883303]
-position = Vector2(14, -60)
-scale = Vector2(3, 3)
-texture = SubResource("AtlasTexture_xccms")
-centered = false
-flip_h = true
-script = ExtResource("3_epfjn")
-base_offset = 380.0
+[node name="EntranceEast" type="CollisionShape2D" parent="World/Collision" unique_id=596253422]
+position = Vector2(223, 76)
+shape = SubResource("RectangleShape2D_6ffk8")
+
+[node name="EntranceTop" type="CollisionShape2D" parent="World/Collision" unique_id=395474301]
+position = Vector2(152, 65)
+shape = SubResource("RectangleShape2D_epfjn")
+
+[node name="EntranceRubble0" type="CollisionShape2D" parent="World/Collision" unique_id=768511406]
+position = Vector2(48, 132)
+shape = SubResource("RectangleShape2D_3qqf5")
+
+[node name="EntranceRubble1" type="CollisionShape2D" parent="World/Collision" unique_id=1960814345]
+position = Vector2(256, 132)
+shape = SubResource("RectangleShape2D_y8kgh")
+
+[node name="Props" type="Node2D" parent="World" unique_id=2079559868]
 
 [node name="Prop0" type="Sprite2D" parent="World/Props" unique_id=571331132]
 position = Vector2(10, 7.5)
@@ -930,6 +943,37 @@ texture = SubResource("AtlasTexture_k80x7")
 flip_h = true
 script = ExtResource("3_epfjn")
 base_offset = 24.0
+
+[node name="Entrance" type="Node2D" parent="World/Props" unique_id=719091572]
+position = Vector2(40, 20)
+script = ExtResource("3_epfjn")
+base_offset = 220.0
+
+[node name="Wall" type="NinePatchRect" parent="World/Props/Entrance" unique_id=277309818]
+offset_right = 224.0
+offset_bottom = 112.0
+texture = ExtResource("1_3dn4k")
+region_rect = Rect2(640, 176, 128, 64)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Doorway" type="Sprite2D" parent="World/Props/Entrance" unique_id=1907128883]
+position = Vector2(80, 48)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_5va0r")
+centered = false
+
+[node name="EntranceRubble0" type="Sprite2D" parent="World/Props" unique_id=1491366050]
+position = Vector2(48, 114.5)
+texture = SubResource("AtlasTexture_2ke8r")
+script = ExtResource("3_epfjn")
+base_offset = 41.0
+
+[node name="EntranceRubble1" type="Sprite2D" parent="World/Props" unique_id=1333713507]
+position = Vector2(256, 114.5)
+texture = SubResource("AtlasTexture_kn6mt")
+script = ExtResource("3_epfjn")
+base_offset = 41.0
 
 [node name="Doorways" type="Node2D" parent="." unique_id=1243795774]
 
