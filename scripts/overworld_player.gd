@@ -65,6 +65,9 @@ func _physics_process(_delta: float) -> void:
 		slide_direction = Vector2.ZERO
 	elif slide_direction == Vector2.ZERO:
 		slide_direction = direction
+		var ice := IcePatch.under(self)
+		if ice:
+			slide_direction = ice.start_slide(self, direction)
 	if slide_direction != Vector2.ZERO:
 		direction = slide_direction
 	velocity = direction * speed * speed_scale
@@ -84,4 +87,5 @@ func _physics_process(_delta: float) -> void:
 		facing = "right" if direction.x > 0.0 else "left"
 	else:
 		facing = "down" if direction.y > 0.0 else "up"
-	animated_sprite.play("walk_" + facing)
+	# Sliding on ice: he glides along standing still instead of walking.
+	animated_sprite.play(("idle_" if slide_direction != Vector2.ZERO else "walk_") + facing)

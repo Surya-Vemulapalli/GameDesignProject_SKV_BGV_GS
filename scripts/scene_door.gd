@@ -26,7 +26,10 @@ func _on_body_entered(body: Node) -> void:
 	if "can_move" in body and not body.can_move:
 		return
 	if target_scene == "res://scenes/Bar.tscn" and Chapter2Intro.is_active():
-		DialogueBox.show_lines(Chapter2Intro.LINES.ch2_bar_closed)
+		DialogueBox.show_lines(Chapter3Intro.LINES.ch3_bar_closed if Chapter3Intro.is_active() else Chapter2Intro.LINES.ch2_bar_closed)
+		return
+	if target_scene == Chapter3Intro.CROSSROADS and not GameState.has_flag(Chapter3Intro.MEETING_DONE):
+		DialogueBox.show_lines(Chapter3Intro.LINES.ch3_fork_before_meeting if Chapter3Intro.is_active() else Chapter3Intro.LINES.ch3_fork_not_yet)
 		return
 	if target_scene == "res://scenes/Bar.tscn":
 		if GameState.has_flag("bar_fight_won"):
@@ -35,6 +38,9 @@ func _on_body_entered(body: Node) -> void:
 		if not GameState.has_flag("bar_invited"):
 			DialogueBox.show_lines([["Kelly", "I should talk to Dahlia at home first."]])
 			return
+	if target_scene == "res://scenes/Entrance.tscn" and Chapter3Intro.is_active() and not GameState.has_flag(Chapter3Intro.DAHLIA_MORNING_DONE):
+		DialogueBox.show_lines(Chapter3Intro.LINES.ch3_talk_to_dahlia_first)
+		return
 	if target_scene == "res://scenes/Entrance.tscn" and Chapter2Intro.is_active() and not GameState.has_flag(Chapter2Intro.DAHLIA_MORNING_DONE):
 		DialogueBox.show_lines(Chapter2Intro.LINES.ch2_talk_to_dahlia_first)
 		return

@@ -9,7 +9,7 @@
 [ext_resource type="Script" path="res://scripts/scene_door.gd" id="7_t23sy"]
 [ext_resource type="Texture2D" path="res://assets/sprites/battle/cryogenic_vulture.png" id="8_gt2ky"]
 [ext_resource type="Script" path="res://scripts/chapter1_story_interactable.gd" id="9_ypxph"]
-[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Overworld.ogg" id="10_e5gnp"]
+[ext_resource type="AudioStream" uid="uid://dgbdnwqpjrmvb" path="res://assets/audio/Winter Magic.mp3" id="10_e5gnp"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="11_g3n0q"]
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="12_yw01b"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="13_y6n6v"]
@@ -402,7 +402,6 @@ position = Vector2(90, 352)
 position = Vector2(860, 320)
 scale = Vector2(2.4, 2.4)
 texture = ExtResource("8_gt2ky")
-flip_h = true
 script = ExtResource("6_asbjq")
 base_offset = 70.0
 

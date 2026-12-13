@@ -3,7 +3,7 @@ extends Node2D
 ## Kelly walks up to the Cryogenic Vulture and interacts with it to start the fight (no retreat).
 ## Beating it gives the mountain's treasure (one of the five, one per boss). Once beaten, the boss
 ## is gone.
-## TODO: The mountain isn't hooked into the story yet; the boss's art and stats are placeholders.
+## TODO: The boss's art and stats are placeholders.
 
 ## Set once the boss is beaten: Kelly has the mountain's treasure.
 const BOSS_WON := "ch3_mountain_treasure"

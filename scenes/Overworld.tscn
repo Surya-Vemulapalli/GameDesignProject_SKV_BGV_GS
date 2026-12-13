@@ -27,6 +27,7 @@
 [ext_resource type="Script" path="res://scripts/chapter2_part2.gd" id="ch2_part2"]
 [ext_resource type="Texture2D" uid="uid://ybclixp264sa" path="res://assets/sprites/battle/varkle.png" id="ch2_varkle"]
 [ext_resource type="Script" uid="uid://bqva3pvq578a3" path="res://scripts/chapter1_town.gd" id="chapter1_town"]
+[ext_resource type="Script" path="res://scripts/chapter3_sky.gd" id="chapter3_sky"]
 [ext_resource type="Script" uid="uid://ckx8mp2pthbtm" path="res://scripts/depth_sort.gd" id="depth_sort"]
 [ext_resource type="Script" uid="uid://d2vvmk127kyfb" path="res://scripts/garden_hint.gd" id="garden_hint"]
 [ext_resource type="Script" uid="uid://i8lb5ep4etld" path="res://scripts/garden_plot.gd" id="garden_plot"]
@@ -1525,6 +1526,16 @@ texture = ExtResource("bar_entrance")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Doorways/BarDoor" unique_id=677674328]
 shape = SubResource("RectangleShape2D_bar_door")
 
+[node name="TownHallDoor" type="Area2D" parent="World/Doorways"]
+position = Vector2(458.5, 444)
+script = ExtResource("8_666lb")
+target_scene = "res://scenes/TownHall.tscn"
+spawn_point = "FromOverworld"
+arrival_facing = "up"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Doorways/TownHallDoor"]
+shape = SubResource("RectangleShape2D_bar_door")
+
 [node name="HouseHay3" type="Sprite2D" parent="World" unique_id=1849258003]
 position = Vector2(1564, 572)
 scale = Vector2(0.9140625, 0.9140625)
@@ -1706,6 +1717,11 @@ autoplay = "idle_down"
 script = ExtResource("npc_script")
 npc_id = "neighbour_south"
 
+[node name="Chapter3Sky" type="CanvasModulate" parent="."]
+visible = false
+color = Color(1, 0.8, 0.9, 1)
+script = ExtResource("chapter3_sky")
+
 [node name="Spawns" type="Node2D" parent="." unique_id=1732192091]
 
 [node name="FromHouseFront" type="Marker2D" parent="Spawns" unique_id=596865496]
@@ -1716,6 +1732,9 @@ position = Vector2(2200, 320)
 
 [node name="FromBar" type="Marker2D" parent="Spawns" unique_id=1406457706]
 position = Vector2(1465, 940)
+
+[node name="FromTownHall" type="Marker2D" parent="Spawns"]
+position = Vector2(917, 950)
 
 [node name="FromLivingRoomBack" type="Marker2D" parent="Spawns" unique_id=1130106951]
 position = Vector2(322, 606)

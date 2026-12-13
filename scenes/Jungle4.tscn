@@ -11,16 +11,8 @@
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="9_i3srj"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="10_7ya02"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_juvpl"]
-size = Vector2(17.5, 8)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_462me"]
-size = Vector2(17.5, 8)
-
+[ext_resource type="Resource" path="res://assets/battle/enemies/flowen.tres" id="flowen_enc"]
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lvmoo"]
-size = Vector2(17.5, 8)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6tro8"]
 size = Vector2(17.5, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_il1o1"]
@@ -71,9 +63,6 @@ size = Vector2(19.6, 8)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e8iqe"]
 size = Vector2(35, 8)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_dv25r"]
-size = Vector2(15.4, 8)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o80dp"]
 size = Vector2(35, 8)
 
@@ -89,14 +78,8 @@ size = Vector2(15.4, 8)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sthj1"]
 size = Vector2(15.4, 8)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vqpm5"]
-size = Vector2(19.6, 8)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vs1qx"]
 size = Vector2(15.4, 8)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0v06k"]
-size = Vector2(18.9, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cx5lc"]
 size = Vector2(18.6, 8)
@@ -128,14 +111,8 @@ size = Vector2(21.7, 8)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wj7mr"]
 size = Vector2(21.7, 8)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_n31dd"]
-size = Vector2(21.7, 8)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6eqty"]
 size = Vector2(40.6, 8)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yp6y7"]
-size = Vector2(21.7, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m0n53"]
 size = Vector2(43.4, 8)
@@ -163,10 +140,6 @@ region = Rect2(490, 404, 50, 40)
 atlas = ExtResource("1_osxaw")
 region = Rect2(614, 425, 22, 20)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vsrej"]
-atlas = ExtResource("1_osxaw")
-region = Rect2(961, 3, 63, 119)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_djmmv"]
 atlas = ExtResource("1_osxaw")
 region = Rect2(833, 2, 62, 123)
@@ -178,6 +151,10 @@ region = Rect2(1024, 0, 64, 125)
 [sub_resource type="AtlasTexture" id="AtlasTexture_jkm1f"]
 atlas = ExtResource("1_osxaw")
 region = Rect2(897, 66, 62, 123)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vsrej"]
+atlas = ExtResource("1_osxaw")
+region = Rect2(961, 3, 63, 119)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bbfk1"]
 atlas = ExtResource("1_osxaw")
@@ -341,21 +318,9 @@ axis_stretch_vertical = 2
 
 [node name="Collision" type="StaticBody2D" parent="World" unique_id=1960548614]
 
-[node name="Prop1" type="CollisionShape2D" parent="World/Collision" unique_id=579233878]
-position = Vector2(880, 100)
-shape = SubResource("RectangleShape2D_juvpl")
-
-[node name="Prop2" type="CollisionShape2D" parent="World/Collision" unique_id=46375696]
-position = Vector2(656, 100)
-shape = SubResource("RectangleShape2D_462me")
-
 [node name="Prop3" type="CollisionShape2D" parent="World/Collision" unique_id=410823890]
 position = Vector2(880, 260)
 shape = SubResource("RectangleShape2D_lvmoo")
-
-[node name="Prop4" type="CollisionShape2D" parent="World/Collision" unique_id=1326444220]
-position = Vector2(656, 260)
-shape = SubResource("RectangleShape2D_6tro8")
 
 [node name="Prop6" type="CollisionShape2D" parent="World/Collision" unique_id=846042513]
 position = Vector2(432, 116)
@@ -421,10 +386,6 @@ shape = SubResource("RectangleShape2D_lm8xt")
 position = Vector2(1098.6512, 65.048965)
 shape = SubResource("RectangleShape2D_e8iqe")
 
-[node name="Prop22" type="CollisionShape2D" parent="World/Collision" unique_id=824678237]
-position = Vector2(459.523, 76.58764)
-shape = SubResource("RectangleShape2D_dv25r")
-
 [node name="Prop23" type="CollisionShape2D" parent="World/Collision" unique_id=654657767]
 position = Vector2(76.965576, 106.80519)
 shape = SubResource("RectangleShape2D_o80dp")
@@ -445,17 +406,9 @@ shape = SubResource("RectangleShape2D_giwm5")
 position = Vector2(43.878418, 33.10399)
 shape = SubResource("RectangleShape2D_sthj1")
 
-[node name="Prop28" type="CollisionShape2D" parent="World/Collision" unique_id=1148893577]
-position = Vector2(721.2383, 23.076794)
-shape = SubResource("RectangleShape2D_vqpm5")
-
 [node name="Prop29" type="CollisionShape2D" parent="World/Collision" unique_id=1641199579]
 position = Vector2(383.47577, 42.833397)
 shape = SubResource("RectangleShape2D_vs1qx")
-
-[node name="Prop30" type="CollisionShape2D" parent="World/Collision" unique_id=1375145937]
-position = Vector2(956.97, 327.36234)
-shape = SubResource("RectangleShape2D_0v06k")
 
 [node name="Prop31" type="CollisionShape2D" parent="World/Collision" unique_id=617479647]
 position = Vector2(880.371, 83.13165)
@@ -497,17 +450,9 @@ shape = SubResource("RectangleShape2D_oa847")
 position = Vector2(354.68634, 27.828041)
 shape = SubResource("RectangleShape2D_wj7mr")
 
-[node name="Prop41" type="CollisionShape2D" parent="World/Collision" unique_id=224345179]
-position = Vector2(282.0926, 57.1193)
-shape = SubResource("RectangleShape2D_n31dd")
-
 [node name="Prop42" type="CollisionShape2D" parent="World/Collision" unique_id=832871370]
 position = Vector2(283.3553, 36.039852)
 shape = SubResource("RectangleShape2D_6eqty")
-
-[node name="Prop43" type="CollisionShape2D" parent="World/Collision" unique_id=1461252118]
-position = Vector2(195.21826, 58.967308)
-shape = SubResource("RectangleShape2D_yp6y7")
 
 [node name="Prop44" type="CollisionShape2D" parent="World/Collision" unique_id=727213192]
 position = Vector2(146.60889, 33.319813)
@@ -519,35 +464,18 @@ shape = SubResource("RectangleShape2D_76153")
 
 [node name="Props" type="Node2D" parent="World" unique_id=1452176288]
 
-[node name="Prop1" type="Sprite2D" parent="World/Props" unique_id=86759947]
-position = Vector2(880, 76)
-texture = SubResource("AtlasTexture_rvr14")
-flip_h = true
-script = ExtResource("2_ps0ih")
-base_offset = 54.0
-
-[node name="Prop2" type="Sprite2D" parent="World/Props" unique_id=1703066346]
-position = Vector2(656, 76)
-texture = SubResource("AtlasTexture_rvr14")
-flip_h = true
-script = ExtResource("2_ps0ih")
-base_offset = 54.0
-
 [node name="Prop3" type="Sprite2D" parent="World/Props" unique_id=839736461]
+z_index = 526
+z_as_relative = false
 position = Vector2(880, 236)
 texture = SubResource("AtlasTexture_rvr14")
 flip_h = true
 script = ExtResource("2_ps0ih")
 base_offset = 54.0
 
-[node name="Prop4" type="Sprite2D" parent="World/Props" unique_id=857284901]
-position = Vector2(656, 236)
-texture = SubResource("AtlasTexture_rvr14")
-flip_h = true
-script = ExtResource("2_ps0ih")
-base_offset = 54.0
-
 [node name="Prop6" type="Sprite2D" parent="World/Props" unique_id=356857482]
+z_index = 238
+z_as_relative = false
 position = Vector2(432, 92)
 texture = SubResource("AtlasTexture_rvr14")
 flip_h = true
@@ -555,6 +483,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 54.0
 
 [node name="Prop7" type="Sprite2D" parent="World/Props" unique_id=1732197458]
+z_index = 238
+z_as_relative = false
 position = Vector2(240, 92)
 texture = SubResource("AtlasTexture_rvr14")
 flip_h = true
@@ -562,6 +492,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 54.0
 
 [node name="Prop8" type="Sprite2D" parent="World/Props" unique_id=1770368199]
+z_index = 494
+z_as_relative = false
 position = Vector2(432, 220)
 texture = SubResource("AtlasTexture_rvr14")
 flip_h = true
@@ -569,6 +501,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 54.0
 
 [node name="Prop9" type="Sprite2D" parent="World/Props" unique_id=2142391784]
+z_index = 494
+z_as_relative = false
 position = Vector2(240, 220)
 texture = SubResource("AtlasTexture_rvr14")
 flip_h = true
@@ -576,6 +510,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 54.0
 
 [node name="Prop14" type="Sprite2D" parent="World/Props" unique_id=780060553]
+z_index = 649
+z_as_relative = false
 position = Vector2(425.51, 304.1217)
 texture = SubResource("AtlasTexture_0eurt")
 flip_h = true
@@ -583,6 +519,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 41.0
 
 [node name="Prop15" type="Sprite2D" parent="World/Props" unique_id=1990097629]
+z_index = 624
+z_as_relative = false
 position = Vector2(296.75092, 291.65863)
 texture = SubResource("AtlasTexture_0eurt")
 flip_h = true
@@ -590,6 +528,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 41.0
 
 [node name="Prop16" type="Sprite2D" parent="World/Props" unique_id=1670560969]
+z_index = 122
+z_as_relative = false
 position = Vector2(654.95483, 40.809826)
 texture = SubResource("AtlasTexture_0eurt")
 flip_h = true
@@ -597,6 +537,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 41.0
 
 [node name="Prop17" type="Sprite2D" parent="World/Props" unique_id=145916576]
+z_index = 45
+z_as_relative = false
 position = Vector2(207.59894, 2.0773277)
 texture = SubResource("AtlasTexture_0eurt")
 flip_h = true
@@ -604,6 +546,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 41.0
 
 [node name="Prop18" type="Sprite2D" parent="World/Props" unique_id=29069427]
+z_index = 642
+z_as_relative = false
 position = Vector2(201.25342, 300.8122)
 texture = SubResource("AtlasTexture_0eurt")
 flip_h = true
@@ -611,6 +555,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 41.0
 
 [node name="Prop19" type="Sprite2D" parent="World/Props" unique_id=1106066005]
+z_index = 146
+z_as_relative = false
 position = Vector2(328.62946, 52.979904)
 texture = SubResource("AtlasTexture_0eurt")
 flip_h = true
@@ -618,6 +564,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 41.0
 
 [node name="Prop20" type="Sprite2D" parent="World/Props" unique_id=377443118]
+z_index = 524
+z_as_relative = false
 position = Vector2(1097.6495, 250.90198)
 texture = SubResource("AtlasTexture_4l8nr")
 flip_h = true
@@ -625,20 +573,17 @@ script = ExtResource("2_ps0ih")
 base_offset = 23.0
 
 [node name="Prop21" type="Sprite2D" parent="World/Props" unique_id=2023320669]
+z_index = 136
+z_as_relative = false
 position = Vector2(1098.6512, 49.048965)
 texture = SubResource("AtlasTexture_yjwei")
 flip_h = true
 script = ExtResource("2_ps0ih")
 base_offset = 38.0
 
-[node name="Prop22" type="Sprite2D" parent="World/Props" unique_id=925076234]
-position = Vector2(459.523, 70.58764)
-texture = SubResource("AtlasTexture_pipkb")
-flip_h = true
-script = ExtResource("2_ps0ih")
-base_offset = 18.0
-
 [node name="Prop23" type="Sprite2D" parent="World/Props" unique_id=1720475269]
+z_index = 219
+z_as_relative = false
 position = Vector2(76.965576, 90.80519)
 texture = SubResource("AtlasTexture_yjwei")
 flip_h = true
@@ -646,6 +591,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 38.0
 
 [node name="Prop24" type="Sprite2D" parent="World/Props" unique_id=1804818123]
+z_index = 209
+z_as_relative = false
 position = Vector2(462.3595, 85.544525)
 texture = SubResource("AtlasTexture_yjwei")
 flip_h = true
@@ -653,6 +600,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 38.0
 
 [node name="Prop25" type="Sprite2D" parent="World/Props" unique_id=593847080]
+z_index = 181
+z_as_relative = false
 position = Vector2(211.39221, 71.73898)
 texture = SubResource("AtlasTexture_yjwei")
 flip_h = true
@@ -660,6 +609,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 38.0
 
 [node name="Prop26" type="Sprite2D" parent="World/Props" unique_id=1188173686]
+z_index = 637
+z_as_relative = false
 position = Vector2(126.89258, 309.56494)
 texture = SubResource("AtlasTexture_pipkb")
 flip_h = true
@@ -667,34 +618,26 @@ script = ExtResource("2_ps0ih")
 base_offset = 18.0
 
 [node name="Prop27" type="Sprite2D" parent="World/Props" unique_id=2134328417]
+z_index = 72
+z_as_relative = false
 position = Vector2(43.878418, 27.103989)
 texture = SubResource("AtlasTexture_pipkb")
 flip_h = true
 script = ExtResource("2_ps0ih")
 base_offset = 18.0
 
-[node name="Prop28" type="Sprite2D" parent="World/Props" unique_id=1584469046]
-position = Vector2(721.2383, 14.576794)
-texture = SubResource("AtlasTexture_4l8nr")
-flip_h = true
-script = ExtResource("2_ps0ih")
-base_offset = 23.0
-
 [node name="Prop29" type="Sprite2D" parent="World/Props" unique_id=2052761166]
+z_index = 91
+z_as_relative = false
 position = Vector2(383.47577, 36.833397)
 texture = SubResource("AtlasTexture_pipkb")
 flip_h = true
 script = ExtResource("2_ps0ih")
 base_offset = 18.0
 
-[node name="Prop30" type="Sprite2D" parent="World/Props" unique_id=1673941506]
-position = Vector2(956.97, 271.86234)
-texture = SubResource("AtlasTexture_vsrej")
-flip_h = true
-script = ExtResource("2_ps0ih")
-base_offset = 117.0
-
 [node name="Prop31" type="Sprite2D" parent="World/Props" unique_id=1856594404]
+z_index = 172
+z_as_relative = false
 position = Vector2(880.371, 25.631653)
 texture = SubResource("AtlasTexture_djmmv")
 flip_h = true
@@ -702,6 +645,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 121.0
 
 [node name="Prop32" type="Sprite2D" parent="World/Props" unique_id=1627793372]
+z_index = 643
+z_as_relative = false
 position = Vector2(780.92535, 260.2194)
 texture = SubResource("AtlasTexture_iutnb")
 flip_h = true
@@ -709,6 +654,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 123.0
 
 [node name="Prop33" type="Sprite2D" parent="World/Props" unique_id=49217841]
+z_index = 170
+z_as_relative = false
 position = Vector2(758.42413, 24.767998)
 texture = SubResource("AtlasTexture_jkm1f")
 flip_h = true
@@ -716,6 +663,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 121.0
 
 [node name="Prop34" type="Sprite2D" parent="World/Props" unique_id=435378001]
+z_index = 558
+z_as_relative = false
 position = Vector2(935.8269, 218.75735)
 texture = SubResource("AtlasTexture_djmmv")
 flip_h = true
@@ -723,6 +672,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 121.0
 
 [node name="Prop35" type="Sprite2D" parent="World/Props" unique_id=30262989]
+z_index = 581
+z_as_relative = false
 position = Vector2(344.6098, 229.22849)
 texture = SubResource("AtlasTexture_iutnb")
 flip_h = true
@@ -730,6 +681,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 123.0
 
 [node name="Prop36" type="Sprite2D" parent="World/Props" unique_id=1298162787]
+z_index = 156
+z_as_relative = false
 position = Vector2(556.30304, 17.708458)
 texture = SubResource("AtlasTexture_djmmv")
 flip_h = true
@@ -737,6 +690,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 121.0
 
 [node name="Prop37" type="Sprite2D" parent="World/Props" unique_id=1207149292]
+z_index = 658
+z_as_relative = false
 position = Vector2(658.8009, 270.78485)
 texture = SubResource("AtlasTexture_vsrej")
 flip_h = true
@@ -744,6 +699,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 117.0
 
 [node name="Prop38" type="Sprite2D" parent="World/Props" unique_id=1830919143]
+z_index = 133
+z_as_relative = false
 position = Vector2(22.867432, 40.73935)
 texture = SubResource("AtlasTexture_bbfk1")
 flip_h = true
@@ -751,6 +708,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 52.0
 
 [node name="Prop39" type="Sprite2D" parent="World/Props" unique_id=501516357]
+z_index = 81
+z_as_relative = false
 position = Vector2(506.51508, 14.680119)
 texture = SubResource("AtlasTexture_bbfk1")
 flip_h = true
@@ -758,34 +717,26 @@ script = ExtResource("2_ps0ih")
 base_offset = 52.0
 
 [node name="Prop40" type="Sprite2D" parent="World/Props" unique_id=1217190444]
+z_index = 61
+z_as_relative = false
 position = Vector2(354.68634, 4.828041)
 texture = SubResource("AtlasTexture_bbfk1")
 flip_h = true
 script = ExtResource("2_ps0ih")
 base_offset = 52.0
 
-[node name="Prop41" type="Sprite2D" parent="World/Props" unique_id=1655510932]
-position = Vector2(282.0926, 34.1193)
-texture = SubResource("AtlasTexture_bbfk1")
-flip_h = true
-script = ExtResource("2_ps0ih")
-base_offset = 52.0
-
 [node name="Prop42" type="Sprite2D" parent="World/Props" unique_id=805297476]
+z_index = 78
+z_as_relative = false
 position = Vector2(283.3553, 9.539852)
 texture = SubResource("AtlasTexture_l7cgl")
 flip_h = true
 script = ExtResource("2_ps0ih")
 base_offset = 59.0
 
-[node name="Prop43" type="Sprite2D" parent="World/Props" unique_id=239614015]
-position = Vector2(195.21826, 35.967308)
-texture = SubResource("AtlasTexture_bbfk1")
-flip_h = true
-script = ExtResource("2_ps0ih")
-base_offset = 52.0
-
 [node name="Prop44" type="Sprite2D" parent="World/Props" unique_id=1270503589]
+z_index = 72
+z_as_relative = false
 position = Vector2(146.60889, 7.319813)
 texture = SubResource("AtlasTexture_yf4fa")
 flip_h = true
@@ -793,6 +744,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 58.0
 
 [node name="Prop45" type="Sprite2D" parent="World/Props" unique_id=1476723312]
+z_index = 638
+z_as_relative = false
 position = Vector2(735.8887, 293.9731)
 texture = SubResource("AtlasTexture_saixn")
 flip_h = true
@@ -800,6 +753,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 51.0
 
 [node name="Prop46" type="Sprite2D" parent="World/Props" unique_id=1361266243]
+z_index = 227
+z_as_relative = false
 position = Vector2(532.89014, 101.11952)
 texture = SubResource("AtlasTexture_oxc37")
 flip_h = true
@@ -807,6 +762,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 25.0
 
 [node name="Prop47" type="Sprite2D" parent="World/Props" unique_id=1365304861]
+z_index = 652
+z_as_relative = false
 position = Vector2(89.4137, 316.41705)
 texture = SubResource("AtlasTexture_l7c24")
 flip_h = true
@@ -814,48 +771,26 @@ script = ExtResource("2_ps0ih")
 base_offset = 20.0
 
 [node name="Prop48" type="Sprite2D" parent="World/Props" unique_id=1518420820]
+z_index = 144
+z_as_relative = false
 position = Vector2(1135.5571, 60.30757)
 texture = SubResource("AtlasTexture_f7d6q")
 flip_h = true
 script = ExtResource("2_ps0ih")
 base_offset = 24.0
 
-[node name="Prop49" type="Sprite2D" parent="World/Props" unique_id=302280297]
-position = Vector2(230.61163, 53.267212)
-texture = SubResource("AtlasTexture_l7c24")
-flip_h = true
-script = ExtResource("2_ps0ih")
-base_offset = 20.0
-
-[node name="Prop50" type="Sprite2D" parent="World/Props" unique_id=1516061006]
-position = Vector2(912.1633, 17.658531)
-texture = SubResource("AtlasTexture_f7d6q")
-flip_h = true
-script = ExtResource("2_ps0ih")
-base_offset = 24.0
-
-[node name="Prop51" type="Sprite2D" parent="World/Props" unique_id=1167323743]
-position = Vector2(749.9176, 34.220394)
-texture = SubResource("AtlasTexture_l7c24")
-flip_h = true
-script = ExtResource("2_ps0ih")
-base_offset = 20.0
-
 [node name="Prop52" type="Sprite2D" parent="World/Props" unique_id=2036204885]
+z_index = 515
+z_as_relative = false
 position = Vector2(174.67078, 245.59293)
 texture = SubResource("AtlasTexture_r1j2u")
 flip_h = true
 script = ExtResource("2_ps0ih")
 base_offset = 24.0
 
-[node name="Prop53" type="Sprite2D" parent="World/Props" unique_id=1088589874]
-position = Vector2(845.74084, 34.938583)
-texture = SubResource("AtlasTexture_f7d6q")
-flip_h = true
-script = ExtResource("2_ps0ih")
-base_offset = 24.0
-
 [node name="Prop54" type="Sprite2D" parent="World/Props" unique_id=1522959141]
+z_index = 198
+z_as_relative = false
 position = Vector2(274.252, 87.13942)
 texture = SubResource("AtlasTexture_63sv6")
 flip_h = true
@@ -863,6 +798,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 24.0
 
 [node name="Prop55" type="Sprite2D" parent="World/Props" unique_id=879221772]
+z_index = 54
+z_as_relative = false
 position = Vector2(462.20697, 15.065506)
 texture = SubResource("AtlasTexture_k80x7")
 flip_h = true
@@ -870,6 +807,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 24.0
 
 [node name="Prop56" type="Sprite2D" parent="World/Props" unique_id=457389965]
+z_index = 568
+z_as_relative = false
 position = Vector2(843.70337, 271.40976)
 texture = SubResource("AtlasTexture_nhxc2")
 flip_h = true
@@ -877,6 +816,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 26.0
 
 [node name="Prop57" type="Sprite2D" parent="World/Props" unique_id=1113807195]
+z_index = 598
+z_as_relative = false
 position = Vector2(1060.5201, 287.0923)
 texture = SubResource("AtlasTexture_a8mbt")
 flip_h = true
@@ -884,6 +825,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 24.0
 
 [node name="Prop58" type="Sprite2D" parent="World/Props" unique_id=1145745302]
+z_index = 110
+z_as_relative = false
 position = Vector2(475.00653, 42.926727)
 texture = SubResource("AtlasTexture_c5x6k")
 flip_h = true
@@ -891,6 +834,8 @@ script = ExtResource("2_ps0ih")
 base_offset = 25.0
 
 [node name="Prop59" type="Sprite2D" parent="World/Props" unique_id=610618934]
+z_index = 164
+z_as_relative = false
 position = Vector2(403.38983, 70.42513)
 texture = SubResource("AtlasTexture_k80x7")
 flip_h = true
@@ -934,7 +879,7 @@ color = Color(0.85, 0.88, 0.82, 1)
 
 [node name="Encounters" type="Node" parent="." unique_id=105117196]
 script = ExtResource("4_y4lio")
-enemy_pool = Array[ExtResource("5_dr0jm")]([ExtResource("6_fh561")])
+enemy_pool = Array[ExtResource("5_dr0jm")]([ExtResource("6_fh561"), ExtResource("flowen_enc")])
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1187379775]
 stream = ExtResource("7_714t4")
@@ -942,6 +887,8 @@ volume_db = -10.0
 script = ExtResource("8_oh7gm")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=379033927 groups=["player"]]
+z_index = 382
+z_as_relative = false
 position = Vector2(2214, 352)
 motion_mode = 1
 script = ExtResource("9_i3srj")

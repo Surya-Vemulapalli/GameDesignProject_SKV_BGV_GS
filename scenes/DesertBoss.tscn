@@ -219,6 +219,8 @@ shape = SubResource("RectangleShape2D_4he50")
 [node name="Props" type="Node2D" parent="World" unique_id=1000047173]
 
 [node name="Prop4" type="Sprite2D" parent="World/Props" unique_id=1782147634]
+z_index = 218
+z_as_relative = false
 position = Vector2(40, 94)
 scale = Vector2(2, 2)
 texture = ExtResource("6_dk1gf")
@@ -226,6 +228,8 @@ script = ExtResource("7_chxjl")
 base_offset = 30.0
 
 [node name="Prop5" type="Sprite2D" parent="World/Props" unique_id=684129158]
+z_index = 598
+z_as_relative = false
 position = Vector2(40, 284)
 scale = Vector2(2, 2)
 texture = ExtResource("6_dk1gf")
@@ -233,6 +237,8 @@ script = ExtResource("7_chxjl")
 base_offset = 30.0
 
 [node name="Prop6" type="Sprite2D" parent="World/Props" unique_id=432762046]
+z_index = 218
+z_as_relative = false
 position = Vector2(320, 94)
 scale = Vector2(2, 2)
 texture = ExtResource("6_dk1gf")
@@ -240,6 +246,8 @@ script = ExtResource("7_chxjl")
 base_offset = 30.0
 
 [node name="Prop7" type="Sprite2D" parent="World/Props" unique_id=401356312]
+z_index = 598
+z_as_relative = false
 position = Vector2(320, 284)
 scale = Vector2(2, 2)
 texture = ExtResource("6_dk1gf")
@@ -247,6 +255,8 @@ script = ExtResource("7_chxjl")
 base_offset = 30.0
 
 [node name="Prop8" type="Sprite2D" parent="World/Props" unique_id=1203027612]
+z_index = 238
+z_as_relative = false
 position = Vector2(90, 104)
 scale = Vector2(2, 2)
 texture = ExtResource("8_brxfk")
@@ -254,6 +264,8 @@ script = ExtResource("7_chxjl")
 base_offset = 30.0
 
 [node name="Prop9" type="Sprite2D" parent="World/Props" unique_id=1563731037]
+z_index = 598
+z_as_relative = false
 position = Vector2(90, 284)
 scale = Vector2(2, 2)
 texture = ExtResource("8_brxfk")
@@ -261,6 +273,8 @@ script = ExtResource("7_chxjl")
 base_offset = 30.0
 
 [node name="Prop10" type="Sprite2D" parent="World/Props" unique_id=2086359316]
+z_index = 238
+z_as_relative = false
 position = Vector2(540, 104)
 scale = Vector2(2, 2)
 texture = ExtResource("9_2w2n2")
@@ -268,72 +282,96 @@ script = ExtResource("7_chxjl")
 base_offset = 30.0
 
 [node name="Prop11" type="Sprite2D" parent="World/Props" unique_id=1660185117]
+z_index = 460
+z_as_relative = false
 position = Vector2(80.50863, 223.01164)
 texture = ExtResource("10_6icno")
 script = ExtResource("7_chxjl")
 base_offset = 14.0
 
 [node name="Prop12" type="Sprite2D" parent="World/Props" unique_id=31709570]
+z_index = 220
+z_as_relative = false
 position = Vector2(403.71317, 103.03991)
 texture = ExtResource("11_q3agj")
 script = ExtResource("7_chxjl")
 base_offset = 14.0
 
 [node name="Prop13" type="Sprite2D" parent="World/Props" unique_id=924812405]
+z_index = 333
+z_as_relative = false
 position = Vector2(468.02646, 159.947)
 texture = ExtResource("11_q3agj")
 script = ExtResource("7_chxjl")
 base_offset = 14.0
 
 [node name="Prop14" type="Sprite2D" parent="World/Props" unique_id=359217745]
+z_index = 276
+z_as_relative = false
 position = Vector2(299.09366, 131.08461)
 texture = ExtResource("11_q3agj")
 script = ExtResource("7_chxjl")
 base_offset = 14.0
 
 [node name="Prop15" type="Sprite2D" parent="World/Props" unique_id=1775924975]
+z_index = 205
+z_as_relative = false
 position = Vector2(484.81366, 95.89176)
 texture = ExtResource("12_wxdvj")
 script = ExtResource("7_chxjl")
 base_offset = 14.0
 
 [node name="Prop16" type="Sprite2D" parent="World/Props" unique_id=501035952]
+z_index = 485
+z_as_relative = false
 position = Vector2(281.1177, 235.8361)
 texture = ExtResource("13_b0rha")
 script = ExtResource("7_chxjl")
 base_offset = 14.0
 
 [node name="Prop17" type="Sprite2D" parent="World/Props" unique_id=2125266319]
+z_index = 421
+z_as_relative = false
 position = Vector2(109.97879, 203.54771)
 texture = ExtResource("11_q3agj")
 script = ExtResource("7_chxjl")
 base_offset = 14.0
 
 [node name="Prop18" type="Sprite2D" parent="World/Props" unique_id=134239058]
+z_index = 476
+z_as_relative = false
 position = Vector2(446.9048, 231.39612)
 texture = ExtResource("11_q3agj")
 script = ExtResource("7_chxjl")
 base_offset = 14.0
 
 [node name="Prop19" type="Sprite2D" parent="World/Props" unique_id=1215590061]
+z_index = 518
+z_as_relative = false
 position = Vector2(314.96164, 252.361)
 texture = ExtResource("14_1huep")
 script = ExtResource("7_chxjl")
 base_offset = 14.0
 
 [node name="Prop20" type="Sprite2D" parent="World/Props" unique_id=1052524062]
+z_index = 398
+z_as_relative = false
 position = Vector2(518.7269, 192.2055)
 texture = ExtResource("14_1huep")
 script = ExtResource("7_chxjl")
 base_offset = 14.0
 
 [node name="Prop21" type="Sprite2D" parent="World/Props" unique_id=1143854739]
+z_index = 508
+z_as_relative = false
 position = Vector2(59.75921, 247.2074)
 texture = ExtResource("14_1huep")
 script = ExtResource("7_chxjl")
 base_offset = 14.0
 
 [node name="Prop22" type="Sprite2D" parent="World/Props" unique_id=1022754736]
+z_index = 534
+z_as_relative = false
 position = Vector2(401.40643, 260.1603)
 texture = ExtResource("15_aiksp")
 script = ExtResource("7_chxjl")
@@ -381,6 +419,8 @@ shape = SubResource("RectangleShape2D_qdse6")
 position = Vector2(90, 352)
 
 [node name="Boss" type="Sprite2D" parent="." unique_id=1966198088]
+z_index = 400
+z_as_relative = false
 position = Vector2(860, 340)
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("17_ni2ax")
@@ -407,6 +447,8 @@ volume_db = -10.0
 script = ExtResource("20_u4nla")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=304527194 groups=["player"]]
+z_index = 382
+z_as_relative = false
 position = Vector2(90, 352)
 motion_mode = 1
 script = ExtResource("21_1h44h")

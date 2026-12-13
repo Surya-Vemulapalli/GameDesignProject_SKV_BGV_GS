@@ -1,0 +1,610 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" path="res://assets/spritesheets/roads2W.png" id="1_y45kv"]
+[ext_resource type="Texture2D" path="res://assets/images/Oak_Tree.png" id="2_m1y6w"]
+[ext_resource type="Script" path="res://scripts/depth_sort.gd" id="3_smx15"]
+[ext_resource type="FontFile" path="res://assets/fonts/Tiny5.ttf" id="4_ga6yk"]
+[ext_resource type="Script" path="res://scripts/party_signpost.gd" id="5_uy4rq"]
+[ext_resource type="Script" path="res://scripts/area_teleport.gd" id="6_rpvxs"]
+[ext_resource type="Script" path="res://scripts/scene_door.gd" id="7_agpk3"]
+[ext_resource type="Script" path="res://scripts/chapter3_sky.gd" id="8_arj1o"]
+[ext_resource type="Script" path="res://scripts/chapter3_objective.gd" id="9_l6ai4"]
+[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Overworld.ogg" id="10_5135v"]
+[ext_resource type="Script" path="res://scripts/scene_music.gd" id="11_rhe2c"]
+[ext_resource type="Script" path="res://scripts/overworld_player.gd" id="12_bpgos"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="13_pwydn"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xavlr"]
+texture = ExtResource("1_y45kv")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_io4iy"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_xavlr")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7xt5i"]
+size = Vector2(18, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jj87u"]
+size = Vector2(18, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6nk8u"]
+size = Vector2(18, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vh1n1"]
+size = Vector2(18, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cnkj8"]
+size = Vector2(18, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4v3kc"]
+size = Vector2(18, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tfyd4"]
+size = Vector2(18, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_66nk7"]
+size = Vector2(18, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rmi40"]
+size = Vector2(18, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e0qd5"]
+size = Vector2(18, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h06kq"]
+size = Vector2(18, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_53ckv"]
+size = Vector2(18, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_32d2g"]
+size = Vector2(20, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cdvby"]
+size = Vector2(192, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4g1qh"]
+size = Vector2(24, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ngwqx"]
+size = Vector2(24, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qtb3l"]
+size = Vector2(192, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bv63f"]
+size = Vector2(24, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gpe7t"]
+size = Vector2(192, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i3xbe"]
+size = Vector2(20, 8)
+
+[node name="Crossroads" type="Node2D" unique_id=1605295310]
+
+[node name="World" type="Node2D" parent="." unique_id=13682217]
+scale = Vector2(2, 2)
+
+[node name="Grass" type="ColorRect" parent="World" unique_id=1860906661]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.627451, 0.7529412, 0.4392157, 1)
+
+[node name="Road" type="TileMapLayer" parent="World" unique_id=299063634]
+position = Vector2(0, -1)
+tile_map_data = PackedByteArray("AAAJAAAAAAADAAAAAAAJAAEAAAADAAAAAAAJAAIAAAADAAAAAAAJAAMAAAADAAAAAAAJAAQAAAAAAAIAAAAJAAUAAAADAAAAAAAJAAYAAAADAAAAAAAJAAcAAAAGAAEAAAAJAAgAAAADAAAAAAAJAAkAAAADAAAAAAAJAAoAAAADAAAAAAAAAAQAAAACAAAAAAABAAQAAAACAAAAAAACAAQAAAACAAAAAAADAAQAAAAFAAEAAAAEAAQAAAACAAAAAAAFAAQAAAACAAAAAAAGAAQAAAACAAAAAAAHAAQAAAACAAAAAAAIAAQAAAACAAAAAAAKAAQAAAACAAAAAAALAAQAAAACAAAAAAAMAAQAAAACAAAAAAANAAQAAAACAAAAAAAOAAQAAAACAAAAAAAPAAQAAAACAAAAAAAQAAQAAAACAAAAAAARAAQAAAACAAAAAAAAAAcAAAACAAAAAAABAAcAAAACAAAAAAACAAcAAAACAAAAAAADAAcAAAAAAAIAAAAEAAcAAAACAAAAAAAFAAcAAAACAAAAAAAGAAcAAAACAAAAAAAHAAcAAAACAAAAAAAIAAcAAAACAAAAAAADAAUAAAADAAAAAAADAAYAAAADAAAAAAADAAgAAAADAAAAAAADAAkAAAADAAAAAAADAAoAAAADAAAAAAA=")
+tile_set = SubResource("TileSet_io4iy")
+
+[node name="Trees" type="Node2D" parent="World" unique_id=514097723]
+
+[node name="OakTree1" type="Sprite2D" parent="World/Trees" unique_id=24495069]
+position = Vector2(110, 100)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_m1y6w")
+script = ExtResource("3_smx15")
+base_offset = 66.0
+
+[node name="OakTree2" type="Sprite2D" parent="World/Trees" unique_id=692935608]
+position = Vector2(320, 150)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_m1y6w")
+script = ExtResource("3_smx15")
+base_offset = 66.0
+
+[node name="OakTree3" type="Sprite2D" parent="World/Trees" unique_id=915419921]
+position = Vector2(470, 70)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_m1y6w")
+script = ExtResource("3_smx15")
+base_offset = 66.0
+
+[node name="OakTree4" type="Sprite2D" parent="World/Trees" unique_id=180633885]
+position = Vector2(760, 160)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_m1y6w")
+script = ExtResource("3_smx15")
+base_offset = 66.0
+
+[node name="OakTree5" type="Sprite2D" parent="World/Trees" unique_id=1302780205]
+position = Vector2(1010, 170)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_m1y6w")
+script = ExtResource("3_smx15")
+base_offset = 66.0
+
+[node name="OakTree6" type="Sprite2D" parent="World/Trees" unique_id=245840963]
+position = Vector2(800, 360)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_m1y6w")
+script = ExtResource("3_smx15")
+base_offset = 66.0
+
+[node name="OakTree7" type="Sprite2D" parent="World/Trees" unique_id=1736538343]
+position = Vector2(1060, 370)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_m1y6w")
+script = ExtResource("3_smx15")
+base_offset = 66.0
+
+[node name="OakTree8" type="Sprite2D" parent="World/Trees" unique_id=1010972127]
+position = Vector2(100, 380)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_m1y6w")
+script = ExtResource("3_smx15")
+base_offset = 66.0
+
+[node name="OakTree9" type="Sprite2D" parent="World/Trees" unique_id=1683009294]
+position = Vector2(430, 370)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_m1y6w")
+script = ExtResource("3_smx15")
+base_offset = 66.0
+
+[node name="OakTree10" type="Sprite2D" parent="World/Trees" unique_id=1409213774]
+position = Vector2(440, 590)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_m1y6w")
+script = ExtResource("3_smx15")
+base_offset = 66.0
+
+[node name="OakTree11" type="Sprite2D" parent="World/Trees" unique_id=1607557818]
+position = Vector2(930, 570)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_m1y6w")
+script = ExtResource("3_smx15")
+base_offset = 66.0
+
+[node name="OakTree12" type="Sprite2D" parent="World/Trees" unique_id=1666408228]
+position = Vector2(1080, 580)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_m1y6w")
+script = ExtResource("3_smx15")
+base_offset = 66.0
+
+[node name="Collision" type="StaticBody2D" parent="World" unique_id=1250389970]
+
+[node name="OakTree1" type="CollisionShape2D" parent="World/Collision" unique_id=698805599]
+position = Vector2(110, 124)
+shape = SubResource("RectangleShape2D_7xt5i")
+
+[node name="OakTree2" type="CollisionShape2D" parent="World/Collision" unique_id=1412710600]
+position = Vector2(320, 174)
+shape = SubResource("RectangleShape2D_jj87u")
+
+[node name="OakTree3" type="CollisionShape2D" parent="World/Collision" unique_id=1624107699]
+position = Vector2(470, 94)
+shape = SubResource("RectangleShape2D_6nk8u")
+
+[node name="OakTree4" type="CollisionShape2D" parent="World/Collision" unique_id=1638032328]
+position = Vector2(760, 184)
+shape = SubResource("RectangleShape2D_vh1n1")
+
+[node name="OakTree5" type="CollisionShape2D" parent="World/Collision" unique_id=1692816445]
+position = Vector2(1010, 194)
+shape = SubResource("RectangleShape2D_cnkj8")
+
+[node name="OakTree6" type="CollisionShape2D" parent="World/Collision" unique_id=389828494]
+position = Vector2(800, 384)
+shape = SubResource("RectangleShape2D_4v3kc")
+
+[node name="OakTree7" type="CollisionShape2D" parent="World/Collision" unique_id=2114128974]
+position = Vector2(1060, 394)
+shape = SubResource("RectangleShape2D_tfyd4")
+
+[node name="OakTree8" type="CollisionShape2D" parent="World/Collision" unique_id=1764821609]
+position = Vector2(100, 404)
+shape = SubResource("RectangleShape2D_66nk7")
+
+[node name="OakTree9" type="CollisionShape2D" parent="World/Collision" unique_id=1069642721]
+position = Vector2(430, 394)
+shape = SubResource("RectangleShape2D_rmi40")
+
+[node name="OakTree10" type="CollisionShape2D" parent="World/Collision" unique_id=299949213]
+position = Vector2(440, 614)
+shape = SubResource("RectangleShape2D_e0qd5")
+
+[node name="OakTree11" type="CollisionShape2D" parent="World/Collision" unique_id=1083837834]
+position = Vector2(930, 594)
+shape = SubResource("RectangleShape2D_h06kq")
+
+[node name="OakTree12" type="CollisionShape2D" parent="World/Collision" unique_id=275850494]
+position = Vector2(1080, 604)
+shape = SubResource("RectangleShape2D_53ckv")
+
+[node name="Signs" type="Node2D" parent="." unique_id=1817688211]
+
+[node name="JungleSign" type="Node2D" parent="Signs" unique_id=1668324122]
+z_index = 900
+position = Vector2(40, 470)
+
+[node name="Board" type="ColorRect" parent="Signs/JungleSign" unique_id=2094794101]
+offset_right = 136.0
+offset_bottom = 36.0
+mouse_filter = 2
+color = Color(0.3, 0.18, 0.1, 1)
+
+[node name="Face" type="ColorRect" parent="Signs/JungleSign/Board" unique_id=1458005129]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 133.0
+offset_bottom = 33.0
+mouse_filter = 2
+color = Color(0.62, 0.42, 0.24, 1)
+
+[node name="Label" type="Label" parent="Signs/JungleSign/Board" unique_id=270200524]
+layout_mode = 0
+offset_right = 136.0
+offset_bottom = 36.0
+theme_override_fonts/font = ExtResource("4_ga6yk")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.945, 0.72, 1)
+text = "< JUNGLE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SwampSign" type="Node2D" parent="Signs" unique_id=1396770661]
+z_index = 900
+position = Vector2(40, 854)
+
+[node name="Board" type="ColorRect" parent="Signs/SwampSign" unique_id=1904269688]
+offset_right = 122.0
+offset_bottom = 36.0
+mouse_filter = 2
+color = Color(0.3, 0.18, 0.1, 1)
+
+[node name="Face" type="ColorRect" parent="Signs/SwampSign/Board" unique_id=587554446]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 119.0
+offset_bottom = 33.0
+mouse_filter = 2
+color = Color(0.62, 0.42, 0.24, 1)
+
+[node name="Label" type="Label" parent="Signs/SwampSign/Board" unique_id=195812875]
+layout_mode = 0
+offset_right = 122.0
+offset_bottom = 36.0
+theme_override_fonts/font = ExtResource("4_ga6yk")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.945, 0.72, 1)
+text = "< SWAMP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MountainSign" type="Node2D" parent="Signs" unique_id=982590992]
+z_index = 900
+position = Vector2(1300, 50)
+
+[node name="Board" type="ColorRect" parent="Signs/MountainSign" unique_id=781449296]
+offset_right = 248.0
+offset_bottom = 36.0
+mouse_filter = 2
+color = Color(0.3, 0.18, 0.1, 1)
+
+[node name="Face" type="ColorRect" parent="Signs/MountainSign/Board" unique_id=1555197841]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 245.0
+offset_bottom = 33.0
+mouse_filter = 2
+color = Color(0.62, 0.42, 0.24, 1)
+
+[node name="Label" type="Label" parent="Signs/MountainSign/Board" unique_id=62498124]
+layout_mode = 0
+offset_right = 248.0
+offset_bottom = 36.0
+theme_override_fonts/font = ExtResource("4_ga6yk")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.945, 0.72, 1)
+text = "SNOWY MOUNTAIN ^"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DesertSign" type="Node2D" parent="Signs" unique_id=423184312]
+z_index = 900
+position = Vector2(2128, 470)
+
+[node name="Board" type="ColorRect" parent="Signs/DesertSign" unique_id=1541326056]
+offset_right = 136.0
+offset_bottom = 36.0
+mouse_filter = 2
+color = Color(0.3, 0.18, 0.1, 1)
+
+[node name="Face" type="ColorRect" parent="Signs/DesertSign/Board" unique_id=677336195]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 133.0
+offset_bottom = 33.0
+mouse_filter = 2
+color = Color(0.62, 0.42, 0.24, 1)
+
+[node name="Label" type="Label" parent="Signs/DesertSign/Board" unique_id=265135355]
+layout_mode = 0
+offset_right = 136.0
+offset_bottom = 36.0
+theme_override_fonts/font = ExtResource("4_ga6yk")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.945, 0.72, 1)
+text = "DESERT >"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CanyonSign" type="Node2D" parent="Signs" unique_id=1487750328]
+z_index = 900
+position = Vector2(530, 1190)
+
+[node name="Board" type="ColorRect" parent="Signs/CanyonSign" unique_id=2026324538]
+offset_right = 136.0
+offset_bottom = 36.0
+mouse_filter = 2
+color = Color(0.3, 0.18, 0.1, 1)
+
+[node name="Face" type="ColorRect" parent="Signs/CanyonSign/Board" unique_id=2124451917]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 133.0
+offset_bottom = 33.0
+mouse_filter = 2
+color = Color(0.62, 0.42, 0.24, 1)
+
+[node name="Label" type="Label" parent="Signs/CanyonSign/Board" unique_id=808441436]
+layout_mode = 0
+offset_right = 136.0
+offset_bottom = 36.0
+theme_override_fonts/font = ExtResource("4_ga6yk")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.945, 0.72, 1)
+text = "CANYON v"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TownSign" type="Node2D" parent="Signs" unique_id=548189343]
+z_index = 900
+position = Vector2(1300, 1190)
+
+[node name="Board" type="ColorRect" parent="Signs/TownSign" unique_id=248312012]
+offset_right = 178.0
+offset_bottom = 36.0
+mouse_filter = 2
+color = Color(0.3, 0.18, 0.1, 1)
+
+[node name="Face" type="ColorRect" parent="Signs/TownSign/Board" unique_id=1449679603]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 175.0
+offset_bottom = 33.0
+mouse_filter = 2
+color = Color(0.62, 0.42, 0.24, 1)
+
+[node name="Label" type="Label" parent="Signs/TownSign/Board" unique_id=892539345]
+layout_mode = 0
+offset_right = 178.0
+offset_bottom = 36.0
+theme_override_fonts/font = ExtResource("4_ga6yk")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.945, 0.72, 1)
+text = "REMI TOWN v"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PartySignpost" type="Node2D" parent="." unique_id=669207305]
+position = Vector2(1060, 1140)
+script = ExtResource("5_uy4rq")
+
+[node name="Pole" type="ColorRect" parent="PartySignpost" unique_id=1224133065]
+offset_left = -5.0
+offset_top = -20.0
+offset_right = 5.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.36, 0.22, 0.12, 1)
+
+[node name="Board" type="ColorRect" parent="PartySignpost" unique_id=354646350]
+z_index = 1
+offset_left = -50.0
+offset_top = -56.0
+offset_right = 50.0
+offset_bottom = -20.0
+mouse_filter = 2
+color = Color(0.3, 0.18, 0.1, 1)
+
+[node name="Face" type="ColorRect" parent="PartySignpost/Board" unique_id=995957452]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 97.0
+offset_bottom = 33.0
+mouse_filter = 2
+color = Color(0.62, 0.42, 0.24, 1)
+
+[node name="Label" type="Label" parent="PartySignpost/Board" unique_id=1364972794]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 36.0
+theme_override_fonts/font = ExtResource("4_ga6yk")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.945, 0.72, 1)
+text = "PARTY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PostCollision" type="StaticBody2D" parent="PartySignpost" unique_id=1926895645]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PartySignpost/PostCollision" unique_id=897262671]
+position = Vector2(0, 24)
+shape = SubResource("RectangleShape2D_32d2g")
+
+[node name="Teleport" type="Node2D" parent="." unique_id=237154746]
+position = Vector2(1420, 1100)
+script = ExtResource("6_rpvxs")
+
+[node name="Doorways" type="Node2D" parent="." unique_id=1089647508]
+
+[node name="ToOutskirts" type="Area2D" parent="Doorways" unique_id=944298259]
+position = Vector2(1216, 1284)
+script = ExtResource("7_agpk3")
+target_scene = "res://scenes/Outskirts.tscn"
+spawn_point = "FromCrossroads"
+locked_lines = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/ToOutskirts" unique_id=836416246]
+shape = SubResource("RectangleShape2D_cdvby")
+
+[node name="ToJungle" type="Area2D" parent="Doorways" unique_id=1840471354]
+position = Vector2(12, 574)
+script = ExtResource("7_agpk3")
+target_scene = "res://scenes/Jungle1.tscn"
+spawn_point = "FromEast"
+arrival_facing = "left"
+locked_lines = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/ToJungle" unique_id=1781705936]
+shape = SubResource("RectangleShape2D_4g1qh")
+
+[node name="ToSwamp" type="Area2D" parent="Doorways" unique_id=426609339]
+position = Vector2(12, 958)
+script = ExtResource("7_agpk3")
+target_scene = "res://scenes/Swamp1.tscn"
+spawn_point = "FromEast"
+arrival_facing = "left"
+locked_lines = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/ToSwamp" unique_id=1532155364]
+shape = SubResource("RectangleShape2D_ngwqx")
+
+[node name="ToMountain" type="Area2D" parent="Doorways" unique_id=1771082585]
+position = Vector2(1216, 40)
+script = ExtResource("7_agpk3")
+target_scene = "res://scenes/Mountain1.tscn"
+spawn_point = "FromFork"
+arrival_facing = "up"
+locked_lines = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/ToMountain" unique_id=755020166]
+shape = SubResource("RectangleShape2D_qtb3l")
+
+[node name="ToDesert" type="Area2D" parent="Doorways" unique_id=1836508141]
+position = Vector2(2292, 574)
+script = ExtResource("7_agpk3")
+target_scene = "res://scenes/Desert1.tscn"
+spawn_point = "FromPrev"
+arrival_facing = "right"
+locked_lines = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/ToDesert" unique_id=1991139808]
+shape = SubResource("RectangleShape2D_bv63f")
+
+[node name="ToCanyon" type="Area2D" parent="Doorways" unique_id=1959865268]
+position = Vector2(448, 1284)
+script = ExtResource("7_agpk3")
+target_scene = "res://scenes/Canyon1.tscn"
+spawn_point = "FromPrev"
+locked_lines = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/ToCanyon" unique_id=1949322759]
+shape = SubResource("RectangleShape2D_gpe7t")
+
+[node name="Spawns" type="Node2D" parent="." unique_id=582607841]
+
+[node name="FromOutskirts" type="Marker2D" parent="Spawns" unique_id=566355286]
+position = Vector2(1216, 1180)
+
+[node name="FromJungle" type="Marker2D" parent="Spawns" unique_id=530562355]
+position = Vector2(110, 574)
+
+[node name="FromSwamp" type="Marker2D" parent="Spawns" unique_id=2105820667]
+position = Vector2(110, 958)
+
+[node name="FromMountain" type="Marker2D" parent="Spawns" unique_id=307167033]
+position = Vector2(1216, 120)
+
+[node name="FromDesert" type="Marker2D" parent="Spawns" unique_id=1529574255]
+position = Vector2(2194, 574)
+
+[node name="FromCanyon" type="Marker2D" parent="Spawns" unique_id=428013946]
+position = Vector2(448, 1180)
+
+[node name="FromTeleport" type="Marker2D" parent="Spawns" unique_id=27494749]
+position = Vector2(1420, 1160)
+
+[node name="Chapter3Sky" type="CanvasModulate" parent="." unique_id=1677413109]
+visible = false
+color = Color(1, 0.8, 0.9, 1)
+script = ExtResource("8_arj1o")
+
+[node name="Objective" type="Node" parent="." unique_id=62750684]
+script = ExtResource("9_l6ai4")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1846168128]
+stream = ExtResource("10_5135v")
+volume_db = -10.0
+script = ExtResource("11_rhe2c")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1117205740 groups=["player"]]
+position = Vector2(1216, 1180)
+motion_mode = 1
+script = ExtResource("12_bpgos")
+bounds = Rect2(0, 0, 2304, 1296)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=67045150]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("13_pwydn")
+animation = &"idle_up"
+
+[node name="Feet" type="CollisionShape2D" parent="Player" unique_id=271912203]
+position = Vector2(0, 26)
+shape = SubResource("RectangleShape2D_i3xbe")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=80171478]
+limit_left = 0
+limit_top = 0
+limit_right = 2304
+limit_bottom = 1296

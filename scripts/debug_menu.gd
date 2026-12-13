@@ -97,26 +97,33 @@ func _story_points() -> Array:
 	points.append({label = "Basement - fight the old man", scene = "res://scenes/FatDudeBasement.tscn", spawn = "FromStairs", flags = found + ["ch2_thieves_in_house"], planted = true})
 	points.append({label = "Harold beaten - leave his house", scene = "res://scenes/FatDudeBasement.tscn", spawn = "FromStairs", flags = found + ["ch2_thieves_in_house", "ch2_fat_dude_won", "ch2_crystowl_bramble_joined"], planted = true, squad = true})
 	points.append({label = "Torchy called - head to Remi Town", scene = "res://scenes/Outskirts.tscn", spawn = "FromHouse", flags = found + ["ch2_thieves_in_house", "ch2_fat_dude_won", "ch2_crystowl_bramble_joined", "ch2_torchy_called"], planted = true, squad = true})
-	points.append({header = "Chapter 3 - Jungle (not in the story yet)"})
+	points.append({header = "Chapter 3"})
+	var ch3_start := found + ["ch2_thieves_in_house", "ch2_fat_dude_won", "ch2_crystowl_bramble_joined", "ch2_torchy_called", "chapter3_started"]
+	var at_hall := ch3_start + ["ch3_dahlia_morning_done", "ch3_arrived_town_hall"]
+	var ch3_met := at_hall + ["ch3_heard_parent_1", "ch3_heard_parent_2", "ch3_heard_parent_3", "ch3_heard_parent_4", "ch3_meeting_done"]
+	points.append({label = "Morning under the pink sky (Chapter 3 start)", scene = "res://scenes/Kitchen.tscn", spawn = "FromLivingRoom", flags = ch3_start, planted = true, squad = true})
+	points.append({label = "Town hall - talk to the parents", scene = "res://scenes/TownHall.tscn", spawn = "FromOverworld", flags = at_hall, planted = true, squad = true})
+	points.append({label = "Meeting done - the fork", scene = "res://scenes/Crossroads.tscn", spawn = "FromOutskirts", flags = ch3_met, planted = true, squad = true})
+	points.append({header = "Chapter 3 - Jungle"})
 	for level in range(1, 7):
-		points.append({label = "Jungle %d" % level, scene = "res://scenes/Jungle%d.tscn" % level, spawn = "FromEast", flags = [], squad = true})
-	points.append({label = "Jungle boss - Lightning Tapir", scene = "res://scenes/JungleBoss.tscn", spawn = "FromEast", flags = [], squad = true})
-	points.append({header = "Chapter 3 - Desert (not in the story yet)"})
+		points.append({label = "Jungle %d" % level, scene = "res://scenes/Jungle%d.tscn" % level, spawn = "FromEast", flags = ch3_met, squad = true})
+	points.append({label = "Jungle boss - Lightning Tapir", scene = "res://scenes/JungleBoss.tscn", spawn = "FromEast", flags = ch3_met, squad = true})
+	points.append({header = "Chapter 3 - Desert"})
 	for level in range(1, 7):
-		points.append({label = "Desert %d" % level, scene = "res://scenes/Desert%d.tscn" % level, spawn = "FromPrev", flags = [], squad = true})
-	points.append({label = "Desert boss - Aquatic Scarab", scene = "res://scenes/DesertBoss.tscn", spawn = "FromPrev", flags = [], squad = true})
-	points.append({header = "Chapter 3 - Canyon (not in the story yet)"})
+		points.append({label = "Desert %d" % level, scene = "res://scenes/Desert%d.tscn" % level, spawn = "FromPrev", flags = ch3_met, squad = true})
+	points.append({label = "Desert boss - Aquatic Scarab", scene = "res://scenes/DesertBoss.tscn", spawn = "FromPrev", flags = ch3_met, squad = true})
+	points.append({header = "Chapter 3 - Canyon"})
 	for level in range(1, 7):
-		points.append({label = "Canyon %d" % level, scene = "res://scenes/Canyon%d.tscn" % level, spawn = "FromPrev", flags = [], squad = true})
-	points.append({label = "Canyon boss - Fiery Moth", scene = "res://scenes/CanyonBoss.tscn", spawn = "FromPrev", flags = [], squad = true})
-	points.append({header = "Chapter 3 - Snowy Mountain (not in the story yet)"})
+		points.append({label = "Canyon %d" % level, scene = "res://scenes/Canyon%d.tscn" % level, spawn = "FromPrev", flags = ch3_met, squad = true})
+	points.append({label = "Canyon boss - Fiery Moth", scene = "res://scenes/CanyonBoss.tscn", spawn = "FromPrev", flags = ch3_met, squad = true})
+	points.append({header = "Chapter 3 - Snowy Mountain"})
 	for level in range(1, 7):
-		points.append({label = "Mountain %d" % level, scene = "res://scenes/Mountain%d.tscn" % level, spawn = "FromPrev", flags = [], squad = true})
-	points.append({label = "Mountain boss - Cryogenic Vulture", scene = "res://scenes/MountainBoss.tscn", spawn = "FromPrev", flags = [], squad = true})
-	points.append({header = "Swamp (not in the story yet)"})
-	for level in range(1, 5):
-		points.append({label = "Swamp %d" % level, scene = "res://scenes/Swamp%d.tscn" % level, spawn = "FromWest", flags = [], squad = true})
-	points.append({label = "Swamp boss", scene = "res://scenes/SwampBoss.tscn", spawn = "FromWest", flags = [], squad = true})
+		points.append({label = "Mountain %d" % level, scene = "res://scenes/Mountain%d.tscn" % level, spawn = "FromFork" if level == 1 else "FromPrev", flags = ch3_met, squad = true})
+	points.append({label = "Mountain boss - Cryogenic Vulture", scene = "res://scenes/MountainBoss.tscn", spawn = "FromPrev", flags = ch3_met, squad = true})
+	points.append({header = "Chapter 3 - Swamp"})
+	for level in range(1, 7):
+		points.append({label = "Swamp %d" % level, scene = "res://scenes/Swamp%d.tscn" % level, spawn = "FromEast", flags = ch3_met, squad = true})
+	points.append({label = "Swamp boss - Radioactive Fish", scene = "res://scenes/SwampBoss.tscn", spawn = "FromEast", flags = ch3_met, squad = true})
 	return points
 
 
