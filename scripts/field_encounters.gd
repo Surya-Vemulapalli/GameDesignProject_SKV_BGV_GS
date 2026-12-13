@@ -6,6 +6,9 @@ extends Node
 @export var step_length: float = 32.0
 @export_range(1, 100) var min_steps: int = 8
 @export_range(1, 100) var max_steps: int = 32
+## Gentler encounter pacing once Chapter 2's first arc is complete and Kelly is returning to town.
+@export_range(1, 100) var post_harold_min_steps: int = 24
+@export_range(1, 100) var post_harold_max_steps: int = 48
 @export var min_enemies: int = 1
 @export var max_enemies: int = 3
 ## Enemies an encounter is drawn from.
@@ -21,7 +24,8 @@ var _started := false
 
 
 func _ready() -> void:
-	_steps_remaining = randi_range(min_steps, maxi(min_steps, max_steps))
+	var interval := _step_interval()
+	_steps_remaining = randi_range(interval.x, interval.y)
 	await get_tree().physics_frame  # Let the player be placed (spawn point / back from a fight).
 	_player = get_tree().get_first_node_in_group("player") as CharacterBody2D
 	if _player:
@@ -46,6 +50,12 @@ func _physics_process(_delta: float) -> void:
 		if _steps_remaining <= 0:
 			_start_encounter()
 			return
+
+
+func _step_interval() -> Vector2i:
+	if Chapter2Intro.is_active() and GameState.has_flag(Chapter2Intro.SQUAD_JOINED):
+		return Vector2i(post_harold_min_steps, maxi(post_harold_min_steps, post_harold_max_steps))
+	return Vector2i(min_steps, maxi(min_steps, max_steps))
 
 
 func _start_encounter() -> void:

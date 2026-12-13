@@ -83,6 +83,7 @@ func _story_points() -> Array:
 		})
 	points.append({label = "Chapter 1 ending", scene = "res://scenes/Chapter1Ending.tscn", spawn = "", flags = boss_done, planted = true, sewer_party = true})
 	points.append({header = "Chapter 2"})
+	points.append({header = "Part 1 - Meeting the Squad"})
 	var ch2_start := boss_done + ["chapter1_complete", "chapter2_started"]
 	var heard := ch2_start + ["ch2_heard_neighbour_north", "ch2_heard_neighbour_middle", "ch2_heard_neighbour_south", "ch2_heard_slime_vendor", "ch2_path_figured"]
 	var spotted := heard + ["ch2_camped", "ch2_thieves_spotted", "ch2_crop_stolen"]
@@ -97,6 +98,14 @@ func _story_points() -> Array:
 	points.append({label = "Basement - fight the old man", scene = "res://scenes/FatDudeBasement.tscn", spawn = "FromStairs", flags = found + ["ch2_thieves_in_house"], planted = true})
 	points.append({label = "Harold beaten - leave his house", scene = "res://scenes/FatDudeBasement.tscn", spawn = "FromStairs", flags = found + ["ch2_thieves_in_house", "ch2_fat_dude_won", "ch2_crystowl_bramble_joined"], planted = true, squad = true})
 	points.append({label = "Torchy called - head to Remi Town", scene = "res://scenes/Outskirts.tscn", spawn = "FromHouse", flags = found + ["ch2_thieves_in_house", "ch2_fat_dude_won", "ch2_crystowl_bramble_joined", "ch2_torchy_called"], planted = true, squad = true})
+	points.append({header = "Part 2 - Criminal Group"})
+	var ch2_p2_start := found + ["ch2_thieves_in_house", "ch2_fat_dude_won", "ch2_crystowl_bramble_joined", "ch2_torchy_called"]
+	points.append({label = "Poisoned criminal - meet Oozui", scene = "res://scenes/Overworld.tscn", spawn = "FromHouseFront", flags = ch2_p2_start, planted = true, squad = true})
+	points.append({label = "Torchy at the burning hideout", scene = "res://scenes/Overworld.tscn", spawn = "FromHouseFront", flags = ch2_p2_start + ["ch2_p2_slime_met"], planted = true, squad = true})
+	points.append({label = "Brainwashed Laminar - break free", scene = "res://scenes/Overworld.tscn", spawn = "FromHouseFront", flags = ch2_p2_start + ["ch2_p2_slime_met", "ch2_p2_torchy_met"], planted = true, squad = true})
+	points.append({label = "Burning base - fight the electric leader", scene = "res://scenes/Overworld.tscn", spawn = "FromHouseFront", flags = ch2_p2_start + ["ch2_p2_slime_met", "ch2_p2_torchy_met", "ch2_p2_lizard_met"], planted = true, squad = true})
+	points.append({label = "Leader defeated - kids fade away", scene = "res://scenes/Overworld.tscn", spawn = "FromHouseFront", flags = ch2_p2_start + ["ch2_p2_slime_met", "ch2_p2_torchy_met", "ch2_p2_lizard_met", "ch2_p2_boss_won"], planted = true, squad = true})
+	points.append({label = "Chapter 2 ending", scene = "res://scenes/Overworld.tscn", spawn = "FromHouseFront", flags = ch2_p2_start + ["ch2_p2_slime_met", "ch2_p2_torchy_met", "ch2_p2_lizard_met", "ch2_p2_boss_won", "ch2_p2_ending_done"], planted = true, squad = true})
 	points.append({header = "Chapter 3"})
 	var ch3_start := found + ["ch2_thieves_in_house", "ch2_fat_dude_won", "ch2_crystowl_bramble_joined", "ch2_torchy_called", "chapter3_started"]
 	var at_hall := ch3_start + ["ch3_dahlia_morning_done", "ch3_arrived_town_hall"]

@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="FighterStats" format=3 uid="uid://8ewtppgx0jfw"]
 
-[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
-[ext_resource type="Texture2D" path="res://assets/sprites/battle/bar_green.png" id="portrait"]
+[ext_resource type="Texture2D" uid="uid://d0b71so44rcgy" path="res://assets/sprites/battle/woodall.png" id="portrait"]
+[ext_resource type="Script" uid="uid://1mcfe0wtq16g" path="res://scripts/battle/skill.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://assets/battle/skills/arc_spark.tres" id="spark"]
-[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="Script" uid="uid://boykrc2vh6eh4" path="res://scripts/battle/fighter_stats.gd" id="stats"]
 
 [resource]
 resource_name = "Criminal Leader"
@@ -11,11 +11,11 @@ script = ExtResource("stats")
 character_id = &"criminal_leader"
 display_name = "Criminal Leader"
 texture = ExtResource("portrait")
+is_boss = true
+blocks_retreat = true
 max_hp = 420
 max_mp = 60
 offense = 92
 defense = 70
 speed = 74
-is_boss = true
-blocks_retreat = true
 skills = Array[ExtResource("skill_type")]([ExtResource("spark")])
