@@ -57,6 +57,11 @@ func start_battle(enemies: Array[FighterStats], allow_run := true, members: Arra
 	_return_player_facing = str(player.get("facing")) if player and "facing" in player else ""
 	if player and "can_move" in player:
 		player.can_move = false  # Hold still while the screen shatters.
+	if player is CharacterBody2D:
+		player.velocity = Vector2.ZERO
+	var camera := player.get_node_or_null("Camera2D") as Camera2D if player else null
+	if camera:
+		camera.reset_smoothing()
 	_play_battle_transition()
 
 

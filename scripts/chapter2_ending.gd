@@ -2,7 +2,9 @@ extends Node2D
 ## The end of Chapter 2 (Part 2), in the living room: after beating the criminal group's leader,
 ## Kelly comes home to Dahlia and the kids. They greet him, then Michael and Michelle start fading
 ## in and out, calling "Mom, Dad, help me!", and dissolve into magenta dust right in front of him.
-## The next morning Chapter 3 begins (Chapter3Intro.begin). Does nothing at any other time.
+## The screen and music fade, "CHAPTER 2 END" and "CHAPTER 3" title cards show (from the team's
+## chapter2_part2_home.gd), and the next morning Chapter 3 begins (Chapter3Intro.begin). Does
+## nothing at any other time.
 
 ## Where Dahlia stands with the kids (the kids are the room's Son and Daughter Npcs).
 @export var dahlia_spot := Vector2(220, 220)
@@ -16,6 +18,8 @@ extends Node2D
 ## takes (seconds).
 @export var flicker_time: float = 1.2
 @export var fade_time: float = 1.2
+## Seconds each chapter title card stays on screen.
+@export var card_time: float = 3.0
 
 var _player: CharacterBody2D
 var _veil: ColorRect
@@ -104,9 +108,31 @@ func _play() -> void:
 	await DialogueBox.show_lines([["Dahlia", "Michael? Michelle?"], ["Kelly", "No..."]])
 	var dark := create_tween()
 	dark.tween_property(_veil, "color:a", 1.0, 1.2)
+	var music := Music.current_player()
+	if music:
+		dark.parallel().tween_property(music, "volume_db", -60.0, 1.2)
 	await dark.finished
-	await get_tree().create_timer(0.8).timeout
+	if music:
+		music.stop()
+	await _show_chapter_cards()
 	Chapter3Intro.begin(get_tree())  # The next morning, under a pink sky.
+
+
+## "CHAPTER 2 END", then "CHAPTER 3", on the black screen.
+func _show_chapter_cards() -> void:
+	var title := Label.new()
+	title.text = "CHAPTER 2 END"
+	var font := FontFile.new()
+	font.load_bitmap_font("res://assets/fonts/ShinyPeaberry.fnt")
+	title.add_theme_font_override("font", font)
+	title.add_theme_font_size_override("font_size", 48)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_veil.get_parent().add_child(title)
+	title.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	await get_tree().create_timer(card_time).timeout
+	title.text = "CHAPTER 3"
+	await get_tree().create_timer(card_time).timeout
 
 
 func _dust(at: Vector2) -> void:

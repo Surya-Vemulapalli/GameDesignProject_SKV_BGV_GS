@@ -53,7 +53,6 @@ const P2_ENDING_DONE := "ch2_p2_ending_done"
 const TOWNSFOLK := ["neighbour_north", "neighbour_middle", "neighbour_south", "slime_vendor"]
 
 ## All of Chapter 2's dialogue so far. Each line is [speaker, text].
-## TODO: replace the placeholder lines below with the real dialogue.
 const LINES := {
 	# Morning at home.
 	"ch2_dahlia_morning": [
@@ -70,9 +69,15 @@ const LINES := {
 	"ch2_bar_closed": [
 		["Kelly", "I don't have time to stop at the bar while the thieves are still out there."],
 	],
-	"ch2_son": [["Michael", "TODO: Michael's line."]],
-	"ch2_daughter": [["Michelle", "TODO: Michelle's line."]],
-	"ch2_elementa": [["Elementa", "TODO: Elementa's line, back in the flower bed."]],
+	"ch2_son": [
+		["Michael", "Dad, I'm scared. Something seems weird."],
+		["Kelly", "There's nothing to worry about, I'll get to the bottom of everything."],
+	],
+	"ch2_daughter": [
+		["Michelle", "Dad, what's going on?"],
+		["Kelly", "Nothing to worry about, sweetheart. It's just a little mystery I need to solve."],
+	],
+	"ch2_elementa": [["Elementa", "Stay safe out there, Kelly."]],
 	# Asking around town.
 	"ch2_neighbour_north": [
 		["Neighbour", "Crazy thing just happened - some crops from my farm went missing last night."],
@@ -88,7 +93,7 @@ const LINES := {
 		["Slime Vendor", "Yeah, it's the most bizarre thing, I lost some seeds from my stall!"],
 	],
 	"ch2_townsfolk_again": [
-		["Neighbour", "TODO: repeat line."],
+		["Neighbour", "Uh... watch any good movies lately?"],
 	],
 	# Once Kelly has heard everyone.
 	"ch2_path_figured": [
@@ -96,11 +101,14 @@ const LINES := {
 		["Kelly", "I'll camp out in the backyard tonight and catch them."],
 	],
 	"ch2_dahlia_camp": [
-		["Dahlia", "TODO: Dahlia's reaction to Kelly's plan to camp out."],
+		["Dahlia", "Camping out to find criminals? How many movies have you been watching lately?"],
+		["Kelly", "It's the perfect plan! I'll catch them in the act."],
+		["Dahlia", "Well, what if they're violent? Haven't you gotten into enough trouble already?"],
+		["Kelly", "Don't worry, I'll be careful."],
 	],
 	# The camp-out.
 	"ch2_camp_start": [
-		["Kelly", "TODO: Kelly settles in to keep watch."],
+		["Kelly", "Ahh... a nice night of watching the stars and solving mysteries."],
 	],
 	"ch2_thieves_spotted": [
 		["Kelly", "An owl and a hedgehog... working together?!"],
@@ -111,30 +119,31 @@ const LINES := {
 	],
 	# A Varkle attacks Kelly just after the thieves get away.
 	"ch2_varkle": [
-		["Kelly", "TODO: A Varkle charges out of the dark at Kelly."],
+		["Kelly", "Is that a Varkle?!"],
 	],
 	# Finding them hiding behind the oak north of the road, before they flee east.
 	"ch2_thieves_found": [
 		["Kelly", "There you are!"],
-		["Kelly", "TODO: Kelly calls out as they bolt to the right."],
+		["Kelly", "Stop right there!"],
 	],
 	# Finding them again, behind the oak west of the bar.
 	"ch2_thieves_found_2": [
-		["Kelly", "TODO: Found you again!"],
-		["Kelly", "TODO: Kelly calls out as they bolt to the right again."],
+		["Kelly", "Found you again!"],
+		["Kelly", "Hey! Stop!"],
 	],
 	"ch2_dahlia_after": [
-		["Dahlia", "TODO: Dahlia's line after the thieves got away."],
+		["Dahlia", "The thieves got away? Okay, you can just stay home now, right? Surely someone will find them."],
+		["Kelly", "No, I have to solve this mystery once and for all."],
 	],
 	# The outskirts: Kelly catches sight of them just before they run into the house.
 	"ch2_outskirts": [
-		["Kelly", "TODO: There they are! Where are they going?"],
+		["Kelly", "There they are! Where are they going?"],
 	],
 	# The basement: Kelly walks in on the old man beating them.
 	"ch2_basement": [
-		["Harold", "TODO: the old man yells at Crystowl and Bramble for coming back empty-handed."],
-		["Kelly", "TODO: Kelly steps in."],
-		["Harold", "TODO: the old man turns on Kelly."],
+		["Harold", "Crystowl, Bramble, you two had one job. ONE JOB! Why are you empty-handed?"],
+		["Kelly", "Hey. Stop using these animals as your henchmen."],
+		["Harold", "You're not safe either, bud."],
 	],
 	# Leaving Harold's house: Torchy calls Kelly.
 	"ch2_torchy_call": [
@@ -225,7 +234,7 @@ static func objective() -> String:
 		if GameState.has_flag(P2_ENDING_DONE): return "CHAPTER 2 END"
 		if GameState.has_flag(P2_BOSS_WON): return "Go home to Dahlia and the kids."
 		if GameState.has_flag(P2_LIZARD_MET): return "Enter the burning base and confront its leader."
-		if GameState.has_flag(P2_TORCHY_MET): return "Find the lizardman inside the hideout."
+		if GameState.has_flag(P2_TORCHY_MET): return "Talk to Laminar."
 		if GameState.has_flag(P2_SLIME_MET): return "Find Torchy at the burning hideout."
 		return "Find the slime person near the poisoned criminal."
 	if GameState.has_flag(SQUAD_JOINED):
@@ -246,6 +255,32 @@ static func goals(scene: Node) -> Dictionary:
 	if Chapter3Intro.is_active():
 		return Chapter3Intro.goals(scene)
 	var result := {}
+	# After the leader is beaten: head home to the living room for the ending (Chapter2Ending).
+	if GameState.has_flag(P2_BOSS_WON) and not GameState.has_flag(P2_ENDING_DONE):
+		var way_home := {"res://scenes/Overworld.tscn": "World/Doorways/HouseDoor", "res://scenes/Entrance.tscn": "Doorways/ToKitchen", "res://scenes/Kitchen.tscn": "Doorways/ToLivingRoom"}
+		var door := scene.get_node_or_null(way_home.get(scene.scene_file_path, "")) as Node2D
+		if door:
+			result.home = door.global_position
+		return result
+	if GameState.has_flag(TORCHY_CALLED):
+		if GameState.has_flag(P2_TORCHY_MET):
+			if not GameState.has_flag(P2_LIZARD_MET):
+				var laminar := scene.get_node_or_null("Chapter2Part2/Lizard") as Node2D
+				if laminar:
+					result.laminar = laminar.global_position
+			else:
+				var hideout_door := scene.get_node_or_null("Chapter1Town/House9/EntranceMarker/Doorway") as Node2D
+				if hideout_door:
+					result.hideout = hideout_door.global_position
+		elif GameState.has_flag(P2_SLIME_MET):
+			var torchy := scene.get_node_or_null("Chapter2Part2/Torchy") as Node2D
+			if torchy:
+				result.torchy = torchy.global_position
+		else:
+			var slime := scene.get_node_or_null("Chapter2Part2/Slime") as Node2D
+			if slime:
+				result.oozui = slime.global_position
+		return result
 	var basement := scene.get_node_or_null("Chapter2Basement")
 	if basement:
 		if basement.waiting_for_kelly:
@@ -255,13 +290,6 @@ static func goals(scene: Node) -> Dictionary:
 	if chase:
 		if not chase.busy and GameState.has_flag(THIEVES_IN_HOUSE) and not GameState.has_flag(FAT_DUDE_WON):
 			result.house = chase.house_door.global_position
-		return result
-	# After the leader is beaten: head home to the living room for the ending (Chapter2Ending).
-	if GameState.has_flag(P2_BOSS_WON) and not GameState.has_flag(P2_ENDING_DONE):
-		var way_home := {"res://scenes/Overworld.tscn": "World/Doorways/HouseDoor", "res://scenes/Entrance.tscn": "Doorways/ToKitchen", "res://scenes/Kitchen.tscn": "Doorways/ToLivingRoom"}
-		var door := scene.get_node_or_null(way_home.get(scene.scene_file_path, "")) as Node2D
-		if door:
-			result.home = door.global_position
 		return result
 	var town := scene.get_node_or_null("Chapter2Town")
 	if town == null:

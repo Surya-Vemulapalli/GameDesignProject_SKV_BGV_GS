@@ -31,8 +31,8 @@ volume_db = -10.0
 autoplay = true
 
 [node name="Wife" type="Sprite2D" parent="." unique_id=414854418]
-position = Vector2(711, 437)
-scale = Vector2(2, 2)
+position = Vector2(551, 500)
+scale = Vector2(2.24, 2.24)
 texture = ExtResource("4_wife")
 hframes = 4
 
@@ -68,12 +68,13 @@ script = ExtResource("3_player_script")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1150987023]
 texture_filter = 1
-scale = Vector2(2, 2)
+position = Vector2(-162, 62)
+scale = Vector2(2.28, 2.28)
 sprite_frames = ExtResource("2_player_frames")
 animation = &"idle_down"
 
 [node name="Feet" type="CollisionShape2D" parent="Player" unique_id=2098745397]
-position = Vector2(0, 26)
+position = Vector2(-162, 90)
 shape = SubResource("RectangleShape2D_player_feet")
 
 [node name="Doorways" type="Node2D" parent="." unique_id=1344925982]

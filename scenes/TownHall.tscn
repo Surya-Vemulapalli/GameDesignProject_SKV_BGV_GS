@@ -13,7 +13,7 @@
 [ext_resource type="SpriteFrames" path="res://assets/sprites/bull_default_frames.tres" id="bull"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/lizard_default_frames.tres" id="lizard"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/slime_frames.tres" id="slime"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/bar_human_green_frames.tres" id="human_green"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/town_hall_human_frames.tres" id="human_green"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7wmnx"]
 atlas = ExtResource("2_e7m8w")

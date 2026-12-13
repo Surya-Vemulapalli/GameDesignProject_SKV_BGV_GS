@@ -19,15 +19,15 @@
 [ext_resource type="Script" uid="uid://c6bsxlk3ohl6j" path="res://scripts/market_burglar.gd" id="burglar_script"]
 [ext_resource type="Texture2D" uid="uid://b0ebnldqbpjwd" path="res://assets/sprites/Troublemaker.png" id="burglar_sheet"]
 [ext_resource type="SpriteFrames" path="res://assets/battle/enemies/sewer_rat_frames.tres" id="ch2_bramble_frames"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/bull_default_frames.tres" id="ch2_bull_frames"]
+[ext_resource type="SpriteFrames" uid="uid://cjl74w2ivujgk" path="res://assets/sprites/bull_default_frames.tres" id="ch2_bull_frames"]
 [ext_resource type="Script" uid="uid://cxcwgp216kh02" path="res://scripts/camp_spot.gd" id="ch2_camp"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/crystowl_flap_frames.tres" id="ch2_crystowl"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/lizard_default_frames.tres" id="ch2_lizard_frames"]
+[ext_resource type="SpriteFrames" uid="uid://che6bc4a3omti" path="res://assets/sprites/crystowl_flap_frames.tres" id="ch2_crystowl"]
+[ext_resource type="SpriteFrames" uid="uid://vujgmn112mhm" path="res://assets/sprites/lizard_default_frames.tres" id="ch2_lizard_frames"]
+[ext_resource type="Script" uid="uid://cbu2ylpiea0o" path="res://scripts/chapter2_part2.gd" id="ch2_part2"]
 [ext_resource type="Script" uid="uid://vvhcyrp4axrf" path="res://scripts/chapter2_town.gd" id="ch2_town"]
-[ext_resource type="Script" path="res://scripts/chapter2_part2.gd" id="ch2_part2"]
 [ext_resource type="Texture2D" uid="uid://ybclixp264sa" path="res://assets/sprites/battle/varkle.png" id="ch2_varkle"]
 [ext_resource type="Script" uid="uid://bqva3pvq578a3" path="res://scripts/chapter1_town.gd" id="chapter1_town"]
-[ext_resource type="Script" path="res://scripts/chapter3_sky.gd" id="chapter3_sky"]
+[ext_resource type="Script" uid="uid://cwslcb5rv4jq1" path="res://scripts/chapter3_sky.gd" id="chapter3_sky"]
 [ext_resource type="Script" path="res://scripts/chapter3_ruins.gd" id="chapter3_ruins"]
 [ext_resource type="Script" uid="uid://ckx8mp2pthbtm" path="res://scripts/depth_sort.gd" id="depth_sort"]
 [ext_resource type="Script" uid="uid://d2vvmk127kyfb" path="res://scripts/garden_hint.gd" id="garden_hint"]
@@ -36,10 +36,10 @@
 [ext_resource type="Script" uid="uid://bow3g73jnvsso" path="res://scripts/scene_music.gd" id="scene_music"]
 [ext_resource type="SpriteFrames" uid="uid://dfh53rmagq8lx" path="res://assets/sprites/slime_frames.tres" id="slime_frames"]
 [ext_resource type="FontFile" uid="uid://deniadk8un6n1" path="res://assets/fonts/Tiny5.ttf" id="tiny5_font"]
-[ext_resource type="Texture2D" path="res://assets/images/town/House_Hay_4_Brown.png" id="town_bar"]
+[ext_resource type="Texture2D" uid="uid://cvccg0psab6uv" path="res://assets/images/town/House_Hay_4_Brown.png" id="town_bar"]
+[ext_resource type="Texture2D" uid="uid://dslr4t3rbnp3m" path="res://assets/images/town/House_Hay_2_Purple.png" id="town_hall"]
 [ext_resource type="Texture2D" uid="uid://w0l1t50v75hn" path="res://assets/images/town/House_Hay_1.png" id="town_house"]
 [ext_resource type="Texture2D" uid="uid://b7blf5msie8ws" path="res://assets/images/town/House_Hay_2.png" id="town_school"]
-[ext_resource type="Texture2D" path="res://assets/images/town/House_Hay_2_Purple.png" id="town_hall"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_town_school"]
 size = Vector2(302, 216)
@@ -47,11 +47,15 @@ size = Vector2(302, 216)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_town_bar"]
 size = Vector2(244, 248)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_to_outskirts"]
-size = Vector2(48, 128)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_town_house"]
 size = Vector2(164, 198)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hideout_doorway"]
+size = Vector2(72, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hideout_door"]
+atlas = ExtResource("town_house")
+region = Rect2(34, 81, 21, 22)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8xaq6"]
 atlas = ExtResource("6_ff6um")
@@ -262,6 +266,9 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_to_outskirts"]
+size = Vector2(48, 128)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
 size = Vector2(20, 8)
 
@@ -288,18 +295,19 @@ position = Vector2(1820, 408)
 shape = SubResource("RectangleShape2D_town_school")
 
 [node name="SchoolSign" type="Label" parent="Chapter1Town/SchoolGroup" unique_id=1446448400]
-z_index = 530
+z_index = 600
 z_as_relative = false
-offset_left = 1775.0
-offset_top = 530.0
-offset_right = 1775.0
-offset_bottom = 530.0
-theme_override_colors/font_color = Color(1, 0.945098, 0.721569, 1)
+offset_left = 1683.0
+offset_top = 367.0
+offset_right = 1773.0
+offset_bottom = 394.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("tiny5_font")
 theme_override_font_sizes/font_size = 24
 text = "SCHOOL"
 
 [node name="BarGroup" type="Node2D" parent="Chapter1Town" unique_id=815755858]
+position = Vector2(56, 15)
 
 [node name="Bar" type="Sprite2D" parent="Chapter1Town/BarGroup" unique_id=1980849717]
 z_index = 1
@@ -317,20 +325,21 @@ position = Vector2(1465, 712)
 shape = SubResource("RectangleShape2D_town_bar")
 
 [node name="BarSign" type="Label" parent="Chapter1Town/BarGroup" unique_id=718612660]
-z_index = 850
+z_index = 855
 z_as_relative = false
-offset_left = 1420.0
-offset_top = 850.0
-offset_right = 1420.0
-offset_bottom = 850.0
+offset_left = 1361.0
+offset_top = 638.0
+offset_right = 1406.0
+offset_bottom = 665.0
 theme_override_colors/font_color = Color(1, 0.945098, 0.721569, 1)
 theme_override_fonts/font = ExtResource("tiny5_font")
 theme_override_font_sizes/font_size = 24
 text = "BAR"
 
-[node name="TownHallGroup" type="Node2D" parent="Chapter1Town"]
+[node name="TownHallGroup" type="Node2D" parent="Chapter1Town" unique_id=453141409]
+position = Vector2(1, -60)
 
-[node name="TownHall" type="Sprite2D" parent="Chapter1Town/TownHallGroup"]
+[node name="TownHall" type="Sprite2D" parent="Chapter1Town/TownHallGroup" unique_id=1357954190]
 z_index = 1
 texture_filter = 1
 position = Vector2(850, 780)
@@ -339,19 +348,19 @@ texture = ExtResource("town_hall")
 script = ExtResource("depth_sort")
 base_offset = 112.0
 
-[node name="TownHallCollision" type="StaticBody2D" parent="Chapter1Town/TownHallGroup" groups=["town_building"]]
+[node name="TownHallCollision" type="StaticBody2D" parent="Chapter1Town/TownHallGroup" unique_id=1751983374 groups=["town_building"]]
 position = Vector2(850, 780)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/TownHallGroup/TownHallCollision"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/TownHallGroup/TownHallCollision" unique_id=1787134946]
 shape = SubResource("RectangleShape2D_town_school")
 
-[node name="TownHallSign" type="Label" parent="Chapter1Town/TownHallGroup"]
+[node name="TownHallSign" type="Label" parent="Chapter1Town/TownHallGroup" unique_id=1065868350]
 z_index = 902
 z_as_relative = false
-offset_left = 785.0
-offset_top = 900.0
-offset_right = 785.0
-offset_bottom = 900.0
+offset_left = 710.0
+offset_top = 737.0
+offset_right = 836.0
+offset_bottom = 764.0
 theme_override_colors/font_color = Color(1, 0.945098, 0.721569, 1)
 theme_override_fonts/font = ExtResource("tiny5_font")
 theme_override_font_sizes/font_size = 24
@@ -524,19 +533,46 @@ position = Vector2(1520, 1117)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House8Collision" unique_id=575833236]
 shape = SubResource("RectangleShape2D_town_house")
 
-[node name="House9" type="Sprite2D" parent="Chapter1Town" unique_id=1550224109]
-z_index = 1
-texture_filter = 1
+[node name="House9" type="Node2D" parent="Chapter1Town" unique_id=1550224109]
 position = Vector2(2060, 1117)
-scale = Vector2(2, 2)
-texture = ExtResource("town_house")
 script = ExtResource("depth_sort")
 base_offset = 103.0
 
-[node name="House9Collision" type="StaticBody2D" parent="Chapter1Town" unique_id=1045690519 groups=["town_building"]]
-position = Vector2(2060, 1117)
+[node name="House" type="Sprite2D" parent="Chapter1Town/House9" unique_id=2057781963]
+z_index = 1
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("town_house")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House9Collision" unique_id=1682133689]
+[node name="Fire" type="CPUParticles2D" parent="Chapter1Town/House9" unique_id=2057781964]
+visible = false
+z_index = 2
+position = Vector2(0, -58)
+emitting = false
+
+[node name="EntranceMarker" type="Marker2D" parent="Chapter1Town/House9"]
+position = Vector2(0, 156)
+
+[node name="EntranceVisual" type="Sprite2D" parent="Chapter1Town/House9/EntranceMarker"]
+z_index = 2
+texture_filter = 1
+position = Vector2(0, -75)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_hideout_door")
+
+[node name="Doorway" type="Area2D" parent="Chapter1Town/House9/EntranceMarker" unique_id=2057781965]
+script = ExtResource("8_666lb")
+target_scene = "res://scenes/CriminalHideout.tscn"
+spawn_point = "FromTown"
+arrival_facing = "up"
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House9/EntranceMarker/Doorway" unique_id=2057781966]
+shape = SubResource("RectangleShape2D_hideout_doorway")
+
+[node name="House9Collision" type="StaticBody2D" parent="Chapter1Town/House9" unique_id=1045690519 groups=["town_building"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House9/House9Collision" unique_id=1682133689]
 shape = SubResource("RectangleShape2D_town_house")
 
 [node name="World" type="Node2D" parent="." unique_id=466024825]
@@ -566,6 +602,7 @@ base_offset = 95
 
 [node name="Manhole" type="Area2D" parent="World" unique_id=308558727]
 position = Vector2(1070, 410)
+scale = Vector2(1.9600098, 1.9600098)
 script = ExtResource("5_manhole_script")
 
 [node name="Sprite2D" type="Sprite2D" parent="World/Manhole" unique_id=284981350]
@@ -1390,21 +1427,21 @@ script = ExtResource("depth_sort")
 base_offset = 66
 
 [node name="OakTree7" type="Sprite2D" parent="World/Trees" unique_id=1236418792]
-position = Vector2(790, 270)
+position = Vector2(779, 251)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 script = ExtResource("depth_sort")
 base_offset = 66
 
 [node name="OakTree8" type="Sprite2D" parent="World/Trees" unique_id=310034854]
-position = Vector2(990, 300)
+position = Vector2(1066.5, 305.5)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 script = ExtResource("depth_sort")
 base_offset = 66
 
 [node name="OakTree9" type="Sprite2D" parent="World/Trees" unique_id=316137995]
-position = Vector2(890, 400)
+position = Vector2(1323.5, 391)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 script = ExtResource("depth_sort")
@@ -1451,15 +1488,15 @@ position = Vector2(590, 374)
 shape = SubResource("RectangleShape2D_8wcqk")
 
 [node name="OakTree7" type="CollisionShape2D" parent="World/Collision" unique_id=609820262]
-position = Vector2(790, 294)
+position = Vector2(778.5, 277)
 shape = SubResource("RectangleShape2D_667vx")
 
 [node name="OakTree8" type="CollisionShape2D" parent="World/Collision" unique_id=2017338340]
-position = Vector2(990, 324)
+position = Vector2(1066.5, 329.5)
 shape = SubResource("RectangleShape2D_ojbe6")
 
 [node name="OakTree9" type="CollisionShape2D" parent="World/Collision" unique_id=1301311223]
-position = Vector2(890, 424)
+position = Vector2(1323.5, 422.5)
 shape = SubResource("RectangleShape2D_yb8sh")
 
 [node name="OakTree10" type="CollisionShape2D" parent="World/Collision" unique_id=1457383990]
@@ -1515,7 +1552,7 @@ spawn_point = "FromLivingRoomBack"
 shape = SubResource("RectangleShape2D_kwuyf")
 
 [node name="BarDoor" type="Area2D" parent="World/Doorways" unique_id=1046055728]
-position = Vector2(732.5, 420)
+position = Vector2(792, 426.5)
 script = ExtResource("8_666lb")
 target_scene = "res://scenes/Bar.tscn"
 spawn_point = "FromOverworld"
@@ -1527,14 +1564,14 @@ texture = ExtResource("bar_entrance")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Doorways/BarDoor" unique_id=677674328]
 shape = SubResource("RectangleShape2D_bar_door")
 
-[node name="TownHallDoor" type="Area2D" parent="World/Doorways"]
-position = Vector2(458.5, 444)
+[node name="TownHallDoor" type="Area2D" parent="World/Doorways" unique_id=2031557960]
+position = Vector2(459, 413)
 script = ExtResource("8_666lb")
 target_scene = "res://scenes/TownHall.tscn"
 spawn_point = "FromOverworld"
 arrival_facing = "up"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Doorways/TownHallDoor"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Doorways/TownHallDoor" unique_id=1769034153]
 shape = SubResource("RectangleShape2D_bar_door")
 
 [node name="HouseHay3" type="Sprite2D" parent="World" unique_id=1849258003]
@@ -1636,9 +1673,6 @@ vertical_alignment = 1
 [node name="Chapter2Town" type="Node2D" parent="." unique_id=310410035]
 script = ExtResource("ch2_town")
 
-[node name="Chapter2Part2" type="Node2D" parent="."]
-script = ExtResource("ch2_part2")
-
 [node name="CampSpot" type="Node2D" parent="Chapter2Town" unique_id=952308145]
 position = Vector2(480, 620)
 script = ExtResource("ch2_camp")
@@ -1673,7 +1707,7 @@ scale = Vector2(1.5, 1.5)
 texture = ExtResource("ch2_varkle")
 offset = Vector2(0, -32)
 
-[node name="ToOutskirts" type="Area2D" parent="Chapter2Town"]
+[node name="ToOutskirts" type="Area2D" parent="Chapter2Town" unique_id=49744548]
 position = Vector2(2290, 320)
 script = ExtResource("8_666lb")
 target_scene = "res://scenes/Outskirts.tscn"
@@ -1682,7 +1716,7 @@ arrival_facing = "right"
 required_flag = "ch2_thieves_found"
 locked_lines = ""
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter2Town/ToOutskirts"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter2Town/ToOutskirts" unique_id=30439738]
 shape = SubResource("RectangleShape2D_to_outskirts")
 
 [node name="Townsfolk" type="Node2D" parent="Chapter2Town" unique_id=1047142333]
@@ -1721,24 +1755,30 @@ npc_id = "neighbour_south"
 [node name="Chapter3Ruins" type="Node2D" parent="."]
 script = ExtResource("chapter3_ruins")
 
-[node name="Chapter3Sky" type="CanvasModulate" parent="."]
+[node name="Chapter3Sky" type="CanvasModulate" parent="." unique_id=369569613]
 visible = false
 color = Color(1, 0.8, 0.9, 1)
 script = ExtResource("chapter3_sky")
+
+[node name="Chapter2Part2" type="Node2D" parent="." unique_id=1359431045]
+script = ExtResource("ch2_part2")
 
 [node name="Spawns" type="Node2D" parent="." unique_id=1732192091]
 
 [node name="FromHouseFront" type="Marker2D" parent="Spawns" unique_id=596865496]
 position = Vector2(366.60428, 883.1202)
 
-[node name="FromOutskirts" type="Marker2D" parent="Spawns"]
+[node name="FromOutskirts" type="Marker2D" parent="Spawns" unique_id=1310106589]
 position = Vector2(2200, 320)
 
 [node name="FromBar" type="Marker2D" parent="Spawns" unique_id=1406457706]
 position = Vector2(1465, 940)
 
-[node name="FromTownHall" type="Marker2D" parent="Spawns"]
+[node name="FromTownHall" type="Marker2D" parent="Spawns" unique_id=1134073139]
 position = Vector2(917, 950)
+
+[node name="FromHideout" type="Marker2D" parent="Spawns"]
+position = Vector2(1960, 1260)
 
 [node name="FromLivingRoomBack" type="Marker2D" parent="Spawns" unique_id=1130106951]
 position = Vector2(322, 606)
