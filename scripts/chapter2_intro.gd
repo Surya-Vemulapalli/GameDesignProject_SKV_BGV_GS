@@ -100,7 +100,7 @@ const LINES := {
 	],
 	# The camp-out.
 	"ch2_camp_start": [
-		["Kelly", "TODO: Kelly settles in to keep watch."],
+		["Kelly", "Ahh... a nice night of watching the stars and solving mysteries."],
 	],
 	"ch2_thieves_spotted": [
 		["Kelly", "An owl and a hedgehog... working together?!"],
@@ -111,7 +111,7 @@ const LINES := {
 	],
 	# A Varkle attacks Kelly just after the thieves get away.
 	"ch2_varkle": [
-		["Kelly", "TODO: A Varkle charges out of the dark at Kelly."],
+		["Kelly", "Is that a Varkle?!"],
 	],
 	# Finding them hiding behind the oak north of the road, before they flee east.
 	"ch2_thieves_found": [
@@ -120,21 +120,21 @@ const LINES := {
 	],
 	# Finding them again, behind the oak west of the bar.
 	"ch2_thieves_found_2": [
-		["Kelly", "TODO: Found you again!"],
-		["Kelly", "TODO: Kelly calls out as they bolt to the right again."],
+		["Kelly", "Found you again!"],
+		["Kelly", "Hey! Stop!"],
 	],
 	"ch2_dahlia_after": [
 		["Dahlia", "TODO: Dahlia's line after the thieves got away."],
 	],
 	# The outskirts: Kelly catches sight of them just before they run into the house.
 	"ch2_outskirts": [
-		["Kelly", "TODO: There they are! Where are they going?"],
+		["Kelly", "There they are! Where are they going?"],
 	],
 	# The basement: Kelly walks in on the old man beating them.
 	"ch2_basement": [
-		["Harold", "TODO: the old man yells at Crystowl and Bramble for coming back empty-handed."],
-		["Kelly", "TODO: Kelly steps in."],
-		["Harold", "TODO: the old man turns on Kelly."],
+		["Harold", "Crystowl, Bramble, you all had one job. ONE JOB! Why are you empty-handed?"],
+		["Kelly", "Hey. Stop using these animals as your henchmen."],
+		["Harold", "You're not safe either, bud."],
 	],
 	# Leaving Harold's house: Torchy calls Kelly.
 	"ch2_torchy_call": [
@@ -223,7 +223,7 @@ static func objective() -> String:
 		if GameState.has_flag(P2_ENDING_DONE): return "CHAPTER 2 END"
 		if GameState.has_flag(P2_BOSS_WON): return "Go home to Dahlia and the kids."
 		if GameState.has_flag(P2_LIZARD_MET): return "Enter the burning base and confront its leader."
-		if GameState.has_flag(P2_TORCHY_MET): return "Find the lizardman inside the hideout."
+		if GameState.has_flag(P2_TORCHY_MET): return "Talk to Laminar. [V]"
 		if GameState.has_flag(P2_SLIME_MET): return "Find Torchy at the burning hideout."
 		return "Find the slime person near the poisoned criminal."
 	if GameState.has_flag(SQUAD_JOINED):
@@ -244,6 +244,26 @@ static func goals(scene: Node) -> Dictionary:
 	if Chapter3Intro.is_active():
 		return Chapter3Intro.goals(scene)
 	var result := {}
+	if GameState.has_flag(P2_BOSS_WON) and not GameState.has_flag(P2_ENDING_DONE):
+		var home_door := scene.get_node_or_null("World/Doorways/HouseDoor") as Node2D
+		if home_door:
+			result.home = home_door.global_position
+		return result
+	if GameState.has_flag(TORCHY_CALLED):
+		if GameState.has_flag(P2_TORCHY_MET):
+			if GameState.has_flag(P2_LIZARD_MET):
+				var hideout_door := scene.get_node_or_null("Chapter1Town/House9/Doorway") as Node2D
+				if hideout_door:
+					result.hideout = hideout_door.global_position
+		elif GameState.has_flag(P2_SLIME_MET):
+			var torchy := scene.get_node_or_null("Chapter2Part2/Torchy") as Node2D
+			if torchy:
+				result.torchy = torchy.global_position
+		else:
+			var slime := scene.get_node_or_null("Chapter2Part2/Slime") as Node2D
+			if slime:
+				result.oozui = slime.global_position
+		return result
 	var basement := scene.get_node_or_null("Chapter2Basement")
 	if basement:
 		if basement.waiting_for_kelly:

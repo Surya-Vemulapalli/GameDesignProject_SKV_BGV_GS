@@ -41,7 +41,7 @@ func _on_body_entered(body: Node) -> void:
 	if target_scene == "res://scenes/Entrance.tscn" and Chapter3Intro.is_active() and not GameState.has_flag(Chapter3Intro.DAHLIA_MORNING_DONE):
 		DialogueBox.show_lines(Chapter3Intro.LINES.ch3_talk_to_dahlia_first)
 		return
-	if target_scene == "res://scenes/Entrance.tscn" and Chapter2Intro.is_active() and not GameState.has_flag(Chapter2Intro.DAHLIA_MORNING_DONE):
+	if target_scene == "res://scenes/Entrance.tscn" and Chapter2Intro.is_active() and not GameState.has_flag(Chapter2Intro.DAHLIA_MORNING_DONE) and not GameState.has_flag(Chapter2Intro.TORCHY_CALLED):
 		DialogueBox.show_lines(Chapter2Intro.LINES.ch2_talk_to_dahlia_first)
 		return
 	if not required_flag.is_empty() and not GameState.has_flag(required_flag):

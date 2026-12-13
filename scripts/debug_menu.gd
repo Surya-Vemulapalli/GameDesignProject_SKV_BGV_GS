@@ -99,7 +99,7 @@ func _story_points() -> Array:
 	points.append({label = "Harold beaten - leave his house", scene = "res://scenes/FatDudeBasement.tscn", spawn = "FromStairs", flags = found + ["ch2_thieves_in_house", "ch2_fat_dude_won", "ch2_crystowl_bramble_joined"], planted = true, squad = true})
 	points.append({label = "Torchy called - head to Remi Town", scene = "res://scenes/Outskirts.tscn", spawn = "FromHouse", flags = found + ["ch2_thieves_in_house", "ch2_fat_dude_won", "ch2_crystowl_bramble_joined", "ch2_torchy_called"], planted = true, squad = true})
 	points.append({header = "Part 2 - Criminal Group"})
-	var ch2_p2_start := found + ["ch2_thieves_in_house", "ch2_fat_dude_won", "ch2_crystowl_bramble_joined", "ch2_torchy_called"]
+	var ch2_p2_start := found + ["ch2_dahlia_morning_done", "ch2_thieves_in_house", "ch2_fat_dude_won", "ch2_crystowl_bramble_joined", "ch2_torchy_called"]
 	points.append({label = "Poisoned criminal - meet Oozui", scene = "res://scenes/Overworld.tscn", spawn = "FromHouseFront", flags = ch2_p2_start, planted = true, squad = true})
 	points.append({label = "Torchy at the burning hideout", scene = "res://scenes/Overworld.tscn", spawn = "FromHouseFront", flags = ch2_p2_start + ["ch2_p2_slime_met"], planted = true, squad = true})
 	points.append({label = "Brainwashed Laminar - break free", scene = "res://scenes/Overworld.tscn", spawn = "FromHouseFront", flags = ch2_p2_start + ["ch2_p2_slime_met", "ch2_p2_torchy_met"], planted = true, squad = true})

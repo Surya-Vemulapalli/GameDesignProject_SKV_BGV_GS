@@ -12,6 +12,10 @@ const FONT_PATH := "res://assets/fonts/ShinyPeaberry.fnt"
 var _player: Node
 
 
+func _sewer_locked_for_chapter2() -> bool:
+	return Chapter2Intro.is_active() and not Chapter3Intro.is_active()
+
+
 func _ready() -> void:
 	prompt.hide()
 	body_entered.connect(_on_body_entered)
@@ -28,6 +32,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_body_entered(body: Node) -> void:
 	if not body.is_in_group("player"):
+		return
+	if _sewer_locked_for_chapter2():
+		DialogueBox.show_lines([["Kelly", "I need to deal with what's happening in town before going into the sewers."]])
 		return
 	if not GameState.has_flag("sewer_party_ready"):
 		var message := "I have no reason to go into the sewers."
@@ -48,7 +55,7 @@ func _close_prompt() -> void:
 
 
 func _enter_sewer() -> void:
-	if not GameState.has_flag("sewer_party_ready"):
+	if _sewer_locked_for_chapter2() or not GameState.has_flag("sewer_party_ready"):
 		_close_prompt()
 		return
 	get_tree().change_scene_to_file(SEWER_SCENE)
