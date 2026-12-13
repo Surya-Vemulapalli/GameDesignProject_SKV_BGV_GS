@@ -53,7 +53,6 @@ const P2_ENDING_DONE := "ch2_p2_ending_done"
 const TOWNSFOLK := ["neighbour_north", "neighbour_middle", "neighbour_south", "slime_vendor"]
 
 ## All of Chapter 2's dialogue so far. Each line is [speaker, text].
-## TODO: replace the placeholder lines below with the real dialogue.
 const LINES := {
 	# Morning at home.
 	"ch2_dahlia_morning": [
@@ -70,9 +69,15 @@ const LINES := {
 	"ch2_bar_closed": [
 		["Kelly", "I don't have time to stop at the bar while the thieves are still out there."],
 	],
-	"ch2_son": [["Michael", "TODO: Michael's line."]],
-	"ch2_daughter": [["Michelle", "TODO: Michelle's line."]],
-	"ch2_elementa": [["Elementa", "TODO: Elementa's line, back in the flower bed."]],
+	"ch2_son": [
+		["Michael", "Dad, I'm scared. Something seems weird."],
+		["Kelly", "There's nothing to worry about, I'll get to the bottom of everything."],
+	],
+	"ch2_daughter": [
+		["Michelle", "Dad, what's going on?"],
+		["Kelly", "Nothing to worry about, sweetheart. It's just a little mystery I need to solve."],
+	],
+	"ch2_elementa": [["Elementa", "Stay safe out there, Kelly."]],
 	# Asking around town.
 	"ch2_neighbour_north": [
 		["Neighbour", "Crazy thing just happened - some crops from my farm went missing last night."],
@@ -96,7 +101,10 @@ const LINES := {
 		["Kelly", "I'll camp out in the backyard tonight and catch them."],
 	],
 	"ch2_dahlia_camp": [
-		["Dahlia", "TODO: Dahlia's reaction to Kelly's plan to camp out."],
+		["Dahlia", "Camping out to find criminals? How many movies have you been watching lately?"],
+		["Kelly", "It's the perfect plan! I'll catch them in the act."],
+		["Dahlia", "Well, what if they're violent? Haven't you gotten into enough trouble already?"],
+		["Kelly", "Don't worry, I'll be careful."],
 	],
 	# The camp-out.
 	"ch2_camp_start": [
@@ -116,7 +124,7 @@ const LINES := {
 	# Finding them hiding behind the oak north of the road, before they flee east.
 	"ch2_thieves_found": [
 		["Kelly", "There you are!"],
-		["Kelly", "TODO: Kelly calls out as they bolt to the right."],
+		["Kelly", "Stop right there!"],
 	],
 	# Finding them again, behind the oak west of the bar.
 	"ch2_thieves_found_2": [
@@ -124,7 +132,8 @@ const LINES := {
 		["Kelly", "Hey! Stop!"],
 	],
 	"ch2_dahlia_after": [
-		["Dahlia", "TODO: Dahlia's line after the thieves got away."],
+		["Dahlia", "The thieves got away? Okay, you can just stay home now, right? Surely someone will find them."],
+		["Kelly", "No, I have to solve this mystery once and for all."],
 	],
 	# The outskirts: Kelly catches sight of them just before they run into the house.
 	"ch2_outskirts": [
@@ -132,7 +141,7 @@ const LINES := {
 	],
 	# The basement: Kelly walks in on the old man beating them.
 	"ch2_basement": [
-		["Harold", "Crystowl, Bramble, you all had one job. ONE JOB! Why are you empty-handed?"],
+		["Harold", "Crystowl, Bramble, you two had one job. ONE JOB! Why are you empty-handed?"],
 		["Kelly", "Hey. Stop using these animals as your henchmen."],
 		["Harold", "You're not safe either, bud."],
 	],
@@ -223,7 +232,7 @@ static func objective() -> String:
 		if GameState.has_flag(P2_ENDING_DONE): return "CHAPTER 2 END"
 		if GameState.has_flag(P2_BOSS_WON): return "Go home to Dahlia and the kids."
 		if GameState.has_flag(P2_LIZARD_MET): return "Enter the burning base and confront its leader."
-		if GameState.has_flag(P2_TORCHY_MET): return "Talk to Laminar. [V]"
+		if GameState.has_flag(P2_TORCHY_MET): return "Talk to Laminar."
 		if GameState.has_flag(P2_SLIME_MET): return "Find Torchy at the burning hideout."
 		return "Find the slime person near the poisoned criminal."
 	if GameState.has_flag(SQUAD_JOINED):

@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="FighterStats" format=3 uid="uid://crj4fou4ql5wg"]
 
-[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
-[ext_resource type="Texture2D" path="res://assets/sprites/BarHumanYellow.png" id="sheet"]
+[ext_resource type="Script" uid="uid://1mcfe0wtq16g" path="res://scripts/battle/skill.gd" id="2_hfthe"]
+[ext_resource type="Texture2D" uid="uid://dbarhuman0001" path="res://assets/sprites/BarHumanYellow.png" id="sheet"]
+[ext_resource type="Script" uid="uid://boykrc2vh6eh4" path="res://scripts/battle/fighter_stats.gd" id="stats"]
 
 [sub_resource type="AtlasTexture" id="portrait"]
 atlas = ExtResource("sheet")
@@ -13,7 +14,7 @@ script = ExtResource("stats")
 character_id = &"criminal_henchman_yellow"
 display_name = "Henchman"
 texture = SubResource("portrait")
-battle_flip_h = true
+battle_flip_h = false
 max_hp = 150
 max_mp = 12
 offense = 55

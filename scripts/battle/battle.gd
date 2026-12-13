@@ -46,6 +46,7 @@ signal _accepted
 @onready var message_label: Label = %MessageLabel
 @onready var action_panel: PanelContainer = $BottomPanel
 @onready var description_label: Label = %DescriptionLabel
+@onready var description_scroll: ScrollContainer = %DescriptionScroll
 @onready var command_buttons := {
 	&"attack": %AttackButton as Button,
 	&"skills": %SkillsButton as Button,
@@ -125,6 +126,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F8:
 		get_viewport().set_input_as_handled()
 		_set_all_enemies_to_one_hp()
+	elif _picking and skill_menu.visible and _is_description_scroll_input(event):
+		get_viewport().set_input_as_handled()
+		_scroll_description(_description_scroll_direction(event))
 	elif _picking and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_sound(&"ui_cancel")
@@ -135,6 +139,27 @@ func _unhandled_input(event: InputEvent) -> void:
 	):
 		get_viewport().set_input_as_handled()
 		_accepted.emit()
+
+
+func _is_description_scroll_input(event: InputEvent) -> bool:
+	if event is InputEventKey and event.pressed and not event.echo:
+		return event.keycode in [KEY_PAGEUP, KEY_PAGEDOWN]
+	if event is InputEventJoypadButton and event.pressed:
+		return event.button_index in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]
+	return false
+
+
+func _description_scroll_direction(event: InputEvent) -> int:
+	if event is InputEventKey:
+		return -1 if event.keycode == KEY_PAGEUP else 1
+	if event is InputEventJoypadButton:
+		return -1 if event.button_index == JOY_BUTTON_LEFT_SHOULDER else 1
+	return 0
+
+
+func _scroll_description(direction: int) -> void:
+	var amount := maxi(48, int(description_scroll.size.y * 0.75))
+	description_scroll.scroll_vertical += direction * amount
 
 
 func _set_all_enemies_to_one_hp() -> void:
@@ -573,7 +598,8 @@ func _set_pickable(buttons: Array, pickable: bool) -> void:
 
 
 func _set_description(text: String, color := Color("e8dfc8")) -> void:
-	description_label.text = text
+	description_label.text = text + ("\n\nL/R shoulder: scroll" if skill_menu.visible else "")
+	description_scroll.scroll_vertical = 0
 	description_label.add_theme_color_override("font_color", color)
 
 

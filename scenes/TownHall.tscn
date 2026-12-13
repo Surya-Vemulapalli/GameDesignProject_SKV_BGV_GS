@@ -13,7 +13,7 @@
 [ext_resource type="SpriteFrames" path="res://assets/sprites/bull_default_frames.tres" id="bull"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/lizard_default_frames.tres" id="lizard"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/slime_frames.tres" id="slime"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/bar_human_green_frames.tres" id="human_green"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/town_hall_human_frames.tres" id="human_green"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7wmnx"]
 atlas = ExtResource("2_e7m8w")
@@ -546,7 +546,6 @@ npc_id = "parent_3"
 texture_filter = 1
 position = Vector2(480, 150)
 scale = Vector2(0.4, 0.4)
-flip_h = true
 sprite_frames = ExtResource("human_green")
 animation = &"idle_up"
 autoplay = "idle_up"

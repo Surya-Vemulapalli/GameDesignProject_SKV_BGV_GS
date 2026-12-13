@@ -1,0 +1,186 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/town_hall_human/frame_01.png" id="frame01"]
+[ext_resource type="Texture2D" path="res://assets/sprites/town_hall_human/frame_02.png" id="frame02"]
+[ext_resource type="Texture2D" path="res://assets/sprites/town_hall_human/frame_03.png" id="frame03"]
+[ext_resource type="Texture2D" path="res://assets/sprites/town_hall_human/frame_04.png" id="frame04"]
+[ext_resource type="Texture2D" path="res://assets/sprites/town_hall_human/frame_05.png" id="frame05"]
+[ext_resource type="Texture2D" path="res://assets/sprites/town_hall_human/frame_06.png" id="frame06"]
+[ext_resource type="Texture2D" path="res://assets/sprites/town_hall_human/frame_07.png" id="frame07"]
+[ext_resource type="Texture2D" path="res://assets/sprites/town_hall_human/frame_08.png" id="frame08"]
+[ext_resource type="Texture2D" path="res://assets/sprites/town_hall_human/frame_09.png" id="frame09"]
+[ext_resource type="Texture2D" path="res://assets/sprites/town_hall_human/frame_10.png" id="frame10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/town_hall_human/frame_11.png" id="frame11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/town_hall_human/frame_12.png" id="frame12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/town_hall_human/frame_13.png" id="frame13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/town_hall_human/frame_14.png" id="frame14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/town_hall_human/frame_15.png" id="frame15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/town_hall_human/frame_16.png" id="frame16"]
+
+[sub_resource type="AtlasTexture" id="Frame01"]
+atlas = ExtResource("frame01")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="Frame02"]
+atlas = ExtResource("frame02")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="Frame03"]
+atlas = ExtResource("frame03")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="Frame04"]
+atlas = ExtResource("frame04")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="Frame05"]
+atlas = ExtResource("frame05")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="Frame06"]
+atlas = ExtResource("frame06")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="Frame07"]
+atlas = ExtResource("frame07")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="Frame08"]
+atlas = ExtResource("frame08")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="Frame09"]
+atlas = ExtResource("frame09")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="Frame10"]
+atlas = ExtResource("frame10")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="Frame11"]
+atlas = ExtResource("frame11")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="Frame12"]
+atlas = ExtResource("frame12")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="Frame13"]
+atlas = ExtResource("frame13")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="Frame14"]
+atlas = ExtResource("frame14")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="Frame15"]
+atlas = ExtResource("frame15")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="Frame16"]
+atlas = ExtResource("frame16")
+region = Rect2(0, 0, 160, 160)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame01")
+}],
+"loop": 1,
+"name": &"idle_down",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame01")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame02")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame03")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame04")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame05")
+}],
+"loop": 1,
+"name": &"idle_right",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame05")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame06")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame07")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame08")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame09")
+}],
+"loop": 1,
+"name": &"idle_left",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame09")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame11")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame12")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame13")
+}],
+"loop": 1,
+"name": &"idle_up",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame13")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame14")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame15")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame16")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 4.0
+}]
+

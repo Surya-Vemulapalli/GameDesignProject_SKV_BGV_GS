@@ -31,7 +31,6 @@ func _ready() -> void:
 	_spawn_actor("slime", preload("res://assets/sprites/battle/oozui.png"), Vector2(1680, 740), 0.45)
 	_spawn_actor("torchy", preload("res://assets/sprites/battle/torchy.png"), Vector2(2040, 1220), 0.45)
 	_spawn_actor("lizard", preload("res://assets/sprites/battle/laminar.png"), Vector2(1940, 1210), 0.45)
-	_spawn_actor("lizard", preload("res://assets/sprites/battle/laminar.png"), Vector2(1940, 1210), 0.45)
 	_poisoned_criminal = AnimatedSprite2D.new()
 	_poisoned_criminal.name = "PoisonedCriminal"
 	_poisoned_criminal.position = Vector2(1635, 740)
@@ -122,7 +121,7 @@ func _refresh() -> void:
 	_actors.torchy.visible = GameState.has_flag(Chapter2Intro.P2_SLIME_MET) and not GameState.has_flag(Chapter2Intro.P2_TORCHY_MET)
 	# The house stays visible throughout the game. The fire appears after Kelly meets Oozui;
 	# the doorway opens after Torchy's encounter and closes after the leader is defeated.
-	_hideout_fire.emitting = GameState.has_flag(Chapter2Intro.P2_SLIME_MET)
+	_hideout_fire.emitting = GameState.has_flag(Chapter2Intro.P2_SLIME_MET) and not GameState.has_flag(Chapter2Intro.P2_BOSS_WON)
 	_hideout_fire.visible = _hideout_fire.emitting
 	var laminar_objective_active := GameState.has_flag(Chapter2Intro.P2_TORCHY_MET) and not GameState.has_flag(Chapter2Intro.P2_LIZARD_MET) and not GameState.has_flag(Chapter2Intro.P2_BOSS_WON)
 	_actors.lizard.visible = laminar_objective_active

@@ -584,6 +584,7 @@ base_offset = 95
 
 [node name="Manhole" type="Area2D" parent="World" unique_id=308558727]
 position = Vector2(1070, 410)
+scale = Vector2(1.9600098, 1.9600098)
 script = ExtResource("5_manhole_script")
 
 [node name="Sprite2D" type="Sprite2D" parent="World/Manhole" unique_id=284981350]
