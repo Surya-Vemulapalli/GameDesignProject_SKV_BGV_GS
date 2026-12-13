@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/null_realm.gd" id="1_realm"]
+[ext_resource type="Script" path="res://scripts/chapter3_objective.gd" id="2_objective"]
+[ext_resource type="Script" path="res://scripts/overworld_player.gd" id="3_player"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="4_frames"]
+[ext_resource type="Script" path="res://scripts/scene_door.gd" id="5_door"]
+[ext_resource type="Script" path="res://scripts/cortexa_boss.gd" id="6_cortexa"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/cortexa.tres" id="7_stats"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cortexa_overworld.png" id="8_tex"]
+[ext_resource type="Script" path="res://scripts/chapter1_story_interactable.gd" id="9_talk"]
+[ext_resource type="Script" path="res://scripts/chapter3_ending.gd" id="15_ending"]
+[ext_resource type="Texture2D" path="res://assets/images/town/House_Hay_2_Purple.png" id="d1"]
+[ext_resource type="Texture2D" path="res://assets/images/town/House_Hay_4_Brown.png" id="d2"]
+[ext_resource type="Texture2D" path="res://assets/images/town/House_Hay_3.png" id="d3"]
+[ext_resource type="Texture2D" path="res://assets/images/Oak_Tree.png" id="d5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
+size = Vector2(20, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rift"]
+size = Vector2(70, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(40, 20)
+
+[node name="NullRealmCortexa" type="Node2D"]
+script = ExtResource("1_realm")
+island = PackedVector2Array(1700, 300, 2900, 300, 3700, 700, 3900, 1300, 3600, 1950, 2900, 2350, 1700, 2350, 1000, 1950, 700, 1300, 900, 700)
+holes = Array[Rect2]([Rect2(1150, 1500, 260, 170), Rect2(3200, 1500, 260, 170)])
+debris = [[ExtResource("d2"), Vector2(3677, 228), 0.79, -24.8], [ExtResource("d2"), Vector2(4479, 134), 0.82, 19.3], [ExtResource("d1"), Vector2(4145, 658), 0.86, 13.6], [ExtResource("d2"), Vector2(4037, 1788), 0.81, -9.9], [ExtResource("d3"), Vector2(4355, 1337), 1.19, -17.1], [ExtResource("d3"), Vector2(110, 312), 1.11, 14], [ExtResource("d2"), Vector2(334, 1823), 1.01, 9.4], [ExtResource("d5"), Vector2(980, 2288), 1.11, 14.1], [ExtResource("d2"), Vector2(834, 174), 1.2, 0.2], [ExtResource("d3"), Vector2(1688, 71), 1.08, 6.8], [ExtResource("d1"), Vector2(3166, 110), 1.01, 8.5], [ExtResource("d1"), Vector2(336, 815), 0.82, -8.5], [ExtResource("d3"), Vector2(3720, 2450), 0.74, -17], [ExtResource("d5"), Vector2(4295, 2540), 1.13, 13.4]]
+crystals = PackedVector2Array(3025, 653, 1372, 1796, 1883, 1740, 3146, 1775, 2068, 2268, 3138, 978, 1202, 629, 2890, 2189, 3618, 951, 2220, 448, 1876, 460, 1812, 1476, 824, 1190, 3440, 1949, 1087, 1397, 1737, 2184, 3131, 2042, 2847, 466, 2535, 1889, 1444, 476)
+scenery_seed = 101
+realm_size = Vector2(4608, 2592)
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="FromBack" type="Marker2D" parent="Spawns"]
+position = Vector2(2300, 2120)
+
+[node name="Rifts" type="Node2D" parent="."]
+
+[node name="Back" type="Area2D" parent="Rifts"]
+position = Vector2(2300, 2230)
+script = ExtResource("5_door")
+target_scene = "res://scenes/NullRealm8.tscn"
+spawn_point = "FromForward"
+arrival_facing = "up"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rifts/Back"]
+shape = SubResource("RectangleShape2D_rift")
+
+[node name="Cortexa" type="Sprite2D" parent="."]
+position = Vector2(2300, 900)
+scale = Vector2(3, 3)
+texture = ExtResource("8_tex")
+script = ExtResource("6_cortexa")
+boss_stats = ExtResource("7_stats")
+
+[node name="Talk" type="Node2D" parent="Cortexa"]
+position = Vector2(0, 22)
+script = ExtResource("9_talk")
+kind = "cortexa"
+
+[node name="Body" type="StaticBody2D" parent="Cortexa"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cortexa/Body"]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Chapter3Ending" type="Node2D" parent="."]
+script = ExtResource("15_ending")
+
+[node name="Objective" type="Node" parent="."]
+script = ExtResource("2_objective")
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(2300, 2120)
+motion_mode = 1
+script = ExtResource("3_player")
+bounds = Rect2(0, 0, 4608, 2592)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("4_frames")
+animation = &"idle_up"
+
+[node name="Feet" type="CollisionShape2D" parent="Player"]
+position = Vector2(0, 26)
+shape = SubResource("RectangleShape2D_feet")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+limit_left = 0
+limit_top = 0
+limit_right = 4608
+limit_bottom = 2592

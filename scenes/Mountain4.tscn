@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="13_vkh5k"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="14_qg1jl"]
 [ext_resource type="Resource" path="res://assets/battle/enemies/saber_tooth_sleopard.tres" id="sleopard_enc"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/ice_fox.tres" id="fox_enc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tu4c6"]
 atlas = ExtResource("4_mjyp2")
@@ -2143,7 +2144,7 @@ position = Vector2(576, 130)
 
 [node name="Encounters" type="Node" parent="." unique_id=1806016168]
 script = ExtResource("8_ehn16")
-enemy_pool = Array[ExtResource("9_as7ui")]([ExtResource("10_6rpwm"), ExtResource("sleopard_enc")])
+enemy_pool = Array[ExtResource("9_as7ui")]([ExtResource("10_6rpwm"), ExtResource("sleopard_enc"), ExtResource("fox_enc")])
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1311007460]
 stream = ExtResource("11_b4ldi")

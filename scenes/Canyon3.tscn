@@ -24,6 +24,7 @@
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="22_six6t"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="23_g63t7"]
 [ext_resource type="Resource" path="res://assets/battle/enemies/toxizard.tres" id="toxizard_enc"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/fire_fox.tres" id="fox_enc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j5bea"]
 size = Vector2(80, 40)
@@ -1389,7 +1390,7 @@ position = Vector2(2000, 130)
 
 [node name="Encounters" type="Node" parent="." unique_id=245917846]
 script = ExtResource("16_3qba7")
-enemy_pool = Array[ExtResource("17_g8blx")]([ExtResource("18_shy3n"), ExtResource("19_0fuch"), ExtResource("toxizard_enc")])
+enemy_pool = Array[ExtResource("17_g8blx")]([ExtResource("18_shy3n"), ExtResource("19_0fuch"), ExtResource("toxizard_enc"), ExtResource("fox_enc")])
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1919732622]
 stream = ExtResource("20_vxsx2")

@@ -8,6 +8,21 @@ var _last_position := Vector2.INF
 var _visible_bounds: Dictionary = {}
 var _frame_heights: Dictionary = {}
 
+## How each companion looks when following Kelly: [overworld frames, scale].
+const LOOKS := {
+	"elementa": [preload("res://assets/sprites/elementa_frames.tres"), 2.0],
+	"torchy": [preload("res://assets/sprites/torchy_bar_frames.tres"), 0.5],
+	"crystowl": [preload("res://assets/sprites/crystowl_flap_frames.tres"), 0.4],
+	"bramble": [preload("res://assets/battle/enemies/sewer_rat_frames.tres"), 0.12],
+	"laminar": [preload("res://assets/sprites/lizard_default_frames.tres"), 2.0],
+	"oozui": [preload("res://assets/sprites/slime_frames.tres"), 2.0],
+}
+## Companions without facing animations whose art faces right (the rest face left).
+const ART_FACES_RIGHT := ["crystowl"]
+
+## Set by cutscenes that place the companions themselves (the ending); no followers while true.
+var held_back := false
+
 func _process(delta: float) -> void:
 	var scene := get_tree().current_scene
 	if scene != _scene:
@@ -18,7 +33,7 @@ func _process(delta: float) -> void:
 		_last_position = Vector2.INF
 		_scene = scene
 	var player := get_tree().get_first_node_in_group("player") as Node2D
-	if not is_instance_valid(player) or not is_instance_valid(scene) or not scene.is_ancestor_of(player) or scene.scene_file_path == "res://scenes/Chapter1Ending.tscn":
+	if not is_instance_valid(player) or not is_instance_valid(scene) or not scene.is_ancestor_of(player) or scene.scene_file_path == "res://scenes/Chapter1Ending.tscn" or held_back:
 		hide()
 		return
 	show()
@@ -34,10 +49,19 @@ func _process(delta: float) -> void:
 	var in_sewer: bool = player.get_script().resource_path == "res://scripts/sewer_player.gd"
 	var dahlia_enabled := (GameState.has_flag("dahlia_following") and not Chapter2Intro.is_active()) or Chapter3Intro.dahlia_follows()
 	var index := 1 if dahlia_enabled else 0
-	for id in ["elementa", "torchy"]:
+	# In the null realm (Chapter 3) the whole battle party walks with Kelly.
+	var squad := Chapter3Intro.squad_follows()
+	var ids: Array = ["elementa", "torchy"]
+	if squad:
+		ids = GameState.party.map(func(m: FighterStats) -> String: return String(m.character_id)).filter(func(c: String) -> bool: return LOOKS.has(c))
+	for id: String in _followers.keys():
+		if id != "dahlia" and not id in ids:
+			_followers[id].queue_free()
+			_followers.erase(id)
+	for id in ids:
 		# In Chapter 2 Kelly starts out alone, so Chapter 1's companions don't follow him (nor in
-		# Chapter 3, where the party changes at the fork's sign-post).
-		if not GameState.has_flag("recruited_" + id) or Chapter2Intro.is_active():
+		# Chapter 3 before the null realm, where the party changes at the fork's sign-post).
+		if not squad and (not GameState.has_flag("recruited_" + id) or Chapter2Intro.is_active()):
 			if _followers.has(id):
 				_followers[id].queue_free()
 				_followers.erase(id)
@@ -45,8 +69,8 @@ func _process(delta: float) -> void:
 		index += 1
 		if not _followers.has(id):
 			var sprite := AnimatedSprite2D.new()
-			sprite.sprite_frames = preload("res://assets/sprites/elementa_frames.tres") if id == "elementa" else preload("res://assets/sprites/torchy_bar_frames.tres")
-			sprite.scale = Vector2.ONE * (2.0 if id == "elementa" else 0.5)
+			sprite.sprite_frames = LOOKS[id][0]
+			sprite.scale = Vector2.ONE * float(LOOKS[id][1])
 			sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 			sprite.position = player.global_position
 			add_child(sprite)
@@ -66,7 +90,12 @@ func _process(delta: float) -> void:
 		var animation := ("walk_" if moving_time > 0.0 else "idle_") + facing
 		if not follower.sprite_frames.has_animation(animation):
 			animation = "idle_" + facing
-		follower.flip_h = id == "torchy" and animation in ["walk_left", "walk_right"]
+		var flip: bool = id == "torchy" and animation in ["walk_left", "walk_right"]
+		if not follower.sprite_frames.has_animation(animation):
+			# No facing animations (Crystowl, Bramble): flap or idle, turned the way they're going.
+			animation = "fly" if moving_time > 0.0 and follower.sprite_frames.has_animation("fly") else "idle"
+			flip = facing == ("left" if id in ART_FACES_RIGHT else "right")
+		follower.flip_h = flip
 		follower.play(animation)
 		if in_sewer:
 			_align_sewer_sprite(follower, player.get_node("AnimatedSprite2D"))

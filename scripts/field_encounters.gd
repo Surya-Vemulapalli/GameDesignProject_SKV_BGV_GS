@@ -53,7 +53,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func _step_interval() -> Vector2i:
-	if Chapter2Intro.is_active() and GameState.has_flag(Chapter2Intro.SQUAD_JOINED):
+	if Chapter2Intro.is_active() and GameState.has_flag(Chapter2Intro.SQUAD_JOINED) and not Chapter3Intro.is_active():
 		return Vector2i(post_harold_min_steps, maxi(post_harold_min_steps, post_harold_max_steps))
 	return Vector2i(min_steps, maxi(min_steps, max_steps))
 

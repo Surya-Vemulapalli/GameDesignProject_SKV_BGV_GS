@@ -89,11 +89,13 @@ Create Skill `.tres` resources in `assets/battle/skills/` and assign them to the
 
 - `kind`: DAMAGE, HEAL, UTILITY. `target`: ENEMY, ALLY, SELF, relative to the acting side. `all_targets` affects every living eligible target.
 - `mp_cost`, `power`, `heal_amount`, `defense_ignore` control cost/damage/healing. Defense ignore is a fraction, e.g. 0.25.
-- `effect`, `effect_strength`, `effect_turns` describe a status. Existing effects include offense/defense up/down, speed down, poison, shield, charge, counter, and fortify. Consult Battler.apply_effect before adding a new effect. `effect_chance` (0-1, default 1) rolls once per target, or once per use with `effect_on_self`, which puts the effect on the user instead of the targets (e.g. Varkle's Sharp Claw).
+- `effect`, `effect_strength`, `effect_turns` describe a status. Existing effects include offense/defense up/down, speed down, poison, shield, charge, counter, and fortify. Opposite effects cancel: gaining offense/defense up while the matching down is active (or the reverse) removes both (`Battler.OPPOSITES`). `flinch` (with `effect_chance`) makes a target that has not acted yet this round lose its action that round; it never shows as a status. A fighter's `flinch_kelly_multiplier` multiplies its flinch chance against Kelly (Cortexa: 2). Consult Battler.apply_effect before adding a new effect. `effect_chance` (0-1, default 1) rolls once per target, or once per use with `effect_on_self`, which puts the effect on the user instead of the targets (e.g. Varkle's Sharp Claw).
 - `element` selects neutral/fire/water/ice/electric/poison presentation. Weakness/resistance multipliers are NOT implemented.
 - `animation_style` selects choreography in BattleEffects. Add a matching branch for new bespoke animations. Basic Attack alone uses `basic_attack` and Boom; neutral skills use Neutral; healing uses Heal. Stat arrows follow supported stat changes. Boom is also intentionally retained in the game-over transition.
 
 Base damage is `max(ceil(effective_offense * power - effective_defense * (1 - defense_ignore) * 0.5), 1)`. Each target independently rolls an integer between ceil(90% of base) and floor(110% of base). Charge and guard effects then apply during resolution. `damage_variance` is Inspector-tunable; 0 gives deterministic tests. Healing and poison ticks remain fixed. Skills spend MP once even when hitting multiple targets. Infinite MP bypasses costs without requiring a huge MP value.
+
+Boss forms: a fighter with `form_textures` changes form as it loses HP, one equal share of max HP per form; the battle swaps its picture and says it changes form. `form_skills[i]` is the move form i brings, and earlier forms' moves stay available (`Battler.usable_skills()`). Cortexa uses this.
 
 All living party members choose actions before resolution; actions execute in speed order. Z/controller A confirms; X/controller B backs out, including to the previous member at the command menu. Enemy AI randomly selects affordable skills, falling back to Attack when none are affordable. It does not intelligently avoid redundant buffs or prioritize tactical combinations.
 
@@ -103,7 +105,7 @@ Victory or successful retreat loads `GameState.return_scene`. This reloads the s
 
 A party wipe opens GameOver; retry reconstructs the same party/enemy definitions with full resources. It does not reroll a random encounter. Do not overwrite the retry snapshot while a battle is in progress.
 
-Summons, waves, mid-battle roster swaps, boss phases, inventory items, elemental matchups, and automated story progression require additional implementation. Existing target controls and layout must be checked for each planned formation.
+Summons, waves, mid-battle roster swaps, inventory items, elemental matchups, and automated story progression require additional implementation. Existing target controls and layout must be checked for each planned formation.
 
 ## Validation and maintenance
 

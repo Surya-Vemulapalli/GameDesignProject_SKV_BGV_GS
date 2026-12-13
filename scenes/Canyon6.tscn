@@ -24,6 +24,7 @@
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="22_xq13m"]
 [ext_resource type="Script" path="res://scripts/area_teleport.gd" id="area_teleport"]
 [ext_resource type="Resource" path="res://assets/battle/enemies/toxizard.tres" id="toxizard_enc"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/fire_fox.tres" id="fox_enc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o0xnr"]
 atlas = ExtResource("4_noerj")
@@ -1371,7 +1372,7 @@ position = Vector2(1380, 610)
 
 [node name="Encounters" type="Node" parent="." unique_id=667138326]
 script = ExtResource("15_57lw8")
-enemy_pool = Array[ExtResource("16_qxk1k")]([ExtResource("17_reynm"), ExtResource("18_jxju2"), ExtResource("toxizard_enc")])
+enemy_pool = Array[ExtResource("16_qxk1k")]([ExtResource("17_reynm"), ExtResource("18_jxju2"), ExtResource("toxizard_enc"), ExtResource("fox_enc")])
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1877027102]
 stream = ExtResource("19_4ht3j")

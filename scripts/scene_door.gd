@@ -28,6 +28,11 @@ func _on_body_entered(body: Node) -> void:
 	if target_scene == "res://scenes/Bar.tscn" and Chapter2Intro.is_active():
 		DialogueBox.show_lines(Chapter3Intro.LINES.ch3_bar_closed if Chapter3Intro.is_active() else Chapter2Intro.LINES.ch2_bar_closed)
 		return
+	# After Dahlia fades, stepping out of the house leads into the null realm instead of the town.
+	if target_scene == "res://scenes/Overworld.tscn" and Chapter3Intro.null_realm_next() and get_tree().current_scene.scene_file_path in ["res://scenes/Entrance.tscn", "res://scenes/House.tscn"]:
+		set_deferred("monitoring", false)
+		NullRealmWarning.play(get_tree())
+		return
 	if target_scene == Chapter3Intro.CROSSROADS and not GameState.has_flag(Chapter3Intro.MEETING_DONE):
 		DialogueBox.show_lines(Chapter3Intro.LINES.ch3_fork_before_meeting if Chapter3Intro.is_active() else Chapter3Intro.LINES.ch3_fork_not_yet)
 		return
