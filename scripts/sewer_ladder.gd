@@ -19,7 +19,10 @@ var _climbing := false
 func _ready() -> void:
 	body_entered.connect(func(body: Node) -> void:
 		if body.is_in_group("player"):
-			_player = body)
+			_player = body
+			if direction == "down":
+				_try_climb()
+	)
 	body_exited.connect(func(body: Node) -> void:
 		if body == _player:
 			_player = null)
@@ -32,6 +35,16 @@ func _physics_process(_delta: float) -> void:
 		return
 	if not required_flag.is_empty() and not GameState.has_flag(required_flag):
 		return
-	if Input.is_action_just_pressed("ui_" + direction):
-		_climbing = true
-		SceneDoor.travel(get_tree(), target_scene, spawn_point, arrival_facing)
+	if direction == "up" and Input.is_action_just_pressed("ui_up"):
+		_try_climb()
+
+
+func _try_climb() -> void:
+	if _player == null or _climbing or target_scene.is_empty():
+		return
+	if "can_move" in _player and not _player.can_move:
+		return
+	if not required_flag.is_empty() and not GameState.has_flag(required_flag):
+		return
+	_climbing = true
+	SceneDoor.travel(get_tree(), target_scene, spawn_point, arrival_facing)

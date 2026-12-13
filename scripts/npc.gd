@@ -16,6 +16,8 @@ extends Node2D
 ## Frame order of the character sprite sheets (Wife.png, Kid_boy.png, Kid_girl.png).
 const DIRECTION_FRAMES := ["down", "right", "left", "up"]
 
+var _attention_v: Label
+
 
 func _ready() -> void:
 	add_to_group("npc")
@@ -37,10 +39,12 @@ func _ready() -> void:
 		queue_free()
 		return
 	_add_feet_collision()
+	if npc_id == "elementa" and not GameState.has_flag("talked_elementa") and not Chapter2Intro.is_active():
+		_add_attention_v()
 	# When Dahlia has come downstairs after the seed talk, start the walk to the front door.
 	if npc_id == "wife" and GameState.has_flag("dahlia_going_downstairs") and not GameState.has_flag("family_left_house"):
 		_start_exit_walk()
-	if npc_id in ["son", "daughter"] and GameState.has_flag("dahlia_going_downstairs") and not GameState.has_flag("family_left_house"):
+	if npc_id in ["son", "daughter"] and GameState.has_flag("dahlia_going_downstairs") and not GameState.has_flag("family_left_house") and not Chapter2Intro.is_active():
 		_start_exit_walk()
 
 
@@ -50,7 +54,28 @@ func _process(_delta: float) -> void:
 		hide()
 		queue_free()
 		return
+	if is_instance_valid(_attention_v):
+		_attention_v.visible = not GameState.has_flag("talked_elementa") and not Chapter2Intro.is_active() and not Chapter3Intro.is_active() and not DialogueBox.is_open()
 	DepthSort.apply(self, feet_offset)
+
+
+func _add_attention_v() -> void:
+	_attention_v = Label.new()
+	_attention_v.name = "AttentionV"
+	_attention_v.text = "v"
+	_attention_v.position = Vector2(-5, -34)
+	var marker_font := FontFile.new()
+	marker_font.load_bitmap_font("res://assets/fonts/ShinyPeaberry.fnt")
+	_attention_v.add_theme_font_override("font", marker_font)
+	_attention_v.add_theme_font_size_override("font_size", 24)
+	_attention_v.scale = Vector2(0.5, 0.5)
+	_attention_v.add_theme_color_override("font_color", Color("fff0b5"))
+	_attention_v.z_index = 2
+	add_child(_attention_v)
+	var base_y := _attention_v.position.y
+	var bob := create_tween().set_loops()
+	bob.tween_property(_attention_v, "position:y", base_y - 3, 0.45)
+	bob.tween_property(_attention_v, "position:y", base_y, 0.45)
 
 
 ## Adds a small solid box at the character's feet so the player bumps into them.
