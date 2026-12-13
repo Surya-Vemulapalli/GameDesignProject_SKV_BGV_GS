@@ -1,10 +1,11 @@
 extends Node2D
-## The swamp boss arena (the last of the five swamp scenes). Kelly walks up to the boss and
-## interacts with it to start the fight (no retreat). Once beaten, the boss is gone.
-## TODO: The swamp isn't part of the story yet, and the boss is a placeholder (enemy, art, stats).
+## The swamp boss arena (the last of the seven swamp scenes, Chapter 3). Kelly walks up to the
+## Radioactive Fish and interacts with it to start the fight (no retreat). Beating it gives the
+## swamp's treasure (one of the five, one per boss). Once beaten, the boss is gone.
+## TODO: The boss's art and stats are placeholders.
 
-## Set once the boss is beaten.
-const BOSS_WON := "swamp_boss_won"
+## Set once the boss is beaten: Kelly has the swamp's treasure.
+const BOSS_WON := "ch3_swamp_treasure"
 
 ## Who Kelly fights.
 @export var boss_stats: FighterStats

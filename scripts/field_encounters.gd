@@ -35,6 +35,9 @@ func _physics_process(_delta: float) -> void:
 	_last_position = _player.global_position
 	if "can_move" in _player and not _player.can_move:
 		return
+	var ice := IcePatch.under(_player)
+	if ice and ice.puzzle_cell > 0.0:
+		return  # No fights in the middle of an ice puzzle.
 	var mud := MudPatch.under(_player)
 	_since_step += moved * (mud.encounter_multiplier if mud else 1.0)
 	while _since_step >= step_length:

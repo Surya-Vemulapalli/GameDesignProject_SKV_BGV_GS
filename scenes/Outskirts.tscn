@@ -9,9 +9,9 @@
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="7_x7dv7"]
 [ext_resource type="Resource" path="res://assets/battle/enemies/varkle.tres" id="8_sfgaq"]
 [ext_resource type="Resource" path="res://assets/battle/enemies/colamus.tres" id="9_h34n8"]
-[ext_resource type="Resource" path="res://assets/battle/enemies/woodall.tres" id="9_woodall"]
-[ext_resource type="Resource" path="res://assets/battle/enemies/stoneskua.tres" id="9_stoneskua"]
 [ext_resource type="Resource" path="res://assets/battle/enemies/sludge_snake.tres" id="9_sludge_snake"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/stoneskua.tres" id="9_stoneskua"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/woodall.tres" id="9_woodall"]
 [ext_resource type="Script" path="res://scripts/chapter2_chase.gd" id="10_bawf3"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/crystowl_flap_frames.tres" id="11_ogcbr"]
 [ext_resource type="SpriteFrames" path="res://assets/battle/enemies/sewer_rat_frames.tres" id="12_4dj7l"]
@@ -19,6 +19,7 @@
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="14_dun11"]
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="15_406lj"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="16_q5pd8"]
+[ext_resource type="Script" path="res://scripts/chapter3_sky.gd" id="chapter3_sky"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gacct"]
 texture = ExtResource("1_csby1")
@@ -58,6 +59,9 @@ size = Vector2(40, 128)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ma6me"]
 size = Vector2(48, 24)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b7j2y"]
+size = Vector2(192, 64)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
 size = Vector2(20, 8)
 
@@ -73,7 +77,7 @@ color = Color(0.627451, 0.7529412, 0.4392157, 1)
 
 [node name="Road" type="TileMapLayer" parent="World" unique_id=1755090034]
 position = Vector2(0, -1)
-tile_map_data = PackedByteArray("AAACAAcA//////////8DAAcA//////////8EAAcA//////////8FAAcA//////////8GAAcA//////////8HAAcA//////////8IAAcA//////////8JAAcA//////////8MAAcA//////////8NAAcA//////////8OAAcA//////////8PAAcA//////////8BAAcA//////////8BAAYA//////////8BAAUA//////////8BAAQA//////////8BAAMA//////////8BAAIAAAACAAAAAAABAAEA//////////8BAAAA//////////8BAAgA//////////8BAAkA//////////8BAAoA//////////8AAAcA//////////8QAAcA//////////8RAAcA//////////8LAAcA//////////8KAAcA//////////8KAAYA//////////8KAAUA//////////8KAAQA//////////8KAAMA//////////8KAAIAAAACAAAAAAAKAAEA//////////8KAAAA//////////8KAAgA//////////8KAAkA//////////8KAAoA//////////8AAAIAAAACAAAAAAACAAIAAAACAAAAAAADAAIAAAACAAAAAAAEAAIAAAACAAAAAAAFAAIAAAACAAAAAAAGAAIAAAACAAAAAAAHAAIAAAACAAAAAAAIAAIAAAACAAAAAAAJAAIAAAACAAAAAAALAAIAAAACAAAAAAAMAAIAAAACAAAAAAANAAIAAAACAAAAAAAOAAIAAAACAAAAAAAPAAIAAAACAAAAAAAQAAIAAAACAAAAAAARAAIAAAACAAAAAAASAAIA//////////8TAAIA//////////8UAAIA//////////8VAAIA//////////8WAAIA//////////8XAAIA//////////8SAAcA//////////8TAAcA//////////8UAAcA//////////8VAAcA//////////8WAAcA//////////8XAAcA//////////8TAAMA//////////8TAAQA//////////8TAAUA//////////8TAAYA//////////8TAAgA//////////8TAAkA//////////8TAAoA//////////8TAAEA//////////8TAAAA//////////8YAAIA//////////8ZAAIA//////////8aAAIA//////////8bAAIA//////////8cAAIA//////////8YAAcA//////////8ZAAcA//////////8aAAcA//////////8bAAcA//////////8cAAcA//////////8dAAcA//////////8cAAMA//////////8cAAQA//////////8cAAUA//////////8cAAYA//////////8cAAgA//////////8cAAkA//////////8cAAoA//////////8cAAEA//////////8cAAAA//////////8dAAIA//////////8eAAIA//////////8eAAcA//////////8=")
+tile_map_data = PackedByteArray("AAACAAcA//////////8DAAcA//////////8EAAcA//////////8FAAcA//////////8GAAcA//////////8HAAcA//////////8IAAcA//////////8JAAcA//////////8MAAcA//////////8NAAcA//////////8OAAcA//////////8PAAcA//////////8BAAcA//////////8BAAYA//////////8BAAUA//////////8BAAQA//////////8BAAMA//////////8BAAIAAAACAAAAAAABAAEA//////////8BAAAA//////////8BAAgA//////////8BAAkA//////////8BAAoA//////////8AAAcA//////////8QAAcA//////////8RAAcA//////////8LAAcA//////////8KAAcA//////////8KAAYA//////////8KAAUA//////////8KAAQA//////////8KAAMA//////////8KAAIAAAACAAAAAAAKAAEA//////////8KAAAA//////////8KAAgA//////////8KAAkA//////////8KAAoA//////////8AAAIAAAACAAAAAAACAAIAAAACAAAAAAADAAIAAAACAAAAAAAEAAIAAAACAAAAAAAFAAIAAAACAAAAAAAGAAIAAAACAAAAAAAHAAIAAAACAAAAAAAIAAIAAAACAAAAAAAJAAIAAAACAAAAAAALAAIAAAACAAAAAAAMAAIAAAACAAAAAAANAAIAAAAEAAEAAAAOAAIAAAACAAAAAAAPAAIAAAACAAAAAAAQAAIAAAACAAAAAAARAAIAAAACAAAAAAASAAIA//////////8TAAIA//////////8UAAIA//////////8VAAIA//////////8WAAIA//////////8XAAIA//////////8SAAcA//////////8TAAcA//////////8UAAcA//////////8VAAcA//////////8WAAcA//////////8XAAcA//////////8TAAMA//////////8TAAQA//////////8TAAUA//////////8TAAYA//////////8TAAgA//////////8TAAkA//////////8TAAoA//////////8TAAEA//////////8TAAAA//////////8YAAIA//////////8ZAAIA//////////8aAAIA//////////8bAAIA//////////8cAAIA//////////8YAAcA//////////8ZAAcA//////////8aAAcA//////////8bAAcA//////////8cAAcA//////////8dAAcA//////////8cAAMA//////////8cAAQA//////////8cAAUA//////////8cAAYA//////////8cAAgA//////////8cAAkA//////////8cAAoA//////////8cAAEA//////////8cAAAA//////////8dAAIA//////////8eAAIA//////////8eAAcA//////////8NAAEAAAADAAAAAAANAAAAAAADAAAAAAA=")
 tile_set = SubResource("TileSet_fbxfn")
 
 [node name="Trees" type="Node2D" parent="World" unique_id=736381765]
@@ -193,7 +197,6 @@ script = ExtResource("5_b7j2y")
 target_scene = "res://scenes/Overworld.tscn"
 spawn_point = "FromOutskirts"
 arrival_facing = "left"
-required_flag = ""
 locked_lines = ""
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/ToTown" unique_id=170487722]
@@ -204,12 +207,27 @@ position = Vector2(2050, 262)
 script = ExtResource("5_b7j2y")
 target_scene = "res://scenes/FatDudeBasement.tscn"
 spawn_point = "FromStairs"
-arrival_facing = "down"
 required_flag = "ch2_thieves_in_house"
 locked_lines = ""
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/HouseDoor" unique_id=1775210901]
 shape = SubResource("RectangleShape2D_ma6me")
+
+[node name="ToCrossroads" type="Area2D" parent="Doorways" unique_id=1475534105]
+position = Vector2(1728, 40)
+script = ExtResource("5_b7j2y")
+target_scene = "res://scenes/Crossroads.tscn"
+spawn_point = "FromOutskirts"
+arrival_facing = "up"
+locked_lines = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/ToCrossroads" unique_id=115990982]
+shape = SubResource("RectangleShape2D_b7j2y")
+
+[node name="Chapter3Sky" type="CanvasModulate" parent="." unique_id=1923736510]
+visible = false
+color = Color(1, 0.8, 0.9, 1)
+script = ExtResource("chapter3_sky")
 
 [node name="Spawns" type="Node2D" parent="." unique_id=48121052]
 
@@ -218,6 +236,9 @@ position = Vector2(90, 320)
 
 [node name="FromHouse" type="Marker2D" parent="Spawns" unique_id=411003876]
 position = Vector2(2050, 312)
+
+[node name="FromCrossroads" type="Marker2D" parent="Spawns" unique_id=858028051]
+position = Vector2(1728, 120)
 
 [node name="Encounters" type="Node" parent="." unique_id=934897475]
 script = ExtResource("6_q6e7x")

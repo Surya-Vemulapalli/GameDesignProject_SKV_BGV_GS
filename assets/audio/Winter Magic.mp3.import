@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dgbdnwqpjrmvb"
+path="res://.godot/imported/Winter Magic.mp3-de2ac4c9a1c9bdc1c913ca863ca79fde.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/Winter Magic.mp3"
+dest_files=["res://.godot/imported/Winter Magic.mp3-de2ac4c9a1c9bdc1c913ca863ca79fde.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

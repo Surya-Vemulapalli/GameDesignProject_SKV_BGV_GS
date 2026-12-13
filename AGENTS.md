@@ -104,7 +104,11 @@ Area: Their burning base
 At the end of Chapter 2 P2, both of Kelly's kids fade away.
 
 ### Chapter 3
-The sky becomes more pink at the beginning of Chapter 3. Kelly's kids faded away at the end of Chapter 2. Turns out, they are not the only people who faded away, many other people have faded away. In the beginning of Chapter 3, Kelly and Dahlia go to the town hall and meet with the other parents whose children also disappeared in that moment. There is a town council meeting where we discuss how to figure out what is causing this. So you and the squad all go to investigate. You first go through the jungle, then you go through the desert, then you go through the canyon, then through a swamp, then finally a snowy mountain. There, you will see a gap in each of them where you will investigate. Inside, there is a boss in each.
+The sky becomes more pink at the beginning of Chapter 3. Kelly's kids faded away at the end of Chapter 2. Turns out, they are not the only people who faded away, many other people have faded away. In the beginning of Chapter 3, Kelly and Dahlia go to the town hall and meet with the other parents whose children also disappeared in that moment. There is a town council meeting where we discuss how to figure out what is causing this. So you and the squad all go to investigate. Dahlia stays at the town hall.
+
+North of the outskirts there is a fork in the road with five roads: the jungle, the desert, the canyon, the swamp, and the snowy mountain. The player can explore them in any order. There, you will see a gap in each of them where you will investigate. Inside, there is a boss in each.
+
+At the fork there is a sign-post where you can swap party members around (Kelly is always in the party; all six companions, Elementa, Torchy, Crystowl, Bramble, Laminar and Oozui, are available). In each area, the scene before the boss fight has a teleport point that takes you back to the fork; once you have reached an area's teleport point, the fork's teleport point can also take you back there.
 
 Jungle boss: Lightning tapir
 Desert boss: Aquatic Scarab

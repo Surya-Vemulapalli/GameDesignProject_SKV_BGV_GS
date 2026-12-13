@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FighterStats" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
+[ext_resource type="Texture2D" path="res://assets/sprites/battle/toxizard.png" id="portrait"]
+
+[resource]
+resource_name = "Toxizard"
+script = ExtResource("stats")
+character_id = &"toxizard"
+display_name = "Toxizard"
+texture = ExtResource("portrait")
+max_hp = 120
+offense = 55
+defense = 35
+speed = 70

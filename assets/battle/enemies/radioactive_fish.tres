@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="FighterStats" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
-[ext_resource type="Texture2D" path="res://assets/sprites/battle/swamp_boss.png" id="portrait"]
+[ext_resource type="Texture2D" path="res://assets/sprites/battle/radioactive_fish.png" id="portrait"]
 
 [resource]
-resource_name = "Swamp Boss"
+resource_name = "Radioactive Fish"
 script = ExtResource("stats")
-character_id = &"swamp_boss"
-display_name = "Swamp Boss"
+character_id = &"radioactive_fish"
+display_name = "Radioactive Fish"
 texture = ExtResource("portrait")
 is_boss = true
 max_hp = 600

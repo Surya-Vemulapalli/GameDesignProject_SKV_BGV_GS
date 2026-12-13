@@ -4,7 +4,7 @@ extends Area2D
 ## (field_encounters.gd) come more often.
 
 ## Player speed in the mud, as a fraction of normal speed.
-@export_range(0.1, 1.0, 0.05) var speed_multiplier: float = 0.5
+@export_range(0.1, 1.0, 0.05) var speed_multiplier: float = 0.3
 ## How much faster encounters come per distance walked in the mud (1.2 = 20% more often).
 @export var encounter_multiplier: float = 1.2
 

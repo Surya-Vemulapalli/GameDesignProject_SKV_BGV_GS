@@ -176,6 +176,8 @@ static func has_left(npc_id: String) -> bool:
 		return Chapter2Intro.has_left(npc_id)
 	if npc_id.begins_with("neighbour_"):
 		return true  # Chapter 2's townsfolk.
+	if npc_id.begins_with("parent_") or npc_id == "dahlia_town_hall":
+		return true  # Chapter 3's town hall meeting.
 	if npc_id == "elementa" and GameState.has_flag("recruited_elementa"):
 		return true
 	if npc_id == "wife_home" and GameState.has_flag("dahlia_following"):

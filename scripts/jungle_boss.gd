@@ -2,7 +2,7 @@ extends Node2D
 ## The jungle boss chamber, inside the gap at the end of the jungle (Chapter 3). Kelly walks up to
 ## the Lightning Tapir and interacts with it to start the fight (no retreat). Beating it gives the
 ## jungle's treasure (one of the five, one per boss). Once beaten, the boss is gone.
-## TODO: The jungle isn't hooked into the story yet; the boss's art and stats are placeholders.
+## TODO: The boss's art and stats are placeholders.
 
 ## Set once the boss is beaten: Kelly has the jungle's treasure.
 const BOSS_WON := "ch3_jungle_treasure"

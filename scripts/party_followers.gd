@@ -32,10 +32,11 @@ func _process(delta: float) -> void:
 			_trail.resize(100)
 		_last_position = player.global_position
 	var in_sewer: bool = player.get_script().resource_path == "res://scripts/sewer_player.gd"
-	var dahlia_enabled := GameState.has_flag("dahlia_following") and not Chapter2Intro.is_active()
+	var dahlia_enabled := (GameState.has_flag("dahlia_following") and not Chapter2Intro.is_active()) or Chapter3Intro.dahlia_follows()
 	var index := 1 if dahlia_enabled else 0
 	for id in ["elementa", "torchy"]:
-		# In Chapter 2 Kelly starts out alone, so Chapter 1's companions don't follow him.
+		# In Chapter 2 Kelly starts out alone, so Chapter 1's companions don't follow him (nor in
+		# Chapter 3, where the party changes at the fork's sign-post).
 		if not GameState.has_flag("recruited_" + id) or Chapter2Intro.is_active():
 			if _followers.has(id):
 				_followers[id].queue_free()
@@ -71,7 +72,8 @@ func _process(delta: float) -> void:
 			_align_sewer_sprite(follower, player.get_node("AnimatedSprite2D"))
 		follower.position = target
 		DepthSort.apply(follower, 30)
-	# Dahlia follows after the barbecue-wings lunch conversation. Bar.tscn already has
+	# Dahlia follows after the barbecue-wings lunch conversation (and in Chapter 3, from the
+	# morning talk to the town hall). Bar.tscn already has
 	# its own placed Wife sprite, so keep this trail follower out of that scene.
 	var scene_has_dahlia := scene.find_child("Wife", true, false) != null
 	if not dahlia_enabled or scene_has_dahlia:

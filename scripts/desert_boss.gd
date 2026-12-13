@@ -2,7 +2,7 @@ extends Node2D
 ## The desert boss chamber, a tomb inside the gap in the oasis cliffs (Chapter 3). Kelly walks up to
 ## the Aquatic Scarab and interacts with it to start the fight (no retreat). Beating it gives the
 ## desert's treasure (one of the five, one per boss). Once beaten, the boss is gone.
-## TODO: The desert isn't hooked into the story yet; the boss's art and stats are placeholders.
+## TODO: The boss's art and stats are placeholders.
 
 ## Set once the boss is beaten: Kelly has the desert's treasure.
 const BOSS_WON := "ch3_desert_treasure"

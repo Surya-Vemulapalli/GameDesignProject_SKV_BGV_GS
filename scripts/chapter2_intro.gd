@@ -17,7 +17,8 @@ class_name Chapter2Intro
 ## 8. When Kelly leaves Harold's house, Torchy calls: there's a hostile takeover in Remi Town.
 ##    Part 2 is not built yet.
 ## Chapter 1's flags stay set; while Chapter 2 is active, Chapter1Intro hands character
-## behaviour to this file.
+## behaviour to this file. Chapter 2's flags stay set in Chapter 3 too, so is_active() stays true;
+## from then on this file hands the same things on to Chapter3Intro.
 
 const STARTED := "chapter2_started"
 const DAHLIA_MORNING_DONE := "ch2_dahlia_morning_done"
@@ -168,10 +169,15 @@ static func heard_count() -> int:
 ## Which characters aren't around in Chapter 2. Dahlia is in the kitchen (not upstairs), and the
 ## kids and Elementa (in the flower bed) are home. Kelly starts the chapter on his own.
 static func has_left(npc_id: String) -> bool:
-	return npc_id == "wife"
+	if Chapter3Intro.is_active():
+		return Chapter3Intro.has_left(npc_id)
+	return npc_id == "wife" or npc_id.begins_with("parent_") or npc_id == "dahlia_town_hall"
 
 
 static func talk_to(npc: Node) -> void:
+	if Chapter3Intro.is_active():
+		await Chapter3Intro.talk_to(npc)
+		return
 	var npc_id: String = npc.npc_id
 	if npc_id in TOWNSFOLK:
 		var heard := GameState.has_flag("ch2_heard_" + npc_id)
@@ -201,6 +207,8 @@ static func talk_to(npc: Node) -> void:
 
 ## The on-screen objective for the current step.
 static func objective() -> String:
+	if Chapter3Intro.is_active():
+		return Chapter3Intro.objective()
 	if GameState.has_flag(TORCHY_CALLED):
 		return "Head to Remi Town. (Part 2 is not built yet.)"
 	if GameState.has_flag(SQUAD_JOINED):
@@ -218,6 +226,8 @@ static func objective() -> String:
 
 ## Where StoryGuidance draws its arrows in the Overworld for the current step.
 static func goals(scene: Node) -> Dictionary:
+	if Chapter3Intro.is_active():
+		return Chapter3Intro.goals(scene)
 	var result := {}
 	var basement := scene.get_node_or_null("Chapter2Basement")
 	if basement:
