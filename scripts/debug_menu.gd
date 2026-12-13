@@ -101,6 +101,18 @@ func _story_points() -> Array:
 	for level in range(1, 7):
 		points.append({label = "Jungle %d" % level, scene = "res://scenes/Jungle%d.tscn" % level, spawn = "FromEast", flags = [], squad = true})
 	points.append({label = "Jungle boss - Lightning Tapir", scene = "res://scenes/JungleBoss.tscn", spawn = "FromEast", flags = [], squad = true})
+	points.append({header = "Chapter 3 - Desert (not in the story yet)"})
+	for level in range(1, 7):
+		points.append({label = "Desert %d" % level, scene = "res://scenes/Desert%d.tscn" % level, spawn = "FromPrev", flags = [], squad = true})
+	points.append({label = "Desert boss - Aquatic Scarab", scene = "res://scenes/DesertBoss.tscn", spawn = "FromPrev", flags = [], squad = true})
+	points.append({header = "Chapter 3 - Canyon (not in the story yet)"})
+	for level in range(1, 7):
+		points.append({label = "Canyon %d" % level, scene = "res://scenes/Canyon%d.tscn" % level, spawn = "FromPrev", flags = [], squad = true})
+	points.append({label = "Canyon boss - Fiery Moth", scene = "res://scenes/CanyonBoss.tscn", spawn = "FromPrev", flags = [], squad = true})
+	points.append({header = "Chapter 3 - Snowy Mountain (not in the story yet)"})
+	for level in range(1, 7):
+		points.append({label = "Mountain %d" % level, scene = "res://scenes/Mountain%d.tscn" % level, spawn = "FromPrev", flags = [], squad = true})
+	points.append({label = "Mountain boss - Cryogenic Vulture", scene = "res://scenes/MountainBoss.tscn", spawn = "FromPrev", flags = [], squad = true})
 	points.append({header = "Swamp (not in the story yet)"})
 	for level in range(1, 5):
 		points.append({label = "Swamp %d" % level, scene = "res://scenes/Swamp%d.tscn" % level, spawn = "FromWest", flags = [], squad = true})

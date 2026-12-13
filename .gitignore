@@ -1,4 +1,4 @@
-# Godot 4.2+ specific ignores
+﻿# Godot 4.2+ specific ignores
 ~*.dll
 
 # Godot 4+ specific ignores
@@ -50,8 +50,6 @@ assets/images/AssetPack/AssetPack/TreeStump.png
 assets/images/AssetPack/AssetPack/TreeStump.png.import
 assets/images/AssetPack/AssetPack/TreeWihoutLeaves.png
 assets/images/AssetPack/AssetPack/TreeWihoutLeaves.png.import
-assets/images/Bridge_Wood.png
-assets/images/Bridge_Wood.png.import
 assets/images/desert tileset/cobbled_sandstone_extra.png
 assets/images/desert tileset/cobbled_sandstone_extra.png.import
 assets/images/desert tileset/cobbled_sandstone_to_land.png
@@ -66,8 +64,6 @@ assets/images/desert tileset/dry_dirt_to_land.png
 assets/images/desert tileset/dry_dirt_to_land.png.import
 assets/images/desert tileset/dry_dirt_to_water.png
 assets/images/desert tileset/dry_dirt_to_water.png.import
-assets/images/desert tileset/sand.png
-assets/images/desert tileset/sand.png.import
 assets/images/desert tileset/sand_extra.png
 assets/images/desert tileset/sand_extra.png.import
 assets/images/desert tileset/sand_to_land.png
@@ -100,12 +96,8 @@ assets/images/DesertTomb_FreeSampler/tiles/palm_tree.png
 assets/images/DesertTomb_FreeSampler/tiles/palm_tree.png.import
 assets/images/DesertTomb_FreeSampler/tiles/sand_floor.png
 assets/images/DesertTomb_FreeSampler/tiles/sand_floor.png.import
-assets/images/green_plants-pixilart(32x32).png
-assets/images/green_plants-pixilart(32x32).png.import
 assets/images/House_1_Wood_Base_Blue.png
 assets/images/House_1_Wood_Base_Blue.png.import
-assets/images/Ice.png
-assets/images/Ice.png.import
 assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Cloudywater_Jungle.png
 assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Cloudywater_Jungle.png.import
 assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Deepwater_Jungle.png
@@ -142,8 +134,6 @@ assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Water
 assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Water_Square_Effectofdepth_Jungle.png.import
 assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Waterfall_White.png
 assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Waterfall_White.png.import
-assets/images/MountainPlants,TreesAndOther.png
-assets/images/MountainPlants,TreesAndOther.png.import
 assets/images/mountains-tileset.png
 assets/images/mountains-tileset.png.import
 assets/images/Mountain-Tileset.aseprite
@@ -152,12 +142,6 @@ assets/images/Path_Middle.png
 assets/images/Path_Middle.png.import
 assets/images/Path_Tile.png
 assets/images/Path_Tile.png.import
-assets/images/Snow.png
-assets/images/Snow.png.import
-assets/images/SnowyCliffs.png
-assets/images/SnowyCliffs.png.import
-assets/images/terracotta-canyon-tileset-pixilart.png
-assets/images/terracotta-canyon-tileset-pixilart.png.import
 assets/images/town/House_Hay_4_Purple.png
 assets/images/town/House_Hay_4_Purple.png.import
 assets/images/Water_Middle.png

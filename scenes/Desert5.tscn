@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://assets/images/desert tileset/sand_3x3.png" id="1_3fykk"]
-[ext_resource type="Texture2D" path="res://assets/images/desert tileset/sandstone.png" id="2_x581w"]
-[ext_resource type="Texture2D" path="res://assets/images/desert tileset/sandstone_3x3.png" id="3_iw8lj"]
+[ext_resource type="Texture2D" path="res://assets/images/desert tileset/slate.png" id="2_x581w"]
+[ext_resource type="Texture2D" path="res://assets/images/desert tileset/slate_3x3.png" id="3_iw8lj"]
 [ext_resource type="Texture2D" path="res://assets/images/DesertTomb_FreeSampler/tiles/sandstone_wall.png" id="4_03cux"]
 [ext_resource type="Texture2D" path="res://assets/images/desert tileset/dry_dirt.png" id="5_t1x8o"]
 [ext_resource type="Texture2D" path="res://assets/images/desert tileset/dry_dirt_3x3.png" id="6_gr16d"]
@@ -147,14 +147,14 @@ size = Vector2(40, 192)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
 size = Vector2(20, 8)
 
-[node name="Desert5" type="Node2D" unique_id=1219790038]
+[node name="Desert5" type="Node2D" unique_id=641324656]
 
-[node name="World" type="Node2D" parent="." unique_id=1642398177]
+[node name="World" type="Node2D" parent="." unique_id=871263513]
 scale = Vector2(2, 2)
 
-[node name="Ground" type="Node2D" parent="World" unique_id=1682719438]
+[node name="Ground" type="Node2D" parent="World" unique_id=194933878]
 
-[node name="Sand" type="NinePatchRect" parent="World/Ground" unique_id=1323126131]
+[node name="Sand" type="NinePatchRect" parent="World/Ground" unique_id=131022276]
 offset_right = 1152.0
 offset_bottom = 648.0
 texture = ExtResource("1_3fykk")
@@ -162,7 +162,7 @@ region_rect = Rect2(0, 0, 48, 48)
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
-[node name="Mesa0" type="NinePatchRect" parent="World/Ground" unique_id=1480524826]
+[node name="Mesa0" type="NinePatchRect" parent="World/Ground" unique_id=741132599]
 offset_left = 214.0
 offset_top = 144.0
 offset_right = 466.0
@@ -176,7 +176,7 @@ patch_margin_bottom = 32
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
-[node name="MesaFill0" type="NinePatchRect" parent="World/Ground" unique_id=28014684]
+[node name="MesaFill0" type="NinePatchRect" parent="World/Ground" unique_id=2106169381]
 offset_left = 224.0
 offset_top = 154.0
 offset_right = 456.0
@@ -186,7 +186,7 @@ region_rect = Rect2(0, 0, 48, 48)
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
-[node name="MesaFace0" type="NinePatchRect" parent="World/Ground" unique_id=35325175]
+[node name="MesaFace0" type="NinePatchRect" parent="World/Ground" unique_id=2116587017]
 offset_left = 220.0
 offset_top = 616.0
 offset_right = 460.0
@@ -196,7 +196,7 @@ region_rect = Rect2(0, 0, 16, 16)
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
-[node name="Mesa1" type="NinePatchRect" parent="World/Ground" unique_id=1916087458]
+[node name="Mesa1" type="NinePatchRect" parent="World/Ground" unique_id=688460777]
 offset_left = 634.0
 offset_top = -6.0
 offset_right = 886.0
@@ -210,7 +210,7 @@ patch_margin_bottom = 32
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
-[node name="MesaFill1" type="NinePatchRect" parent="World/Ground" unique_id=194394012]
+[node name="MesaFill1" type="NinePatchRect" parent="World/Ground" unique_id=1116775528]
 offset_left = 644.0
 offset_top = 4.0
 offset_right = 876.0
@@ -220,7 +220,7 @@ region_rect = Rect2(0, 0, 48, 48)
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
-[node name="MesaFace1" type="NinePatchRect" parent="World/Ground" unique_id=199976669]
+[node name="MesaFace1" type="NinePatchRect" parent="World/Ground" unique_id=1841386210]
 offset_left = 640.0
 offset_top = 468.0
 offset_right = 880.0
@@ -230,7 +230,7 @@ region_rect = Rect2(0, 0, 16, 16)
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
-[node name="Trail2" type="NinePatchRect" parent="World/Ground" unique_id=1830424936]
+[node name="Trail2" type="NinePatchRect" parent="World/Ground" unique_id=1481516639]
 offset_left = 78.0
 offset_top = 43.0
 offset_right = 142.0
@@ -244,7 +244,7 @@ patch_margin_bottom = 32
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
-[node name="Trail3" type="NinePatchRect" parent="World/Ground" unique_id=1596168403]
+[node name="Trail3" type="NinePatchRect" parent="World/Ground" unique_id=1430011316]
 offset_left = 78.0
 offset_top = 43.0
 offset_right = 582.0
@@ -258,7 +258,7 @@ patch_margin_bottom = 32
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
-[node name="Trail4" type="NinePatchRect" parent="World/Ground" unique_id=1610467813]
+[node name="Trail4" type="NinePatchRect" parent="World/Ground" unique_id=664448949]
 offset_left = 518.0
 offset_top = 43.0
 offset_right = 582.0
@@ -272,7 +272,7 @@ patch_margin_bottom = 32
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
-[node name="Trail5" type="NinePatchRect" parent="World/Ground" unique_id=1778081183]
+[node name="Trail5" type="NinePatchRect" parent="World/Ground" unique_id=369646484]
 offset_left = 518.0
 offset_top = 543.0
 offset_right = 1048.0
@@ -286,7 +286,7 @@ patch_margin_bottom = 32
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
-[node name="Trail6" type="NinePatchRect" parent="World/Ground" unique_id=1148433351]
+[node name="Trail6" type="NinePatchRect" parent="World/Ground" unique_id=1087405024]
 offset_left = 984.0
 offset_top = 78.0
 offset_right = 1048.0
@@ -300,7 +300,7 @@ patch_margin_bottom = 32
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
-[node name="Trail7" type="NinePatchRect" parent="World/Ground" unique_id=1517803179]
+[node name="Trail7" type="NinePatchRect" parent="World/Ground" unique_id=1013773246]
 offset_left = 984.0
 offset_top = 78.0
 offset_right = 1222.0
@@ -314,7 +314,7 @@ patch_margin_bottom = 32
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
-[node name="TrailFill8" type="NinePatchRect" parent="World/Ground" unique_id=1189195721]
+[node name="TrailFill8" type="NinePatchRect" parent="World/Ground" unique_id=1301441107]
 offset_left = 87.0
 offset_top = 52.0
 offset_right = 133.0
@@ -324,7 +324,7 @@ region_rect = Rect2(0, 0, 48, 48)
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
-[node name="TrailFill9" type="NinePatchRect" parent="World/Ground" unique_id=1784264567]
+[node name="TrailFill9" type="NinePatchRect" parent="World/Ground" unique_id=1839833761]
 offset_left = 87.0
 offset_top = 52.0
 offset_right = 573.0
@@ -334,7 +334,7 @@ region_rect = Rect2(0, 0, 48, 48)
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
-[node name="TrailFill10" type="NinePatchRect" parent="World/Ground" unique_id=120093893]
+[node name="TrailFill10" type="NinePatchRect" parent="World/Ground" unique_id=1497461757]
 offset_left = 527.0
 offset_top = 52.0
 offset_right = 573.0
@@ -344,7 +344,7 @@ region_rect = Rect2(0, 0, 48, 48)
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
-[node name="TrailFill11" type="NinePatchRect" parent="World/Ground" unique_id=1139742567]
+[node name="TrailFill11" type="NinePatchRect" parent="World/Ground" unique_id=303207748]
 offset_left = 527.0
 offset_top = 552.0
 offset_right = 1039.0
@@ -354,7 +354,7 @@ region_rect = Rect2(0, 0, 48, 48)
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
-[node name="TrailFill12" type="NinePatchRect" parent="World/Ground" unique_id=1011952649]
+[node name="TrailFill12" type="NinePatchRect" parent="World/Ground" unique_id=2133903396]
 offset_left = 993.0
 offset_top = 87.0
 offset_right = 1039.0
@@ -364,7 +364,7 @@ region_rect = Rect2(0, 0, 48, 48)
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
-[node name="TrailFill13" type="NinePatchRect" parent="World/Ground" unique_id=1441092933]
+[node name="TrailFill13" type="NinePatchRect" parent="World/Ground" unique_id=977886676]
 offset_left = 993.0
 offset_top = 87.0
 offset_right = 1213.0
@@ -374,621 +374,621 @@ region_rect = Rect2(0, 0, 48, 48)
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
-[node name="Collision" type="StaticBody2D" parent="World" unique_id=1745991876]
+[node name="Collision" type="StaticBody2D" parent="World" unique_id=2085792518]
 
-[node name="Mesa0" type="CollisionShape2D" parent="World/Collision" unique_id=1009324721]
+[node name="Mesa0" type="CollisionShape2D" parent="World/Collision" unique_id=1451242735]
 position = Vector2(340, 399)
 shape = SubResource("RectangleShape2D_3cc0n")
 
-[node name="Mesa1" type="CollisionShape2D" parent="World/Collision" unique_id=757010012]
+[node name="Mesa1" type="CollisionShape2D" parent="World/Collision" unique_id=1094934659]
 position = Vector2(760, 250)
 shape = SubResource("RectangleShape2D_4e3pi")
 
-[node name="Prop14" type="CollisionShape2D" parent="World/Collision" unique_id=2014996199]
+[node name="Prop14" type="CollisionShape2D" parent="World/Collision" unique_id=1607014248]
 position = Vector2(1097.7084, 423.85394)
 shape = SubResource("RectangleShape2D_a4erp")
 
-[node name="Prop15" type="CollisionShape2D" parent="World/Collision" unique_id=2011495558]
+[node name="Prop15" type="CollisionShape2D" parent="World/Collision" unique_id=1615137364]
 position = Vector2(911.4209, 49.013233)
 shape = SubResource("RectangleShape2D_i6qix")
 
-[node name="Prop16" type="CollisionShape2D" parent="World/Collision" unique_id=761121452]
+[node name="Prop16" type="CollisionShape2D" parent="World/Collision" unique_id=724564088]
 position = Vector2(1089.5422, 491.19708)
 shape = SubResource("RectangleShape2D_iqhqy")
 
-[node name="Prop17" type="CollisionShape2D" parent="World/Collision" unique_id=1846085001]
+[node name="Prop17" type="CollisionShape2D" parent="World/Collision" unique_id=327006738]
 position = Vector2(614.7944, 364.25797)
 shape = SubResource("RectangleShape2D_gchqd")
 
-[node name="Prop18" type="CollisionShape2D" parent="World/Collision" unique_id=1211434288]
+[node name="Prop18" type="CollisionShape2D" parent="World/Collision" unique_id=2133473356]
 position = Vector2(904.51355, 381.79584)
 shape = SubResource("RectangleShape2D_dcid0")
 
-[node name="Prop19" type="CollisionShape2D" parent="World/Collision" unique_id=40512751]
+[node name="Prop19" type="CollisionShape2D" parent="World/Collision" unique_id=1214660979]
 position = Vector2(1134.9131, 629.5125)
 shape = SubResource("RectangleShape2D_j23qx")
 
-[node name="Prop20" type="CollisionShape2D" parent="World/Collision" unique_id=752390792]
+[node name="Prop20" type="CollisionShape2D" parent="World/Collision" unique_id=1110686500]
 position = Vector2(944.7161, 260.10455)
 shape = SubResource("RectangleShape2D_448ho")
 
-[node name="Prop21" type="CollisionShape2D" parent="World/Collision" unique_id=336746062]
+[node name="Prop21" type="CollisionShape2D" parent="World/Collision" unique_id=994210445]
 position = Vector2(957.9839, 283.4765)
 shape = SubResource("RectangleShape2D_040dj")
 
-[node name="Prop22" type="CollisionShape2D" parent="World/Collision" unique_id=1893418738]
+[node name="Prop22" type="CollisionShape2D" parent="World/Collision" unique_id=388527696]
 position = Vector2(22.159409, 195.87854)
 shape = SubResource("RectangleShape2D_swguj")
 
-[node name="Prop23" type="CollisionShape2D" parent="World/Collision" unique_id=1137463023]
+[node name="Prop23" type="CollisionShape2D" parent="World/Collision" unique_id=41279789]
 position = Vector2(943.58405, 463.71048)
 shape = SubResource("RectangleShape2D_x0rwq")
 
-[node name="Prop24" type="CollisionShape2D" parent="World/Collision" unique_id=988532458]
+[node name="Prop24" type="CollisionShape2D" parent="World/Collision" unique_id=745535625]
 position = Vector2(25.695267, 480.4372)
 shape = SubResource("RectangleShape2D_fd5ni")
 
-[node name="Prop25" type="CollisionShape2D" parent="World/Collision" unique_id=1372159699]
+[node name="Prop25" type="CollisionShape2D" parent="World/Collision" unique_id=1761411103]
 position = Vector2(173.90741, 175.3203)
 shape = SubResource("RectangleShape2D_lpak6")
 
-[node name="Prop26" type="CollisionShape2D" parent="World/Collision" unique_id=1113667239]
+[node name="Prop26" type="CollisionShape2D" parent="World/Collision" unique_id=534169463]
 position = Vector2(826.9095, 633.0675)
 shape = SubResource("RectangleShape2D_westc")
 
-[node name="Prop27" type="CollisionShape2D" parent="World/Collision" unique_id=1455883649]
+[node name="Prop27" type="CollisionShape2D" parent="World/Collision" unique_id=1860750059]
 position = Vector2(60.079914, 145.29384)
 shape = SubResource("RectangleShape2D_easdk")
 
-[node name="Prop28" type="CollisionShape2D" parent="World/Collision" unique_id=564438673]
+[node name="Prop28" type="CollisionShape2D" parent="World/Collision" unique_id=40992610]
 position = Vector2(1094.8331, 297.8054)
 shape = SubResource("RectangleShape2D_w1esm")
 
-[node name="Prop29" type="CollisionShape2D" parent="World/Collision" unique_id=1647542791]
+[node name="Prop29" type="CollisionShape2D" parent="World/Collision" unique_id=2050059432]
 position = Vector2(957.3979, 519.5025)
 shape = SubResource("RectangleShape2D_1svkm")
 
-[node name="Prop30" type="CollisionShape2D" parent="World/Collision" unique_id=379248970]
+[node name="Prop30" type="CollisionShape2D" parent="World/Collision" unique_id=1703384977]
 position = Vector2(31.40136, 513.1442)
 shape = SubResource("RectangleShape2D_7gq3r")
 
-[node name="Prop31" type="CollisionShape2D" parent="World/Collision" unique_id=726336427]
+[node name="Prop31" type="CollisionShape2D" parent="World/Collision" unique_id=1359061824]
 position = Vector2(491.9625, 315.5435)
 shape = SubResource("RectangleShape2D_uspxy")
 
-[node name="Prop32" type="CollisionShape2D" parent="World/Collision" unique_id=1373278073]
+[node name="Prop32" type="CollisionShape2D" parent="World/Collision" unique_id=1751820402]
 position = Vector2(617.9122, 262.4291)
 shape = SubResource("RectangleShape2D_uif0m")
 
-[node name="Prop33" type="CollisionShape2D" parent="World/Collision" unique_id=1727587649]
+[node name="Prop33" type="CollisionShape2D" parent="World/Collision" unique_id=1318748765]
 position = Vector2(1112.531, 585.9481)
 shape = SubResource("RectangleShape2D_kiny1")
 
-[node name="Prop34" type="CollisionShape2D" parent="World/Collision" unique_id=804596147]
+[node name="Prop34" type="CollisionShape2D" parent="World/Collision" unique_id=1902335174]
 position = Vector2(1109.0042, 261.13864)
 shape = SubResource("RectangleShape2D_ud4i6")
 
-[node name="Prop35" type="CollisionShape2D" parent="World/Collision" unique_id=316259698]
+[node name="Prop35" type="CollisionShape2D" parent="World/Collision" unique_id=859188713]
 position = Vector2(938.5042, 103.558365)
 shape = SubResource("RectangleShape2D_ny47b")
 
-[node name="Prop36" type="CollisionShape2D" parent="World/Collision" unique_id=1205025241]
+[node name="Prop36" type="CollisionShape2D" parent="World/Collision" unique_id=1175634818]
 position = Vector2(494.96265, 30.627247)
 shape = SubResource("RectangleShape2D_brgmp")
 
-[node name="Prop37" type="CollisionShape2D" parent="World/Collision" unique_id=1057058525]
+[node name="Prop37" type="CollisionShape2D" parent="World/Collision" unique_id=961507067]
 position = Vector2(791.0047, 638.71564)
 shape = SubResource("RectangleShape2D_roak1")
 
-[node name="Prop38" type="CollisionShape2D" parent="World/Collision" unique_id=971877259]
+[node name="Prop38" type="CollisionShape2D" parent="World/Collision" unique_id=1278880749]
 position = Vector2(1091.8434, 39.249733)
 shape = SubResource("RectangleShape2D_ymy0l")
 
-[node name="Prop39" type="CollisionShape2D" parent="World/Collision" unique_id=278051931]
+[node name="Prop39" type="CollisionShape2D" parent="World/Collision" unique_id=246213991]
 position = Vector2(796.12634, 524.5468)
 shape = SubResource("RectangleShape2D_ecvs3")
 
-[node name="Prop40" type="CollisionShape2D" parent="World/Collision" unique_id=1164035518]
+[node name="Prop40" type="CollisionShape2D" parent="World/Collision" unique_id=1640648176]
 position = Vector2(440.1934, 17.621655)
 shape = SubResource("RectangleShape2D_xtpsu")
 
-[node name="Prop41" type="CollisionShape2D" parent="World/Collision" unique_id=278088667]
+[node name="Prop41" type="CollisionShape2D" parent="World/Collision" unique_id=1772856750]
 position = Vector2(241.94125, 29.26596)
 shape = SubResource("RectangleShape2D_yi7wt")
 
-[node name="Prop42" type="CollisionShape2D" parent="World/Collision" unique_id=1744586089]
+[node name="Prop42" type="CollisionShape2D" parent="World/Collision" unique_id=391646419]
 position = Vector2(488.42163, 159.30391)
 shape = SubResource("RectangleShape2D_2u332")
 
-[node name="Props" type="Node2D" parent="World" unique_id=1451407142]
+[node name="Props" type="Node2D" parent="World" unique_id=1638354273]
 
-[node name="Prop14" type="Sprite2D" parent="World/Props" unique_id=1492639014]
+[node name="Prop14" type="Sprite2D" parent="World/Props" unique_id=1014956470]
 position = Vector2(1097.7084, 410.85394)
 texture = ExtResource("7_407vb")
 script = ExtResource("8_wvd1v")
 base_offset = 30.0
 
-[node name="Prop15" type="Sprite2D" parent="World/Props" unique_id=157409429]
+[node name="Prop15" type="Sprite2D" parent="World/Props" unique_id=1390507492]
 position = Vector2(911.4209, 36.013233)
 texture = ExtResource("9_b3dbs")
 script = ExtResource("8_wvd1v")
 base_offset = 30.0
 
-[node name="Prop16" type="Sprite2D" parent="World/Props" unique_id=437550404]
+[node name="Prop16" type="Sprite2D" parent="World/Props" unique_id=1742459325]
 position = Vector2(1089.5422, 478.19708)
 texture = ExtResource("10_kcv3p")
 script = ExtResource("8_wvd1v")
 base_offset = 30.0
 
-[node name="Prop17" type="Sprite2D" parent="World/Props" unique_id=1271289387]
+[node name="Prop17" type="Sprite2D" parent="World/Props" unique_id=1842014897]
 position = Vector2(614.7944, 351.25797)
 texture = ExtResource("11_3bhmq")
 script = ExtResource("8_wvd1v")
 base_offset = 30.0
 
-[node name="Prop18" type="Sprite2D" parent="World/Props" unique_id=150050722]
+[node name="Prop18" type="Sprite2D" parent="World/Props" unique_id=1135969074]
 position = Vector2(904.51355, 368.79584)
 texture = ExtResource("11_3bhmq")
 script = ExtResource("8_wvd1v")
 base_offset = 30.0
 
-[node name="Prop19" type="Sprite2D" parent="World/Props" unique_id=1121409419]
+[node name="Prop19" type="Sprite2D" parent="World/Props" unique_id=180634344]
 position = Vector2(1134.9131, 616.5125)
 texture = ExtResource("12_2rl2v")
 script = ExtResource("8_wvd1v")
 base_offset = 30.0
 
-[node name="Prop20" type="Sprite2D" parent="World/Props" unique_id=2109806714]
+[node name="Prop20" type="Sprite2D" parent="World/Props" unique_id=1734770604]
 position = Vector2(944.7161, 247.10455)
 texture = ExtResource("13_qn4up")
 script = ExtResource("8_wvd1v")
 base_offset = 30.0
 
-[node name="Prop21" type="Sprite2D" parent="World/Props" unique_id=993396697]
+[node name="Prop21" type="Sprite2D" parent="World/Props" unique_id=1248779791]
 position = Vector2(957.9839, 270.4765)
 texture = ExtResource("14_ry0ph")
 script = ExtResource("8_wvd1v")
 base_offset = 30.0
 
-[node name="Prop22" type="Sprite2D" parent="World/Props" unique_id=1665982104]
+[node name="Prop22" type="Sprite2D" parent="World/Props" unique_id=1046278161]
 position = Vector2(22.159409, 182.87854)
 texture = ExtResource("10_kcv3p")
 script = ExtResource("8_wvd1v")
 base_offset = 30.0
 
-[node name="Prop23" type="Sprite2D" parent="World/Props" unique_id=15384731]
+[node name="Prop23" type="Sprite2D" parent="World/Props" unique_id=157756534]
 position = Vector2(943.58405, 450.71048)
 texture = ExtResource("7_407vb")
 script = ExtResource("8_wvd1v")
 base_offset = 30.0
 
-[node name="Prop24" type="Sprite2D" parent="World/Props" unique_id=541618755]
+[node name="Prop24" type="Sprite2D" parent="World/Props" unique_id=413616153]
 position = Vector2(25.695267, 467.4372)
 texture = ExtResource("15_fk6ux")
 script = ExtResource("8_wvd1v")
 base_offset = 30.0
 
-[node name="Prop25" type="Sprite2D" parent="World/Props" unique_id=466784256]
+[node name="Prop25" type="Sprite2D" parent="World/Props" unique_id=2136481775]
 position = Vector2(173.90741, 162.3203)
 texture = ExtResource("16_at1xi")
 script = ExtResource("8_wvd1v")
 base_offset = 30.0
 
-[node name="Prop26" type="Sprite2D" parent="World/Props" unique_id=1514034176]
+[node name="Prop26" type="Sprite2D" parent="World/Props" unique_id=1718126639]
 position = Vector2(826.9095, 620.0675)
 texture = ExtResource("14_ry0ph")
 script = ExtResource("8_wvd1v")
 base_offset = 30.0
 
-[node name="Prop27" type="Sprite2D" parent="World/Props" unique_id=136055190]
+[node name="Prop27" type="Sprite2D" parent="World/Props" unique_id=802010767]
 position = Vector2(60.079914, 132.29384)
 texture = ExtResource("12_2rl2v")
 script = ExtResource("8_wvd1v")
 base_offset = 30.0
 
-[node name="Prop28" type="Sprite2D" parent="World/Props" unique_id=572360947]
+[node name="Prop28" type="Sprite2D" parent="World/Props" unique_id=1988494142]
 position = Vector2(1094.8331, 292.8054)
 texture = ExtResource("17_3k0t2")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop29" type="Sprite2D" parent="World/Props" unique_id=852774630]
+[node name="Prop29" type="Sprite2D" parent="World/Props" unique_id=763683821]
 position = Vector2(957.3979, 514.5025)
 texture = ExtResource("18_u4vn4")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop30" type="Sprite2D" parent="World/Props" unique_id=745111321]
+[node name="Prop30" type="Sprite2D" parent="World/Props" unique_id=1919536964]
 position = Vector2(31.40136, 508.14423)
 texture = ExtResource("18_u4vn4")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop31" type="Sprite2D" parent="World/Props" unique_id=1209249432]
+[node name="Prop31" type="Sprite2D" parent="World/Props" unique_id=396847460]
 position = Vector2(491.9625, 310.5435)
 texture = ExtResource("19_ey7g0")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop32" type="Sprite2D" parent="World/Props" unique_id=1301745647]
+[node name="Prop32" type="Sprite2D" parent="World/Props" unique_id=850894603]
 position = Vector2(617.9122, 257.4291)
 texture = ExtResource("18_u4vn4")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop33" type="Sprite2D" parent="World/Props" unique_id=1663684261]
+[node name="Prop33" type="Sprite2D" parent="World/Props" unique_id=2119429997]
 position = Vector2(1112.531, 580.9481)
 texture = ExtResource("17_3k0t2")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop34" type="Sprite2D" parent="World/Props" unique_id=860212466]
+[node name="Prop34" type="Sprite2D" parent="World/Props" unique_id=1483734934]
 position = Vector2(1109.0042, 256.13864)
 texture = ExtResource("20_jnc8r")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop35" type="Sprite2D" parent="World/Props" unique_id=1597643088]
+[node name="Prop35" type="Sprite2D" parent="World/Props" unique_id=1967199657]
 position = Vector2(938.5042, 98.558365)
 texture = ExtResource("21_jadrb")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop36" type="Sprite2D" parent="World/Props" unique_id=841647220]
+[node name="Prop36" type="Sprite2D" parent="World/Props" unique_id=1375167853]
 position = Vector2(494.96265, 17.627247)
 texture = ExtResource("22_u4om3")
 script = ExtResource("8_wvd1v")
 base_offset = 30.0
 
-[node name="Prop37" type="Sprite2D" parent="World/Props" unique_id=659569587]
+[node name="Prop37" type="Sprite2D" parent="World/Props" unique_id=1015087300]
 position = Vector2(791.0047, 633.71564)
 texture = ExtResource("23_tsm1v")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop38" type="Sprite2D" parent="World/Props" unique_id=1128702919]
+[node name="Prop38" type="Sprite2D" parent="World/Props" unique_id=381309154]
 position = Vector2(1091.8434, 26.249733)
 texture = ExtResource("24_tlfs7")
 script = ExtResource("8_wvd1v")
 base_offset = 30.0
 
-[node name="Prop39" type="Sprite2D" parent="World/Props" unique_id=228730610]
+[node name="Prop39" type="Sprite2D" parent="World/Props" unique_id=1019644203]
 position = Vector2(796.12634, 519.5468)
 texture = ExtResource("23_tsm1v")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop40" type="Sprite2D" parent="World/Props" unique_id=1484077792]
+[node name="Prop40" type="Sprite2D" parent="World/Props" unique_id=1012889069]
 position = Vector2(440.1934, 12.6216545)
 texture = ExtResource("21_jadrb")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop41" type="Sprite2D" parent="World/Props" unique_id=1882174813]
+[node name="Prop41" type="Sprite2D" parent="World/Props" unique_id=285556828]
 position = Vector2(241.94125, 24.26596)
 texture = ExtResource("21_jadrb")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop42" type="Sprite2D" parent="World/Props" unique_id=1118784095]
+[node name="Prop42" type="Sprite2D" parent="World/Props" unique_id=1466422519]
 position = Vector2(488.42163, 154.30391)
 texture = ExtResource("21_jadrb")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop43" type="Sprite2D" parent="World/Props" unique_id=625345339]
+[node name="Prop43" type="Sprite2D" parent="World/Props" unique_id=1035463270]
 position = Vector2(1115.7375, 232.78107)
 texture = ExtResource("25_d1pub")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop44" type="Sprite2D" parent="World/Props" unique_id=458609723]
+[node name="Prop44" type="Sprite2D" parent="World/Props" unique_id=1525435197]
 position = Vector2(624.14075, 524.7675)
 texture = ExtResource("26_5j3rh")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop45" type="Sprite2D" parent="World/Props" unique_id=897892196]
+[node name="Prop45" type="Sprite2D" parent="World/Props" unique_id=729130690]
 position = Vector2(498.19547, 548.7574)
 texture = ExtResource("25_d1pub")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop46" type="Sprite2D" parent="World/Props" unique_id=423789053]
+[node name="Prop46" type="Sprite2D" parent="World/Props" unique_id=1244501547]
 position = Vector2(491.12534, 604.3043)
 texture = ExtResource("27_m0u6x")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop47" type="Sprite2D" parent="World/Props" unique_id=532400834]
+[node name="Prop47" type="Sprite2D" parent="World/Props" unique_id=710566360]
 position = Vector2(542.5576, 23.535826)
 texture = ExtResource("28_aedb5")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop48" type="Sprite2D" parent="World/Props" unique_id=244400789]
+[node name="Prop48" type="Sprite2D" parent="World/Props" unique_id=1868702307]
 position = Vector2(56.020416, 478.3131)
 texture = ExtResource("25_d1pub")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop49" type="Sprite2D" parent="World/Props" unique_id=262188887]
+[node name="Prop49" type="Sprite2D" parent="World/Props" unique_id=182560627]
 position = Vector2(143.47626, 12.777716)
 texture = ExtResource("26_5j3rh")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop50" type="Sprite2D" parent="World/Props" unique_id=1369728846]
+[node name="Prop50" type="Sprite2D" parent="World/Props" unique_id=994385200]
 position = Vector2(1066.814, 283.6215)
 texture = ExtResource("25_d1pub")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop51" type="Sprite2D" parent="World/Props" unique_id=1209216189]
+[node name="Prop51" type="Sprite2D" parent="World/Props" unique_id=1894791952]
 position = Vector2(1095.0754, 316.33337)
 texture = ExtResource("27_m0u6x")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop52" type="Sprite2D" parent="World/Props" unique_id=55654011]
+[node name="Prop52" type="Sprite2D" parent="World/Props" unique_id=1826963686]
 position = Vector2(921.60223, 132.28474)
 texture = ExtResource("25_d1pub")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop53" type="Sprite2D" parent="World/Props" unique_id=1288191210]
+[node name="Prop53" type="Sprite2D" parent="World/Props" unique_id=348922719]
 position = Vector2(490.04895, 133.97742)
 texture = ExtResource("26_5j3rh")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop54" type="Sprite2D" parent="World/Props" unique_id=1796458970]
+[node name="Prop54" type="Sprite2D" parent="World/Props" unique_id=2112411239]
 position = Vector2(1069.3984, 400.17395)
 texture = ExtResource("28_aedb5")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop55" type="Sprite2D" parent="World/Props" unique_id=1400431853]
+[node name="Prop55" type="Sprite2D" parent="World/Props" unique_id=1344428441]
 position = Vector2(163.81801, 464.29706)
 texture = ExtResource("28_aedb5")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop56" type="Sprite2D" parent="World/Props" unique_id=1862087905]
+[node name="Prop56" type="Sprite2D" parent="World/Props" unique_id=1061780360]
 position = Vector2(945.3845, 62.62381)
 texture = ExtResource("28_aedb5")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop57" type="Sprite2D" parent="World/Props" unique_id=974456072]
+[node name="Prop57" type="Sprite2D" parent="World/Props" unique_id=1237898843]
 position = Vector2(1131.623, 35.24125)
 texture = ExtResource("27_m0u6x")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop58" type="Sprite2D" parent="World/Props" unique_id=312975022]
+[node name="Prop58" type="Sprite2D" parent="World/Props" unique_id=1708768353]
 position = Vector2(1082.1864, 351.29688)
 texture = ExtResource("28_aedb5")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop59" type="Sprite2D" parent="World/Props" unique_id=1503587958]
+[node name="Prop59" type="Sprite2D" parent="World/Props" unique_id=82968941]
 position = Vector2(184.83215, 194.73804)
 texture = ExtResource("27_m0u6x")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop60" type="Sprite2D" parent="World/Props" unique_id=1622962371]
+[node name="Prop60" type="Sprite2D" parent="World/Props" unique_id=1794012466]
 position = Vector2(1128.934, 499.6187)
 texture = ExtResource("25_d1pub")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop61" type="Sprite2D" parent="World/Props" unique_id=1309251483]
+[node name="Prop61" type="Sprite2D" parent="World/Props" unique_id=2059767583]
 position = Vector2(602.5903, 303.86893)
 texture = ExtResource("26_5j3rh")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop62" type="Sprite2D" parent="World/Props" unique_id=1596011539]
+[node name="Prop62" type="Sprite2D" parent="World/Props" unique_id=585741591]
 position = Vector2(174.20772, 397.12756)
 texture = ExtResource("28_aedb5")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop63" type="Sprite2D" parent="World/Props" unique_id=1929015499]
+[node name="Prop63" type="Sprite2D" parent="World/Props" unique_id=1029032523]
 position = Vector2(29.09773, 17.509396)
 texture = ExtResource("26_5j3rh")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop64" type="Sprite2D" parent="World/Props" unique_id=255970103]
+[node name="Prop64" type="Sprite2D" parent="World/Props" unique_id=67798801]
 position = Vector2(990.46497, 24.081108)
 texture = ExtResource("27_m0u6x")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop65" type="Sprite2D" parent="World/Props" unique_id=808241305]
+[node name="Prop65" type="Sprite2D" parent="World/Props" unique_id=270554625]
 position = Vector2(603.1779, 87.45828)
 texture = ExtResource("25_d1pub")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop66" type="Sprite2D" parent="World/Props" unique_id=1873511598]
+[node name="Prop66" type="Sprite2D" parent="World/Props" unique_id=1335067674]
 position = Vector2(1124.8615, 539.4517)
 texture = ExtResource("28_aedb5")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop67" type="Sprite2D" parent="World/Props" unique_id=1453010555]
+[node name="Prop67" type="Sprite2D" parent="World/Props" unique_id=598596726]
 position = Vector2(53.827007, 317.74133)
 texture = ExtResource("29_s7ont")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop68" type="Sprite2D" parent="World/Props" unique_id=119180337]
+[node name="Prop68" type="Sprite2D" parent="World/Props" unique_id=2034556161]
 position = Vector2(169.93443, 576.99225)
 texture = ExtResource("30_1qhw7")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop69" type="Sprite2D" parent="World/Props" unique_id=1956356506]
+[node name="Prop69" type="Sprite2D" parent="World/Props" unique_id=500295526]
 position = Vector2(47.634552, 583.6775)
 texture = ExtResource("29_s7ont")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop70" type="Sprite2D" parent="World/Props" unique_id=498494432]
+[node name="Prop70" type="Sprite2D" parent="World/Props" unique_id=955054694]
 position = Vector2(612.671, 163.28703)
 texture = ExtResource("31_2trln")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop71" type="Sprite2D" parent="World/Props" unique_id=1564224281]
+[node name="Prop71" type="Sprite2D" parent="World/Props" unique_id=1655587481]
 position = Vector2(1132.5626, 597.8749)
 texture = ExtResource("31_2trln")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop72" type="Sprite2D" parent="World/Props" unique_id=30542436]
+[node name="Prop72" type="Sprite2D" parent="World/Props" unique_id=1338080948]
 position = Vector2(489.47595, 443.43292)
 texture = ExtResource("30_1qhw7")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop73" type="Sprite2D" parent="World/Props" unique_id=55802522]
+[node name="Prop73" type="Sprite2D" parent="World/Props" unique_id=1518574529]
 position = Vector2(937.5139, 389.66794)
 texture = ExtResource("31_2trln")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop74" type="Sprite2D" parent="World/Props" unique_id=792342763]
+[node name="Prop74" type="Sprite2D" parent="World/Props" unique_id=444629732]
 position = Vector2(904.65424, 397.36118)
 texture = ExtResource("32_tkajd")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop75" type="Sprite2D" parent="World/Props" unique_id=1320531068]
+[node name="Prop75" type="Sprite2D" parent="World/Props" unique_id=2000283680]
 position = Vector2(1115.6976, 373.52005)
 texture = ExtResource("33_d2kdu")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop76" type="Sprite2D" parent="World/Props" unique_id=2058009924]
+[node name="Prop76" type="Sprite2D" parent="World/Props" unique_id=1934431551]
 position = Vector2(1105.9935, 602.705)
 texture = ExtResource("29_s7ont")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop77" type="Sprite2D" parent="World/Props" unique_id=1482222406]
+[node name="Prop77" type="Sprite2D" parent="World/Props" unique_id=746499693]
 position = Vector2(289.92163, 19.868786)
 texture = ExtResource("31_2trln")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop78" type="Sprite2D" parent="World/Props" unique_id=333958809]
+[node name="Prop78" type="Sprite2D" parent="World/Props" unique_id=178660220]
 position = Vector2(96.79945, 14.833675)
 texture = ExtResource("31_2trln")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop79" type="Sprite2D" parent="World/Props" unique_id=1619803238]
+[node name="Prop79" type="Sprite2D" parent="World/Props" unique_id=804165746]
 position = Vector2(945.2943, 300.85263)
 texture = ExtResource("31_2trln")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop80" type="Sprite2D" parent="World/Props" unique_id=1986747847]
+[node name="Prop80" type="Sprite2D" parent="World/Props" unique_id=1457032165]
 position = Vector2(198.98206, 363.62494)
 texture = ExtResource("32_tkajd")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop81" type="Sprite2D" parent="World/Props" unique_id=1871564893]
+[node name="Prop81" type="Sprite2D" parent="World/Props" unique_id=560954590]
 position = Vector2(27.529314, 134.70157)
 texture = ExtResource("32_tkajd")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop82" type="Sprite2D" parent="World/Props" unique_id=1521967250]
+[node name="Prop82" type="Sprite2D" parent="World/Props" unique_id=783483197]
 position = Vector2(756.9657, 633.47327)
 texture = ExtResource("29_s7ont")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop83" type="Sprite2D" parent="World/Props" unique_id=1656406942]
+[node name="Prop83" type="Sprite2D" parent="World/Props" unique_id=2069602301]
 position = Vector2(913.1948, 13.429796)
 texture = ExtResource("30_1qhw7")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop84" type="Sprite2D" parent="World/Props" unique_id=1817006923]
+[node name="Prop84" type="Sprite2D" parent="World/Props" unique_id=1826470158]
 position = Vector2(1047.8063, 634.67474)
 texture = ExtResource("30_1qhw7")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop85" type="Sprite2D" parent="World/Props" unique_id=1518139377]
+[node name="Prop85" type="Sprite2D" parent="World/Props" unique_id=132234797]
 position = Vector2(26.172106, 251.28131)
 texture = ExtResource("34_1y0aa")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop86" type="Sprite2D" parent="World/Props" unique_id=695430286]
+[node name="Prop86" type="Sprite2D" parent="World/Props" unique_id=453256229]
 position = Vector2(872.6342, 628.534)
 texture = ExtResource("34_1y0aa")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop87" type="Sprite2D" parent="World/Props" unique_id=802506052]
+[node name="Prop87" type="Sprite2D" parent="World/Props" unique_id=451426405]
 position = Vector2(1112.1008, 207.29224)
 texture = ExtResource("34_1y0aa")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop88" type="Sprite2D" parent="World/Props" unique_id=1173751643]
+[node name="Prop88" type="Sprite2D" parent="World/Props" unique_id=279877404]
 position = Vector2(968.0126, 629.6465)
 texture = ExtResource("35_4kxg8")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop89" type="Sprite2D" parent="World/Props" unique_id=789163828]
+[node name="Prop89" type="Sprite2D" parent="World/Props" unique_id=1444889091]
 position = Vector2(928.51654, 162.2641)
 texture = ExtResource("36_obmpx")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop90" type="Sprite2D" parent="World/Props" unique_id=1867390483]
+[node name="Prop90" type="Sprite2D" parent="World/Props" unique_id=1633710731]
 position = Vector2(37.205444, 370.8162)
 texture = ExtResource("35_4kxg8")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop91" type="Sprite2D" parent="World/Props" unique_id=2030481165]
+[node name="Prop91" type="Sprite2D" parent="World/Props" unique_id=400827099]
 position = Vector2(27.346703, 621.67206)
 texture = ExtResource("34_1y0aa")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Prop92" type="Sprite2D" parent="World/Props" unique_id=262391622]
+[node name="Prop92" type="Sprite2D" parent="World/Props" unique_id=579811465]
 position = Vector2(1036.3511, 21.12324)
 texture = ExtResource("35_4kxg8")
 script = ExtResource("8_wvd1v")
 base_offset = 14.0
 
-[node name="Doorways" type="Node2D" parent="." unique_id=171440599]
+[node name="Doorways" type="Node2D" parent="." unique_id=2100393425]
 
-[node name="ToPrev" type="Area2D" parent="Doorways" unique_id=1097977929]
+[node name="ToPrev" type="Area2D" parent="Doorways" unique_id=52491679]
 position = Vector2(220, 1284)
 script = ExtResource("37_e4eb7")
 target_scene = "res://scenes/Desert4.tscn"
 spawn_point = "FromNext"
 locked_lines = ""
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/ToPrev" unique_id=41766304]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/ToPrev" unique_id=938909119]
 shape = SubResource("RectangleShape2D_d3sxb")
 
-[node name="ToNext" type="Area2D" parent="Doorways" unique_id=1046147701]
+[node name="ToNext" type="Area2D" parent="Doorways" unique_id=2126572684]
 position = Vector2(2292, 220)
 script = ExtResource("37_e4eb7")
 target_scene = "res://scenes/Desert6.tscn"
@@ -996,43 +996,43 @@ spawn_point = "FromPrev"
 arrival_facing = "right"
 locked_lines = ""
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/ToNext" unique_id=1886003254]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/ToNext" unique_id=1201063849]
 shape = SubResource("RectangleShape2D_2agd1")
 
-[node name="Spawns" type="Node2D" parent="." unique_id=887782738]
+[node name="Spawns" type="Node2D" parent="." unique_id=1950353447]
 
-[node name="FromPrev" type="Marker2D" parent="Spawns" unique_id=1820790978]
+[node name="FromPrev" type="Marker2D" parent="Spawns" unique_id=158062756]
 position = Vector2(220, 1196)
 
-[node name="FromNext" type="Marker2D" parent="Spawns" unique_id=1539213691]
+[node name="FromNext" type="Marker2D" parent="Spawns" unique_id=515107018]
 position = Vector2(2214, 220)
 
-[node name="Encounters" type="Node" parent="." unique_id=1464065038]
+[node name="Encounters" type="Node" parent="." unique_id=921304654]
 script = ExtResource("38_0m76t")
 enemy_pool = Array[ExtResource("39_q0pex")]([ExtResource("40_gpwnf")])
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1554428275]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=151518668]
 stream = ExtResource("41_ybsqg")
 volume_db = -10.0
 script = ExtResource("42_wvkwm")
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=520989119 groups=["player"]]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1130826980 groups=["player"]]
 position = Vector2(220, 1196)
 motion_mode = 1
 script = ExtResource("43_f7vf5")
 bounds = Rect2(0, 0, 2304, 1296)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1786299191]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=402475182]
 texture_filter = 1
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("44_sx56n")
 animation = &"idle_down"
 
-[node name="Feet" type="CollisionShape2D" parent="Player" unique_id=52671335]
+[node name="Feet" type="CollisionShape2D" parent="Player" unique_id=1113803504]
 position = Vector2(0, 26)
 shape = SubResource("RectangleShape2D_feet")
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=859373736]
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=953689680]
 limit_left = 0
 limit_top = 0
 limit_right = 2304

@@ -16,6 +16,10 @@ const FEET_OFFSET := 30.0
 var can_move := true
 ## Multiplies speed; set by the ground underfoot (e.g. MudPatch).
 var speed_scale := 1.0
+## True while standing on slippery ice (set by IcePatch).
+var on_ice := false
+## The direction the player is sliding on ice, or zero when not sliding.
+var slide_direction := Vector2.ZERO
 ## "down", "up", "left" or "right"; picks which idle/walk animation plays.
 var facing := "down"
 
@@ -56,8 +60,18 @@ func _physics_process(_delta: float) -> void:
 	var direction := Vector2.ZERO
 	if can_move:
 		direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	# On ice, the first step sets a slide that carries on until the player leaves the ice.
+	if not on_ice or not can_move:
+		slide_direction = Vector2.ZERO
+	elif slide_direction == Vector2.ZERO:
+		slide_direction = direction
+	if slide_direction != Vector2.ZERO:
+		direction = slide_direction
 	velocity = direction * speed * speed_scale
 	move_and_slide()
+	# Bumping into something stops the slide, so the player can push off another way.
+	if slide_direction != Vector2.ZERO and get_real_velocity().length() < speed * 0.1:
+		slide_direction = Vector2.ZERO
 
 	var margin := Vector2(screen_margin, screen_margin)
 	global_position = global_position.clamp(bounds.position + margin, bounds.end - margin)

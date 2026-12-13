@@ -1,0 +1,447 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/mountain_boss.gd" id="1_85cbk"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/cryogenic_vulture.tres" id="2_sdwby"]
+[ext_resource type="Texture2D" path="res://assets/images/Ice.png" id="3_jh7kr"]
+[ext_resource type="Texture2D" path="res://assets/images/SnowyCliffs.png" id="4_bfrgp"]
+[ext_resource type="Texture2D" path="res://assets/images/MountainPlants,TreesAndOther.png" id="5_oedjv"]
+[ext_resource type="Script" path="res://scripts/depth_sort.gd" id="6_asbjq"]
+[ext_resource type="Script" path="res://scripts/scene_door.gd" id="7_t23sy"]
+[ext_resource type="Texture2D" path="res://assets/sprites/battle/cryogenic_vulture.png" id="8_gt2ky"]
+[ext_resource type="Script" path="res://scripts/chapter1_story_interactable.gd" id="9_ypxph"]
+[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Overworld.ogg" id="10_e5gnp"]
+[ext_resource type="Script" path="res://scripts/scene_music.gd" id="11_g3n0q"]
+[ext_resource type="Script" path="res://scripts/overworld_player.gd" id="12_yw01b"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="13_y6n6v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_od53x"]
+size = Vector2(576, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3jgei"]
+size = Vector2(62, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qpw7s"]
+size = Vector2(62, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_noeeu"]
+size = Vector2(62, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ca5ar"]
+size = Vector2(11.2, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tvh8p"]
+size = Vector2(11.2, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vnkeu"]
+size = Vector2(11.2, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8tg3i"]
+size = Vector2(11.2, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p5f71"]
+size = Vector2(11.2, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pgv05"]
+size = Vector2(11.2, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pmuhn"]
+size = Vector2(11.2, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ih5ld"]
+size = Vector2(11.2, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mrvwb"]
+size = Vector2(11.2, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cbpg1"]
+size = Vector2(11.2, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cteee"]
+size = Vector2(11.2, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p56fr"]
+size = Vector2(11.2, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fmp83"]
+atlas = ExtResource("5_oedjv")
+region = Rect2(0, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kru2h"]
+atlas = ExtResource("5_oedjv")
+region = Rect2(32, 48, 16, 16)
+
+[sub_resource type="Gradient" id="Gradient_hgqf4"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_t151p"]
+gradient = SubResource("Gradient_hgqf4")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_rbu35"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tgdq7"]
+gradient = SubResource("Gradient_rbu35")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_cp44p"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bae1e"]
+gradient = SubResource("Gradient_cp44p")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_7dyd7"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kkvy5"]
+gradient = SubResource("Gradient_7dyd7")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c6ak5"]
+size = Vector2(40, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oqpxs"]
+size = Vector2(100, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
+size = Vector2(20, 8)
+
+[node name="MountainBoss" type="Node2D" unique_id=1795388253]
+script = ExtResource("1_85cbk")
+boss_stats = ExtResource("2_sdwby")
+
+[node name="World" type="Node2D" parent="." unique_id=2015892115]
+scale = Vector2(2, 2)
+
+[node name="Ground" type="Node2D" parent="World" unique_id=83446698]
+
+[node name="Snow" type="NinePatchRect" parent="World/Ground" unique_id=141613257]
+offset_right = 576.0
+offset_bottom = 324.0
+texture = ExtResource("3_jh7kr")
+region_rect = Rect2(48, 32, 16, 16)
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="BackWall" type="NinePatchRect" parent="World/Ground" unique_id=696347243]
+offset_right = 576.0
+offset_bottom = 72.0
+texture = ExtResource("4_bfrgp")
+region_rect = Rect2(48, 28, 32, 16)
+patch_margin_left = 6
+patch_margin_right = 6
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="CrevasseDark0" type="ColorRect" parent="World/Ground" unique_id=261968783]
+offset_left = 116.0
+offset_top = 116.0
+offset_right = 174.0
+offset_bottom = 164.0
+mouse_filter = 2
+color = Color(0.08, 0.1, 0.16, 1)
+
+[node name="Crevasse0" type="NinePatchRect" parent="World/Ground" unique_id=220769803]
+offset_left = 110.0
+offset_top = 110.0
+offset_right = 180.0
+offset_bottom = 170.0
+texture = ExtResource("4_bfrgp")
+region_rect = Rect2(0, 0, 48, 64)
+patch_margin_left = 12
+patch_margin_top = 28
+patch_margin_right = 12
+patch_margin_bottom = 12
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="CrevasseDark1" type="ColorRect" parent="World/Ground" unique_id=1193882610]
+offset_left = 116.0
+offset_top = 236.0
+offset_right = 174.0
+offset_bottom = 284.0
+mouse_filter = 2
+color = Color(0.08, 0.1, 0.16, 1)
+
+[node name="Crevasse1" type="NinePatchRect" parent="World/Ground" unique_id=1241505767]
+offset_left = 110.0
+offset_top = 230.0
+offset_right = 180.0
+offset_bottom = 290.0
+texture = ExtResource("4_bfrgp")
+region_rect = Rect2(0, 0, 48, 64)
+patch_margin_left = 12
+patch_margin_top = 28
+patch_margin_right = 12
+patch_margin_bottom = 12
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="CrevasseDark2" type="ColorRect" parent="World/Ground" unique_id=1907836028]
+offset_left = 326.0
+offset_top = 236.0
+offset_right = 384.0
+offset_bottom = 284.0
+mouse_filter = 2
+color = Color(0.08, 0.1, 0.16, 1)
+
+[node name="Crevasse2" type="NinePatchRect" parent="World/Ground" unique_id=458615413]
+offset_left = 320.0
+offset_top = 230.0
+offset_right = 390.0
+offset_bottom = 290.0
+texture = ExtResource("4_bfrgp")
+region_rect = Rect2(0, 0, 48, 64)
+patch_margin_left = 12
+patch_margin_top = 28
+patch_margin_right = 12
+patch_margin_bottom = 12
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="Collision" type="StaticBody2D" parent="World" unique_id=2112476811]
+
+[node name="BackWall" type="CollisionShape2D" parent="World/Collision" unique_id=1299285651]
+position = Vector2(288, 36)
+shape = SubResource("RectangleShape2D_od53x")
+
+[node name="Crevasse0_110" type="CollisionShape2D" parent="World/Collision" unique_id=646054795]
+position = Vector2(145, 140)
+shape = SubResource("RectangleShape2D_3jgei")
+
+[node name="Crevasse1_230" type="CollisionShape2D" parent="World/Collision" unique_id=596923672]
+position = Vector2(145, 260)
+shape = SubResource("RectangleShape2D_qpw7s")
+
+[node name="Crevasse2_230" type="CollisionShape2D" parent="World/Collision" unique_id=391957709]
+position = Vector2(355, 260)
+shape = SubResource("RectangleShape2D_noeeu")
+
+[node name="Prop3" type="CollisionShape2D" parent="World/Collision" unique_id=1349531335]
+position = Vector2(187.9733, 215.22499)
+shape = SubResource("RectangleShape2D_ca5ar")
+
+[node name="Prop4" type="CollisionShape2D" parent="World/Collision" unique_id=259443104]
+position = Vector2(276.4176, 224.00789)
+shape = SubResource("RectangleShape2D_tvh8p")
+
+[node name="Prop5" type="CollisionShape2D" parent="World/Collision" unique_id=1289547638]
+position = Vector2(462.69495, 140.02461)
+shape = SubResource("RectangleShape2D_vnkeu")
+
+[node name="Prop6" type="CollisionShape2D" parent="World/Collision" unique_id=1625241540]
+position = Vector2(548.4216, 176.67107)
+shape = SubResource("RectangleShape2D_8tg3i")
+
+[node name="Prop7" type="CollisionShape2D" parent="World/Collision" unique_id=161403810]
+position = Vector2(198.05229, 252.00688)
+shape = SubResource("RectangleShape2D_p5f71")
+
+[node name="Prop8" type="CollisionShape2D" parent="World/Collision" unique_id=1998403972]
+position = Vector2(277.01453, 201.28685)
+shape = SubResource("RectangleShape2D_pgv05")
+
+[node name="Prop9" type="CollisionShape2D" parent="World/Collision" unique_id=912870401]
+position = Vector2(519.46875, 244.46829)
+shape = SubResource("RectangleShape2D_pmuhn")
+
+[node name="Prop10" type="CollisionShape2D" parent="World/Collision" unique_id=1100934121]
+position = Vector2(76.78186, 292.9797)
+shape = SubResource("RectangleShape2D_ih5ld")
+
+[node name="Prop11" type="CollisionShape2D" parent="World/Collision" unique_id=1696148222]
+position = Vector2(554.318, 120.56096)
+shape = SubResource("RectangleShape2D_mrvwb")
+
+[node name="Prop12" type="CollisionShape2D" parent="World/Collision" unique_id=285447107]
+position = Vector2(84.858345, 109.13255)
+shape = SubResource("RectangleShape2D_cbpg1")
+
+[node name="Prop13" type="CollisionShape2D" parent="World/Collision" unique_id=1693377377]
+position = Vector2(425.46597, 289.22034)
+shape = SubResource("RectangleShape2D_cteee")
+
+[node name="Prop14" type="CollisionShape2D" parent="World/Collision" unique_id=1549076043]
+position = Vector2(29.3364, 100.92988)
+shape = SubResource("RectangleShape2D_p56fr")
+
+[node name="IceAreas" type="Node2D" parent="World" unique_id=1473273674]
+
+[node name="Props" type="Node2D" parent="World" unique_id=1636178937]
+
+[node name="Prop3" type="Sprite2D" parent="World/Props" unique_id=1900684564]
+position = Vector2(187.9733, 210.22499)
+texture = SubResource("AtlasTexture_fmp83")
+script = ExtResource("6_asbjq")
+base_offset = 14.0
+
+[node name="Prop4" type="Sprite2D" parent="World/Props" unique_id=109634590]
+position = Vector2(276.4176, 219.00789)
+texture = SubResource("AtlasTexture_kru2h")
+script = ExtResource("6_asbjq")
+base_offset = 14.0
+
+[node name="Prop5" type="Sprite2D" parent="World/Props" unique_id=1454124397]
+position = Vector2(462.69495, 135.02461)
+texture = SubResource("AtlasTexture_fmp83")
+script = ExtResource("6_asbjq")
+base_offset = 14.0
+
+[node name="Prop6" type="Sprite2D" parent="World/Props" unique_id=384093448]
+position = Vector2(548.4216, 171.67107)
+texture = SubResource("AtlasTexture_kru2h")
+script = ExtResource("6_asbjq")
+base_offset = 14.0
+
+[node name="Prop7" type="Sprite2D" parent="World/Props" unique_id=1985123364]
+position = Vector2(198.05229, 247.00688)
+texture = SubResource("AtlasTexture_fmp83")
+script = ExtResource("6_asbjq")
+base_offset = 14.0
+
+[node name="Prop8" type="Sprite2D" parent="World/Props" unique_id=1159177892]
+position = Vector2(277.01453, 196.28685)
+texture = SubResource("AtlasTexture_fmp83")
+script = ExtResource("6_asbjq")
+base_offset = 14.0
+
+[node name="Prop9" type="Sprite2D" parent="World/Props" unique_id=1223841971]
+position = Vector2(519.46875, 239.46829)
+texture = SubResource("AtlasTexture_fmp83")
+script = ExtResource("6_asbjq")
+base_offset = 14.0
+
+[node name="Prop10" type="Sprite2D" parent="World/Props" unique_id=34186555]
+position = Vector2(76.78186, 287.9797)
+texture = SubResource("AtlasTexture_fmp83")
+script = ExtResource("6_asbjq")
+base_offset = 14.0
+
+[node name="Prop11" type="Sprite2D" parent="World/Props" unique_id=1091599204]
+position = Vector2(554.318, 115.56096)
+texture = SubResource("AtlasTexture_fmp83")
+script = ExtResource("6_asbjq")
+base_offset = 14.0
+
+[node name="Prop12" type="Sprite2D" parent="World/Props" unique_id=1910350692]
+position = Vector2(84.858345, 104.13255)
+texture = SubResource("AtlasTexture_fmp83")
+script = ExtResource("6_asbjq")
+base_offset = 14.0
+
+[node name="Prop13" type="Sprite2D" parent="World/Props" unique_id=261293322]
+position = Vector2(425.46597, 284.22034)
+texture = SubResource("AtlasTexture_fmp83")
+script = ExtResource("6_asbjq")
+base_offset = 14.0
+
+[node name="Prop14" type="Sprite2D" parent="World/Props" unique_id=948297245]
+position = Vector2(29.3364, 95.92988)
+texture = SubResource("AtlasTexture_kru2h")
+script = ExtResource("6_asbjq")
+base_offset = 14.0
+
+[node name="Lights" type="Node2D" parent="World" unique_id=1278266094]
+
+[node name="Light15" type="PointLight2D" parent="World/Lights" unique_id=1418154916]
+position = Vector2(430, 165)
+color = Color(0.5, 0.85, 1, 1)
+energy = 0.8
+texture = SubResource("GradientTexture2D_t151p")
+texture_scale = 1.2
+
+[node name="Light16" type="PointLight2D" parent="World/Lights" unique_id=1947718701]
+position = Vector2(150, 140)
+color = Color(0.5, 0.85, 1, 1)
+energy = 0.5
+texture = SubResource("GradientTexture2D_tgdq7")
+texture_scale = 0.6
+
+[node name="Light17" type="PointLight2D" parent="World/Lights" unique_id=527408287]
+position = Vector2(360, 260)
+color = Color(0.5, 0.85, 1, 1)
+energy = 0.5
+texture = SubResource("GradientTexture2D_bae1e")
+texture_scale = 0.6
+
+[node name="Light18" type="PointLight2D" parent="World/Lights" unique_id=1440746608]
+position = Vector2(60, 280)
+color = Color(0.5, 0.85, 1, 1)
+energy = 0.5
+texture = SubResource("GradientTexture2D_kkvy5")
+texture_scale = 0.6
+
+[node name="Doorways" type="Node2D" parent="." unique_id=811571783]
+
+[node name="ToPrev" type="Area2D" parent="Doorways" unique_id=1036961475]
+position = Vector2(12, 352)
+script = ExtResource("7_t23sy")
+target_scene = "res://scenes/Mountain6.tscn"
+spawn_point = "FromNext"
+arrival_facing = "left"
+locked_lines = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/ToPrev" unique_id=1969726059]
+shape = SubResource("RectangleShape2D_c6ak5")
+
+[node name="Spawns" type="Node2D" parent="." unique_id=725168825]
+
+[node name="FromPrev" type="Marker2D" parent="Spawns" unique_id=1292210220]
+position = Vector2(90, 352)
+
+[node name="Boss" type="Sprite2D" parent="." unique_id=620033684]
+position = Vector2(860, 320)
+scale = Vector2(2.4, 2.4)
+texture = ExtResource("8_gt2ky")
+flip_h = true
+script = ExtResource("6_asbjq")
+base_offset = 70.0
+
+[node name="Talk" type="Node2D" parent="Boss" unique_id=238177931]
+position = Vector2(0, 26)
+script = ExtResource("9_ypxph")
+kind = "cryogenic_vulture"
+
+[node name="BossCollision" type="StaticBody2D" parent="." unique_id=107441863]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BossCollision" unique_id=1506092544]
+position = Vector2(860, 377)
+shape = SubResource("RectangleShape2D_oqpxs")
+
+[node name="Mood" type="CanvasModulate" parent="." unique_id=940884400]
+color = Color(0.5, 0.56, 0.7, 1)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1153814268]
+stream = ExtResource("10_e5gnp")
+volume_db = -10.0
+script = ExtResource("11_g3n0q")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1393767052 groups=["player"]]
+position = Vector2(90, 352)
+motion_mode = 1
+script = ExtResource("12_yw01b")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1999970277]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("13_y6n6v")
+animation = &"idle_down"
+
+[node name="Feet" type="CollisionShape2D" parent="Player" unique_id=413346459]
+position = Vector2(0, 26)
+shape = SubResource("RectangleShape2D_feet")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1708249220]
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 648
