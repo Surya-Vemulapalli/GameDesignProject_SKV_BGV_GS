@@ -1,4 +1,4 @@
-# Godot 4.2+ specific ignores
+﻿# Godot 4.2+ specific ignores
 ~*.dll
 
 # Godot 4+ specific ignores
@@ -25,7 +25,126 @@ mono_crash.*.json
 # *.pck
 .DS_Store
 
-# Local debug story-point menu (F1), kept out of the repo for now
+# Local-only Godot settings
 override.cfg
-scripts/debug_menu.gd
-scripts/debug_menu.gd.uid
+
+# Downloaded asset packs (or parts of them) that no scene uses yet. They stay on disk
+# locally; un-ignore a file when a scene starts using it.
+assets/images/mountains version (1)/
+assets/images/swamp version (1)/
+assets/images/AssetPack/AssetPack/4DirectionIdle.png
+assets/images/AssetPack/AssetPack/4DirectionIdle.png.import
+assets/images/AssetPack/AssetPack/4DirectionWalk.png
+assets/images/AssetPack/AssetPack/4DirectionWalk.png.import
+assets/images/AssetPack/AssetPack/Cliff.png
+assets/images/AssetPack/AssetPack/Cliff.png.import
+assets/images/AssetPack/AssetPack/Decorations.png
+assets/images/AssetPack/AssetPack/Decorations.png.import
+assets/images/AssetPack/AssetPack/FullTileset.png
+assets/images/AssetPack/AssetPack/FullTileset.png.import
+assets/images/AssetPack/AssetPack/Ground.png
+assets/images/AssetPack/AssetPack/Ground.png.import
+assets/images/AssetPack/AssetPack/Tree.png
+assets/images/AssetPack/AssetPack/Tree.png.import
+assets/images/AssetPack/AssetPack/TreeStump.png
+assets/images/AssetPack/AssetPack/TreeStump.png.import
+assets/images/AssetPack/AssetPack/TreeWihoutLeaves.png
+assets/images/AssetPack/AssetPack/TreeWihoutLeaves.png.import
+assets/images/desert tileset/cobbled_sandstone_extra.png
+assets/images/desert tileset/cobbled_sandstone_extra.png.import
+assets/images/desert tileset/cobbled_sandstone_to_land.png
+assets/images/desert tileset/cobbled_sandstone_to_land.png.import
+assets/images/desert tileset/decor_iris1.png
+assets/images/desert tileset/decor_iris1.png.import
+assets/images/desert tileset/decor_iris7.png
+assets/images/desert tileset/decor_iris7.png.import
+assets/images/desert tileset/dry_dirt_extra.png
+assets/images/desert tileset/dry_dirt_extra.png.import
+assets/images/desert tileset/dry_dirt_to_land.png
+assets/images/desert tileset/dry_dirt_to_land.png.import
+assets/images/desert tileset/dry_dirt_to_water.png
+assets/images/desert tileset/dry_dirt_to_water.png.import
+assets/images/desert tileset/sand_extra.png
+assets/images/desert tileset/sand_extra.png.import
+assets/images/desert tileset/sand_to_land.png
+assets/images/desert tileset/sand_to_land.png.import
+assets/images/desert tileset/sandstone_extra.png
+assets/images/desert tileset/sandstone_extra.png.import
+assets/images/desert tileset/sandstone_to_land.png
+assets/images/desert tileset/sandstone_to_land.png.import
+assets/images/desert tileset/sandstone_to_water.png
+assets/images/desert tileset/sandstone_to_water.png.import
+assets/images/desert tileset/slate_extra.png
+assets/images/desert tileset/slate_extra.png.import
+assets/images/desert tileset/slate_to_land.png
+assets/images/desert tileset/slate_to_land.png.import
+assets/images/desert tileset/slate_to_water.png
+assets/images/desert tileset/slate_to_water.png.import
+assets/images/DesertTomb_FreeSampler/icons/ankh.png
+assets/images/DesertTomb_FreeSampler/icons/ankh.png.import
+assets/images/DesertTomb_FreeSampler/icons/coin.png
+assets/images/DesertTomb_FreeSampler/icons/coin.png.import
+assets/images/DesertTomb_FreeSampler/icons/eye_of_horus.png
+assets/images/DesertTomb_FreeSampler/icons/eye_of_horus.png.import
+assets/images/DesertTomb_FreeSampler/icons/gem.png
+assets/images/DesertTomb_FreeSampler/icons/gem.png.import
+assets/images/DesertTomb_FreeSampler/icons/scimitar.png
+assets/images/DesertTomb_FreeSampler/icons/scimitar.png.import
+assets/images/DesertTomb_FreeSampler/README.txt
+assets/images/DesertTomb_FreeSampler/README.txt.import
+assets/images/DesertTomb_FreeSampler/tiles/palm_tree.png
+assets/images/DesertTomb_FreeSampler/tiles/palm_tree.png.import
+assets/images/DesertTomb_FreeSampler/tiles/sand_floor.png
+assets/images/DesertTomb_FreeSampler/tiles/sand_floor.png.import
+assets/images/House_1_Wood_Base_Blue.png
+assets/images/House_1_Wood_Base_Blue.png.import
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Cloudywater_Jungle.png
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Cloudywater_Jungle.png.import
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Deepwater_Jungle.png
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Deepwater_Jungle.png.import
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Deepwater_Square.png
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Deepwater_Square.png.import
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Floor_1_Grass.png
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Floor_1_Grass.png.import
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Floor_1_Soil.png
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Floor_1_Soil.png.import
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Floor_2_Grass.png
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Floor_2_Grass.png.import
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Floor_2_Soil.png
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Floor_2_Soil.png.import
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Floor_3_Grass.png
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Floor_3_Grass.png.import
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Floor_3_Soil.png
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Floor_3_Soil.png.import
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Roof_1_Moss.png
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Roof_1_Moss.png.import
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Roof_2_Moss.png
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Roof_2_Moss.png.import
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_ShadowRoof_1_Moss.png
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_ShadowRoof_1_Moss.png.import
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_ShadowRoof_2_Moss.png
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_ShadowRoof_2_Moss.png.import
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Wall_1_Moss.png
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Wall_1_Moss.png.import
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Wall_2_Moss.png
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Wall_2_Moss.png.import
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Water_Square.png
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Water_Square.png.import
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Water_Square_Effectofdepth_Jungle.png
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Water_Square_Effectofdepth_Jungle.png.import
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Waterfall_White.png
+assets/images/Kaz_Togo_Jungle/\[KT\]AUTOTILE_Package_Jungle/\[KT\]AUTOTILE_Waterfall_White.png.import
+assets/images/mountains-tileset.png
+assets/images/mountains-tileset.png.import
+assets/images/Mountain-Tileset.aseprite
+assets/images/Mountain-Tileset.aseprite.import
+assets/images/Path_Middle.png
+assets/images/Path_Middle.png.import
+assets/images/Path_Tile.png
+assets/images/Path_Tile.png.import
+assets/images/town/House_Hay_4_Purple.png
+assets/images/town/House_Hay_4_Purple.png.import
+assets/images/Water_Middle.png
+assets/images/Water_Middle.png.import
+assets/images/Water_Tile.png
+assets/images/Water_Tile.png.import
