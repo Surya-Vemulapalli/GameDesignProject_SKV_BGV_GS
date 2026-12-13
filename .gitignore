@@ -25,7 +25,5 @@ mono_crash.*.json
 # *.pck
 .DS_Store
 
-# Local debug story-point menu (F1), kept out of the repo for now
+# Local-only Godot settings
 override.cfg
-scripts/debug_menu.gd
-scripts/debug_menu.gd.uid
