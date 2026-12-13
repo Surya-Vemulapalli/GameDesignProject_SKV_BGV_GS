@@ -292,11 +292,11 @@ shape = SubResource("RectangleShape2D_town_school")
 [node name="SchoolSign" type="Label" parent="Chapter1Town/SchoolGroup" unique_id=1446448400]
 z_index = 530
 z_as_relative = false
-offset_left = 1775.0
-offset_top = 530.0
-offset_right = 1775.0
-offset_bottom = 530.0
-theme_override_colors/font_color = Color(1, 0.945098, 0.721569, 1)
+offset_left = 1683.0
+offset_top = 367.0
+offset_right = 1773.0
+offset_bottom = 394.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("tiny5_font")
 theme_override_font_sizes/font_size = 24
 text = "SCHOOL"

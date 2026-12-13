@@ -14,7 +14,6 @@ script = ExtResource("stats")
 character_id = &"criminal_henchman_yellow"
 display_name = "Henchman"
 texture = SubResource("portrait")
-battle_flip_h = false
 max_hp = 150
 max_mp = 12
 offense = 55
