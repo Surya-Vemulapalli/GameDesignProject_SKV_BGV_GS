@@ -14,8 +14,8 @@ class_name Chapter2Intro
 ## 7. In the basement (FatDudeBasement.tscn) Harold, the old man who owns them, is beating them.
 ##    Kelly goes up to him, and Kelly, Crystowl and Bramble fight him together (Chapter2Basement);
 ##    afterwards the pair join Kelly.
-## 8. When Kelly leaves Harold's house, Torchy calls: there's a hostile takeover in Remi Town.
-##    Part 2 is not built yet.
+## 8. Torchy calls about a criminal group in Remi Town. Kelly meets Oozui, Torchy, and Laminar,
+##    then confronts the group's electric boss at their burning base.
 ## Chapter 1's flags stay set; while Chapter 2 is active, Chapter1Intro hands character
 ## behaviour to this file.
 
@@ -43,6 +43,11 @@ const FAT_DUDE := preload("res://assets/battle/enemies/fat_dude.tres")
 const SQUAD_JOINED := "ch2_crystowl_bramble_joined"
 ## Set after Torchy's call about the hostile takeover in Remi Town (on leaving Harold's house).
 const TORCHY_CALLED := "ch2_torchy_called"
+const P2_SLIME_MET := "ch2_p2_slime_met"
+const P2_TORCHY_MET := "ch2_p2_torchy_met"
+const P2_LIZARD_MET := "ch2_p2_lizard_met"
+const P2_BOSS_WON := "ch2_p2_boss_won"
+const P2_ENDING_DONE := "ch2_p2_ending_done"
 ## Everyone Kelly asks about the thefts. Each has an Npc with this npc_id in the Overworld.
 const TOWNSFOLK := ["neighbour_north", "neighbour_middle", "neighbour_south", "slime_vendor"]
 
@@ -133,12 +138,17 @@ const LINES := {
 	# Leaving Harold's house: Torchy calls Kelly.
 	"ch2_torchy_call": [
 		["Torchy", "Kelly! There's a hostile takeover going on in Remi Town!"],
-		["Kelly", "TODO: Kelly's reply."],
+		["Kelly", "I'm coming. We need to stop them before anyone else gets hurt."],
 	],
+	"ch2_p2_poison": [["Criminal", "You... poisoned me..."], ["Oozui", "I did. They were forcing me to make poison for their crew."], ["Kelly", "Then help us stop them."], ["Oozui", "Gladly. Their base is burning already. Torchy must be there."]],
+	"ch2_p2_torchy": [["Torchy", "I set their hideout ablaze. They have been terrorizing this town for too long."], ["Kelly", "We need to get inside and stop their leader."], ["Torchy", "Then let's finish this together."]],
+	"ch2_p2_lizard": [["Laminar", "The boss gave me a place when nobody else would. I won't betray him."], ["Kelly", "He made you fight for him and poisoned people through Oozui. That's not loyalty; he's using you."], ["Laminar", "...You're right. I'll help you put an end to this."]],
+	"ch2_p2_finale": [["Criminal Leader", "You made it through the fire. Now feel the full force of my power!"], ["Kelly", "This ends now."]],
+	"ch2_p2_home": [["Michael", "Dad! You're back!"], ["Michelle", "Come play with us!"], ["Dahlia", "For a little while, let's just be together."], ["Kelly", "Of course. I love you all."]],
 	# After the fight: Crystowl and Bramble join Kelly.
 	"ch2_fat_dude_after": [
-		["Kelly", "TODO: Kelly talks to Crystowl and Bramble."],
-		["Crystowl", "TODO: Crystowl and Bramble decide to come with Kelly."],
+		["Kelly", "You're both safe now. You don't have to go back to him."],
+		["Crystowl", "We'll come with you. Thank you for standing up for us."],
 	],
 }
 
@@ -202,7 +212,12 @@ static func talk_to(npc: Node) -> void:
 ## The on-screen objective for the current step.
 static func objective() -> String:
 	if GameState.has_flag(TORCHY_CALLED):
-		return "Head to Remi Town. (Part 2 is not built yet.)"
+		if GameState.has_flag(P2_ENDING_DONE): return "CHAPTER 2 END"
+		if GameState.has_flag(P2_BOSS_WON): return "Go home to Dahlia and the kids."
+		if GameState.has_flag(P2_LIZARD_MET): return "Enter the burning base and confront its leader."
+		if GameState.has_flag(P2_TORCHY_MET): return "Find the lizardman inside the hideout."
+		if GameState.has_flag(P2_SLIME_MET): return "Find Torchy at the burning hideout."
+		return "Find the slime person near the poisoned criminal."
 	if GameState.has_flag(SQUAD_JOINED):
 		return "Leave Harold's house."
 	if GameState.has_flag(THIEVES_IN_HOUSE):
