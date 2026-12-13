@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/spritesheets/SWAMP TILESET 32x32.png" id="1_l3jxu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hvgpk"]
+atlas = ExtResource("1_l3jxu")
+region = Rect2(480, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_45oai"]
+atlas = ExtResource("1_l3jxu")
+region = Rect2(512, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ymh1"]
+atlas = ExtResource("1_l3jxu")
+region = Rect2(544, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w1ii1"]
+atlas = ExtResource("1_l3jxu")
+region = Rect2(576, 320, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hvgpk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_45oai")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ymh1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w1ii1")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 12.0
+}]

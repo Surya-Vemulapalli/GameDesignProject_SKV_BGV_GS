@@ -53,6 +53,8 @@ Sewer enemies: sewer bat, sewer rat, sludge snake, looties.
 
 There is no inventory or leveling up.
 
+Flinch: a battle effect that leaves the afflicted target unable to move. It only lasts for the turn it is inflicted, and only works if the target has not acted yet that turn (it is hit by a move that can cause flinching before its own move).
+
 ## Story
 The story below is the intended design. Use its characters, locations, and events when building scenes, dialogue, and fights. "You" and Kelly are used interchangeably: the player character is Kelly.
 
@@ -98,6 +100,32 @@ The lizardman is with the criminals and is brainwashed by the boss, the leader o
 
 Final boss of Chapter 2 P2: Unnamed Criminal Group leader (Electricity user)
 Area: Their burning base
+
+At the end of Chapter 2 P2, both of Kelly's kids fade away.
+
+### Chapter 3
+The sky becomes more pink at the beginning of Chapter 3. Kelly's kids faded away at the end of Chapter 2. Turns out, they are not the only people who faded away, many other people have faded away. In the beginning of Chapter 3, Kelly and Dahlia go to the town hall and meet with the other parents whose children also disappeared in that moment. There is a town council meeting where we discuss how to figure out what is causing this. So you and the squad all go to investigate. You first go through the jungle, then you go through the desert, then you go through the canyon, then through a swamp, then finally a snowy mountain. There, you will see a gap in each of them where you will investigate. Inside, there is a boss in each.
+
+Jungle boss: Lightning tapir
+Desert boss: Aquatic Scarab
+Canyon boss: Fiery Moth
+Swamp boss: Radioactive Fish
+Mountain Boss: Cryogenic Vulture
+
+You collect 5 treasures, one from each boss.
+
+Then when you go back to the town, you see that everyone died and there is a pile of magenta mist where the town is. There is a giant rift there and you see an ominous message where it says "ONCE YOU GO IN, YOU CAN NEVER COME BACK". You enter in with your squad. They, along with you, are the only ones left. You traverse through this area known as the null realm. There the enemies are incredibly strong.
+
+There is a mini-boss in the middle:
+
+Nightmare Dragon
+
+There you will find the cause of all of this. A mysterious creature that looks like a brain, but it seems to be equipped with military grade artillery. All of its attacks have a doubled chance to flinch Kelly.
+
+Final boss: Nexora
+Nexora has an attack called Short Circuit, which can cause flinching (10%). Because Nexora's attacks have a doubled chance to flinch Kelly, Short Circuit's flinch chance is 20% against Kelly and 10% against everyone else.
+
+Then after you defeat the boss, you see a bright colored door, and you and the party think they are going back to their fixed world, however, when they all enter the door, everyone but Kelly turns to dust and then Kelly is confronted with a voice right as he is fading away. The voice reveals the truth about this entire world, that none of this was real. This was all a dream he was having, and the reason why the dream is ending is that the real Kelly is right about to pass away and this entire dream sequence was happening as he was slowly dying from his wounds in battle. His friend wasn't the one who died in battle, he did. Jorgan betrayed the army and was the one who killed Kelly. Then the voice says to Kelly right when he is about to fade away "Goodbye Kelly". And there is a The End screen with Kelly's dead body.
 
 ## Battle System Integration
 Before creating or modifying encounters, read [docs/BATTLE_SYSTEM.md](docs/BATTLE_SYSTEM.md). It documents the shared scene and GameState handoff, party/enemy resources, sprite frame mappings, skill authoring, transitions, tests, and current limitations. Reuse this system rather than duplicating battle logic.

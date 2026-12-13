@@ -35,7 +35,8 @@ func _physics_process(_delta: float) -> void:
 	_last_position = _player.global_position
 	if "can_move" in _player and not _player.can_move:
 		return
-	_since_step += moved
+	var mud := MudPatch.under(_player)
+	_since_step += moved * (mud.encounter_multiplier if mud else 1.0)
 	while _since_step >= step_length:
 		_since_step -= step_length
 		_steps_remaining -= 1

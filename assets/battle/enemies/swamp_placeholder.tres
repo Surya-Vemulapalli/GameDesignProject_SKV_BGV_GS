@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FighterStats" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
+[ext_resource type="Texture2D" path="res://assets/sprites/battle/swamp_placeholder.png" id="portrait"]
+
+[resource]
+resource_name = "Swamp Placeholder"
+script = ExtResource("stats")
+character_id = &"swamp_placeholder"
+display_name = "Swamp Frog"
+texture = ExtResource("portrait")
+max_hp = 120
+max_mp = 0
+offense = 55
+defense = 35
+speed = 70
