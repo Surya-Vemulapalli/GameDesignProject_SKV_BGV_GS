@@ -26,6 +26,13 @@ extends Resource
 ## Higher speed acts earlier in each round.
 @export_range(1, 9999, 1) var speed: int = 5
 @export var skills: Array[Skill] = []
+## Bosses that change form as they lose HP: one battle texture per form, in order. The first form
+## shows at full HP; each later form takes over after another equal share of max HP is lost.
+@export var form_textures: Array[Texture2D] = []
+## The new move each form brings, in the same order as form_textures; earlier forms' moves stay.
+@export var form_skills: Array[Skill] = []
+## Multiplies this fighter's chance to flinch Kelly (Cortexa's attacks: 2).
+@export var flinch_kelly_multiplier := 1.0
 
 
 func get_stat_total() -> int:

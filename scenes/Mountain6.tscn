@@ -16,6 +16,7 @@
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="14_j06lo"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="15_jn5hk"]
 [ext_resource type="Resource" path="res://assets/battle/enemies/saber_tooth_sleopard.tres" id="sleopard_enc"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/ice_fox.tres" id="fox_enc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tu4c6"]
 atlas = ExtResource("4_fmf2t")
@@ -1528,7 +1529,7 @@ area_id = "mountain"
 
 [node name="Encounters" type="Node" parent="." unique_id=2054899954]
 script = ExtResource("9_v1e8j")
-enemy_pool = Array[ExtResource("10_n4mn8")]([ExtResource("11_5fll3"), ExtResource("sleopard_enc")])
+enemy_pool = Array[ExtResource("10_n4mn8")]([ExtResource("11_5fll3"), ExtResource("sleopard_enc"), ExtResource("fox_enc")])
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=54651652]
 stream = ExtResource("12_tok4x")

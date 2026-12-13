@@ -64,6 +64,7 @@
 [ext_resource type="Resource" path="res://assets/battle/enemies/toxizard.tres" id="toxizard_enc"]
 
 [ext_resource type="Resource" path="res://assets/battle/enemies/electric_camel.tres" id="camel_enc"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/desert_fox.tres" id="fox_enc"]
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_urspa"]
 size = Vector2(22.4, 6)
 
@@ -1914,7 +1915,7 @@ position = Vector2(1710, 500)
 
 [node name="Encounters" type="Node" parent="." unique_id=34015990]
 script = ExtResource("55_gvm2g")
-enemy_pool = Array[ExtResource("56_hseh6")]([ExtResource("57_8iegf"), ExtResource("toxizard_enc"), ExtResource("camel_enc")])
+enemy_pool = Array[ExtResource("56_hseh6")]([ExtResource("57_8iegf"), ExtResource("toxizard_enc"), ExtResource("camel_enc"), ExtResource("fox_enc")])
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1461669507]
 stream = ExtResource("58_6g7ne")

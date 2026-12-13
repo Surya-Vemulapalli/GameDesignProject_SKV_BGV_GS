@@ -17,6 +17,12 @@ var fortified := false
 var effects: Dictionary = {}
 var turn_effects: Dictionary = {}
 var effect_revision := 0
+## Set when hit by a flinching move before acting this round: this round's action is lost.
+var flinched := false
+## Whether this battler has taken its turn this round (flinch only works before that).
+var acted := false
+## The form (see FighterStats.form_textures) currently shown in battle.
+var shown_form := 0
 var sprite: AnimatedSprite2D
 var status_label: Label
 
@@ -40,6 +46,22 @@ func _init(p_stats: FighterStats, p_is_enemy: bool) -> void:
 
 func is_alive() -> bool:
 	return hp > 0
+
+
+## Which form this battler is in, from the share of HP lost (0 for fighters without forms).
+func form() -> int:
+	var count := stats.form_textures.size()
+	if count == 0:
+		return 0
+	return clampi((stats.max_hp - hp) * count / stats.max_hp, 0, count - 1)
+
+
+## Its skills plus the moves its forms so far have brought.
+func usable_skills() -> Array[Skill]:
+	var list: Array[Skill] = stats.skills.duplicate()
+	for i in mini(form() + 1, stats.form_skills.size()):
+		list.append(stats.form_skills[i])
+	return list
 
 
 ## Applies damage (halved while defending) and returns the amount taken.
@@ -89,16 +111,28 @@ func effective_stat(stat: String) -> float:
 	return stats.get(stat) * multiplier
 
 
-func apply_effect(skill: Skill) -> void:
+## Effects that cancel each other out: gaining one while the other is active removes both.
+const OPPOSITES := {"offense_up": "offense_down", "offense_down": "offense_up", "defense_up": "defense_down", "defense_down": "defense_up"}
+
+
+## Applies skill's effect. Returns the opposite effect it cancelled out ("" if none).
+func apply_effect(skill: Skill) -> String:
+	var cancelled := ""
 	match skill.effect:
 		"charge": charged = true
 		"counter": counter_ready = true
 		"fortify": fortified = true
-		"": return
+		"": return ""
 		_:
-			effect_revision += 1
-			effects[skill.effect] = {"strength": skill.effect_strength, "turns": skill.effect_turns, "revision": effect_revision}
+			var opposite: String = OPPOSITES.get(skill.effect, "")
+			if effects.has(opposite):
+				effects.erase(opposite)
+				cancelled = opposite
+			else:
+				effect_revision += 1
+				effects[skill.effect] = {"strength": skill.effect_strength, "turns": skill.effect_turns, "revision": effect_revision}
 	changed.emit()
+	return cancelled
 
 
 func begin_turn() -> void:

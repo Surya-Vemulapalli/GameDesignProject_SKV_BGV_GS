@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/null_realm.gd" id="1_realm"]
+[ext_resource type="Script" path="res://scripts/chapter3_objective.gd" id="2_objective"]
+[ext_resource type="Script" path="res://scripts/overworld_player.gd" id="3_player"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="4_frames"]
+[ext_resource type="Script" path="res://scripts/scene_door.gd" id="5_door"]
+[ext_resource type="Script" path="res://scripts/field_encounters.gd" id="10_enc"]
+[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="11_stats"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/corrupted_sewer_bat.tres" id="12_bat"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/corrupted_sewer_rat.tres" id="13_rat"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/corrupted_varkle.tres" id="14_varkle"]
+[ext_resource type="Texture2D" path="res://assets/images/town/House_Hay_1.png" id="d0"]
+[ext_resource type="Texture2D" path="res://assets/images/town/House_Hay_4_Brown.png" id="d2"]
+[ext_resource type="Texture2D" path="res://assets/images/town/House_Hay_3.png" id="d3"]
+[ext_resource type="Texture2D" path="res://assets/images/town/House_Hay_2.png" id="d4"]
+[ext_resource type="Texture2D" path="res://assets/images/Oak_Tree.png" id="d5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
+size = Vector2(20, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rift"]
+size = Vector2(70, 40)
+
+[node name="NullRealm7" type="Node2D"]
+script = ExtResource("1_realm")
+island = PackedVector2Array(4460, 960, 4460, 1640, 3600, 1800, 3200, 2200, 2700, 2500, 1900, 2500, 1400, 2000, 800, 1800, 500, 1200, 900, 600, 1800, 400, 2600, 700, 3200, 1000, 3800, 900)
+holes = Array[Rect2]([Rect2(1275, 950, 450, 300), Rect2(2475, 1255, 450, 330), Rect2(1923, 1757, 334, 144), Rect2(3622, 1371, 256, 161), Rect2(2089, 840, 268, 135), Rect2(1426, 1652, 224, 179)])
+debris = [[ExtResource("d0"), Vector2(3744, 402), 1.02, -19.2], [ExtResource("d2"), Vector2(2558, 441), 1.02, 17.8], [ExtResource("d2"), Vector2(3145, 2528), 0.91, 22.2], [ExtResource("d3"), Vector2(244, 2421), 0.81, 16.2], [ExtResource("d3"), Vector2(4458, 691), 0.87, 7.7], [ExtResource("d2"), Vector2(605, 605), 1.09, -14], [ExtResource("d5"), Vector2(3965, 2354), 0.8, -20.6], [ExtResource("d2"), Vector2(1057, 271), 0.88, -5.4], [ExtResource("d5"), Vector2(1029, 2386), 0.71, -6.9], [ExtResource("d4"), Vector2(3113, 50), 1.05, -11.3], [ExtResource("d4"), Vector2(2000, 231), 0.77, 1.2], [ExtResource("d2"), Vector2(402, 1494), 0.97, 22.7], [ExtResource("d0"), Vector2(103, 172), 1.14, 18.9], [ExtResource("d3"), Vector2(1555, 2473), 1.2, 12.1]]
+crystals = PackedVector2Array(673, 1076, 3939, 1691, 2341, 707, 3774, 1122, 3167, 2074, 1750, 2187, 2710, 1928, 786, 1605, 1314, 1857, 1781, 1514, 2634, 763, 2496, 2353, 1733, 859, 961, 1091, 1927, 524, 2357, 1845, 2963, 1690, 3043, 979, 3371, 1794, 3420, 1584, 1192, 862, 1916, 1166, 3642, 1326, 4041, 967, 1061, 662, 2698, 1691, 1553, 602, 3280, 1072, 2085, 2122, 2869, 2282, 4302, 1624, 2760, 972, 2141, 620, 671, 1369, 3737, 1605, 2264, 1272)
+scenery_seed = 81
+realm_size = Vector2(4608, 2592)
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="FromBack" type="Marker2D" parent="Spawns"]
+position = Vector2(4130, 1300)
+
+[node name="FromForward" type="Marker2D" parent="Spawns"]
+position = Vector2(2300, 2270)
+
+[node name="Rifts" type="Node2D" parent="."]
+
+[node name="Back" type="Area2D" parent="Rifts"]
+position = Vector2(4240, 1300)
+script = ExtResource("5_door")
+target_scene = "res://scenes/NullRealm6.tscn"
+spawn_point = "FromForward"
+arrival_facing = "right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rifts/Back"]
+shape = SubResource("RectangleShape2D_rift")
+
+[node name="Forward" type="Area2D" parent="Rifts"]
+position = Vector2(2300, 2380)
+script = ExtResource("5_door")
+target_scene = "res://scenes/NullRealm8.tscn"
+spawn_point = "FromBack"
+arrival_facing = "down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rifts/Forward"]
+shape = SubResource("RectangleShape2D_rift")
+
+[node name="Encounters" type="Node" parent="."]
+script = ExtResource("10_enc")
+min_steps = 16
+max_steps = 64
+enemy_pool = Array[ExtResource("11_stats")]([ExtResource("12_bat"), ExtResource("13_rat"), ExtResource("14_varkle")])
+
+[node name="Objective" type="Node" parent="."]
+script = ExtResource("2_objective")
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(4130, 1300)
+motion_mode = 1
+script = ExtResource("3_player")
+bounds = Rect2(0, 0, 4608, 2592)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("4_frames")
+animation = &"idle_left"
+
+[node name="Feet" type="CollisionShape2D" parent="Player"]
+position = Vector2(0, 26)
+shape = SubResource("RectangleShape2D_feet")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+limit_left = 0
+limit_top = 0
+limit_right = 4608
+limit_bottom = 2592

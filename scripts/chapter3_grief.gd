@@ -16,6 +16,8 @@ var _talk: Node2D
 var _sob: Tween
 var _player: CharacterBody2D
 var _objective: Label
+## True while Dahlia fades: Kelly stays put (dialogue boxes would otherwise free him in between).
+var _cutscene := false
 
 
 static func is_pending() -> bool:
@@ -62,12 +64,13 @@ func _process(_delta: float) -> void:
 	if _objective:
 		_objective.text = Chapter3Intro.objective()
 		_objective.visible = not DialogueBox.is_open()
+	if _cutscene and is_instance_valid(_player):
+		_player.can_move = false
 
 
 func _goodbye() -> void:
 	_talk.set("enabled", false)
-	if is_instance_valid(_player):
-		_player.can_move = false
+	_cutscene = true
 	_dahlia.frame = 0  # She turns to Kelly.
 	await DialogueBox.show_lines(Chapter3Intro.LINES.ch3_dahlia_grief)
 	_sob.kill()
@@ -90,6 +93,7 @@ func _goodbye() -> void:
 	GameState.set_flag(Chapter3Intro.DAHLIA_FADED)
 	await get_tree().create_timer(0.6).timeout
 	await DialogueBox.show_lines(Chapter3Intro.LINES.ch3_dahlia_gone)
+	_cutscene = false
 	if is_instance_valid(_player):
 		_player.can_move = true
 

@@ -146,7 +146,7 @@ static func is_active() -> bool:
 
 
 ## Starts Chapter 3 the morning after the kids faded, with Kelly in the kitchen to speak with
-## Dahlia. Chapter 2 Part 2's ending (Chapter2Part2) calls this.
+## Dahlia. Chapter 2 Part 2's ending in the living room (Chapter2Ending) calls this.
 static func begin(tree: SceneTree) -> void:
 	GameState.set_flag(STARTED)
 	SceneDoor._pending_spawn = "FromLivingRoom"
@@ -227,8 +227,12 @@ static func talk_to(npc: Node) -> void:
 
 ## The on-screen objective for the current step.
 static func objective() -> String:
+	if GameState.has_flag(CortexaBoss.BOSS_WON):
+		return "Cortexa is beaten."
+	if GameState.has_flag(NightmareDragon.BOSS_WON):
+		return "Go deeper into the null realm and find the cause of all this."
 	if GameState.has_flag(ENTERED_NULL_REALM):
-		return "The null realm. (The rest of Chapter 3 is not built yet.)"
+		return "Go deeper into the null realm."
 	if GameState.has_flag(DAHLIA_FADED):
 		return "Step outside."
 	if GameState.has_flag(SAW_RUINS):
@@ -247,6 +251,19 @@ static func objective() -> String:
 ## Where StoryGuidance draws its markers for the current step.
 static func goals(scene: Node) -> Dictionary:
 	var result := {}
+	# In the null realm: the rift onward, or the Nightmare Dragon blocking the way.
+	if GameState.has_flag(ENTERED_NULL_REALM):
+		var dragon := scene.get_node_or_null("NightmareDragon") as Node2D
+		var cortexa := scene.get_node_or_null("Cortexa") as Node2D
+		if dragon and dragon.visible:
+			result.dragon = dragon.global_position
+		elif cortexa and cortexa.visible:
+			result.cortexa = cortexa.global_position
+		else:
+			var rift := scene.get_node_or_null("Rifts/Forward") as Node2D
+			if rift:
+				result.deeper = rift.global_position
+		return result
 	# After Dahlia fades: out of the house (into the null realm).
 	if GameState.has_flag(DAHLIA_FADED) and not GameState.has_flag(ENTERED_NULL_REALM):
 		var way_out := {"res://scenes/House.tscn": "Doorways/LivingRoomBackDoor", "res://scenes/Kitchen.tscn": "Doorways/ToEntrance", "res://scenes/Entrance.tscn": "Doorways/FrontDoor"}

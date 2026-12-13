@@ -97,6 +97,13 @@ func _story_points() -> Array:
 	points.append({label = "Basement - fight the old man", scene = "res://scenes/FatDudeBasement.tscn", spawn = "FromStairs", flags = found + ["ch2_thieves_in_house"], planted = true})
 	points.append({label = "Harold beaten - leave his house", scene = "res://scenes/FatDudeBasement.tscn", spawn = "FromStairs", flags = found + ["ch2_thieves_in_house", "ch2_fat_dude_won", "ch2_crystowl_bramble_joined"], planted = true, squad = true})
 	points.append({label = "Torchy called - head to Remi Town", scene = "res://scenes/Outskirts.tscn", spawn = "FromHouse", flags = found + ["ch2_thieves_in_house", "ch2_fat_dude_won", "ch2_crystowl_bramble_joined", "ch2_torchy_called"], planted = true, squad = true})
+	points.append({header = "Chapter 2 - Part 2"})
+	var p2 := found + ["ch2_thieves_in_house", "ch2_fat_dude_won", "ch2_crystowl_bramble_joined", "ch2_torchy_called"]
+	points.append({label = "Remi Town - the poisoned criminal (Oozui)", scene = "res://scenes/Overworld.tscn", spawn = "FromOutskirts", flags = p2, planted = true, squad = true})
+	points.append({label = "Oozui met - criminals with Torchy", scene = "res://scenes/Overworld.tscn", spawn = "FromOutskirts", flags = p2 + ["ch2_p2_slime_met"], planted = true, squad = true})
+	points.append({label = "Torchy met - the brainwashed lizardman (Laminar)", scene = "res://scenes/Overworld.tscn", spawn = "FromOutskirts", flags = p2 + ["ch2_p2_slime_met", "ch2_p2_torchy_met"], planted = true, squad = true})
+	points.append({label = "Laminar joined - the burning base (Criminal Leader)", scene = "res://scenes/Overworld.tscn", spawn = "FromOutskirts", flags = p2 + ["ch2_p2_slime_met", "ch2_p2_torchy_met", "ch2_p2_lizard_met"], planted = true, squad = true})
+	points.append({label = "Leader beaten - home (the kids fade)", scene = "res://scenes/Overworld.tscn", spawn = "FromHouseFront", flags = p2 + ["ch2_p2_slime_met", "ch2_p2_torchy_met", "ch2_p2_lizard_met", "ch2_p2_boss_won"], planted = true, squad = true})
 	points.append({header = "Chapter 3"})
 	var ch3_start := found + ["ch2_thieves_in_house", "ch2_fat_dude_won", "ch2_crystowl_bramble_joined", "ch2_torchy_called", "ch2_p2_slime_met", "ch2_p2_torchy_met", "ch2_p2_lizard_met", "ch2_p2_boss_won", "ch2_p2_ending_done", "chapter3_started"]
 	var at_hall := ch3_start + ["ch3_dahlia_morning_done", "ch3_arrived_town_hall"]
@@ -126,6 +133,13 @@ func _story_points() -> Array:
 	for level in range(1, 7):
 		points.append({label = "Swamp %d" % level, scene = "res://scenes/Swamp%d.tscn" % level, spawn = "FromEast", flags = ch3_met, squad = true})
 	points.append({label = "Swamp boss - Radioactive Fish", scene = "res://scenes/SwampBoss.tscn", spawn = "FromEast", flags = ch3_met, squad = true})
+	points.append({header = "Chapter 3 - Null realm"})
+	var in_realm := all_treasures + ["ch3_saw_ruined_town", "ch3_dahlia_faded", "ch3_entered_null_realm"]
+	for level in range(1, 9):
+		points.append({label = "Null realm %d" % level, scene = "res://scenes/NullRealm%d.tscn" % level, spawn = "FromHouse" if level == 1 else "FromBack", flags = in_realm + (["ch3_nightmare_dragon_won"] if level > 4 else []), planted = true, squad = true})
+		if level == 4:
+			points.append({label = "Null realm - Nightmare Dragon", scene = "res://scenes/NullRealmDragon.tscn", spawn = "FromBack", flags = in_realm, planted = true, squad = true})
+	points.append({label = "Null realm - Cortexa (final boss)", scene = "res://scenes/NullRealmCortexa.tscn", spawn = "FromBack", flags = in_realm + ["ch3_nightmare_dragon_won"], planted = true, squad = true})
 	return points
 
 

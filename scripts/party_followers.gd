@@ -17,6 +17,11 @@ const LOOKS := {
 	"laminar": [preload("res://assets/sprites/lizard_default_frames.tres"), 2.0],
 	"oozui": [preload("res://assets/sprites/slime_frames.tres"), 2.0],
 }
+## Companions without facing animations whose art faces right (the rest face left).
+const ART_FACES_RIGHT := ["crystowl"]
+
+## Set by cutscenes that place the companions themselves (the ending); no followers while true.
+var held_back := false
 
 func _process(delta: float) -> void:
 	var scene := get_tree().current_scene
@@ -28,7 +33,7 @@ func _process(delta: float) -> void:
 		_last_position = Vector2.INF
 		_scene = scene
 	var player := get_tree().get_first_node_in_group("player") as Node2D
-	if not is_instance_valid(player) or not is_instance_valid(scene) or not scene.is_ancestor_of(player) or scene.scene_file_path == "res://scenes/Chapter1Ending.tscn":
+	if not is_instance_valid(player) or not is_instance_valid(scene) or not scene.is_ancestor_of(player) or scene.scene_file_path == "res://scenes/Chapter1Ending.tscn" or held_back:
 		hide()
 		return
 	show()
@@ -89,7 +94,7 @@ func _process(delta: float) -> void:
 		if not follower.sprite_frames.has_animation(animation):
 			# No facing animations (Crystowl, Bramble): flap or idle, turned the way they're going.
 			animation = "fly" if moving_time > 0.0 and follower.sprite_frames.has_animation("fly") else "idle"
-			flip = facing == "right"
+			flip = facing == ("left" if id in ART_FACES_RIGHT else "right")
 		follower.flip_h = flip
 		follower.play(animation)
 		if in_sewer:
