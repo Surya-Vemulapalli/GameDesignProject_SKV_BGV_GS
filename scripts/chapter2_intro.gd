@@ -88,7 +88,7 @@ const LINES := {
 		["Slime Vendor", "Yeah, it's the most bizarre thing, I lost some seeds from my stall!"],
 	],
 	"ch2_townsfolk_again": [
-		["Neighbour", "TODO: repeat line."],
+		["Neighbour", "Uh... watch any good movies lately?"],
 	],
 	# Once Kelly has heard everyone.
 	"ch2_path_figured": [
@@ -251,7 +251,11 @@ static func goals(scene: Node) -> Dictionary:
 		return result
 	if GameState.has_flag(TORCHY_CALLED):
 		if GameState.has_flag(P2_TORCHY_MET):
-			if GameState.has_flag(P2_LIZARD_MET):
+			if not GameState.has_flag(P2_LIZARD_MET):
+				var laminar := scene.get_node_or_null("Chapter2Part2/Lizard") as Node2D
+				if laminar:
+					result.laminar = laminar.global_position
+			else:
 				var hideout_door := scene.get_node_or_null("Chapter1Town/House9/Doorway") as Node2D
 				if hideout_door:
 					result.hideout = hideout_door.global_position

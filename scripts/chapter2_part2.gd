@@ -63,9 +63,6 @@ func _process(_delta: float) -> void:
 	for actor: Node2D in _actors.values():
 		if actor.visible:
 			DepthSort.apply(actor, 30)
-	if _actors.has("lizard") and _actors.lizard.visible:
-		var indicator: Label = _actors.lizard.get_node("TalkIndicator")
-		indicator.position = Vector2(-indicator.size.x / 2.0, -105.0 + sin(_time * 3.0) * 8.0)
 	if not _base_entry_armed and is_instance_valid(_player) and not _hideout_doorway.overlaps_body(_player):
 		_base_entry_armed = true
 
@@ -96,16 +93,6 @@ func _spawn_actor(kind: String, texture: Texture2D, spot: Vector2, scale_value: 
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	sprite.scale = Vector2.ONE * scale_value
 	actor.add_child(sprite)
-	if kind == "lizard":
-		var indicator := Label.new()
-		indicator.name = "TalkIndicator"
-		indicator.text = "v"
-		indicator.add_theme_font_override("font", preload("res://assets/fonts/ShinyPeaberry.fnt"))
-		indicator.add_theme_font_size_override("font_size", 24)
-		indicator.add_theme_color_override("font_color", Color("fff0b5"))
-		indicator.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		indicator.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		actor.add_child(indicator)
 	add_child(actor)
 	_actors[kind] = actor
 
