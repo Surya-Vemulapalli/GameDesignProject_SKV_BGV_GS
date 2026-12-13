@@ -51,7 +51,7 @@ const TOWNSFOLK := ["neighbour_north", "neighbour_middle", "neighbour_south", "s
 const LINES := {
 	# Morning at home.
 	"ch2_dahlia_morning": [
-		["Dahlia", "I heard there's a bunch of stuff going missing in the west side of town."],
+		["Dahlia", "I heard there's a bunch of stuff going missing in the east side of town."],
 		["Kelly", "Missing, how?"],
 		["Dahlia", "Like someone - or something - is robbing those places."],
 		["Kelly", "Huh, interesting. What if I camped out there and caught them in the act?"],
