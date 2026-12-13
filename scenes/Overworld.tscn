@@ -52,6 +52,10 @@ size = Vector2(164, 198)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hideout_doorway"]
 size = Vector2(72, 48)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_hideout_door"]
+atlas = ExtResource("town_house")
+region = Rect2(34, 81, 21, 22)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_8xaq6"]
 atlas = ExtResource("6_ff6um")
 region = Rect2(69, 35, 22, 11)
@@ -290,7 +294,7 @@ position = Vector2(1820, 408)
 shape = SubResource("RectangleShape2D_town_school")
 
 [node name="SchoolSign" type="Label" parent="Chapter1Town/SchoolGroup" unique_id=1446448400]
-z_index = 530
+z_index = 600
 z_as_relative = false
 offset_left = 1683.0
 offset_top = 367.0
@@ -320,7 +324,7 @@ position = Vector2(1465, 712)
 shape = SubResource("RectangleShape2D_town_bar")
 
 [node name="BarSign" type="Label" parent="Chapter1Town/BarGroup" unique_id=718612660]
-z_index = 850
+z_index = 855
 z_as_relative = false
 offset_left = 1361.0
 offset_top = 638.0
@@ -545,11 +549,24 @@ z_index = 2
 position = Vector2(0, -58)
 emitting = false
 
-[node name="Doorway" type="Area2D" parent="Chapter1Town/House9" unique_id=2057781965]
-position = Vector2(0, 140)
+[node name="EntranceMarker" type="Marker2D" parent="Chapter1Town/House9"]
+position = Vector2(0, 156)
+
+[node name="EntranceVisual" type="Sprite2D" parent="Chapter1Town/House9/EntranceMarker"]
+z_index = 2
+texture_filter = 1
+position = Vector2(0, -75)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_hideout_door")
+
+[node name="Doorway" type="Area2D" parent="Chapter1Town/House9/EntranceMarker" unique_id=2057781965]
+script = ExtResource("8_666lb")
+target_scene = "res://scenes/CriminalHideout.tscn"
+spawn_point = "FromTown"
+arrival_facing = "up"
 monitoring = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House9/Doorway" unique_id=2057781966]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chapter1Town/House9/EntranceMarker/Doorway" unique_id=2057781966]
 shape = SubResource("RectangleShape2D_hideout_doorway")
 
 [node name="House9Collision" type="StaticBody2D" parent="Chapter1Town/House9" unique_id=1045690519 groups=["town_building"]]
@@ -1416,14 +1433,14 @@ script = ExtResource("depth_sort")
 base_offset = 66
 
 [node name="OakTree8" type="Sprite2D" parent="World/Trees" unique_id=310034854]
-position = Vector2(990, 300)
+position = Vector2(1066.5, 305.5)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 script = ExtResource("depth_sort")
 base_offset = 66
 
 [node name="OakTree9" type="Sprite2D" parent="World/Trees" unique_id=316137995]
-position = Vector2(890, 400)
+position = Vector2(1323.5, 391)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_oak_tree")
 script = ExtResource("depth_sort")
@@ -1474,11 +1491,11 @@ position = Vector2(778.5, 277)
 shape = SubResource("RectangleShape2D_667vx")
 
 [node name="OakTree8" type="CollisionShape2D" parent="World/Collision" unique_id=2017338340]
-position = Vector2(990, 324)
+position = Vector2(1066.5, 329.5)
 shape = SubResource("RectangleShape2D_ojbe6")
 
 [node name="OakTree9" type="CollisionShape2D" parent="World/Collision" unique_id=1301311223]
-position = Vector2(890, 424)
+position = Vector2(1323.5, 422.5)
 shape = SubResource("RectangleShape2D_yb8sh")
 
 [node name="OakTree10" type="CollisionShape2D" parent="World/Collision" unique_id=1457383990]
@@ -1755,6 +1772,9 @@ position = Vector2(1465, 940)
 
 [node name="FromTownHall" type="Marker2D" parent="Spawns" unique_id=1134073139]
 position = Vector2(917, 950)
+
+[node name="FromHideout" type="Marker2D" parent="Spawns"]
+position = Vector2(1960, 1260)
 
 [node name="FromLivingRoomBack" type="Marker2D" parent="Spawns" unique_id=1130106951]
 position = Vector2(322, 606)

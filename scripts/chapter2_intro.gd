@@ -265,7 +265,7 @@ static func goals(scene: Node) -> Dictionary:
 				if laminar:
 					result.laminar = laminar.global_position
 			else:
-				var hideout_door := scene.get_node_or_null("Chapter1Town/House9/Doorway") as Node2D
+				var hideout_door := scene.get_node_or_null("Chapter1Town/House9/EntranceMarker/Doorway") as Node2D
 				if hideout_door:
 					result.hideout = hideout_door.global_position
 		elif GameState.has_flag(P2_SLIME_MET):

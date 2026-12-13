@@ -10,17 +10,15 @@ const OOZUI := preload("res://assets/battle/characters/oozui.tres")
 const LAMINAR := preload("res://assets/battle/characters/laminar.tres")
 const GREEN_HENCHMAN := preload("res://assets/battle/enemies/criminal_henchman_green.tres")
 const YELLOW_HENCHMAN := preload("res://assets/battle/enemies/criminal_henchman_yellow.tres")
-const LEADER := preload("res://assets/battle/enemies/criminal_leader.tres")
 
 var _player: CharacterBody2D
 var _actors: Dictionary = {}
 var _busy := false
 var _objective: Label
 var _poisoned_criminal: AnimatedSprite2D
-var _base_entry_armed := false
 var _time := 0.0
 var _lizard_blocker: CollisionShape2D
-@onready var _hideout_doorway: Area2D = $"../Chapter1Town/House9/Doorway"
+@onready var _hideout_doorway: Area2D = get_tree().current_scene.get_node_or_null("Chapter1Town/House9/EntranceMarker/Doorway") as Area2D
 @onready var _hideout_fire: CPUParticles2D = $"../Chapter1Town/House9/Fire"
 
 func _ready() -> void:
@@ -28,30 +26,23 @@ func _ready() -> void:
 	if not Chapter2Intro.is_active() or not GameState.has_flag(Chapter2Intro.TORCHY_CALLED):
 		return
 	_objective = Chapter2Intro.add_objective_label(self)
-	_spawn_actor("slime", preload("res://assets/sprites/battle/oozui.png"), Vector2(1680, 740), 0.45)
+	_spawn_actor("slime", preload("res://assets/sprites/battle/oozui.png"), Vector2(1780, 740), 0.45)
 	_spawn_actor("torchy", preload("res://assets/sprites/battle/torchy.png"), Vector2(2040, 1220), 0.45)
 	_spawn_actor("lizard", preload("res://assets/sprites/battle/laminar.png"), Vector2(1940, 1210), 0.45)
 	_poisoned_criminal = AnimatedSprite2D.new()
 	_poisoned_criminal.name = "PoisonedCriminal"
-	_poisoned_criminal.position = Vector2(1635, 740)
+	_poisoned_criminal.position = Vector2(1700, 740)
 	_poisoned_criminal.scale = Vector2.ONE * 0.5
 	_poisoned_criminal.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_poisoned_criminal.flip_h = true
 	_poisoned_criminal.sprite_frames = preload("res://assets/sprites/bar_human_green_frames.tres")
 	_poisoned_criminal.play(&"idle_right")
 	add_child(_poisoned_criminal)
-	_hideout_doorway.set_script(INTERACTABLE)
-	_hideout_doorway.kind = "base"
-	_hideout_doorway.add_to_group("interactable")
-	_hideout_doorway.interacted.connect(_on_interact)
-	_hideout_doorway.body_entered.connect(_on_base_body_entered)
 	for kind: String in _actors:
 		_actors[kind].interacted.connect(_on_interact)
 	await get_tree().process_frame
 	_player = get_tree().get_first_node_in_group("player")
 	_refresh()
-	await get_tree().physics_frame
-	_base_entry_armed = is_instance_valid(_player) and not _hideout_doorway.overlaps_body(_player)
 
 func _process(_delta: float) -> void:
 	if _busy and is_instance_valid(_player): _player.can_move = false
@@ -64,9 +55,6 @@ func _process(_delta: float) -> void:
 	for actor: Node2D in _actors.values():
 		if actor.visible:
 			DepthSort.apply(actor, 30)
-	if not _base_entry_armed and is_instance_valid(_player) and not _hideout_doorway.overlaps_body(_player):
-		_base_entry_armed = true
-
 func _configure_hideout_fire() -> void:
 	_hideout_fire.texture = preload("res://assets/sprites/battle/elements/fire.png")
 	_hideout_fire.amount = 42
@@ -109,13 +97,6 @@ func _spawn_actor(kind: String, texture: Texture2D, spot: Vector2, scale_value: 
 		_lizard_blocker = shape
 	add_child(actor)
 	_actors[kind] = actor
-
-
-func _on_base_body_entered(body: Node2D) -> void:
-	if _base_entry_armed and body.is_in_group("player"):
-		_base_entry_armed = false
-		_on_interact("base")
-
 func _refresh() -> void:
 	_actors.slime.visible = not GameState.has_flag(Chapter2Intro.P2_SLIME_MET) and not GameState.has_flag(Chapter2Intro.P2_BOSS_WON)
 	_actors.torchy.visible = GameState.has_flag(Chapter2Intro.P2_SLIME_MET) and not GameState.has_flag(Chapter2Intro.P2_TORCHY_MET)
@@ -128,8 +109,8 @@ func _refresh() -> void:
 	if is_instance_valid(_lizard_blocker):
 		_lizard_blocker.disabled = not laminar_objective_active
 	var hideout_open := GameState.has_flag(Chapter2Intro.P2_LIZARD_MET) and not GameState.has_flag(Chapter2Intro.P2_BOSS_WON)
-	_hideout_doorway.monitoring = hideout_open
-	_hideout_doorway.enabled = hideout_open
+	if is_instance_valid(_hideout_doorway):
+		_hideout_doorway.monitoring = hideout_open
 	_poisoned_criminal.visible = not GameState.has_flag(Chapter2Intro.P2_SLIME_MET) and not GameState.has_flag(Chapter2Intro.P2_BOSS_WON)
 
 func _on_interact(kind: String) -> void:
@@ -139,9 +120,6 @@ func _on_interact(kind: String) -> void:
 		"slime": await _slime_encounter()
 		"torchy": await _torchy_encounter()
 		"lizard": await _lizard_encounter()
-		"base":
-			if GameState.has_flag(Chapter2Intro.P2_LIZARD_MET):
-				await _boss_encounter()
 	_busy = false
 	if is_instance_valid(_player): _player.can_move = true
 	_refresh()
@@ -160,8 +138,3 @@ func _lizard_encounter() -> void:
 	await DialogueBox.show_lines(Chapter2Intro.LINES.ch2_p2_lizard)
 	var party: Array[FighterStats] = [KELLY, TORCHY, OOZUI, LAMINAR]
 	GameState.start_battle([GREEN_HENCHMAN, YELLOW_HENCHMAN], false, party, Chapter2Intro.P2_LIZARD_MET)
-
-func _boss_encounter() -> void:
-	await DialogueBox.show_lines(Chapter2Intro.LINES.ch2_p2_finale)
-	var party: Array[FighterStats] = [KELLY, TORCHY, OOZUI, LAMINAR]
-	GameState.start_battle([LEADER], false, party, Chapter2Intro.P2_BOSS_WON)
