@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="FighterStats" format=3 uid="uid://dhxiajmulr0bc"]
 
 [ext_resource type="Texture2D" uid="uid://ybclixp264sa" path="res://assets/sprites/battle/varkle.png" id="portrait"]
-[ext_resource type="Resource" path="res://assets/battle/skills/pouncing_bite.tres" id="pouncing_bite"]
+[ext_resource type="Resource" uid="uid://day0ot7evwot7" path="res://assets/battle/skills/pouncing_bite.tres" id="pouncing_bite"]
 [ext_resource type="Resource" uid="uid://dyg7jxuta84xg" path="res://assets/battle/skills/sharp_claw.tres" id="sharp_claw"]
 [ext_resource type="Script" uid="uid://1mcfe0wtq16g" path="res://scripts/battle/skill.gd" id="skill_type"]
 [ext_resource type="Script" uid="uid://boykrc2vh6eh4" path="res://scripts/battle/fighter_stats.gd" id="stats"]

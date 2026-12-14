@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="FighterStats" format=3 uid="uid://c67if60gndpow"]
 
-[ext_resource type="Resource" path="res://assets/battle/skills/bear_hug.tres" id="bear_hug"]
-[ext_resource type="Resource" path="res://assets/battle/skills/belly_flop.tres" id="belly_flop"]
-[ext_resource type="Resource" path="res://assets/battle/skills/floor_shake.tres" id="floor_shake"]
-[ext_resource type="Resource" path="res://assets/battle/skills/heavy_hand.tres" id="heavy_hand"]
+[ext_resource type="Resource" uid="uid://r64m5opowl5l" path="res://assets/battle/skills/bear_hug.tres" id="bear_hug"]
+[ext_resource type="Resource" uid="uid://dsliffcb8l5" path="res://assets/battle/skills/belly_flop.tres" id="belly_flop"]
+[ext_resource type="Resource" uid="uid://buh6gw8dn0m2x" path="res://assets/battle/skills/floor_shake.tres" id="floor_shake"]
+[ext_resource type="Resource" uid="uid://p7568e242x8k" path="res://assets/battle/skills/heavy_hand.tres" id="heavy_hand"]
 [ext_resource type="SpriteFrames" uid="uid://boc4kdjqdlv6g" path="res://assets/sprites/chapter2_plus/fat_dude.tres" id="new_frames"]
 [ext_resource type="Texture2D" uid="uid://bea4coobvexlm" path="res://assets/sprites/battle/fat_dude.png" id="portrait"]
 [ext_resource type="Script" uid="uid://1mcfe0wtq16g" path="res://scripts/battle/skill.gd" id="skill_type"]

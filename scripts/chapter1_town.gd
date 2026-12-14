@@ -115,6 +115,7 @@ func _say(lines: Array) -> void:
 func _departure() -> void:
 	_busy = true
 	_wife.position = _player.position + Vector2(55, 0)
+	_wife.frame = 2  # Face Kelly while standing to his right.
 	_wife.show()
 	await _say([["Dahlia", "It's time to pick up Michael and Michelle from school."], ["Kelly", "Let's go."]])
 	SoundEffects.play(&"boom")

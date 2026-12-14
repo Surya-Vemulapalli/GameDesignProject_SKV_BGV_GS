@@ -158,6 +158,8 @@ const LINES := {
 	],
 	"bar_torchy_intervention": [
 		["Torchy", "Good seeing you again, Kelly. Been a long time since our war days, huh?"],
+		["Kelly", "Thanks, Torchy. You always save me in the most random situations!"],
+		["Torchy", "Yeah, no problem. You take care of yourself, Kelly. There's some crazy stuff happening around here lately."],
 	],
 }
 

@@ -12,6 +12,12 @@
 [ext_resource type="TileSet" uid="uid://bdby2e2s07blb" path="res://assets/tilesets/atlas_16x_tileset.tres" id="11_lxp74"]
 [ext_resource type="Texture2D" uid="uid://cwtsalxq2wsxf" path="res://assets/images/atlas_16x.png" id="12_d122g"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bar_wife"]
+size = Vector2(42, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bar_character"]
+size = Vector2(28, 20)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player_feet"]
 size = Vector2(20, 8)
 
@@ -33,14 +39,10 @@ size = Vector2(36.373276, 93.64858)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fbxfn"]
 size = Vector2(271.8488, 78.949036)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bar_character"]
-size = Vector2(28, 20)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bar_wife"]
-size = Vector2(42, 22)
-
 [node name="Bar" type="Node2D" unique_id=2055680963]
 script = ExtResource("1_mit2c")
+metadata/_edit_vertical_guides_ = [-32.0]
+metadata/_edit_horizontal_guides_ = [551.0]
 
 [node name="BarMusic" type="AudioStreamPlayer" parent="." unique_id=2075223941]
 stream = ExtResource("3_d122g")
@@ -48,55 +50,64 @@ volume_db = -10.0
 autoplay = true
 
 [node name="Wife" type="Sprite2D" parent="." unique_id=414854418]
-position = Vector2(427.84, 510)
-scale = Vector2(2.24, 2.24)
+position = Vector2(427.84, 516)
+scale = Vector2(2.399995, 2.399995)
+z_index = 1000
+z_as_relative = false
 texture = ExtResource("4_tpihd")
-flip_h = true
 hframes = 4
+frame = 2
 
 [node name="YellowShirtPatron" type="AnimatedSprite2D" parent="." unique_id=1407695454]
 texture_filter = 1
-position = Vector2(160, 512)
+position = Vector2(160, 514)
 scale = Vector2(0.5, 0.5)
+z_index = 1000
+z_as_relative = false
 sprite_frames = ExtResource("5_s63bd")
 animation = &"idle_left"
 
 [node name="GreenShirtPatron" type="AnimatedSprite2D" parent="." unique_id=605361854]
 texture_filter = 1
-position = Vector2(232, 512)
+position = Vector2(232, 514)
 scale = Vector2(0.5, 0.5)
+z_index = 1000
+z_as_relative = false
 sprite_frames = ExtResource("6_dth01")
 animation = &"idle_left"
 
 [node name="Torchy" type="AnimatedSprite2D" parent="." unique_id=1575054022]
 texture_filter = 1
-position = Vector2(56, 511)
+position = Vector2(56, 514)
 scale = Vector2(0.5, 0.5)
+z_index = 1000
+z_as_relative = false
 sprite_frames = ExtResource("7_y5bkj")
 animation = &"idle_down"
 
 [node name="WifeCollision" type="StaticBody2D" parent="." unique_id=1603085601]
-position = Vector2(427.84, 530)
+position = Vector2(427.84, 536)
+scale = Vector2(1.0714264, 1.0714264)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WifeCollision"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WifeCollision" unique_id=1799663351]
 shape = SubResource("RectangleShape2D_bar_wife")
 
 [node name="YellowShirtPatronCollision" type="StaticBody2D" parent="." unique_id=1603085602]
-position = Vector2(160, 528)
+position = Vector2(160, 530)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="YellowShirtPatronCollision"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YellowShirtPatronCollision" unique_id=44601257]
 shape = SubResource("RectangleShape2D_bar_character")
 
 [node name="GreenShirtPatronCollision" type="StaticBody2D" parent="." unique_id=1603085603]
-position = Vector2(232, 528)
+position = Vector2(232, 530)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GreenShirtPatronCollision"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GreenShirtPatronCollision" unique_id=1209513706]
 shape = SubResource("RectangleShape2D_bar_character")
 
 [node name="TorchyCollision" type="StaticBody2D" parent="." unique_id=1603085604]
-position = Vector2(56, 527)
+position = Vector2(56, 530)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TorchyCollision"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TorchyCollision" unique_id=597295111]
 shape = SubResource("RectangleShape2D_bar_character")
 
 [node name="Spawns" type="Node2D" parent="." unique_id=1940378498]
@@ -105,18 +116,19 @@ shape = SubResource("RectangleShape2D_bar_character")
 position = Vector2(576, 548)
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=757991781 groups=["player"]]
-position = Vector2(523.83997, 448)
+position = Vector2(528, 443.99997)
+scale = Vector2(1.04, 1.04)
 script = ExtResource("8_72sim")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1150987023]
 texture_filter = 1
-position = Vector2(-162, 62)
+position = Vector2(-167.35995, 68.48001)
 scale = Vector2(2.28, 2.28)
 sprite_frames = ExtResource("9_bqcxu")
 animation = &"idle_left"
 
 [node name="Feet" type="CollisionShape2D" parent="Player" unique_id=2098745397]
-position = Vector2(-162, 90)
+position = Vector2(-167.35995, 96.48001)
 shape = SubResource("RectangleShape2D_player_feet")
 
 [node name="Doorways" type="Node2D" parent="." unique_id=1344925982]

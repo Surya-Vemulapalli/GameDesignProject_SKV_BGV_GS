@@ -11,12 +11,18 @@ const FIRE_BURST_OFFSETS := [
 
 
 var _busy := true
+var _dahlia_following := false
+var _dahlia_follow_offset := Vector2.ZERO
 
 func _process(_delta: float) -> void:
 	if _busy:
 		$Player.can_move = false
+	if _dahlia_following:
+		_follow_dahlia(_delta)
 
 func _ready() -> void:
+	$Player.facing = "left"
+	$Player/AnimatedSprite2D.play("idle_left")
 	if GameState.has_flag(TORCHY_INTERVENTION_SHOWN_FLAG):
 		GameState.set_flag("bar_fight_won")
 		_hide_the_thugs()
@@ -72,7 +78,33 @@ func _play_torchy_intervention() -> void:
 	send_away.tween_property(green, "modulate:a", 0.0, 0.45)
 	await send_away.finished
 	_hide_the_thugs()
+	$Torchy.play("walk_right")
+	var approach := create_tween()
+	var target_position := Vector2(280.0, $Torchy.position.y - 50.0)
+	approach.tween_property($Torchy, "position", target_position, 0.9)
+	var collision_approach := create_tween()
+	collision_approach.tween_property($TorchyCollision, "position", target_position + Vector2(0, 16), 0.9)
+	await approach.finished
+	if not is_inside_tree():
+		return
+	$Torchy.play("idle_right")
 	await DialogueBox.show_lines(Chapter1Intro.LINES["bar_torchy_intervention"])
+	_dahlia_follow_offset = $Wife.global_position - $Player.global_position
+	_dahlia_following = true
+
+
+func _follow_dahlia(delta: float) -> void:
+	var wife := $Wife as Sprite2D
+	var target: Vector2 = $Player.global_position + _dahlia_follow_offset
+	var movement := target - wife.global_position
+	if movement.length() <= 0.1:
+		return
+	wife.global_position = wife.global_position.move_toward(target, $Player.speed * delta)
+	$WifeCollision.global_position = wife.global_position + Vector2(0, 20)
+	if absf(movement.x) >= absf(movement.y):
+		wife.frame = 1 if movement.x > 0.0 else 2
+	else:
+		wife.frame = 0 if movement.y > 0.0 else 3
 
 
 func _show_fire_burst(centers: Array[Vector2]) -> void:
