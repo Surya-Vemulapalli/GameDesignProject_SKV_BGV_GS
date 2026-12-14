@@ -56,7 +56,7 @@ text = "Continue"
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2044671754]
 stream = ExtResource("1_ncxyx")
 volume_db = -6.0
-autoplay = true
+autoplay = false
 
 [node name="SaveSlots" parent="." instance=ExtResource("4_save_slots")]
 unique_name_in_owner = true

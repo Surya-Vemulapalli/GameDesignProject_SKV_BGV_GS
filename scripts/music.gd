@@ -19,6 +19,15 @@ func current_player() -> AudioStreamPlayer:
 	return _player if _player.playing else null
 
 
+## Starts music from an active input event so web browsers allow audio playback.
+func start_from_user_gesture(stream: AudioStream, volume_db: float = 0.0) -> void:
+	if stream == null:
+		return
+	_player.stream = stream
+	_player.volume_db = volume_db
+	_player.play()
+
+
 func _on_scene_changed() -> void:
 	var scene := get_tree().current_scene
 	var wanted: AudioStreamPlayer = null

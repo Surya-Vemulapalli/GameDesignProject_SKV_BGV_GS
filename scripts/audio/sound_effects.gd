@@ -52,7 +52,7 @@ var _last_navigation_ms := -UI_COOLDOWN_MS
 
 func _ready() -> void:
 	if AudioServer.get_bus_index("SFX") == -1:
-		AudioServer.add_bus()
+		AudioServer.bus_count = AudioServer.bus_count + 1
 		var index := AudioServer.bus_count - 1
 		AudioServer.set_bus_name(index, "SFX")
 		AudioServer.set_bus_send(index, "Master")

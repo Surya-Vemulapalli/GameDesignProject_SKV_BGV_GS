@@ -5,6 +5,9 @@ const FONT: FontFile = preload("res://assets/fonts/ShinyPeaberry.fnt")
 @onready var buttons: Control = $CenterContainer
 @onready var continue_button: Button = %ContinueButton
 @onready var save_slots: SaveSlots = %SaveSlots
+@onready var title_music: AudioStreamPlayer = $AudioStreamPlayer
+
+var _audio_started := false
 
 
 func _ready() -> void:
@@ -23,6 +26,25 @@ func _unhandled_input(event: InputEvent) -> void:
 		GameState.set_flag("chapter1_complete")
 		GameState.set_flag(Chapter1Intro.SEED_TALK_DONE)
 		get_tree().change_scene_to_file("res://scenes/Chapter1Ending.tscn")
+
+
+func _input(event: InputEvent) -> void:
+	if _audio_started or not _is_user_gesture(event):
+		return
+	_audio_started = true
+	Music.start_from_user_gesture(title_music.stream, title_music.volume_db)
+
+
+func _is_user_gesture(event: InputEvent) -> bool:
+	if event is InputEventKey:
+		return event.pressed and not event.echo
+	if event is InputEventMouseButton:
+		return event.pressed
+	if event is InputEventScreenTouch:
+		return event.pressed
+	if event is InputEventJoypadButton:
+		return event.pressed
+	return false
 
 
 func _apply_font() -> void:
