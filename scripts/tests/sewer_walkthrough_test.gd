@@ -17,17 +17,16 @@ func run() -> void:
   var p = get_first_node_in_group("player")
   var ladder = scene.get_node("Ladders/LadderDown")
   Input.action_press("ui_right")
+  var last_position = p.position
+  # Down ladders climb as soon as the player touches them.
   for i in 140:
    await create_timer(0.1).timeout
-   if ladder._player != null:
+   if current_scene != scene:
     break
+   last_position = p.position
   Input.action_release("ui_right")
-  assert(ladder._player != null, "Cannot reach downward ladder in level %d; player at %s" % [level, p.position])
-  Input.action_press("ui_down")
-  ladder._physics_process(0.0)
-  await create_timer(0.2).timeout
-  Input.action_release("ui_down")
-  assert(current_scene != scene)
+  assert(current_scene != scene, "Cannot reach downward ladder in level %d; player at %s" % [level, last_position])
+  await create_timer(0.3).timeout
   print("PASS: walked through sewer level ", level)
  var story = current_scene.get_node("Story")
  var player = get_first_node_in_group("player")

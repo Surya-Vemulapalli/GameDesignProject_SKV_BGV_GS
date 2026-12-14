@@ -18,7 +18,7 @@
 [ext_resource type="Script" path="res://scripts/scene_door.gd" id="16_85ka1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/battle/aquatic_scarab.png" id="17_ni2ax"]
 [ext_resource type="Script" path="res://scripts/chapter1_story_interactable.gd" id="18_3soug"]
-[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Overworld.ogg" id="19_mwuyl"]
+[ext_resource type="AudioStream" path="res://assets/audio/Desert Mirage.wav" id="19_mwuyl"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="20_u4nla"]
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="21_1h44h"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="22_adusk"]

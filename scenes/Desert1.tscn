@@ -47,7 +47,7 @@
 [ext_resource type="Script" path="res://scripts/field_encounters.gd" id="45_6mvvm"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="46_d80hj"]
 [ext_resource type="Resource" path="res://assets/battle/enemies/desert_placeholder.tres" id="47_mn71x"]
-[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Overworld.ogg" id="48_o4414"]
+[ext_resource type="AudioStream" path="res://assets/audio/Desert Mirage.wav" id="48_o4414"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="49_0bp6v"]
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="50_ii0pj"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="51_6i0eb"]

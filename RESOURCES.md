@@ -16,6 +16,7 @@
 
 - **FREE Pixel Combat SFX** by **Helton Yan**, [original pack](https://heltonyan.itch.io/pixelcombat), licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). A curated set of 28 sounds is included in `assets/audio/sfx/pixel_combat/`, with one variant (001) per selection. Converted to 48 kHz/16-bit PCM WAV, near-silent padding trimmed with a short end fade; source stereo preserved. [Manifest](assets/audio/sfx/pixel_combat/manifest.json) records every original filename and intended use. No endorsement by the creator is implied.
 - **"Winter Magic"** by **JHawk**, from [Winter Music [Free Music]](https://jhawk-studios.itch.io/ice-music-free-music), licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (free for commercial and non-commercial use; credit JHawk). `assets/audio/Winter Magic.mp3`, imported to loop, is the background music for the snowy mountain scenes (`Mountain1`-`Mountain6` and `MountainBoss`).
+- **"Desert Mirage (loop)"** by **Kashdan Music**, from [Desert Music Pack [Game Music]](https://kashdanmusic.itch.io/desert-music-pack). The creator permits use in non-commercial games (commercial use needs a separate license from the creator) and asks that the tracks not be redistributed or registered for Content ID. Credit is welcome but not required. `assets/audio/Desert Mirage.wav`, imported to loop, is the background music for the desert scenes (`Desert1`-`Desert6` and `DesertBoss`).
 
 ### Sound-effect use
 
