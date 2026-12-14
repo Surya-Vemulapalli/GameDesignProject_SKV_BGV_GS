@@ -648,7 +648,7 @@ func _set_pickable(buttons: Array, pickable: bool) -> void:
 
 
 func _set_description(text: String, color := Color("e8dfc8")) -> void:
-	description_label.text = text + ("\n\nL/R shoulder: scroll" if skill_menu.visible else "")
+	description_label.text = text
 	description_scroll.scroll_vertical = 0
 	description_label.add_theme_color_override("font_color", color)
 
