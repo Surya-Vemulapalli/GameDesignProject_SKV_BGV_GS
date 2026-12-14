@@ -7,10 +7,10 @@ extends Node
 @export_range(1, 100) var min_steps: int = 8
 @export_range(1, 100) var max_steps: int = 32
 ## Gentler encounter pacing once Chapter 2's first arc is complete and Kelly is returning to town.
-@export_range(1, 100) var post_harold_min_steps: int = 24
+@export_range(1, 100) var post_harold_min_steps: int = 30
 @export_range(1, 100) var post_harold_max_steps: int = 48
 ## Multiplies the step interval during Chapter 3 (2.0 = half as many encounters).
-@export_range(0.1, 10.0) var chapter3_step_multiplier: float = 1.0
+@export_range(0.1, 10.0) var chapter3_step_multiplier: float = 2.0
 @export var min_enemies: int = 1
 @export var max_enemies: int = 3
 ## Enemies an encounter is drawn from.
