@@ -4,14 +4,21 @@
 [ext_resource type="Resource" path="res://assets/battle/skills/vine_lash.tres" id="vine_lash"]
 [ext_resource type="Resource" path="res://assets/battle/skills/wild_charge.tres" id="wild_charge"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
-[ext_resource type="Texture2D" path="res://assets/sprites/battle/jungle_placeholder.png" id="portrait"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/jungle_beast.tres" id="frames"]
+[ext_resource type="Texture2D" path="res://assets/sprites/chapter2_plus/jungle_beast.png" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="portrait"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 160, 160)
 
 [resource]
-resource_name = "Jungle Placeholder"
+resource_name = "Jungle Beast"
 script = ExtResource("stats")
 character_id = &"jungle_placeholder"
 display_name = "Jungle Beast"
-texture = ExtResource("portrait")
+texture = SubResource("portrait")
+animations = ExtResource("frames")
+hide_on_defeat = false
 max_hp = 232
 max_mp = 18
 offense = 86

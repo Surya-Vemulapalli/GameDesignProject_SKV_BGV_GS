@@ -234,7 +234,7 @@ static func objective() -> String:
 		if GameState.has_flag(P2_ENDING_DONE): return "CHAPTER 2 END"
 		if GameState.has_flag(P2_BOSS_WON): return "Go home to Dahlia and the kids."
 		if GameState.has_flag(P2_LIZARD_MET): return "Enter the burning base and confront its leader."
-		if GameState.has_flag(P2_TORCHY_MET): return "Talk to Laminar."
+		if GameState.has_flag(P2_TORCHY_MET): return "Enter the burning criminal base."
 		if GameState.has_flag(P2_SLIME_MET): return "Find Torchy at the burning hideout."
 		return "Find the slime person near the poisoned criminal."
 	if GameState.has_flag(SQUAD_JOINED):
@@ -257,21 +257,18 @@ static func goals(scene: Node) -> Dictionary:
 	var result := {}
 	# After the leader is beaten: head home to the living room for the ending (Chapter2Ending).
 	if GameState.has_flag(P2_BOSS_WON) and not GameState.has_flag(P2_ENDING_DONE):
-		var way_home := {"res://scenes/Overworld.tscn": "World/Doorways/HouseDoor", "res://scenes/Entrance.tscn": "Doorways/ToKitchen", "res://scenes/Kitchen.tscn": "Doorways/ToLivingRoom"}
+		var way_home := {"res://scenes/CriminalHideout.tscn": "Doorways/ToTown", "res://scenes/Overworld.tscn": "World/Doorways/HouseDoor", "res://scenes/Entrance.tscn": "Doorways/ToKitchen", "res://scenes/Kitchen.tscn": "Doorways/ToLivingRoom"}
 		var door := scene.get_node_or_null(way_home.get(scene.scene_file_path, "")) as Node2D
 		if door:
 			result.home = door.global_position
 		return result
 	if GameState.has_flag(TORCHY_CALLED):
 		if GameState.has_flag(P2_TORCHY_MET):
-			if not GameState.has_flag(P2_LIZARD_MET):
-				var laminar := scene.get_node_or_null("Chapter2Part2/Lizard") as Node2D
-				if laminar:
-					result.laminar = laminar.global_position
-			else:
-				var hideout_door := scene.get_node_or_null("Chapter1Town/House9/EntranceMarker/Doorway") as Node2D
-				if hideout_door:
-					result.hideout = hideout_door.global_position
+			var hideout_door := scene.get_node_or_null("Chapter1Town/House9/EntranceMarker/Doorway") as Node2D
+			if hideout_door:
+				result.hideout = hideout_door.global_position
+			elif scene.scene_file_path == "res://scenes/CriminalHideout.tscn" and not GameState.has_flag(P2_LIZARD_MET):
+				result.laminar = scene.get_node("Laminar").global_position
 		elif GameState.has_flag(P2_SLIME_MET):
 			var torchy := scene.get_node_or_null("Chapter2Part2/Torchy") as Node2D
 			if torchy:

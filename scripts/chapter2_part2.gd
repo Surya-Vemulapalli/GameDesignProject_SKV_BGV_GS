@@ -7,7 +7,6 @@ const CRYSTOWL := preload("res://assets/battle/characters/crystowl.tres")
 const BRAMBLE := preload("res://assets/battle/characters/bramble.tres")
 const TORCHY := preload("res://assets/battle/characters/torchy.tres")
 const OOZUI := preload("res://assets/battle/characters/oozui.tres")
-const LAMINAR := preload("res://assets/battle/characters/laminar.tres")
 const GREEN_HENCHMAN := preload("res://assets/battle/enemies/criminal_henchman_green.tres")
 const YELLOW_HENCHMAN := preload("res://assets/battle/enemies/criminal_henchman_yellow.tres")
 
@@ -17,7 +16,6 @@ var _busy := false
 var _objective: Label
 var _poisoned_criminal: AnimatedSprite2D
 var _time := 0.0
-var _lizard_blocker: CollisionShape2D
 @onready var _hideout_doorway: Area2D = get_tree().current_scene.get_node_or_null("Chapter1Town/House9/EntranceMarker/Doorway") as Area2D
 @onready var _hideout_fire: CPUParticles2D = $"../Chapter1Town/House9/Fire"
 
@@ -28,7 +26,6 @@ func _ready() -> void:
 	_objective = Chapter2Intro.add_objective_label(self)
 	_spawn_actor("slime", preload("res://assets/sprites/battle/oozui.png"), Vector2(1780, 740), 0.45)
 	_spawn_actor("torchy", preload("res://assets/sprites/battle/torchy.png"), Vector2(2040, 1220), 0.45)
-	_spawn_actor("lizard", preload("res://assets/sprites/battle/laminar.png"), Vector2(1940, 1210), 0.45)
 	_poisoned_criminal = AnimatedSprite2D.new()
 	_poisoned_criminal.name = "PoisonedCriminal"
 	_poisoned_criminal.position = Vector2(1700, 740)
@@ -82,19 +79,6 @@ func _spawn_actor(kind: String, texture: Texture2D, spot: Vector2, scale_value: 
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	sprite.scale = Vector2.ONE * scale_value
 	actor.add_child(sprite)
-	if kind == "lizard":
-		var blocker := StaticBody2D.new()
-		blocker.name = "TalkBlocker"
-		var shape := CollisionShape2D.new()
-		shape.name = "CollisionShape2D"
-		shape.disabled = true
-		var rectangle := RectangleShape2D.new()
-		rectangle.size = Vector2(24, 20)
-		shape.shape = rectangle
-		shape.position = Vector2(0, 24)
-		blocker.add_child(shape)
-		actor.add_child(blocker)
-		_lizard_blocker = shape
 	add_child(actor)
 	_actors[kind] = actor
 func _refresh() -> void:
@@ -104,11 +88,7 @@ func _refresh() -> void:
 	# the doorway opens after Torchy's encounter and closes after the leader is defeated.
 	_hideout_fire.emitting = GameState.has_flag(Chapter2Intro.P2_SLIME_MET) and not GameState.has_flag(Chapter2Intro.P2_BOSS_WON)
 	_hideout_fire.visible = _hideout_fire.emitting
-	var laminar_objective_active := GameState.has_flag(Chapter2Intro.P2_TORCHY_MET) and not GameState.has_flag(Chapter2Intro.P2_LIZARD_MET) and not GameState.has_flag(Chapter2Intro.P2_BOSS_WON)
-	_actors.lizard.visible = laminar_objective_active
-	if is_instance_valid(_lizard_blocker):
-		_lizard_blocker.disabled = not laminar_objective_active
-	var hideout_open := GameState.has_flag(Chapter2Intro.P2_LIZARD_MET) and not GameState.has_flag(Chapter2Intro.P2_BOSS_WON)
+	var hideout_open := GameState.has_flag(Chapter2Intro.P2_TORCHY_MET) and not GameState.has_flag(Chapter2Intro.P2_BOSS_WON)
 	if is_instance_valid(_hideout_doorway):
 		_hideout_doorway.monitoring = hideout_open
 	_poisoned_criminal.visible = not GameState.has_flag(Chapter2Intro.P2_SLIME_MET) and not GameState.has_flag(Chapter2Intro.P2_BOSS_WON)
@@ -119,7 +99,6 @@ func _on_interact(kind: String) -> void:
 	match kind:
 		"slime": await _slime_encounter()
 		"torchy": await _torchy_encounter()
-		"lizard": await _lizard_encounter()
 	_busy = false
 	if is_instance_valid(_player): _player.can_move = true
 	_refresh()
@@ -135,8 +114,3 @@ func _torchy_encounter() -> void:
 	await DialogueBox.show_lines(Chapter2Intro.LINES.ch2_p2_torchy)
 	var party: Array[FighterStats] = [KELLY, CRYSTOWL, BRAMBLE, TORCHY]
 	GameState.start_battle([GREEN_HENCHMAN, YELLOW_HENCHMAN], false, party, Chapter2Intro.P2_TORCHY_MET)
-
-func _lizard_encounter() -> void:
-	await DialogueBox.show_lines(Chapter2Intro.LINES.ch2_p2_lizard)
-	var party: Array[FighterStats] = [KELLY, TORCHY, OOZUI, LAMINAR]
-	GameState.start_battle([GREEN_HENCHMAN, YELLOW_HENCHMAN], false, party, Chapter2Intro.P2_LIZARD_MET)

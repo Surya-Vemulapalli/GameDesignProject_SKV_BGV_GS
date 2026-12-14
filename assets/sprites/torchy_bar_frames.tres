@@ -6,13 +6,13 @@
 atlas = ExtResource("sheet")
 region = Rect2(0, 0, 160, 160)
 
-[sub_resource type="AtlasTexture" id="Frame4"]
-atlas = ExtResource("sheet")
-region = Rect2(0, 160, 160, 160)
-
 [sub_resource type="AtlasTexture" id="Frame8"]
 atlas = ExtResource("sheet")
 region = Rect2(0, 320, 160, 160)
+
+[sub_resource type="AtlasTexture" id="Frame4"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 160, 160, 160)
 
 [sub_resource type="AtlasTexture" id="Frame12"]
 atlas = ExtResource("sheet")
@@ -30,18 +30,6 @@ region = Rect2(320, 0, 160, 160)
 atlas = ExtResource("sheet")
 region = Rect2(480, 0, 160, 160)
 
-[sub_resource type="AtlasTexture" id="Frame5"]
-atlas = ExtResource("sheet")
-region = Rect2(160, 160, 160, 160)
-
-[sub_resource type="AtlasTexture" id="Frame6"]
-atlas = ExtResource("sheet")
-region = Rect2(320, 160, 160, 160)
-
-[sub_resource type="AtlasTexture" id="Frame7"]
-atlas = ExtResource("sheet")
-region = Rect2(480, 160, 160, 160)
-
 [sub_resource type="AtlasTexture" id="Frame9"]
 atlas = ExtResource("sheet")
 region = Rect2(160, 320, 160, 160)
@@ -53,6 +41,18 @@ region = Rect2(320, 320, 160, 160)
 [sub_resource type="AtlasTexture" id="Frame11"]
 atlas = ExtResource("sheet")
 region = Rect2(480, 320, 160, 160)
+
+[sub_resource type="AtlasTexture" id="Frame5"]
+atlas = ExtResource("sheet")
+region = Rect2(160, 160, 160, 160)
+
+[sub_resource type="AtlasTexture" id="Frame6"]
+atlas = ExtResource("sheet")
+region = Rect2(320, 160, 160, 160)
+
+[sub_resource type="AtlasTexture" id="Frame7"]
+atlas = ExtResource("sheet")
+region = Rect2(480, 160, 160, 160)
 
 [sub_resource type="AtlasTexture" id="Frame13"]
 atlas = ExtResource("sheet")
@@ -78,7 +78,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("Frame4")
+"texture": SubResource("Frame8")
 }],
 "loop": 1,
 "name": &"idle_left",
@@ -86,7 +86,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("Frame8")
+"texture": SubResource("Frame4")
 }],
 "loop": 1,
 "name": &"idle_right",
@@ -119,23 +119,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("Frame4")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame5")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame6")
-}, {
-"duration": 1.0,
-"texture": SubResource("Frame7")
-}],
-"loop": 1,
-"name": &"walk_left",
-"speed": 4.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": SubResource("Frame8")
 }, {
 "duration": 1.0,
@@ -146,6 +129,23 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("Frame11")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame7")
 }],
 "loop": 1,
 "name": &"walk_right",

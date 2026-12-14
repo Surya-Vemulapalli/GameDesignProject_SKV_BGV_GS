@@ -56,7 +56,6 @@ var _fence_grid: WalkGrid
 @onready var camp_spot: Node2D = $CampSpot
 ## The pair: the Thieves node is Crystowl's position (she leads); Bramble trails behind her.
 @onready var thieves: Node2D = $Thieves
-## TODO: crystowl_flap.png is a placeholder (frames made by folding the wing of her battle sprite).
 @onready var crystowl: AnimatedSprite2D = $Thieves/Crystowl
 @onready var bramble: AnimatedSprite2D = $Thieves/Bramble
 ## Attacks Kelly right after the thieves' first escape (see Chapter2Intro.VARKLE_WON).
@@ -92,7 +91,6 @@ func _process(_delta: float) -> void:
 		_objective.visible = not busy and not DialogueBox.is_open()
 	if _line_active:
 		_update_line()
-	crystowl.play(&"fly" if _line_active else &"idle")  # Flaps while the pair are on the move.
 	if varkle.visible:
 		DepthSort.apply(varkle, 0)
 	if thieves.visible:
@@ -179,7 +177,6 @@ func _start_line(direction: Vector2) -> void:
 	var head := thieves.global_position
 	_trail = [head - direction.normalized() * follow_gap, head]
 	_line_active = true
-	_face(crystowl, direction.x)
 
 	_update_line()
 
@@ -191,7 +188,6 @@ func _update_line() -> void:
 	var moved := head - last
 	if moved.length() > 0.5:
 		_trail.append(head)
-		_face(crystowl, moved.x)
 	var spot := head
 	var remaining := follow_gap
 	for i in range(_trail.size() - 1, -1, -1):
@@ -205,15 +201,6 @@ func _update_line() -> void:
 	bramble.global_position = spot + Vector2(0, 14)  # He's shorter; keep their feet level.
 	while _trail.size() > 200:
 		_trail.remove_at(0)
-
-
-## Turns a sprite to face its direction of travel. Crystowl's art (a party portrait) faces right;
-## Bramble follows his own direction of travel.
-func _face(sprite: CanvasItem, dx: float) -> void:
-	if absf(dx) <= 0.1:
-		return
-	var art_faces_right := sprite == crystowl
-	sprite.flip_h = (dx < 0.0) if art_faces_right else (dx > 0.0)
 
 
 ## Called by the camp spot (group "interactable").
@@ -242,7 +229,7 @@ func start_camp_out() -> void:
 	await _say(Chapter2Intro.LINES.ch2_thieves_spotted)
 	# They turn to run right: Bramble steps round behind Crystowl so she still leads the line.
 	_line_active = false
-	_face(crystowl, 1.0)
+	crystowl.face_right()
 
 	var regroup := create_tween()
 	regroup.tween_property(bramble, "global_position", thieves.global_position + Vector2(-follow_gap, 14), 0.3)

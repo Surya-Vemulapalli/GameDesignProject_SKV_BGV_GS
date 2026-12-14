@@ -4,14 +4,21 @@
 [ext_resource type="Resource" path="res://assets/battle/skills/fault_line.tres" id="fault_line"]
 [ext_resource type="Resource" path="res://assets/battle/skills/crag_fist.tres" id="crag_fist"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
-[ext_resource type="Texture2D" path="res://assets/sprites/battle/canyon_placeholder.png" id="portrait"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/canyon_beast.tres" id="frames"]
+[ext_resource type="Texture2D" path="res://assets/sprites/chapter2_plus/canyon_beast.png" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="portrait"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 160, 160)
 
 [resource]
-resource_name = "Canyon Placeholder"
+resource_name = "Canyon Beast"
 script = ExtResource("stats")
 character_id = &"canyon_placeholder"
 display_name = "Canyon Beast"
-texture = ExtResource("portrait")
+texture = SubResource("portrait")
+animations = ExtResource("frames")
+hide_on_defeat = false
 max_hp = 254
 max_mp = 18
 offense = 96

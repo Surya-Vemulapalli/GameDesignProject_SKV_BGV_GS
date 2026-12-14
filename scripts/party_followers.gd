@@ -14,12 +14,9 @@ const LOOKS := {
 	"torchy": [preload("res://assets/sprites/torchy_bar_frames.tres"), 0.5],
 	"crystowl": [preload("res://assets/sprites/crystowl_flap_frames.tres"), 0.4],
 	"bramble": [preload("res://assets/sprites/chapter2_plus/bramble.tres"), 0.36],
-	"laminar": [preload("res://assets/sprites/lizard_default_frames.tres"), 2.0],
-	"oozui": [preload("res://assets/sprites/slime_frames.tres"), 2.0],
+	"laminar": [preload("res://assets/sprites/chapter2_plus/laminar.tres"), 0.4],
+	"oozui": [preload("res://assets/sprites/chapter2_plus/oozui.tres"), 0.4],
 }
-## Companions without facing animations whose art faces right (the rest face left).
-const ART_FACES_RIGHT := ["crystowl"]
-
 ## Set by cutscenes that place the companions themselves (the ending); no followers while true.
 var held_back := false
 
@@ -32,15 +29,26 @@ func _process(delta: float) -> void:
 		_trail.clear()
 		_last_position = Vector2.INF
 		_scene = scene
+		if scene:
+			Chapter3Intro.note_departure(scene)
 	var player := get_tree().get_first_node_in_group("player") as Node2D
 	if not is_instance_valid(player) or not is_instance_valid(scene) or not scene.is_ancestor_of(player) or scene.scene_file_path == "res://scenes/Chapter1Ending.tscn" or held_back:
 		hide()
 		return
 	show()
+	var squad := Chapter3Intro.squad_follows()
 	if player.global_position.distance_to(_last_position) > 300:
 		_trail.clear()
+		# Start in formation instead of stacking every companion on Kelly at a doorway.
+		var end := player.global_position
+		if squad:
+			var forward: Vector2 = {"up": Vector2.UP, "down": Vector2.DOWN, "left": Vector2.LEFT, "right": Vector2.RIGHT}.get(player.get("facing"), Vector2.DOWN)
+			var bounds: Rect2 = player.get("bounds")
+			var length := maxi(GameState.party.size() - 1, 1) * 54.0
+			end = (end - forward * length).clamp(bounds.position + Vector2.ONE * 20, bounds.end - Vector2.ONE * 20)
 		for i in 80:
-			_trail.append(player.global_position)
+			var fraction := minf(float(i + 1) / (18 * maxi(GameState.party.size() - 1, 1)), 1.0)
+			_trail.append(player.global_position.lerp(end, fraction))
 	if player.global_position.distance_to(_last_position) >= 3:
 		_trail.push_front(player.global_position)
 		if _trail.size() > 100:
@@ -49,8 +57,6 @@ func _process(delta: float) -> void:
 	var in_sewer: bool = player.get_script().resource_path == "res://scripts/sewer_player.gd"
 	var dahlia_enabled := (GameState.has_flag("dahlia_following") and not Chapter2Intro.is_active()) or Chapter3Intro.dahlia_follows()
 	var index := 1 if dahlia_enabled else 0
-	# In the null realm (Chapter 3) the whole battle party walks with Kelly.
-	var squad := Chapter3Intro.squad_follows()
 	var ids: Array = ["elementa", "torchy"]
 	if squad:
 		ids = GameState.party.map(func(m: FighterStats) -> String: return String(m.character_id)).filter(func(c: String) -> bool: return LOOKS.has(c))
@@ -59,24 +65,23 @@ func _process(delta: float) -> void:
 			_followers[id].queue_free()
 			_followers.erase(id)
 	for id in ids:
-		# In Chapter 2 Kelly starts out alone, so Chapter 1's companions don't follow him (nor in
-		# Chapter 3 before the null realm, where the party changes at the fork's sign-post).
+		# Chapter 1 recruitment flags should not bring back companions in later chapters.
 		if not squad and (not GameState.has_flag("recruited_" + id) or Chapter2Intro.is_active()):
 			if _followers.has(id):
 				_followers[id].queue_free()
 				_followers.erase(id)
 			continue
 		index += 1
+		var target := _trail[mini(index * 18, _trail.size() - 1)]
 		if not _followers.has(id):
 			var sprite := AnimatedSprite2D.new()
 			sprite.sprite_frames = LOOKS[id][0]
 			sprite.scale = Vector2.ONE * float(LOOKS[id][1])
 			sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			sprite.position = player.global_position
+			sprite.position = target
 			add_child(sprite)
 			_followers[id] = sprite
 		var follower: AnimatedSprite2D = _followers[id]
-		var target := _trail[mini(index * 18, _trail.size() - 1)]
 		var movement := target - follower.position
 		var facing := str(follower.get_meta("facing", str(player.get("facing"))))
 		var moving_time := maxf(0.0, float(follower.get_meta("moving_time", 0.0)) - delta)
@@ -90,12 +95,6 @@ func _process(delta: float) -> void:
 		var animation := ("walk_" if moving_time > 0.0 else "idle_") + facing
 		if not follower.sprite_frames.has_animation(animation):
 			animation = "idle_" + facing
-		var flip: bool = id == "torchy" and animation in ["walk_left", "walk_right"]
-		if not follower.sprite_frames.has_animation(animation):
-			# No facing animations (Crystowl): flap or idle, turned the way they're going.
-			animation = "fly" if moving_time > 0.0 and follower.sprite_frames.has_animation("fly") else "idle"
-			flip = facing == ("left" if id in ART_FACES_RIGHT else "right")
-		follower.flip_h = flip
 		follower.play(animation)
 		if in_sewer:
 			_align_sewer_sprite(follower, player.get_node("AnimatedSprite2D"))

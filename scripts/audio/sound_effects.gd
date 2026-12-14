@@ -64,7 +64,7 @@ func _ready() -> void:
 		_voices.append(voice)
 
 
-func play(cue: StringName) -> void:
+func play(cue: StringName, gain_db := 0.0, pitch := 1.0) -> void:
 	if muted:
 		return
 	if not CUES.has(cue):
@@ -84,7 +84,8 @@ func play(cue: StringName) -> void:
 	_cursor = (_voices.find(voice) + 1) % VOICE_COUNT
 	voice.stop()
 	voice.stream = CUES[cue]
-	voice.volume_db = volume_db + QUIET_CUES.get(cue, 0.0)
+	voice.pitch_scale = pitch
+	voice.volume_db = volume_db + QUIET_CUES.get(cue, 0.0) + gain_db
 	voice.play()
 
 

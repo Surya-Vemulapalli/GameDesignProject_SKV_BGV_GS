@@ -4,14 +4,21 @@
 [ext_resource type="Resource" path="res://assets/battle/skills/charged_stomp.tres" id="charged_stomp"]
 [ext_resource type="Resource" path="res://assets/battle/skills/static_haze.tres" id="static_haze"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
-[ext_resource type="Texture2D" path="res://assets/sprites/battle/electric_camel.png" id="portrait"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/electric_camel.tres" id="frames"]
+[ext_resource type="Texture2D" path="res://assets/sprites/chapter2_plus/electric_camel.png" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="portrait"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 160, 160)
 
 [resource]
 resource_name = "Electric Camel"
 script = ExtResource("stats")
 character_id = &"electric_camel"
 display_name = "Electric Camel"
-texture = ExtResource("portrait")
+texture = SubResource("portrait")
+animations = ExtResource("frames")
+hide_on_defeat = false
 max_hp = 278
 offense = 83
 defense = 83

@@ -1,12 +1,11 @@
-[gd_resource type="Resource" script_class="Skill" format=3]
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://bhyhu3fe363je"]
 
-[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill"]
+[ext_resource type="Script" uid="uid://1mcfe0wtq16g" path="res://scripts/battle/skill.gd" id="skill"]
 
 [resource]
 script = ExtResource("skill")
 display_name = "Guard Break"
 description = "Neutral | 0.85x one enemy. -15% defense for 2 turns."
-element = "neutral"
 mp_cost = 4
 power = 0.85
 effect = "defense_down"

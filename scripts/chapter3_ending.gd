@@ -148,7 +148,7 @@ func _companion(id: String, at: Vector2) -> AnimatedSprite2D:
 	return sprite
 
 
-## Plays a facing's idle (or walk) animation; art without facings turns left or right instead.
+## Use the same directional animations as the overworld followers.
 func _face(sprite_owner: Node, facing: String, walking := false) -> void:
 	var sprite := (sprite_owner.get_node("AnimatedSprite2D") if sprite_owner is CharacterBody2D else sprite_owner) as AnimatedSprite2D
 	if sprite_owner is CharacterBody2D and "facing" in sprite_owner:
@@ -156,13 +156,7 @@ func _face(sprite_owner: Node, facing: String, walking := false) -> void:
 	var animation := ("walk_" if walking else "idle_") + facing
 	if not sprite.sprite_frames.has_animation(animation):
 		animation = "idle_" + facing
-	if sprite.sprite_frames.has_animation(animation):
-		sprite.play(animation)
-		return
-	sprite.play("fly" if walking and sprite.sprite_frames.has_animation("fly") else "idle")
-	var id := str(sprite.get_meta("id", ""))
-	if facing in ["left", "right"]:
-		sprite.flip_h = facing == ("left" if id in PartyFollowers.ART_FACES_RIGHT else "right")
+	sprite.play(animation)
 
 
 func _hop(sprite: AnimatedSprite2D, delay: float) -> Tween:

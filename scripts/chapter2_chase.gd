@@ -16,7 +16,6 @@ var _objective: Label
 
 ## The pair: the Thieves node is Crystowl's position; Bramble runs just behind her.
 @onready var thieves: Node2D = $Thieves
-@onready var crystowl: AnimatedSprite2D = $Thieves/Crystowl
 @onready var bramble: AnimatedSprite2D = $Thieves/Bramble
 @onready var house_door: Area2D = $"../Doorways/HouseDoor"
 
@@ -58,8 +57,6 @@ func _torchy_calls() -> void:
 func _thieves_run_inside() -> void:
 	busy = true
 	thieves.global_position = thieves_start
-	crystowl.flip_h = false  # Her art faces right, the way they run.
-	crystowl.play(&"fly")
 	thieves.show()
 	await DialogueBox.show_lines(Chapter2Intro.LINES.ch2_outskirts)
 	var grid := WalkGrid.new(self, _player.bounds, [_player.get_rid()])

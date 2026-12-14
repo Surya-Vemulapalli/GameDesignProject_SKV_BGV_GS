@@ -17,6 +17,7 @@ const DAHLIA_MORNING_DONE := "ch3_dahlia_morning_done"
 ## Set when Kelly (and Dahlia) first arrive at the town hall.
 const ARRIVED_HALL := "ch3_arrived_town_hall"
 const MEETING_DONE := "ch3_meeting_done"
+const LEFT_TOWN := "ch3_left_town"
 ## Set once Kelly has seen what's left of Remi Town after all five bosses (Chapter3Ruins).
 const SAW_RUINS := "ch3_saw_ruined_town"
 ## Set once Dahlia, grieving at home, has faded away too (Chapter3Grief).
@@ -65,7 +66,7 @@ const LINES := {
 		["Kelly", "I should talk to Dahlia before leaving the house."],
 	],
 	"ch3_bar_closed": [
-		["Kelly", "Not now. Everyone is gathering at the town hall."],
+		["Kelly", "I don't have time to stop at the bar."],
 	],
 	"ch3_elementa": [
 		["Elementa", "Elementa stares up at the pink sky and lets out a low, uneasy growl."],
@@ -115,6 +116,34 @@ const LINES := {
 	],
 	"ch3_fork_not_yet": [
 		["Kelly", "There's nothing up that way for me right now."],
+	],
+	# Boss introductions before the battle transition.
+	"ch3_canyon_boss": [
+		["Kelly", "Like a moth to a flame... except it is the flame?"],
+	],
+	"ch3_jungle_boss": [
+		["Kelly", "This battle is gonna be electrifying!!"],
+	],
+	"ch3_desert_boss": [
+		["Kelly", "Wow, that is mesmerizing."],
+		["Kelly", "A shame we have to kill it."],
+	],
+	"ch3_swamp_boss": [
+		["Kelly", "Goodness, that's a buff fish."],
+		["Kelly", "Looks like he skipped leg day though."],
+	],
+	"ch3_mountain_boss": [
+		["Kelly", "Yikes."],
+		["Kelly", "I can tell that thing is cold-hearted and empty."],
+	],
+	"ch3_nightmare_dragon": [
+		["Kelly", "Not even a giant dragon is going to get in the way of saving my family."],
+		["Dragon", "ROAAAAAAAAAAAR"],
+	],
+	"ch3_cortexa_boss": [
+		["Kelly", "You took my family from me."],
+		["Kelly", "I don't care how powerful and terrifying you are."],
+		["Kelly", "I must and will defeat you... but why do you feel so familiar?"],
 	],
 	# Back in Remi Town with all five treasures.
 	"ch3_ruined_town": [
@@ -169,9 +198,22 @@ static func null_realm_next() -> bool:
 	return is_active() and GameState.has_flag(DAHLIA_FADED) and not GameState.has_flag(ENTERED_NULL_REALM)
 
 
-## The squad walks with Kelly (PartyFollowers) once he's in the null realm.
+## Remember the first departure even when Kelly returns to town. Also handle saves
+## and debug starts already at the fork or in one of the five areas.
+static func note_departure(scene: Node) -> void:
+	if not is_active() or not GameState.has_flag(MEETING_DONE) or GameState.has_flag(LEFT_TOWN):
+		return
+	if scene.scene_file_path == CROSSROADS or scene.has_node("Encounters") or treasure_count() > 0:
+		GameState.set_flag(LEFT_TOWN)
+		return
+	for area in AREAS:
+		if GameState.has_flag(warp_flag(area)):
+			GameState.set_flag(LEFT_TOWN)
+			return
+
+
 static func squad_follows() -> bool:
-	return is_active() and GameState.has_flag(ENTERED_NULL_REALM)
+	return is_active() and (GameState.has_flag(LEFT_TOWN) or GameState.has_flag(ENTERED_NULL_REALM))
 
 
 ## True once all five treasures are found: Remi Town is in ruins (Chapter3Ruins).

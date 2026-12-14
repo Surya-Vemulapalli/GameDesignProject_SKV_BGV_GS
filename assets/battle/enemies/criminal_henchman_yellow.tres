@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="FighterStats" format=3 uid="uid://crj4fou4ql5wg"]
 
-[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="SpriteFrames" uid="uid://cl77wymcvxr4c" path="res://assets/sprites/chapter2_plus/human1.tres" id="new_frames"]
 [ext_resource type="Resource" path="res://assets/battle/skills/quick_feint.tres" id="quick_feint"]
-[ext_resource type="Resource" path="res://assets/battle/skills/twin_jabs.tres" id="twin_jabs"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/human1.tres" id="new_frames"]
 [ext_resource type="Texture2D" uid="uid://dbarhuman0001" path="res://assets/sprites/BarHumanYellow.png" id="sheet"]
+[ext_resource type="Script" uid="uid://1mcfe0wtq16g" path="res://scripts/battle/skill.gd" id="skill_type"]
 [ext_resource type="Script" uid="uid://boykrc2vh6eh4" path="res://scripts/battle/fighter_stats.gd" id="stats"]
+[ext_resource type="Resource" path="res://assets/battle/skills/twin_jabs.tres" id="twin_jabs"]
 
 [sub_resource type="AtlasTexture" id="portrait"]
 atlas = ExtResource("sheet")
@@ -14,11 +14,11 @@ region = Rect2(0, 320, 160, 160)
 [resource]
 resource_name = "Yellow Henchman"
 script = ExtResource("stats")
-animations = ExtResource("new_frames")
-hide_on_defeat = false
 character_id = &"criminal_henchman_yellow"
 display_name = "Henchman"
 texture = SubResource("portrait")
+animations = ExtResource("new_frames")
+hide_on_defeat = false
 max_hp = 205
 max_mp = 24
 offense = 80
