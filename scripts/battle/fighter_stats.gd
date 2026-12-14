@@ -33,6 +33,8 @@ extends Resource
 @export var form_skills: Array[Skill] = []
 ## Multiplies this fighter's chance to flinch Kelly (Cortexa's attacks: 2).
 @export var flinch_kelly_multiplier := 1.0
+## Music for battles this enemy is in, replacing the usual battle or boss music. Empty = default.
+@export var battle_music: AudioStream
 
 
 func get_stat_total() -> int:

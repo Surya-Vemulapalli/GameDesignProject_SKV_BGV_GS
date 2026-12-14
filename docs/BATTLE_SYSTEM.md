@@ -60,7 +60,7 @@ Use existing definitions under `assets/battle/enemies/`:
 
 For a fixed F6 test, inherit Battle.tscn and set `preview_party` and `default_enemies` in the Inspector. For a random F6 test, set `random_enemy_pool`; the controller makes exactly two independent picks. An explicit `GameState.pending_enemies` encounter takes precedence over the random pool and defaults. Real overworld triggers should select foes and pass that explicit array. Retry preserves the selected foes rather than rerolling them.
 
-Use `is_boss` deliberately: any enemy with it enables boss music, outward-moving particles, large portrait layout, and disables retreat. Otherwise the battle uses normal music and a randomly chosen particle travel direction. Jorgan is not flagged as a chapter boss. `allow_run=false` disables retreat without changing normal music/backgrounds.
+Use `is_boss` deliberately: any enemy with it enables boss music, outward-moving particles, large portrait layout, and disables retreat. Otherwise the battle uses normal music and a randomly chosen particle travel direction. Jorgan is not flagged as a chapter boss. An enemy's `battle_music` (if set) replaces the normal or boss music for any battle it is in; the five Chapter 3 biome bosses use `Pristine_Biome_Boss.mp3`. `allow_run=false` disables retreat without changing normal music/backgrounds.
 
 Both sides use `battle_formation.gd`: three members form a triangle, four form a square, and larger enemy groups use three columns. Each card includes the sprite, full name, HP, MP, and status.
 

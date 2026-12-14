@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="FighterStats" load_steps=3 format=3]
 
+[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Biome_Boss.mp3" id="biome_boss_music"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
 [ext_resource type="Texture2D" path="res://assets/sprites/battle/lightning_tapir.png" id="portrait"]
 
 [resource]
 resource_name = "Lightning Tapir"
 script = ExtResource("stats")
+battle_music = ExtResource("biome_boss_music")
 character_id = &"lightning_tapir"
 display_name = "Lightning Tapir"
 texture = ExtResource("portrait")

@@ -102,6 +102,10 @@ func _ready() -> void:
 	command_buttons[&"run"].disabled = not _can_retreat
 	command_buttons[&"run"].tooltip_text = "Retreat is unavailable in this encounter." if not _can_retreat else ""
 	music_player.stream = boss_music if boss_encounter else normal_music
+	for stats in enemy_stats:
+		if stats.battle_music:
+			music_player.stream = stats.battle_music
+			break
 	if music_player.stream:
 		music_player.play()
 
