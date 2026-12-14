@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Null.mp3" id="null_music"]
+[ext_resource type="Script" path="res://scripts/scene_music.gd" id="null_music_script"]
 [ext_resource type="Script" path="res://scripts/null_realm.gd" id="1_realm"]
 [ext_resource type="Script" path="res://scripts/chapter3_objective.gd" id="2_objective"]
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="3_player"]
@@ -92,3 +94,8 @@ limit_left = 0
 limit_top = 0
 limit_right = 4608
 limit_bottom = 2592
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("null_music")
+volume_db = -10.0
+script = ExtResource("null_music_script")
