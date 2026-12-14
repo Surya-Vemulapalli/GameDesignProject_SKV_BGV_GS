@@ -7,13 +7,14 @@
 [ext_resource type="Script" path="res://scripts/scene_door.gd" id="5_ioije"]
 [ext_resource type="Script" path="res://scripts/field_encounters.gd" id="6_ftt4g"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="7_rot8x"]
-[ext_resource type="Resource" path="res://assets/battle/enemies/jungle_placeholder.tres" id="8_fn14w"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/varkle.tres" id="8_fn14w"]
 [ext_resource type="AudioStream" path="res://assets/audio/Rainforest Ruins.wav" id="9_p40ig"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="10_1ubs4"]
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="11_sw7h0"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="12_ecvvy"]
 
 [ext_resource type="Resource" path="res://assets/battle/enemies/flowen.tres" id="flowen_enc"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/colamus.tres" id="colamus_enc"]
 [sub_resource type="AtlasTexture" id="AtlasTexture_5q08e"]
 atlas = ExtResource("1_kaqti")
 region = Rect2(1224, 66, 29, 27)
@@ -1174,7 +1175,7 @@ position = Vector2(90, 352)
 script = ExtResource("6_ftt4g")
 min_steps = 12
 max_steps = 48
-enemy_pool = Array[ExtResource("7_rot8x")]([ExtResource("8_fn14w"), ExtResource("flowen_enc")])
+enemy_pool = Array[ExtResource("7_rot8x")]([ExtResource("8_fn14w"), ExtResource("flowen_enc"), ExtResource("colamus_enc")])
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=610855454]
 stream = ExtResource("9_p40ig")
