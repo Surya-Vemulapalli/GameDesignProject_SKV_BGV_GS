@@ -28,6 +28,8 @@ func play(next_scene: String, overworld_music: AudioStreamPlayer) -> void:
 	var snapshot := ImageTexture.create_from_image(image)
 	var screen := get_viewport().get_visible_rect().size
 	var frozen := TextureRect.new()
+	# The capture is in physical pixels, while the canvas uses logical units.
+	frozen.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	frozen.texture = snapshot
 	frozen.size = screen
 	frozen.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST

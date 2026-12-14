@@ -20,6 +20,9 @@ var pending_enemies: Array[FighterStats] = []
 var pending_party: Array[FighterStats] = []
 var retry_party: Array[FighterStats] = []
 var retry_enemies: Array[FighterStats] = []
+var _random_encounter := false
+var _room_entry_position: Variant = null
+var _room_entry_facing := ""
 var retry_can_run := true
 var retry_return_scene := DEFAULT_RETURN_SCENE
 var can_run := true
@@ -41,7 +44,8 @@ func add_party_member(member: FighterStats) -> bool:
 
 
 ## members: who fights for this battle only; empty uses the regular party.
-func start_battle(enemies: Array[FighterStats], allow_run := true, members: Array[FighterStats] = [], victory_flag := "") -> void:
+func start_battle(enemies: Array[FighterStats], allow_run := true, members: Array[FighterStats] = [], victory_flag := "", random_encounter := false) -> void:
+	_random_encounter = random_encounter
 	battle_victory_flag = victory_flag
 	pending_party.assign(members)
 	pending_enemies = enemies
@@ -88,9 +92,10 @@ func _playing_music() -> AudioStreamPlayer:
 
 ## Called by the player when its scene starts: after a battle, puts it back where it stood.
 func place_returning_player(player: Node2D) -> void:
-	if _return_player_position == null or player.owner == null:
-		return
-	if player.owner.scene_file_path != return_scene:
+	# SceneDoor has placed the player. Keep this entrance across wins and escapes.
+	if _return_player_position == null or player.owner == null or player.owner.scene_file_path != return_scene:
+		_room_entry_position = player.global_position
+		_room_entry_facing = str(player.get("facing")) if "facing" in player else ""
 		return
 	player.global_position = _return_player_position
 	if not _return_player_facing.is_empty() and "facing" in player:
@@ -114,6 +119,13 @@ func remember_encounter(members: Array[FighterStats], foes: Array[FighterStats],
 func retry_battle() -> void:
 	if retry_enemies.is_empty():
 		return
+	if _random_encounter:
+		return_scene = retry_return_scene
+		_return_player_position = _room_entry_position
+		_return_player_facing = _room_entry_facing
+		clear_retry()
+		get_tree().change_scene_to_file(return_scene)
+		return
 	pending_party.assign(retry_party)
 	pending_enemies.assign(retry_enemies)
 	can_run = retry_can_run
@@ -128,6 +140,7 @@ func complete_battle_victory() -> void:
 
 
 func clear_retry() -> void:
+	_random_encounter = false
 	battle_victory_flag = ""
 	retry_party.clear()
 	retry_enemies.clear()
@@ -154,6 +167,8 @@ func set_value(key: String, value: Variant) -> void:
 
 ## Clears all progress, for a new game.
 func reset() -> void:
+	_room_entry_position = null
+	_room_entry_facing = ""
 	clear_retry()
 	party.assign([preload("res://assets/battle/characters/kelly.tres")])
 	SceneDoor._pending_spawn = ""

@@ -69,4 +69,4 @@ func _start_encounter() -> void:
 	var enemies: Array[FighterStats] = []
 	for i in randi_range(min_enemies, max_enemies):
 		enemies.append(enemy_pool.pick_random())
-	GameState.start_battle(enemies, true, party)
+	GameState.start_battle(enemies, true, party, "", true)

@@ -58,7 +58,7 @@ Use existing definitions under `assets/battle/enemies/`:
 - `bar_thug`, `jorgan_goon`, `jorgan_henchman`: two skills each. The Jungle, Desert, Canyon and Mountain Beasts retain their `*_placeholder` IDs. Swamp Beast uses `swamp_beast`, while `swamp_placeholder` remains Swamp Frog. These six enemies are outside the current random encounter pools. Harold, the criminal leader and each biome boss have four skills and infinite MP. Nightmare Dragon has five skills. Cortexa retains its six cumulative moves.
 - `rat_conglomerate`: 1500 HP, infinite MP, 110 offense, 130 defense, 60 speed; four existing skills.
 
-For a fixed F6 test, inherit Battle.tscn and set `preview_party` and `default_enemies` in the Inspector. For a random F6 test, set `random_enemy_pool`; the controller makes exactly two independent picks. An explicit `GameState.pending_enemies` encounter takes precedence over the random pool and defaults. Real overworld triggers should select foes and pass that explicit array. Retry preserves the selected foes rather than rerolling them.
+For a fixed F6 test, inherit Battle.tscn and set `preview_party` and `default_enemies` in the Inspector. For a random F6 test, set `random_enemy_pool`; the controller makes exactly two independent picks. An explicit `GameState.pending_enemies` encounter takes precedence over the random pool and defaults. Real overworld triggers should select foes and pass that explicit array. For step-triggered fights, pass true as the fifth argument to start_battle() to mark a random encounter.
 
 Use `is_boss` deliberately: any enemy with it enables boss music, outward-moving particles, large portrait layout, and disables retreat. Otherwise the battle uses normal music and a randomly chosen particle travel direction. Jorgan is not flagged as a chapter boss. An enemy's `battle_music` (if set) replaces the normal or boss music for any battle it is in; the five Chapter 3 biome bosses use `Pristine_Biome_Boss.mp3`. `allow_run=false` disables retreat without changing normal music/backgrounds.
 
@@ -107,7 +107,7 @@ All living party members choose actions before resolution; actions execute in sp
 
 Victory or successful retreat loads `GameState.return_scene`. This reloads the scene. `start_battle()` captures the player position/facing; player scenes restore them through `GameState.place_returning_player()`. Story flags/values live in GameState and are saved by SaveManager. For story encounters, pass an optional fourth `victory_flag` argument to `start_battle()`. The battle sets it only after all enemies are defeated; retry retains it, and reset/clear_retry removes it. Scene controllers resume progression from these saved flags. Battle HP/MP are fresh per encounter, not persisted back to FighterStats.
 
-A party wipe opens GameOver; retry reconstructs the same party/enemy definitions with full resources. It does not reroll a random encounter. Do not overwrite the retry snapshot while a battle is in progress.
+A party wipe opens GameOver. Try Again restarts scripted battles with full resources. For random encounters it reloads the same room at the entrance used, with a fresh step counter and no immediate battle. Do not overwrite the retry snapshot while a battle is in progress.
 
 Summons, waves, mid-battle roster swaps, inventory items, and automated story progression require additional implementation. Existing target controls and layout must be checked for each planned formation.
 
