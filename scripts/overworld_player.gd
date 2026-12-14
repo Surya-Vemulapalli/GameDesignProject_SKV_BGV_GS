@@ -27,7 +27,7 @@ var facing := "down"
 
 
 func _ready() -> void:
-	if owner and owner.scene_file_path == "res://scenes/Bar.tscn":
+	if owner and owner.scene_file_path == "res://scenes/BarTiled.tscn":
 		SceneDoor.clear_pending_arrival()
 		GameState.clear_returning_player()
 		return

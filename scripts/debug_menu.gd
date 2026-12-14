@@ -67,7 +67,7 @@ func _story_points() -> Array:
 		{label = "Morning talks done - seed talk with Dahlia", scene = "res://scenes/HouseUpstairs.tscn", spawn = "FromMasterBedroom", flags = morning},
 		{label = "Off to the market", scene = "res://scenes/Overworld.tscn", spawn = "FromHouseFront", flags = errand},
 		{label = "Back from the market - plant the seeds", scene = "res://scenes/Entrance.tscn", spawn = "FromFrontDoor", flags = market_done},
-		{label = "Lunch at the bar - bar fight", scene = "res://scenes/Bar.tscn", spawn = "", flags = planted, planted = true},
+		{label = "Lunch at the bar - bar fight", scene = "res://scenes/BarTiled.tscn", spawn = "", flags = planted, planted = true},
 		{label = "Leaving the bar - school explosion", scene = "res://scenes/Overworld.tscn", spawn = "FromBar", flags = bar_done, planted = true},
 		{label = "Sewer party ready - manhole", scene = "res://scenes/Overworld.tscn", spawn = "FromSewer", flags = sewer_ready, planted = true, sewer_party = true},
 	]

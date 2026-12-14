@@ -1546,7 +1546,7 @@ shape = SubResource("RectangleShape2D_kwuyf")
 [node name="BarDoor" type="Area2D" parent="World/Doorways" unique_id=1046055728]
 position = Vector2(792, 426.5)
 script = ExtResource("8_666lb")
-target_scene = "res://scenes/Bar.tscn"
+target_scene = "res://scenes/BarTiled.tscn"
 
 [node name="Sprite2D" type="Sprite2D" parent="World/Doorways/BarDoor" unique_id=523893198]
 visible = false

@@ -102,7 +102,7 @@ func _process(delta: float) -> void:
 		follower.position = target
 		DepthSort.apply(follower, 30)
 	# Dahlia follows after the barbecue-wings lunch conversation (and in Chapter 3, from the
-	# morning talk to the town hall). Bar.tscn already has
+	# morning talk to the town hall). BarTiled.tscn already has
 	# its own placed Wife sprite, so keep this trail follower out of that scene.
 	var scene_has_dahlia := scene.find_child("Wife", true, false) != null
 	if not dahlia_enabled or scene_has_dahlia:

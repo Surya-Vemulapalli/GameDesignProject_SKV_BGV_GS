@@ -25,7 +25,7 @@ func _on_body_entered(body: Node) -> void:
 		return
 	if "can_move" in body and not body.can_move:
 		return
-	if target_scene == "res://scenes/Bar.tscn" and Chapter2Intro.is_active():
+	if target_scene == "res://scenes/BarTiled.tscn" and Chapter2Intro.is_active():
 		DialogueBox.show_lines(Chapter3Intro.LINES.ch3_bar_closed if Chapter3Intro.is_active() else Chapter2Intro.LINES.ch2_bar_closed)
 		return
 	# After Dahlia fades, stepping out of the house leads into the null realm instead of the town.
@@ -36,7 +36,7 @@ func _on_body_entered(body: Node) -> void:
 	if target_scene == Chapter3Intro.CROSSROADS and not GameState.has_flag(Chapter3Intro.MEETING_DONE):
 		DialogueBox.show_lines(Chapter3Intro.LINES.ch3_fork_before_meeting if Chapter3Intro.is_active() else Chapter3Intro.LINES.ch3_fork_not_yet)
 		return
-	if target_scene == "res://scenes/Bar.tscn":
+	if target_scene == "res://scenes/BarTiled.tscn":
 		if GameState.has_flag("bar_fight_won"):
 			DialogueBox.show_lines([["Kelly", "I need to find the kids. I can't stay at the bar."]])
 			return
@@ -52,10 +52,10 @@ func _on_body_entered(body: Node) -> void:
 	if not required_flag.is_empty() and not GameState.has_flag(required_flag):
 		DialogueBox.show_lines(Chapter1Intro.LINES.get(locked_lines, []))
 		return
-	if target_scene == "res://scenes/Bar.tscn":
+	if target_scene == "res://scenes/BarTiled.tscn":
 		GameState.set_value("dahlia_following", false)
 	set_deferred("monitoring", false)  # Don't fire twice while the scene changes.
-	var facing := "" if target_scene == "res://scenes/Bar.tscn" else arrival_facing
+	var facing := "" if target_scene == "res://scenes/BarTiled.tscn" else arrival_facing
 	SceneDoor.travel(get_tree(), target_scene, spawn_point, facing)
 
 
