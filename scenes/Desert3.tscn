@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Resource" path="res://assets/battle/enemies/woodall.tres" id="woodall_enc"]
 [ext_resource type="Texture2D" path="res://assets/images/desert tileset/sand_3x3.png" id="1_c5x3c"]
 [ext_resource type="Texture2D" path="res://assets/images/desert tileset/sandstone.png" id="2_5ugj8"]
 [ext_resource type="Texture2D" path="res://assets/images/desert tileset/sandstone_3x3.png" id="3_8tkg4"]
@@ -56,7 +57,6 @@
 [ext_resource type="Script" path="res://scripts/scene_door.gd" id="54_88x5y"]
 [ext_resource type="Script" path="res://scripts/field_encounters.gd" id="55_gvm2g"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="56_hseh6"]
-[ext_resource type="Resource" path="res://assets/battle/enemies/desert_placeholder.tres" id="57_8iegf"]
 [ext_resource type="AudioStream" path="res://assets/audio/Desert Mirage.wav" id="58_6g7ne"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="59_di27o"]
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="60_hpdbg"]
@@ -1917,7 +1917,7 @@ position = Vector2(1710, 500)
 script = ExtResource("55_gvm2g")
 min_steps = 12
 max_steps = 48
-enemy_pool = Array[ExtResource("56_hseh6")]([ExtResource("57_8iegf"), ExtResource("toxizard_enc"), ExtResource("camel_enc"), ExtResource("fox_enc")])
+enemy_pool = Array[ExtResource("56_hseh6")]([ExtResource("toxizard_enc"), ExtResource("camel_enc"), ExtResource("fox_enc"), ExtResource("woodall_enc")])
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1461669507]
 stream = ExtResource("58_6g7ne")

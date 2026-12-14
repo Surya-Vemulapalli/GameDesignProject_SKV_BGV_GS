@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Resource" path="res://assets/battle/enemies/woodall.tres" id="woodall_enc"]
 [ext_resource type="Texture2D" path="res://assets/images/Kaz_Togo_Jungle/Jungle.png" id="1_m3k4r"]
 [ext_resource type="Texture2D" path="res://assets/spritesheets/tf_jungle_tileset.png" id="2_do55u"]
 [ext_resource type="Script" path="res://scripts/depth_sort.gd" id="3_ky2le"]
@@ -939,7 +940,7 @@ color = Color(0.55, 0.68, 0.55, 1)
 script = ExtResource("5_qsewv")
 min_steps = 12
 max_steps = 48
-enemy_pool = Array[ExtResource("6_125cw")]([ExtResource("7_135op"), ExtResource("flowen_enc"), ExtResource("colamus_enc")])
+enemy_pool = Array[ExtResource("6_125cw")]([ExtResource("7_135op"), ExtResource("flowen_enc"), ExtResource("colamus_enc"), ExtResource("woodall_enc")])
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=295312867]
 stream = ExtResource("8_sqgo2")

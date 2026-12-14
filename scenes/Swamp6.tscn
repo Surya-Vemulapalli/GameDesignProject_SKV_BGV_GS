@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="Resource" path="res://assets/battle/enemies/woodall.tres" id="woodall_enc"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/sewer_bat.tres" id="sewer_bat_enc"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/sludge_snake.tres" id="sludge_snake_enc"]
 [ext_resource type="Texture2D" path="res://assets/spritesheets/SWAMP TILESET 32x32.png" id="1_y0esl"]
 [ext_resource type="Script" path="res://scripts/mud_patch.gd" id="2_ado4b"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/swamp_frog_frames.tres" id="3_w0f8h"]
@@ -10,7 +13,6 @@
 [ext_resource type="Script" path="res://scripts/area_teleport.gd" id="8_alt5y"]
 [ext_resource type="Script" path="res://scripts/field_encounters.gd" id="9_5vii4"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="10_5ji1p"]
-[ext_resource type="Resource" path="res://assets/battle/enemies/swamp_placeholder.tres" id="11_fpw7k"]
 [ext_resource type="Resource" path="res://assets/battle/enemies/toxizard.tres" id="12_r2j62"]
 [ext_resource type="AudioStream" path="res://assets/audio/Jungle Seeker.wav" id="13_a5f1x"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="14_4cfom"]
@@ -1228,7 +1230,7 @@ area_id = "swamp"
 script = ExtResource("9_5vii4")
 min_steps = 12
 max_steps = 48
-enemy_pool = Array[ExtResource("10_5ji1p")]([ExtResource("11_fpw7k"), ExtResource("12_r2j62")])
+enemy_pool = Array[ExtResource("10_5ji1p")]([ExtResource("12_r2j62"), ExtResource("sludge_snake_enc"), ExtResource("sewer_bat_enc"), ExtResource("woodall_enc")])
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1253894492]
 stream = ExtResource("13_a5f1x")

@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Resource" path="res://assets/battle/enemies/stoneskua.tres" id="stoneskua_enc"]
+[ext_resource type="Resource" path="res://assets/battle/enemies/colamus.tres" id="colamus_enc"]
 [ext_resource type="Texture2D" path="res://assets/images/Snow.png" id="1_nhwrw"]
 [ext_resource type="Texture2D" path="res://assets/images/SnowyCliffs.png" id="2_730el"]
 [ext_resource type="Texture2D" path="res://assets/images/Ice.png" id="3_stc6j"]
@@ -10,7 +12,6 @@
 [ext_resource type="Script" path="res://scripts/area_teleport.gd" id="8_2gp01"]
 [ext_resource type="Script" path="res://scripts/field_encounters.gd" id="9_v1e8j"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="10_n4mn8"]
-[ext_resource type="Resource" path="res://assets/battle/enemies/mountain_placeholder.tres" id="11_5fll3"]
 [ext_resource type="AudioStream" path="res://assets/audio/Winter Magic.mp3" id="12_tok4x"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="13_tcfhi"]
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="14_j06lo"]
@@ -1531,7 +1532,7 @@ area_id = "mountain"
 script = ExtResource("9_v1e8j")
 min_steps = 12
 max_steps = 48
-enemy_pool = Array[ExtResource("10_n4mn8")]([ExtResource("11_5fll3"), ExtResource("sleopard_enc"), ExtResource("fox_enc")])
+enemy_pool = Array[ExtResource("10_n4mn8")]([ExtResource("sleopard_enc"), ExtResource("fox_enc"), ExtResource("colamus_enc"), ExtResource("stoneskua_enc")])
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=54651652]
 stream = ExtResource("12_tok4x")

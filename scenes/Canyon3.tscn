@@ -17,7 +17,6 @@
 [ext_resource type="Script" path="res://scripts/scene_door.gd" id="15_nuqmh"]
 [ext_resource type="Script" path="res://scripts/field_encounters.gd" id="16_3qba7"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="17_g8blx"]
-[ext_resource type="Resource" path="res://assets/battle/enemies/canyon_placeholder.tres" id="18_shy3n"]
 [ext_resource type="Resource" path="res://assets/battle/enemies/stoneskua.tres" id="19_0fuch"]
 [ext_resource type="AudioStream" path="res://assets/audio/We Ride At Dawn! (loop).mp3" id="20_vxsx2"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="21_iotan"]
@@ -1392,7 +1391,7 @@ position = Vector2(2000, 130)
 script = ExtResource("16_3qba7")
 min_steps = 12
 max_steps = 48
-enemy_pool = Array[ExtResource("17_g8blx")]([ExtResource("18_shy3n"), ExtResource("19_0fuch"), ExtResource("toxizard_enc"), ExtResource("fox_enc")])
+enemy_pool = Array[ExtResource("17_g8blx")]([ExtResource("19_0fuch"), ExtResource("toxizard_enc"), ExtResource("fox_enc")])
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1919732622]
 stream = ExtResource("20_vxsx2")
