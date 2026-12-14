@@ -242,6 +242,7 @@ position = Vector2(1728, 120)
 
 [node name="Encounters" type="Node" parent="." unique_id=934897475]
 script = ExtResource("6_q6e7x")
+chapter3_step_multiplier = 2.0
 enemy_pool = Array[ExtResource("7_x7dv7")]([ExtResource("8_sfgaq"), ExtResource("9_h34n8"), ExtResource("9_woodall"), ExtResource("9_stoneskua"), ExtResource("9_sludge_snake")])
 
 [node name="Chapter2Chase" type="Node2D" parent="." unique_id=1705953286]

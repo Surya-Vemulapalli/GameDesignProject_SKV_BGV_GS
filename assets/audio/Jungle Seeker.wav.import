@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://uba10nji68ts"
+path="res://.godot/imported/Jungle Seeker.wav-8ee6323588d170f3b332355f9506580d.sample"
+
+[deps]
+
+source_file="res://assets/audio/Jungle Seeker.wav"
+dest_files=["res://.godot/imported/Jungle Seeker.wav-8ee6323588d170f3b332355f9506580d.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

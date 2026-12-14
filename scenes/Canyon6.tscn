@@ -18,7 +18,7 @@
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="16_qxk1k"]
 [ext_resource type="Resource" path="res://assets/battle/enemies/canyon_placeholder.tres" id="17_reynm"]
 [ext_resource type="Resource" path="res://assets/battle/enemies/stoneskua.tres" id="18_jxju2"]
-[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Overworld.ogg" id="19_4ht3j"]
+[ext_resource type="AudioStream" path="res://assets/audio/We Ride At Dawn! (loop).mp3" id="19_4ht3j"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="20_ml015"]
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="21_xe45c"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="22_xq13m"]
@@ -1372,6 +1372,8 @@ position = Vector2(1380, 610)
 
 [node name="Encounters" type="Node" parent="." unique_id=667138326]
 script = ExtResource("15_57lw8")
+min_steps = 12
+max_steps = 48
 enemy_pool = Array[ExtResource("16_qxk1k")]([ExtResource("17_reynm"), ExtResource("18_jxju2"), ExtResource("toxizard_enc"), ExtResource("fox_enc")])
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1877027102]

@@ -12,7 +12,7 @@
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="10_q2y23"]
 [ext_resource type="Resource" path="res://assets/battle/enemies/swamp_placeholder.tres" id="11_yst3k"]
 [ext_resource type="Resource" path="res://assets/battle/enemies/toxizard.tres" id="12_8in6w"]
-[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Overworld.ogg" id="13_71tmf"]
+[ext_resource type="AudioStream" path="res://assets/audio/Jungle Seeker.wav" id="13_71tmf"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="14_1q0ol"]
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="15_o8xda"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="16_1ppax"]
@@ -1365,6 +1365,8 @@ position = Vector2(2214, 352)
 
 [node name="Encounters" type="Node" parent="." unique_id=544572103]
 script = ExtResource("9_vpo37")
+min_steps = 12
+max_steps = 48
 enemy_pool = Array[ExtResource("10_q2y23")]([ExtResource("11_yst3k"), ExtResource("12_8in6w")])
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=270551104]

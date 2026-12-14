@@ -47,7 +47,7 @@
 [ext_resource type="Script" path="res://scripts/field_encounters.gd" id="45_6mvvm"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="46_d80hj"]
 [ext_resource type="Resource" path="res://assets/battle/enemies/desert_placeholder.tres" id="47_mn71x"]
-[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Overworld.ogg" id="48_o4414"]
+[ext_resource type="AudioStream" path="res://assets/audio/Desert Mirage.wav" id="48_o4414"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="49_0bp6v"]
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="50_ii0pj"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="51_6i0eb"]
@@ -1492,6 +1492,8 @@ position = Vector2(3366, 300)
 
 [node name="Encounters" type="Node" parent="." unique_id=1239087629]
 script = ExtResource("45_6mvvm")
+min_steps = 12
+max_steps = 48
 enemy_pool = Array[ExtResource("46_d80hj")]([ExtResource("47_mn71x"), ExtResource("toxizard_enc"), ExtResource("camel_enc"), ExtResource("fox_enc")])
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1252043285]

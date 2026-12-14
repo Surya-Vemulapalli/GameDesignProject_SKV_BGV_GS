@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/spritesheets/Foliage Sheet.png" id="5_jc76w"]
 [ext_resource type="Texture2D" path="res://assets/spritesheets/Large Assets Sheet.png" id="6_03tdi"]
 [ext_resource type="Script" path="res://scripts/scene_door.gd" id="7_edul7"]
-[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Overworld.ogg" id="8_huuyx"]
+[ext_resource type="AudioStream" path="res://assets/audio/Jungle Seeker.wav" id="8_huuyx"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="9_b52wl"]
 [ext_resource type="Script" path="res://scripts/chapter1_story_interactable.gd" id="10_seu65"]
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="11_efnhe"]

@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://scripts/field_encounters.gd" id="4_y4lio"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="5_dr0jm"]
 [ext_resource type="Resource" path="res://assets/battle/enemies/jungle_placeholder.tres" id="6_fh561"]
-[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Overworld.ogg" id="7_714t4"]
+[ext_resource type="AudioStream" path="res://assets/audio/Rainforest Ruins.wav" id="7_714t4"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="8_oh7gm"]
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="9_i3srj"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="10_7ya02"]
@@ -879,6 +879,8 @@ color = Color(0.85, 0.88, 0.82, 1)
 
 [node name="Encounters" type="Node" parent="." unique_id=105117196]
 script = ExtResource("4_y4lio")
+min_steps = 12
+max_steps = 48
 enemy_pool = Array[ExtResource("5_dr0jm")]([ExtResource("6_fh561"), ExtResource("flowen_enc")])
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1187379775]

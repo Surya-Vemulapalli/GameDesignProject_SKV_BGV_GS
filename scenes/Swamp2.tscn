@@ -5,7 +5,7 @@
 [ext_resource type="Script" path="res://scripts/mud_patch.gd" id="2_s14o4"]
 [ext_resource type="Texture2D" path="res://assets/spritesheets/Foliage Sheet.png" id="3_s14o4"]
 [ext_resource type="Script" path="res://scripts/scene_door.gd" id="4_f4uuu"]
-[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Overworld.ogg" id="5_csndj"]
+[ext_resource type="AudioStream" path="res://assets/audio/Jungle Seeker.wav" id="5_csndj"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/swamp_frog_frames.tres" id="5_f4uuu"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="6_0166m"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/swamp_dragonfly_frames.tres" id="6_csndj"]
@@ -953,6 +953,8 @@ limit_bottom = 648
 
 [node name="Encounters" type="Node" parent="." unique_id=1753817576]
 script = ExtResource("9_sj1wg")
+min_steps = 12
+max_steps = 48
 enemy_pool = Array[ExtResource("10_hjp32")]([ExtResource("11_fbxi8"), ExtResource("toxizard_enc")])
 
 [node name="Mood" type="CanvasModulate" parent="." unique_id=237685640]
