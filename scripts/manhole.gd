@@ -12,8 +12,16 @@ const FONT: FontFile = preload("res://assets/fonts/ShinyPeaberry.fnt")
 var _player: Node
 
 
-func _sewer_locked_for_chapter2() -> bool:
-	return Chapter2Intro.is_active() and not Chapter3Intro.is_active()
+func _entry_refusal() -> String:
+	if Chapter2Intro.is_active() or Chapter3Intro.is_active() \
+			or GameState.has_flag("chapter1_complete") or GameState.has_flag("rat_conglomerate_won"):
+		return "I'm done with those sewers."
+	if not GameState.has_flag("school_note_read"):
+		return "I have no reason to go into the sewers."
+	if not GameState.has_flag("sewer_party_ready") \
+			or not GameState.has_flag("recruited_torchy") or not GameState.has_flag("recruited_elementa"):
+		return "I need Torchy and Elementa with me first."
+	return ""
 
 
 func _ready() -> void:
@@ -33,14 +41,11 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_body_entered(body: Node) -> void:
 	if not body.is_in_group("player"):
 		return
-	if _sewer_locked_for_chapter2():
-		DialogueBox.show_lines([["Kelly", "I need to deal with what's happening in town before going into the sewers."]])
+	if not body.can_move or DialogueBox.is_open() or prompt.visible:
 		return
-	if not GameState.has_flag("sewer_party_ready"):
-		var message := "I have no reason to go into the sewers."
-		if GameState.has_flag("school_note_read"):
-			message = "I need to ask Torchy and Elementa to come with me first."
-		DialogueBox.show_lines([["Kelly", message]])
+	var refusal := _entry_refusal()
+	if not refusal.is_empty():
+		DialogueBox.show_lines([["Kelly", refusal]])
 		return
 	_player = body
 	_player.can_move = false
@@ -55,8 +60,12 @@ func _close_prompt() -> void:
 
 
 func _enter_sewer() -> void:
-	if _sewer_locked_for_chapter2() or not GameState.has_flag("sewer_party_ready"):
+	var refusal := _entry_refusal()
+	if not refusal.is_empty():
 		_close_prompt()
+		DialogueBox.show_lines([["Kelly", refusal]])
+		return
+	if not prompt.visible:
 		return
 	get_tree().change_scene_to_file(SEWER_SCENE)
 

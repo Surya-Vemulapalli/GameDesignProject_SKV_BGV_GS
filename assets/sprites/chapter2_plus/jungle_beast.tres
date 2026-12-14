@@ -1,0 +1,21 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/chapter2_plus/jungle_beast.png" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("sheet")
+region = Rect2(160, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("sheet")
+region = Rect2(320, 0, 160, 160)
+
+[resource]
+animations = [
+{"name": &"idle", "loop": true, "speed": 4.0, "frames": [{"duration": 1.0, "texture": SubResource("f0")}, {"duration": 1.0, "texture": SubResource("f1")}]},
+{"name": &"death", "loop": false, "speed": 4.0, "frames": [{"duration": 1.0, "texture": SubResource("f2")}]}
+]

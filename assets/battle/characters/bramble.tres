@@ -1,22 +1,20 @@
-[gd_resource type="Resource" script_class="FighterStats" format=3]
+[gd_resource type="Resource" script_class="FighterStats" format=3 uid="uid://b46byo7ad3xaf"]
 
-[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/bramble.tres" id="new_frames"]
-[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="1"]
-
-[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="Script" uid="uid://boykrc2vh6eh4" path="res://scripts/battle/fighter_stats.gd" id="1"]
 [ext_resource type="Resource" path="res://assets/battle/skills/thunder_quill.tres" id="move_0"]
 [ext_resource type="Resource" path="res://assets/battle/skills/static_field.tres" id="move_1"]
 [ext_resource type="Resource" path="res://assets/battle/skills/charged_guard.tres" id="move_2"]
+[ext_resource type="SpriteFrames" uid="uid://dahxs0k0h6hdm" path="res://assets/sprites/chapter2_plus/bramble.tres" id="new_frames"]
+[ext_resource type="Script" uid="uid://1mcfe0wtq16g" path="res://scripts/battle/skill.gd" id="skill_type"]
 
 [resource]
 script = ExtResource("1")
-animations = ExtResource("new_frames")
 character_id = &"bramble"
 display_name = "Bramble"
-attack_elements = PackedStringArray("electric")
+animations = ExtResource("new_frames")
+max_hp = 300
+max_mp = 40
 offense = 72
 defense = 105
 speed = 45
-max_hp = 300
-max_mp = 40
 skills = Array[ExtResource("skill_type")]([ExtResource("move_0"), ExtResource("move_1"), ExtResource("move_2")])

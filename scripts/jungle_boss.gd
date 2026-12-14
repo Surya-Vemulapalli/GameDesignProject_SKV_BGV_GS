@@ -24,5 +24,6 @@ func _ready() -> void:
 
 func _fight() -> void:
 	boss_talk.enabled = false
+	await DialogueBox.show_lines(Chapter3Intro.LINES.ch3_jungle_boss)
 	var enemies: Array[FighterStats] = [boss_stats]
 	GameState.start_battle(enemies, false, [], BOSS_WON)

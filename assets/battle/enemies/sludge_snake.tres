@@ -1,23 +1,21 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=6 format=3]
-
-[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
+[gd_resource type="Resource" script_class="FighterStats" format=3 uid="uid://c4k08p4n3y2ey"]
 
 [ext_resource type="SpriteFrames" path="res://assets/battle/enemies/sludge_snake_frames.tres" id="frames"]
-
-[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
-[ext_resource type="Resource" path="res://assets/battle/skills/venom_fang.tres" id="venom_fang"]
+[ext_resource type="Script" uid="uid://1mcfe0wtq16g" path="res://scripts/battle/skill.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://assets/battle/skills/sludge_spit.tres" id="sludge_spit"]
+[ext_resource type="Script" uid="uid://boykrc2vh6eh4" path="res://scripts/battle/fighter_stats.gd" id="stats"]
+[ext_resource type="Resource" path="res://assets/battle/skills/venom_fang.tres" id="venom_fang"]
 
 [resource]
 resource_name = "Sludge Snake"
 script = ExtResource("stats")
 character_id = &"sludge_snake"
 display_name = "Sludge-snake"
+animations = ExtResource("frames")
+hide_on_defeat = false
 max_hp = 140
 max_mp = 20
 offense = 60
 defense = 45
 speed = 65
-animations = ExtResource("frames")
-hide_on_defeat = false
 skills = Array[ExtResource("skill_type")]([ExtResource("venom_fang"), ExtResource("sludge_spit")])

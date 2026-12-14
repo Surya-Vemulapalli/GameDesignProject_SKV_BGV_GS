@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/images/desert tileset/slate.png" id="5_jgvwr"]
 [ext_resource type="Texture2D" path="res://assets/images/desert tileset/slate_3x3.png" id="6_kj51w"]
 [ext_resource type="Script" path="res://scripts/depth_sort.gd" id="7_0850w"]
-[ext_resource type="Script" path="res://scripts/scene_door.gd" id="8_60ox4"]
+[ext_resource type="Script" path="res://scripts/canyon_door.gd" id="8_60ox4"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/fiery_moth.tres" id="moth_tex"]
 [ext_resource type="Script" path="res://scripts/chapter1_story_interactable.gd" id="10_mj85w"]
 [ext_resource type="AudioStream" path="res://assets/audio/We Ride At Dawn! (loop).mp3" id="11_3e8og"]

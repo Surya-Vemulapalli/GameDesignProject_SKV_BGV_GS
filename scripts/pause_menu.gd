@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Pause menu (X key / controller X button) with Save, Resume and Quit to Title.
+## Pause menu (X key / controller X button) with Save, Party, Resume and Quit to Title.
 ## Pressing X again or Esc (ui_cancel) closes it.
 ## Registered as the PauseMenu autoload; it can't be opened on the title screen.
 
@@ -18,6 +18,7 @@ const FONT: FontFile = preload("res://assets/fonts/ShinyPeaberry.fnt")
 func _ready() -> void:
 	hide()
 	save_button.pressed.connect(_on_save_pressed)
+	%PartyButton.pressed.connect(_on_party_pressed)
 	resume_button.pressed.connect(close)
 	quit_button.pressed.connect(_on_quit_pressed)
 	save_slots.slot_chosen.connect(_on_slot_chosen)
@@ -68,6 +69,13 @@ func _show_menu() -> void:
 		resume_button.grab_focus()
 	else:
 		save_button.grab_focus()
+
+
+func _on_party_pressed() -> void:
+	menu.hide()
+	await PartyGuide.open(get_tree())
+	menu.show()
+	%PartyButton.grab_focus()
 
 
 func _on_save_pressed() -> void:

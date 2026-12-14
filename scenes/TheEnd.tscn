@@ -3,6 +3,11 @@
 [ext_resource type="Script" path="res://scripts/the_end.gd" id="1_end"]
 [ext_resource type="FontFile" path="res://assets/fonts/Tiny5.ttf" id="2_font"]
 
+[ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="kelly"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Kelly_dead.png" id="fallen"]
+[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Danger.mp3" id="danger"]
+[ext_resource type="Script" path="res://scripts/scene_music.gd" id="music"]
+
 [node name="TheEnd" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -21,6 +26,31 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
+[node name="Center" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+texture_filter = 1
+
+[node name="Kelly" type="AnimatedSprite2D" parent="Center"]
+sprite_frames = ExtResource("kelly")
+animation = &"idle_up"
+scale = Vector2(2, 2)
+
+[node name="Fallen" type="Sprite2D" parent="Center"]
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("fallen")
+scale = Vector2(0.4, 0.4)
+
+[node name="Danger" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("danger")
+volume_db = -10.0
+pitch_scale = 0.2
+script = ExtResource("music")
+
 [node name="Label" type="Label" parent="."]
 layout_mode = 1
 anchors_preset = 15
@@ -28,6 +58,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+offset_top = -82.0
+offset_bottom = -82.0
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 64
 text = "The End"

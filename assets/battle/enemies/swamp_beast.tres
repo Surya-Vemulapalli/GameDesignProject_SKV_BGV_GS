@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="FighterStats" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://assets/battle/skills/venom_slam.tres" id="venom_slam"]
+[ext_resource type="Resource" path="res://assets/battle/skills/mire_surge.tres" id="mire_surge"]
+[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/swamp_beast.tres" id="frames"]
+[ext_resource type="Texture2D" path="res://assets/sprites/chapter2_plus/swamp_beast.png" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="portrait"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 160, 160)
+
+[resource]
+resource_name = "Swamp Beast"
+script = ExtResource("stats")
+character_id = &"swamp_beast"
+display_name = "Swamp Beast"
+texture = SubResource("portrait")
+animations = ExtResource("frames")
+hide_on_defeat = false
+max_hp = 248
+max_mp = 18
+offense = 89
+defense = 73
+speed = 56
+skills = Array[ExtResource("skill_type")]([ExtResource("venom_slam"), ExtResource("mire_surge")])

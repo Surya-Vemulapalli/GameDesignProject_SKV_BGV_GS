@@ -1,7 +1,12 @@
 extends AnimatedSprite2D
-## The chase moves the parent and Bramble along a path. Face the actual movement.
+## Crystowl and Bramble follow the chase path using their own directional frames.
 var _previous := Vector2.INF
 var _facing := "right"
+
+func face_right() -> void:
+	_facing = "right"
+	play("idle_right")
+
 
 func _process(_delta: float) -> void:
 	if not is_visible_in_tree():

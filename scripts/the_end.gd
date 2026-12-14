@@ -1,10 +1,10 @@
 extends Control
-## The End screen after Kelly fades away (Chapter 3's ending). "The End" fades in on black; any
-## confirm press then returns to the title screen.
-## TODO: Kelly's dead body (the story's final image) once its art exists.
+## Continue the blacked-out arena shot through Kelly's goodbye and the final title.
 
 const TITLE_SCENE := "res://scenes/start_screen.tscn"
 
+## Seconds for the standing pose to dissolve into the battlefield sprite.
+@export var kelly_fade_time := 5.0
 ## Seconds before "The End" starts fading in, and how long the fade takes.
 @export var delay := 1.0
 @export var fade_time := 2.5
@@ -16,6 +16,13 @@ var _ready_to_leave := false
 
 func _ready() -> void:
 	label.modulate.a = 0.0
+	await get_tree().process_frame
+	var reveal := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	reveal.tween_property($Center/Kelly, "modulate:a", 0.0, kelly_fade_time)
+	reveal.tween_property($Center/Fallen, "modulate:a", 1.0, kelly_fade_time)
+	await DialogueBox.show_lines([["???", "Goodbye Kelly."]])
+	if reveal.is_running():
+		await reveal.finished
 	await get_tree().create_timer(delay).timeout
 	var fade := create_tween()
 	fade.tween_property(label, "modulate:a", 1.0, fade_time)

@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="FighterStats" format=3 uid="uid://cq5iobjjddoq4"]
 
-[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
 [ext_resource type="Resource" path="res://assets/battle/skills/boot_strike.tres" id="boot_strike"]
 [ext_resource type="Resource" path="res://assets/battle/skills/guard_break.tres" id="guard_break"]
 [ext_resource type="Texture2D" uid="uid://dbarhuman0002" path="res://assets/sprites/BarHumanGreen.png" id="portrait"]
+[ext_resource type="Script" uid="uid://1mcfe0wtq16g" path="res://scripts/battle/skill.gd" id="skill_type"]
 [ext_resource type="Script" uid="uid://boykrc2vh6eh4" path="res://scripts/battle/fighter_stats.gd" id="stats"]
 
 [sub_resource type="AtlasTexture" id="male"]

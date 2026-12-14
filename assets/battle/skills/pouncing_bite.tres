@@ -1,12 +1,11 @@
-[gd_resource type="Resource" script_class="Skill" format=3]
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://day0ot7evwot7"]
 
-[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill"]
+[ext_resource type="Script" uid="uid://1mcfe0wtq16g" path="res://scripts/battle/skill.gd" id="skill"]
 
 [resource]
 script = ExtResource("skill")
 display_name = "Pouncing Bite"
 description = "Neutral | 1.18x one enemy. Ignore 20% defense."
-element = "neutral"
 mp_cost = 4
 power = 1.18
 defense_ignore = 0.2

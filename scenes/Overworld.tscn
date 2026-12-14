@@ -1677,8 +1677,9 @@ position = Vector2(430, 340)
 texture_filter = 1
 scale = Vector2(0.4, 0.4)
 sprite_frames = ExtResource("ch2_crystowl")
-animation = &"idle"
-autoplay = "idle"
+animation = &"idle_right"
+autoplay = "idle_right"
+script = ExtResource("bramble_motion")
 
 [node name="Bramble" type="AnimatedSprite2D" parent="Chapter2Town/Thieves" unique_id=109122875]
 texture_filter = 1

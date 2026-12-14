@@ -1,43 +1,114 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://che6bc4a3omti"]
 
-[ext_resource type="Texture2D" uid="uid://c3vrthvgyqvbr" path="res://assets/sprites/crystowl_flap.png" id="1_sheet"]
+[ext_resource type="Texture2D" uid="uid://dbjbhjxmx4ibs" path="res://assets/sprites/chapter2_plus/crystowl.png" id="sheet"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_up"]
-atlas = ExtResource("1_sheet")
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("sheet")
 region = Rect2(0, 0, 160, 160)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_mid"]
-atlas = ExtResource("1_sheet")
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("sheet")
+region = Rect2(320, 160, 160, 160)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 160, 160, 160)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("sheet")
+region = Rect2(320, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("sheet")
 region = Rect2(160, 0, 160, 160)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_down"]
-atlas = ExtResource("1_sheet")
-region = Rect2(320, 0, 160, 160)
+[sub_resource type="AtlasTexture" id="f7"]
+atlas = ExtResource("sheet")
+region = Rect2(480, 160, 160, 160)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("sheet")
+region = Rect2(160, 160, 160, 160)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("sheet")
+region = Rect2(480, 0, 160, 160)
 
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_up")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_mid")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_down")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_mid")
+"texture": SubResource("f0")
 }],
 "loop": 1,
-"name": &"fly",
-"speed": 12.0
+"name": &"idle_down",
+"speed": 4.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_mid")
+"texture": SubResource("f6")
 }],
 "loop": 1,
-"name": &"idle",
-"speed": 5.0
+"name": &"idle_left",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f4")
+}],
+"loop": 1,
+"name": &"idle_right",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f2")
+}],
+"loop": 1,
+"name": &"idle_up",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("f1")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f6")
+}, {
+"duration": 1.0,
+"texture": SubResource("f7")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f4")
+}, {
+"duration": 1.0,
+"texture": SubResource("f5")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f2")
+}, {
+"duration": 1.0,
+"texture": SubResource("f3")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 4.0
 }]

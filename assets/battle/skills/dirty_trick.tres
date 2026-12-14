@@ -1,12 +1,11 @@
-[gd_resource type="Resource" script_class="Skill" format=3]
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://c774pjukiuebh"]
 
-[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill"]
+[ext_resource type="Script" uid="uid://1mcfe0wtq16g" path="res://scripts/battle/skill.gd" id="skill"]
 
 [resource]
 script = ExtResource("skill")
 display_name = "Dirty Trick"
 description = "Neutral | 0.92x one enemy. -20% defense for 2 turns."
-element = "neutral"
 mp_cost = 4
 power = 0.92
 effect = "defense_down"

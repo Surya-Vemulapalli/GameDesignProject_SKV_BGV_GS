@@ -28,11 +28,19 @@ func _ready() -> void:
 		blocker.queue_free()
 		return
 	var hover := create_tween().set_loops()
-	hover.tween_property(self, "offset:y", -4.0, 1.4).set_trans(Tween.TRANS_SINE)
-	hover.tween_property(self, "offset:y", 0.0, 1.4).set_trans(Tween.TRANS_SINE)
+	hover.tween_property($Appearance, "position:y", -4.0, 1.4).set_trans(Tween.TRANS_SINE)
+	hover.tween_property($Appearance, "position:y", 0.0, 1.4).set_trans(Tween.TRANS_SINE)
 
 
 func _fight() -> void:
 	talk.enabled = false
+	DialogueBox.line_started.connect(_on_boss_line)
+	await DialogueBox.show_lines(Chapter3Intro.LINES.ch3_nightmare_dragon)
+	DialogueBox.line_started.disconnect(_on_boss_line)
 	var enemies: Array[FighterStats] = [boss_stats]
 	GameState.start_battle(enemies, false, [], BOSS_WON)
+
+
+func _on_boss_line(speaker: String, _pose: String) -> void:
+	if speaker == "Dragon":
+		SoundEffects.play(&"boom", 6.0, 0.55)

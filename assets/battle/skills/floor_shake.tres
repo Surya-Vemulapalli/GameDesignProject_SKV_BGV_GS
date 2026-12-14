@@ -1,12 +1,10 @@
-[gd_resource type="Resource" script_class="Skill" format=3]
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://buh6gw8dn0m2x"]
 
-[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill"]
+[ext_resource type="Script" uid="uid://1mcfe0wtq16g" path="res://scripts/battle/skill.gd" id="skill"]
 
 [resource]
 script = ExtResource("skill")
 display_name = "Floor Shake"
 description = "Neutral | 0.73x all enemies."
-element = "neutral"
-mp_cost = 0
 power = 0.73
 all_targets = true

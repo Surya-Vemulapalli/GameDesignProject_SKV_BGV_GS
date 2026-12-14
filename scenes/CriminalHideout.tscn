@@ -1,90 +1,632 @@
-[gd_scene format=3 uid="uid://b6p105q6hl7ur"]
+[gd_scene format=4 uid="uid://b6p105q6hl7ur"]
 
-[ext_resource type="Texture2D" uid="uid://dlw5ao6vhi8pb" path="res://assets/images/03_cindervault.png" id="1_background"]
-[ext_resource type="Script" uid="uid://cm1dqpqlwi0uf" path="res://scripts/chapter2_criminal_hideout.gd" id="2_hideout"]
-[ext_resource type="Script" uid="uid://c71qep4vl6c48" path="res://scripts/scene_door.gd" id="3_door"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/criminal_group_leader/criminal_group_leader.tres" id="4_leader"]
-[ext_resource type="Script" uid="uid://ccitae8hau764" path="res://scripts/overworld_player.gd" id="5_player"]
-[ext_resource type="SpriteFrames" uid="uid://ye8f0jl7qrl4" path="res://assets/sprites/player_frames.tres" id="6_player_frames"]
-[ext_resource type="SpriteFrames" uid="uid://vujgmn112mhm" path="res://assets/sprites/lizard_default_frames.tres" id="7_laminar_frames"]
-[ext_resource type="Script" uid="uid://ckx8mp2pthbtm" path="res://scripts/depth_sort.gd" id="8_depth_sort"]
-[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Danger.mp3" id="9_music"]
-[ext_resource type="Script" path="res://scripts/scene_music.gd" id="10_scene_music"]
+[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Danger.mp3" id="danger"]
+[ext_resource type="Script" path="res://scripts/scene_music.gd" id="music"]
+[ext_resource type="Script" path="res://scripts/chapter1_story_interactable.gd" id="talk"]
+[ext_resource type="TileSet" path="res://assets/tilesets/atlas_16x_tileset.tres" id="tiles"]
+[ext_resource type="Texture2D" path="res://assets/images/atlas_16x.png" id="atlas"]
+[ext_resource type="Texture2D" path="res://assets/sprites/battle/elements/fire.png" id="fire"]
+[ext_resource type="Script" path="res://scripts/chapter2_criminal_hideout.gd" id="2_hideout"]
+[ext_resource type="Script" path="res://scripts/scene_door.gd" id="3_door"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/criminal_leader.tres" id="4_leader"]
+[ext_resource type="Script" path="res://scripts/overworld_player.gd" id="5_player"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="6_player_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/laminar.tres" id="7_laminar_frames"]
+[ext_resource type="Script" path="res://scripts/depth_sort.gd" id="8_depth_sort"]
+
+[sub_resource type="RectangleShape2D" id="TalkShape"]
+size = Vector2(24, 20)
 
 [sub_resource type="RectangleShape2D" id="ExitShape"]
-size = Vector2(96, 40)
+size = Vector2(64, 92)
 
 [sub_resource type="RectangleShape2D" id="PlayerFeet"]
 size = Vector2(20, 8)
 
+[sub_resource type="AtlasTexture" id="Rug"]
+atlas = ExtResource("atlas")
+region = Rect2(264, 8, 32, 32)
+
+[sub_resource type="RectangleShape2D" id="North"]
+size = Vector2(960, 96)
+
+[sub_resource type="RectangleShape2D" id="South"]
+size = Vector2(1024, 32)
+
+[sub_resource type="RectangleShape2D" id="West"]
+size = Vector2(32, 448)
+
+[sub_resource type="RectangleShape2D" id="East"]
+size = Vector2(32, 544)
+
+[sub_resource type="RectangleShape2D" id="Archive"]
+size = Vector2(184, 34)
+
+[sub_resource type="RectangleShape2D" id="Records"]
+size = Vector2(92, 34)
+
+[sub_resource type="RectangleShape2D" id="SafeBase"]
+size = Vector2(60, 30)
+
+[sub_resource type="RectangleShape2D" id="DeskBase"]
+size = Vector2(166, 56)
+
+[sub_resource type="RectangleShape2D" id="PlanningTable"]
+size = Vector2(164, 88)
+
+[sub_resource type="RectangleShape2D" id="Seat0"]
+size = Vector2(78, 23)
+
+[sub_resource type="RectangleShape2D" id="Seat1"]
+size = Vector2(78, 23)
+
+[sub_resource type="RectangleShape2D" id="Box0"]
+size = Vector2(58, 49)
+
+[sub_resource type="RectangleShape2D" id="Box1"]
+size = Vector2(58, 49)
+
+[sub_resource type="RectangleShape2D" id="Box2"]
+size = Vector2(58, 49)
+
+[sub_resource type="RectangleShape2D" id="Box3"]
+size = Vector2(58, 49)
+
+[sub_resource type="RectangleShape2D" id="Box4"]
+size = Vector2(58, 49)
+
+[sub_resource type="RectangleShape2D" id="Box5"]
+size = Vector2(58, 49)
+
+[sub_resource type="RectangleShape2D" id="Box6"]
+size = Vector2(58, 49)
+
+[sub_resource type="RectangleShape2D" id="Chest"]
+size = Vector2(54, 44)
+
+[sub_resource type="Gradient" id="Flare"]
+colors = PackedColorArray(1, 0.4, 0.06, 0.47, 1, 0.15, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="Glow"]
+gradient = SubResource("Flare")
+width = 96
+height = 96
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [node name="CriminalHideout" type="Node2D" unique_id=477805331]
+texture_filter = 1
 script = ExtResource("2_hideout")
 
-[node name="HideoutMusic" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("9_music")
-script = ExtResource("10_scene_music")
+[node name="Void" type="ColorRect" parent="."]
+offset_left = -1200.0
+offset_top = -800.0
+offset_right = 2352.0
+offset_bottom = 1448.0
+mouse_filter = 2
+color = Color(0.067, 0.047, 0.078, 1)
 
-[node name="Background" type="Sprite2D" parent="." unique_id=1702589011]
-texture_filter = 1
-position = Vector2(576, 324)
-scale = Vector2(1.125, 1.125)
-texture = ExtResource("1_background")
-
-[node name="CriminalLeader" type="Node2D" parent="." unique_id=1764894446]
-texture_filter = 1
-position = Vector2(810, 330)
-scale = Vector2(0.55, 0.55)
-
-[node name="Appearance" type="AnimatedSprite2D" parent="CriminalLeader" unique_id=1083920392]
-texture_filter = 1
-position = Vector2(-158.18181, 327.2727)
-sprite_frames = ExtResource("4_leader")
-animation = &"idle"
-autoplay = "idle"
-
-[node name="Laminar" type="AnimatedSprite2D" parent="." unique_id=230142944]
-texture_filter = 1
-position = Vector2(464, 515)
+[node name="InteriorLayer" type="TileMapLayer" parent="."]
+position = Vector2(96, 160)
 scale = Vector2(2, 2)
-sprite_frames = ExtResource("7_laminar_frames")
+modulate = Color(0.69, 0.54, 0.53, 1)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAcAAAABAAAAAAABAAcAAAACAAAAAAAAAAcAAAADAAAAAAABAAcAAAAEAAAAAAAAAAcAAAAFAAAAAAABAAcAAAAGAAAAAAAAAAcAAAAHAAAAAAABAAcAAAAIAAAAAAAAAAcAAAAJAAAAAAABAAcAAAAKAAAAAAAAAAcAAAALAAAAAAABAAcAAAAMAAAAAAAAAAcAAAANAAAAAAABAAcAAAAOAAAAAAAAAAcAAAAPAAAAAAABAAcAAAAQAAAAAAAAAAcAAAARAAAAAAABAAcAAAASAAAAAAAAAAcAAAATAAAAAAABAAcAAAAUAAAAAAAAAAcAAAAVAAAAAAABAAcAAAAWAAAAAAAAAAcAAAAXAAAAAAABAAcAAAAYAAAAAAAAAAcAAAAZAAAAAAABAAcAAAAaAAAAAAAAAAcAAAAbAAAAAAABAAcAAAAcAAAAAAAAAAcAAAAdAAAAAAABAAcAAAAAAAEAAAABAAcAAAABAAEAAAAAAAcAAAACAAEAAAABAAcAAAADAAEAAAAAAAcAAAAEAAEAAAABAAcAAAAFAAEAAAAAAAcAAAAGAAEAAAABAAcAAAAHAAEAAAAAAAcAAAAIAAEAAAABAAcAAAAJAAEAAAAAAAcAAAAKAAEAAAABAAcAAAALAAEAAAAAAAcAAAAMAAEAAAABAAcAAAANAAEAAAAAAAcAAAAOAAEAAAABAAcAAAAPAAEAAAAAAAcAAAAQAAEAAAABAAcAAAARAAEAAAAAAAcAAAASAAEAAAABAAcAAAATAAEAAAAAAAcAAAAUAAEAAAABAAcAAAAVAAEAAAAAAAcAAAAWAAEAAAABAAcAAAAXAAEAAAAAAAcAAAAYAAEAAAABAAcAAAAZAAEAAAAAAAcAAAAaAAEAAAABAAcAAAAbAAEAAAAAAAcAAAAcAAEAAAABAAcAAAAdAAEAAAAAAAcAAAAAAAIAAAAAAAcAAAABAAIAAAABAAcAAAACAAIAAAAAAAcAAAADAAIAAAABAAcAAAAEAAIAAAAAAAcAAAAFAAIAAAABAAcAAAAGAAIAAAAAAAcAAAAHAAIAAAABAAcAAAAIAAIAAAAAAAcAAAAJAAIAAAABAAcAAAAKAAIAAAAAAAcAAAALAAIAAAABAAcAAAAMAAIAAAAAAAcAAAANAAIAAAABAAcAAAAOAAIAAAAAAAcAAAAPAAIAAAABAAcAAAAQAAIAAAAAAAcAAAARAAIAAAABAAcAAAASAAIAAAAAAAcAAAATAAIAAAABAAcAAAAUAAIAAAAAAAcAAAAVAAIAAAABAAcAAAAWAAIAAAAAAAcAAAAXAAIAAAABAAcAAAAYAAIAAAAAAAcAAAAZAAIAAAABAAcAAAAaAAIAAAAAAAcAAAAbAAIAAAABAAcAAAAcAAIAAAAAAAcAAAAdAAIAAAABAAcAAAAAAAMAAAABAAcAAAABAAMAAAAAAAcAAAACAAMAAAABAAcAAAADAAMAAAAAAAcAAAAEAAMAAAABAAcAAAAFAAMAAAAAAAcAAAAGAAMAAAABAAcAAAAHAAMAAAAAAAcAAAAIAAMAAAABAAcAAAAJAAMAAAAAAAcAAAAKAAMAAAABAAcAAAALAAMAAAAAAAcAAAAMAAMAAAABAAcAAAANAAMAAAAAAAcAAAAOAAMAAAABAAcAAAAPAAMAAAAAAAcAAAAQAAMAAAABAAcAAAARAAMAAAAAAAcAAAASAAMAAAABAAcAAAATAAMAAAAAAAcAAAAUAAMAAAABAAcAAAAVAAMAAAAAAAcAAAAWAAMAAAABAAcAAAAXAAMAAAAAAAcAAAAYAAMAAAABAAcAAAAZAAMAAAAAAAcAAAAaAAMAAAABAAcAAAAbAAMAAAAAAAcAAAAcAAMAAAABAAcAAAAdAAMAAAAAAAcAAAAAAAQAAAAAAAcAAAABAAQAAAABAAcAAAACAAQAAAAAAAcAAAADAAQAAAABAAcAAAAEAAQAAAAAAAcAAAAFAAQAAAABAAcAAAAGAAQAAAAAAAcAAAAHAAQAAAABAAcAAAAIAAQAAAAAAAcAAAAJAAQAAAABAAcAAAAKAAQAAAAAAAcAAAALAAQAAAABAAcAAAAMAAQAAAAAAAcAAAANAAQAAAABAAcAAAAOAAQAAAAAAAcAAAAPAAQAAAABAAcAAAAQAAQAAAAAAAcAAAARAAQAAAABAAcAAAASAAQAAAAAAAcAAAATAAQAAAABAAcAAAAUAAQAAAAAAAcAAAAVAAQAAAABAAcAAAAWAAQAAAAAAAcAAAAXAAQAAAABAAcAAAAYAAQAAAAAAAcAAAAZAAQAAAABAAcAAAAaAAQAAAAAAAcAAAAbAAQAAAABAAcAAAAcAAQAAAAAAAcAAAAdAAQAAAABAAcAAAAAAAUAAAABAAcAAAABAAUAAAAAAAcAAAACAAUAAAABAAcAAAADAAUAAAAAAAcAAAAEAAUAAAABAAcAAAAFAAUAAAAAAAcAAAAGAAUAAAABAAcAAAAHAAUAAAAAAAcAAAAIAAUAAAABAAcAAAAJAAUAAAAAAAcAAAAKAAUAAAABAAcAAAALAAUAAAAAAAcAAAAMAAUAAAABAAcAAAANAAUAAAAAAAcAAAAOAAUAAAABAAcAAAAPAAUAAAAAAAcAAAAQAAUAAAABAAcAAAARAAUAAAAAAAcAAAASAAUAAAABAAcAAAATAAUAAAAAAAcAAAAUAAUAAAABAAcAAAAVAAUAAAAAAAcAAAAWAAUAAAABAAcAAAAXAAUAAAAAAAcAAAAYAAUAAAABAAcAAAAZAAUAAAAAAAcAAAAaAAUAAAABAAcAAAAbAAUAAAAAAAcAAAAcAAUAAAABAAcAAAAdAAUAAAAAAAcAAAAAAAYAAAAAAAcAAAABAAYAAAABAAcAAAACAAYAAAAAAAcAAAADAAYAAAABAAcAAAAEAAYAAAAAAAcAAAAFAAYAAAABAAcAAAAGAAYAAAAAAAcAAAAHAAYAAAABAAcAAAAIAAYAAAAAAAcAAAAJAAYAAAABAAcAAAAKAAYAAAAAAAcAAAALAAYAAAABAAcAAAAMAAYAAAAAAAcAAAANAAYAAAABAAcAAAAOAAYAAAAAAAcAAAAPAAYAAAABAAcAAAAQAAYAAAAAAAcAAAARAAYAAAABAAcAAAASAAYAAAAAAAcAAAATAAYAAAABAAcAAAAUAAYAAAAAAAcAAAAVAAYAAAABAAcAAAAWAAYAAAAAAAcAAAAXAAYAAAABAAcAAAAYAAYAAAAAAAcAAAAZAAYAAAABAAcAAAAaAAYAAAAAAAcAAAAbAAYAAAABAAcAAAAcAAYAAAAAAAcAAAAdAAYAAAABAAcAAAAAAAcAAAABAAcAAAABAAcAAAAAAAcAAAACAAcAAAABAAcAAAADAAcAAAAAAAcAAAAEAAcAAAABAAcAAAAFAAcAAAAAAAcAAAAGAAcAAAABAAcAAAAHAAcAAAAAAAcAAAAIAAcAAAABAAcAAAAJAAcAAAAAAAcAAAAKAAcAAAABAAcAAAALAAcAAAAAAAcAAAAMAAcAAAABAAcAAAANAAcAAAAAAAcAAAAOAAcAAAABAAcAAAAPAAcAAAAAAAcAAAAQAAcAAAABAAcAAAARAAcAAAAAAAcAAAASAAcAAAABAAcAAAATAAcAAAAAAAcAAAAUAAcAAAABAAcAAAAVAAcAAAAAAAcAAAAWAAcAAAABAAcAAAAXAAcAAAAAAAcAAAAYAAcAAAABAAcAAAAZAAcAAAAAAAcAAAAaAAcAAAABAAcAAAAbAAcAAAAAAAcAAAAcAAcAAAABAAcAAAAdAAcAAAAAAAcAAAAAAAgAAAAAAAcAAAABAAgAAAABAAcAAAACAAgAAAAAAAcAAAADAAgAAAABAAcAAAAEAAgAAAAAAAcAAAAFAAgAAAABAAcAAAAGAAgAAAAAAAcAAAAHAAgAAAABAAcAAAAIAAgAAAAAAAcAAAAJAAgAAAABAAcAAAAKAAgAAAAAAAcAAAALAAgAAAABAAcAAAAMAAgAAAAAAAcAAAANAAgAAAABAAcAAAAOAAgAAAAAAAcAAAAPAAgAAAABAAcAAAAQAAgAAAAAAAcAAAARAAgAAAABAAcAAAASAAgAAAAAAAcAAAATAAgAAAABAAcAAAAUAAgAAAAAAAcAAAAVAAgAAAABAAcAAAAWAAgAAAAAAAcAAAAXAAgAAAABAAcAAAAYAAgAAAAAAAcAAAAZAAgAAAABAAcAAAAaAAgAAAAAAAcAAAAbAAgAAAABAAcAAAAcAAgAAAAAAAcAAAAdAAgAAAABAAcAAAAAAAkAAAABAAcAAAABAAkAAAAAAAcAAAACAAkAAAABAAcAAAADAAkAAAAAAAcAAAAEAAkAAAABAAcAAAAFAAkAAAAAAAcAAAAGAAkAAAABAAcAAAAHAAkAAAAAAAcAAAAIAAkAAAABAAcAAAAJAAkAAAAAAAcAAAAKAAkAAAABAAcAAAALAAkAAAAAAAcAAAAMAAkAAAABAAcAAAANAAkAAAAAAAcAAAAOAAkAAAABAAcAAAAPAAkAAAAAAAcAAAAQAAkAAAABAAcAAAARAAkAAAAAAAcAAAASAAkAAAABAAcAAAATAAkAAAAAAAcAAAAUAAkAAAABAAcAAAAVAAkAAAAAAAcAAAAWAAkAAAABAAcAAAAXAAkAAAAAAAcAAAAYAAkAAAABAAcAAAAZAAkAAAAAAAcAAAAaAAkAAAABAAcAAAAbAAkAAAAAAAcAAAAcAAkAAAABAAcAAAAdAAkAAAAAAAcAAAAAAAoAAAAAAAcAAAABAAoAAAABAAcAAAACAAoAAAAAAAcAAAADAAoAAAABAAcAAAAEAAoAAAAAAAcAAAAFAAoAAAABAAcAAAAGAAoAAAAAAAcAAAAHAAoAAAABAAcAAAAIAAoAAAAAAAcAAAAJAAoAAAABAAcAAAAKAAoAAAAAAAcAAAALAAoAAAABAAcAAAAMAAoAAAAAAAcAAAANAAoAAAABAAcAAAAOAAoAAAAAAAcAAAAPAAoAAAABAAcAAAAQAAoAAAAAAAcAAAARAAoAAAABAAcAAAASAAoAAAAAAAcAAAATAAoAAAABAAcAAAAUAAoAAAAAAAcAAAAVAAoAAAABAAcAAAAWAAoAAAAAAAcAAAAXAAoAAAABAAcAAAAYAAoAAAAAAAcAAAAZAAoAAAABAAcAAAAaAAoAAAAAAAcAAAAbAAoAAAABAAcAAAAcAAoAAAAAAAcAAAAdAAoAAAABAAcAAAAAAAsAAAABAAcAAAABAAsAAAAAAAcAAAACAAsAAAABAAcAAAADAAsAAAAAAAcAAAAEAAsAAAABAAcAAAAFAAsAAAAAAAcAAAAGAAsAAAABAAcAAAAHAAsAAAAAAAcAAAAIAAsAAAABAAcAAAAJAAsAAAAAAAcAAAAKAAsAAAABAAcAAAALAAsAAAAAAAcAAAAMAAsAAAABAAcAAAANAAsAAAAAAAcAAAAOAAsAAAABAAcAAAAPAAsAAAAAAAcAAAAQAAsAAAABAAcAAAARAAsAAAAAAAcAAAASAAsAAAABAAcAAAATAAsAAAAAAAcAAAAUAAsAAAABAAcAAAAVAAsAAAAAAAcAAAAWAAsAAAABAAcAAAAXAAsAAAAAAAcAAAAYAAsAAAABAAcAAAAZAAsAAAAAAAcAAAAaAAsAAAABAAcAAAAbAAsAAAAAAAcAAAAcAAsAAAABAAcAAAAdAAsAAAAAAAcAAAAAAAwAAAAAAAcAAAABAAwAAAABAAcAAAACAAwAAAAAAAcAAAADAAwAAAABAAcAAAAEAAwAAAAAAAcAAAAFAAwAAAABAAcAAAAGAAwAAAAAAAcAAAAHAAwAAAABAAcAAAAIAAwAAAAAAAcAAAAJAAwAAAABAAcAAAAKAAwAAAAAAAcAAAALAAwAAAABAAcAAAAMAAwAAAAAAAcAAAANAAwAAAABAAcAAAAOAAwAAAAAAAcAAAAPAAwAAAABAAcAAAAQAAwAAAAAAAcAAAARAAwAAAABAAcAAAASAAwAAAAAAAcAAAATAAwAAAABAAcAAAAUAAwAAAAAAAcAAAAVAAwAAAABAAcAAAAWAAwAAAAAAAcAAAAXAAwAAAABAAcAAAAYAAwAAAAAAAcAAAAZAAwAAAABAAcAAAAaAAwAAAAAAAcAAAAbAAwAAAABAAcAAAAcAAwAAAAAAAcAAAAdAAwAAAABAAcAAAAAAA0AAAABAAcAAAABAA0AAAAAAAcAAAACAA0AAAABAAcAAAADAA0AAAAAAAcAAAAEAA0AAAABAAcAAAAFAA0AAAAAAAcAAAAGAA0AAAABAAcAAAAHAA0AAAAAAAcAAAAIAA0AAAABAAcAAAAJAA0AAAAAAAcAAAAKAA0AAAABAAcAAAALAA0AAAAAAAcAAAAMAA0AAAABAAcAAAANAA0AAAAAAAcAAAAOAA0AAAABAAcAAAAPAA0AAAAAAAcAAAAQAA0AAAABAAcAAAARAA0AAAAAAAcAAAASAA0AAAABAAcAAAATAA0AAAAAAAcAAAAUAA0AAAABAAcAAAAVAA0AAAAAAAcAAAAWAA0AAAABAAcAAAAXAA0AAAAAAAcAAAAYAA0AAAABAAcAAAAZAA0AAAAAAAcAAAAaAA0AAAABAAcAAAAbAA0AAAAAAAcAAAAcAA0AAAABAAcAAAAdAA0AAAAAAAcAAAA=")
+tile_set = ExtResource("tiles")
+
+[node name="WallLayer" type="TileMapLayer" parent="."]
+position = Vector2(96, 64)
+scale = Vector2(3, 3)
+modulate = Color(1, 0.87, 0.89, 1)
+tile_map_data = PackedByteArray("AAAAAAAAAAADAAIAAAABAAAAAAADAAIAAAACAAAAAAADAAIAAAADAAAAAAADAAIAAAAEAAAAAAADAAIAAAAFAAAAAAADAAIAAAAGAAAAAAADAAIAAAAHAAAAAAADAAIAAAAIAAAAAAADAAIAAAAJAAAAAAADAAIAAAAKAAAAAAADAAIAAAALAAAAAAADAAIAAAAMAAAAAAADAAIAAAANAAAAAAADAAIAAAAOAAAAAAADAAIAAAAPAAAAAAADAAIAAAAQAAAAAAADAAIAAAARAAAAAAADAAIAAAASAAAAAAADAAIAAAATAAAAAAADAAIAAAAAAAEAAAADAAMAAAABAAEAAAADAAMAAAACAAEAAAADAAMAAAADAAEAAAADAAMAAAAEAAEAAAADAAMAAAAFAAEAAAADAAMAAAAGAAEAAAADAAMAAAAHAAEAAAADAAMAAAAIAAEAAAADAAMAAAAJAAEAAAADAAMAAAAKAAEAAAADAAMAAAALAAEAAAADAAMAAAAMAAEAAAADAAMAAAANAAEAAAADAAMAAAAOAAEAAAADAAMAAAAPAAEAAAADAAMAAAAQAAEAAAADAAMAAAARAAEAAAADAAMAAAASAAEAAAADAAMAAAATAAEAAAADAAMAAAA=")
+tile_set = ExtResource("tiles")
+
+[node name="BorderLayer" type="TileMapLayer" parent="."]
+position = Vector2(64, 64)
+scale = Vector2(2, 2)
+modulate = Color(0.67, 0.56, 0.68, 1)
+tile_map_data = PackedByteArray("AAAAAAAAAAADAAIAAAAAAAEAAAADAAMAAAAAAAIAAAADAAMAAAAAAAMAAAADAAMAAAAAAAQAAAADAAMAAAAAAAUAAAADAAMAAAAAAAYAAAADAAMAAAAAAAcAAAADAAMAAAAAAAgAAAADAAMAAAAAAAkAAAADAAMAAAAAAAoAAAADAAMAAAAAAAsAAAADAAMAAAAAAAwAAAADAAMAAAAAAA0AAAADAAMAAAAfAAAAAAADAAIAAAAfAAEAAAADAAMAAAAfAAIAAAADAAMAAAAfAAMAAAADAAMAAAAfAAQAAAADAAMAAAAfAAUAAAADAAMAAAAfAAYAAAADAAMAAAAfAAcAAAADAAMAAAAfAAgAAAADAAMAAAAfAAkAAAADAAMAAAAfAAoAAAADAAMAAAAfAAsAAAADAAMAAAAfAAwAAAADAAMAAAAfAA0AAAADAAMAAAAfAA4AAAADAAMAAAAfAA8AAAADAAMAAAAfABAAAAADAAMAAAAAABEAAAADAAIAAAABABEAAAADAAIAAAACABEAAAADAAIAAAADABEAAAADAAIAAAAEABEAAAADAAIAAAAFABEAAAADAAIAAAAGABEAAAADAAIAAAAHABEAAAADAAIAAAAIABEAAAADAAIAAAAJABEAAAADAAIAAAAKABEAAAADAAIAAAALABEAAAADAAIAAAAMABEAAAADAAIAAAANABEAAAADAAIAAAAOABEAAAADAAIAAAAPABEAAAADAAIAAAAQABEAAAADAAIAAAARABEAAAADAAIAAAASABEAAAADAAIAAAATABEAAAADAAIAAAAUABEAAAADAAIAAAAVABEAAAADAAIAAAAWABEAAAADAAIAAAAXABEAAAADAAIAAAAYABEAAAADAAIAAAAZABEAAAADAAIAAAAaABEAAAADAAIAAAAbABEAAAADAAIAAAAcABEAAAADAAIAAAAdABEAAAADAAIAAAAeABEAAAADAAIAAAAfABEAAAADAAIAAAA=")
+tile_set = ExtResource("tiles")
+
+[node name="Trim" type="Node2D" parent="."]
+
+
+[node name="BackShadow" type="ColorRect" parent="Trim"]
+offset_left = 96
+offset_top = 160
+offset_right = 1056
+offset_bottom = 176
+mouse_filter = 2
+color = Color(0.13, 0.055, 0.1, 0.36)
+
+[node name="WestShadow" type="ColorRect" parent="Trim"]
+offset_left = 96
+offset_top = 160
+offset_right = 106
+offset_bottom = 512
+mouse_filter = 2
+color = Color(0.13, 0.055, 0.1, 0.4)
+
+[node name="EastShadow" type="ColorRect" parent="Trim"]
+offset_left = 1046
+offset_top = 160
+offset_right = 1056
+offset_bottom = 608
+mouse_filter = 2
+color = Color(0.13, 0.055, 0.1, 0.4)
+
+[node name="Threshold" type="ColorRect" parent="Trim"]
+offset_left = 48
+offset_top = 512
+offset_right = 96
+offset_bottom = 608
+mouse_filter = 2
+color = Color(0.21, 0.12, 0.14, 1)
+
+[node name="Step0" type="ColorRect" parent="Trim"]
+offset_left = 52
+offset_top = 512
+offset_right = 62
+offset_bottom = 608
+mouse_filter = 2
+color = Color(0.44, 0.27, 0.24, 1)
+
+[node name="Step1" type="ColorRect" parent="Trim"]
+offset_left = 68
+offset_top = 512
+offset_right = 78
+offset_bottom = 608
+mouse_filter = 2
+color = Color(0.44, 0.27, 0.24, 1)
+
+[node name="Step2" type="ColorRect" parent="Trim"]
+offset_left = 84
+offset_top = 512
+offset_right = 94
+offset_bottom = 608
+mouse_filter = 2
+color = Color(0.44, 0.27, 0.24, 1)
+
+[node name="OfficeRug" type="NinePatchRect" parent="."]
+modulate = Color(0.78, 0.62, 0.67, 1)
+offset_left = 608.0
+offset_top = 208.0
+offset_right = 728.0
+offset_bottom = 304.0
+scale = Vector2(3, 3)
+texture = SubResource("Rug")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="Furnishings" type="Node2D" parent="."]
+
+
+[node name="Solids" type="StaticBody2D" parent="."]
+
+
+[node name="North" type="CollisionShape2D" parent="Solids"]
+position = Vector2(576, 112)
+shape = SubResource("North")
+
+[node name="South" type="CollisionShape2D" parent="Solids"]
+position = Vector2(576, 624)
+shape = SubResource("South")
+
+[node name="West" type="CollisionShape2D" parent="Solids"]
+position = Vector2(80, 288)
+shape = SubResource("West")
+
+[node name="East" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1072, 336)
+shape = SubResource("East")
+
+[node name="Shelves0" type="Sprite2D" parent="Furnishings"]
+position = Vector2(164, 140)
+scale = Vector2(3, 3)
+z_index = 0
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(129, 162, 30, 28)
+
+[node name="Shelves1" type="Sprite2D" parent="Furnishings"]
+position = Vector2(258, 140)
+scale = Vector2(3, 3)
+z_index = 0
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(129, 162, 30, 28)
+
+[node name="Shelves2" type="Sprite2D" parent="Furnishings"]
+position = Vector2(960, 140)
+scale = Vector2(3, 3)
+z_index = 0
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(129, 162, 30, 28)
+
+[node name="Archive" type="CollisionShape2D" parent="Solids"]
+position = Vector2(211, 170)
+shape = SubResource("Archive")
+
+[node name="Records" type="CollisionShape2D" parent="Solids"]
+position = Vector2(960, 170)
+shape = SubResource("Records")
+
+[node name="Window0" type="Sprite2D" parent="Furnishings"]
+position = Vector2(388, 109)
+scale = Vector2(3, 3)
+z_index = 0
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(180, 8, 24, 16)
+
+[node name="Window1" type="Sprite2D" parent="Furnishings"]
+position = Vector2(570, 109)
+scale = Vector2(3, 3)
+z_index = 0
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(180, 8, 24, 16)
+
+[node name="Window2" type="Sprite2D" parent="Furnishings"]
+position = Vector2(726, 109)
+scale = Vector2(3, 3)
+z_index = 0
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(180, 8, 24, 16)
+
+[node name="WallMap" type="Sprite2D" parent="Furnishings"]
+position = Vector2(824, 113)
+scale = Vector2(3, 3)
+z_index = 0
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(161, 135, 31, 18)
+
+[node name="Safe" type="Sprite2D" parent="Furnishings"]
+position = Vector2(478, 150)
+scale = Vector2(4, 4)
+z_index = 0
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(305, 16, 15, 16)
+
+[node name="SafeBase" type="CollisionShape2D" parent="Solids"]
+position = Vector2(478, 169)
+shape = SubResource("SafeBase")
+
+[node name="Desk" type="Sprite2D" parent="Furnishings"]
+position = Vector2(790, 231)
+scale = Vector2(4, 4)
+z_index = 0
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(194, 75, 43, 30)
+
+[node name="Ledger" type="Sprite2D" parent="Furnishings"]
+position = Vector2(811, 220)
+scale = Vector2(2, 2)
+z_index = 0
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(418, 188, 27, 15)
+
+[node name="Ink" type="Sprite2D" parent="Furnishings"]
+position = Vector2(741, 212)
+scale = Vector2(2, 2)
+z_index = 0
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(70, 179, 8, 13)
+
+[node name="DeskBase" type="CollisionShape2D" parent="Solids"]
+position = Vector2(790, 245)
+shape = SubResource("DeskBase")
+
+[node name="Plans" type="Sprite2D" parent="Furnishings"]
+position = Vector2(374, 352)
+scale = Vector2(4, 4)
+z_index = 388
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(194, 123, 43, 31)
+
+[node name="Routes" type="Sprite2D" parent="Furnishings"]
+position = Vector2(374, 342)
+scale = Vector2(2, 2)
+z_index = 388
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(161, 135, 31, 18)
+
+[node name="PlanningTable" type="CollisionShape2D" parent="Solids"]
+position = Vector2(374, 363)
+shape = SubResource("PlanningTable")
+
+[node name="Bench0" type="Sprite2D" parent="Furnishings"]
+position = Vector2(374, 264)
+scale = Vector2(3, 3)
+z_index = 284
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(226, 196, 27, 11)
+
+[node name="Seat0" type="CollisionShape2D" parent="Solids"]
+position = Vector2(374, 274)
+shape = SubResource("Seat0")
+
+[node name="Bench1" type="Sprite2D" parent="Furnishings"]
+position = Vector2(374, 444)
+scale = Vector2(3, 3)
+z_index = 464
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(226, 196, 27, 11)
+
+[node name="Seat1" type="CollisionShape2D" parent="Solids"]
+position = Vector2(374, 454)
+shape = SubResource("Seat1")
+
+[node name="Cargo0" type="Sprite2D" parent="Furnishings"]
+position = Vector2(144, 314)
+scale = Vector2(4, 4)
+z_index = 343
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(320, 1, 15, 14)
+
+[node name="Box0" type="CollisionShape2D" parent="Solids"]
+position = Vector2(144, 320)
+shape = SubResource("Box0")
+
+[node name="Cargo1" type="Sprite2D" parent="Furnishings"]
+position = Vector2(209, 314)
+scale = Vector2(4, 4)
+z_index = 343
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(320, 1, 15, 14)
+
+[node name="Box1" type="CollisionShape2D" parent="Solids"]
+position = Vector2(209, 320)
+shape = SubResource("Box1")
+
+[node name="Cargo2" type="Sprite2D" parent="Furnishings"]
+position = Vector2(144, 376)
+scale = Vector2(4, 4)
+z_index = 405
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(320, 1, 15, 14)
+
+[node name="Box2" type="CollisionShape2D" parent="Solids"]
+position = Vector2(144, 382)
+shape = SubResource("Box2")
+
+[node name="Cargo3" type="Sprite2D" parent="Furnishings"]
+position = Vector2(1007, 373)
+scale = Vector2(4, 4)
+z_index = 402
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(320, 1, 15, 14)
+
+[node name="Box3" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1007, 379)
+shape = SubResource("Box3")
+
+[node name="Cargo4" type="Sprite2D" parent="Furnishings"]
+position = Vector2(1007, 435)
+scale = Vector2(4, 4)
+z_index = 464
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(320, 1, 15, 14)
+
+[node name="Box4" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1007, 441)
+shape = SubResource("Box4")
+
+[node name="Cargo5" type="Sprite2D" parent="Furnishings"]
+position = Vector2(943, 435)
+scale = Vector2(4, 4)
+z_index = 464
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(320, 1, 15, 14)
+
+[node name="Box5" type="CollisionShape2D" parent="Solids"]
+position = Vector2(943, 441)
+shape = SubResource("Box5")
+
+[node name="Cargo6" type="Sprite2D" parent="Furnishings"]
+position = Vector2(1007, 497)
+scale = Vector2(4, 4)
+z_index = 526
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(320, 1, 15, 14)
+
+[node name="Box6" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1007, 503)
+shape = SubResource("Box6")
+
+[node name="Strongbox" type="Sprite2D" parent="Furnishings"]
+position = Vector2(1007, 315)
+scale = Vector2(4, 4)
+z_index = 342
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(369, 32, 14, 15)
+
+[node name="Chest" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1007, 322)
+shape = SubResource("Chest")
+
+[node name="Fires" type="Node2D" parent="."]
+z_index = 640
+
+[node name="Archive" type="Sprite2D" parent="Fires"]
+position = Vector2(166, 149)
+scale = Vector2(2, 2)
+texture = SubResource("Glow")
+
+[node name="Flames" type="CPUParticles2D" parent="Fires/Archive"]
+position = Vector2(0, 10)
+amount = 10
+texture = ExtResource("fire")
+lifetime = 0.85
+preprocess = 0.85
+emission_shape = 3
+emission_rect_extents = Vector2(15, 3)
+direction = Vector2(0, -1)
+spread = 16.0
+gravity = Vector2(0, -24)
+initial_velocity_min = 12.0
+initial_velocity_max = 30.0
+scale_amount_min = 0.12
+scale_amount_max = 0.25
+
+[node name="WestCargo" type="Sprite2D" parent="Fires"]
+position = Vector2(152, 340)
+scale = Vector2(2, 2)
+texture = SubResource("Glow")
+
+[node name="Flames" type="CPUParticles2D" parent="Fires/WestCargo"]
+position = Vector2(0, 10)
+amount = 10
+texture = ExtResource("fire")
+lifetime = 0.85
+preprocess = 0.85
+emission_shape = 3
+emission_rect_extents = Vector2(15, 3)
+direction = Vector2(0, -1)
+spread = 16.0
+gravity = Vector2(0, -24)
+initial_velocity_min = 12.0
+initial_velocity_max = 30.0
+scale_amount_min = 0.12
+scale_amount_max = 0.25
+
+[node name="EastCargo" type="Sprite2D" parent="Fires"]
+position = Vector2(1000, 452)
+scale = Vector2(2, 2)
+texture = SubResource("Glow")
+
+[node name="Flames" type="CPUParticles2D" parent="Fires/EastCargo"]
+position = Vector2(0, 10)
+amount = 10
+texture = ExtResource("fire")
+lifetime = 0.85
+preprocess = 0.85
+emission_shape = 3
+emission_rect_extents = Vector2(15, 3)
+direction = Vector2(0, -1)
+spread = 16.0
+gravity = Vector2(0, -24)
+initial_velocity_min = 12.0
+initial_velocity_max = 30.0
+scale_amount_min = 0.12
+scale_amount_max = 0.25
+
+[node name="Records" type="Sprite2D" parent="Fires"]
+position = Vector2(959, 155)
+scale = Vector2(2, 2)
+texture = SubResource("Glow")
+
+[node name="Flames" type="CPUParticles2D" parent="Fires/Records"]
+position = Vector2(0, 10)
+amount = 10
+texture = ExtResource("fire")
+lifetime = 0.85
+preprocess = 0.85
+emission_shape = 3
+emission_rect_extents = Vector2(15, 3)
+direction = Vector2(0, -1)
+spread = 16.0
+gravity = Vector2(0, -24)
+initial_velocity_min = 12.0
+initial_velocity_max = 30.0
+scale_amount_min = 0.12
+scale_amount_max = 0.25
+
+[node name="CriminalLeader" type="Node2D" parent="."]
+texture_filter = 1
+z_index = 366
+position = Vector2(810, 330)
+scale = Vector2(0.45, 0.45)
+
+[node name="Appearance" type="AnimatedSprite2D" parent="CriminalLeader"]
+texture_filter = 1
+scale = Vector2(1, 1)
+sprite_frames = ExtResource("4_leader")
 animation = &"idle_down"
 autoplay = "idle_down"
+
+[node name="Laminar" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(660, 450)
+scale = Vector2(0.4, 0.4)
+sprite_frames = ExtResource("7_laminar_frames")
+animation = &"idle_up"
+autoplay = "idle_up"
 script = ExtResource("8_depth_sort")
 base_offset = 30.0
 
-[node name="Spawns" type="Node2D" parent="." unique_id=289713438]
+[node name="Talk" type="Node2D" parent="Laminar"]
+script = ExtResource("talk")
+kind = "laminar"
 
-[node name="FromTown" type="Marker2D" parent="Spawns" unique_id=1133051520]
+[node name="LaminarBlocker" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LaminarBlocker"]
+position = Vector2(660, 474)
+shape = SubResource("TalkShape")
+
+[node name="DangerMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("danger")
+volume_db = -10.0
+script = ExtResource("music")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="FromTown" type="Marker2D" parent="Spawns"]
 position = Vector2(170, 535)
 
-[node name="Doorways" type="Node2D" parent="." unique_id=177979501]
+[node name="Doorways" type="Node2D" parent="."]
 
-[node name="ToTown" type="Area2D" parent="Doorways" unique_id=1937399391]
-position = Vector2(72, 560)
+[node name="ToTown" type="Area2D" parent="Doorways"]
+position = Vector2(80, 560)
 script = ExtResource("3_door")
 target_scene = "res://scenes/Overworld.tscn"
 spawn_point = "FromHideout"
 arrival_facing = "right"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/ToTown" unique_id=284350485]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/ToTown"]
 shape = SubResource("ExitShape")
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1211534744 groups=["player"]]
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
 position = Vector2(170, 535)
 motion_mode = 1
 script = ExtResource("5_player")
+bounds = Rect2(0, 0, 1152, 648)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1202281005]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
 texture_filter = 1
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("6_player_frames")
 animation = &"idle_down"
 
-[node name="Feet" type="CollisionShape2D" parent="Player" unique_id=484047107]
+[node name="Feet" type="CollisionShape2D" parent="Player"]
 position = Vector2(0, 26)
 shape = SubResource("PlayerFeet")
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=907820717]
+[node name="Camera2D" type="Camera2D" parent="Player"]
 limit_left = 0
 limit_top = 0
 limit_right = 1152

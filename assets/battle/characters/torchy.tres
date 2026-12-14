@@ -1,23 +1,20 @@
-[gd_resource type="Resource" script_class="FighterStats" format=3]
+[gd_resource type="Resource" script_class="FighterStats" format=3 uid="uid://cs4qcov8pl5ww"]
 
-[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="1"]
-
-[ext_resource type="Texture2D" path="res://assets/sprites/battle/torchy.png" id="2"]
-
-[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="Script" uid="uid://boykrc2vh6eh4" path="res://scripts/battle/fighter_stats.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bi3s51ygrfxlp" path="res://assets/sprites/battle/torchy.png" id="2"]
 [ext_resource type="Resource" path="res://assets/battle/skills/blazing_horns.tres" id="move_0"]
 [ext_resource type="Resource" path="res://assets/battle/skills/furnace_burst.tres" id="move_1"]
 [ext_resource type="Resource" path="res://assets/battle/skills/burning_resolve.tres" id="move_2"]
+[ext_resource type="Script" uid="uid://1mcfe0wtq16g" path="res://scripts/battle/skill.gd" id="skill_type"]
 
 [resource]
 script = ExtResource("1")
 character_id = &"torchy"
 display_name = "Torchy"
-attack_elements = PackedStringArray("fire")
-offense = 105
-defense = 78
-speed = 56
 texture = ExtResource("2")
 max_hp = 300
 max_mp = 40
+offense = 105
+defense = 78
+speed = 56
 skills = Array[ExtResource("skill_type")]([ExtResource("move_0"), ExtResource("move_1"), ExtResource("move_2")])

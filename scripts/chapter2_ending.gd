@@ -24,6 +24,7 @@ const FONT: FontFile = preload("res://assets/fonts/ShinyPeaberry.fnt")
 
 var _player: CharacterBody2D
 var _veil: ColorRect
+var _last_walk_position := Vector2.INF
 
 
 static func is_pending() -> bool:
@@ -50,6 +51,15 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if is_instance_valid(_player):
 		_player.can_move = false
+		if _last_walk_position != Vector2.INF:
+			var motion := _player.global_position - _last_walk_position
+			_last_walk_position = _player.global_position
+			if absf(motion.x) > absf(motion.y):
+				_player.facing = "right" if motion.x > 0 else "left"
+			elif not is_zero_approx(motion.y):
+				_player.facing = "down" if motion.y > 0 else "up"
+			_player.animated_sprite.play("walk_" + _player.facing)
+			DepthSort.apply(_player, _player.FEET_OFFSET)
 
 
 func _kid(npc_id: String) -> Sprite2D:
@@ -73,8 +83,12 @@ func _play() -> void:
 	await get_tree().create_timer(0.4).timeout
 	# Kelly walks up to his family.
 	var grid := WalkGrid.new(owner, _player.bounds, [_player.get_rid()])
-	_player.animated_sprite.play("walk_left")
+	# WalkGrid moves Kelly directly. His normal physics loop would play idle every tick.
+	_player.set_physics_process(false)
+	_last_walk_position = _player.global_position
 	await WalkGrid.walk(_player, grid, kelly_spot, walk_speed, Vector2(0, 26))
+	_last_walk_position = Vector2.INF
+	_player.set_physics_process(true)
 	_player.facing = "up"
 	_player.animated_sprite.play("idle_up")
 	for person in [son, daughter, dahlia]:

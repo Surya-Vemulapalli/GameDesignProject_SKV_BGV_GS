@@ -1,13 +1,11 @@
-[gd_resource type="Resource" script_class="Skill" format=3]
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://r64m5opowl5l"]
 
-[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill"]
+[ext_resource type="Script" uid="uid://1mcfe0wtq16g" path="res://scripts/battle/skill.gd" id="skill"]
 
 [resource]
 script = ExtResource("skill")
 display_name = "Bear Hug"
 description = "Neutral | 1.02x one enemy. -25% speed for 2 turns."
-element = "neutral"
-mp_cost = 0
 power = 1.02
 effect = "speed_down"
 effect_strength = 0.25

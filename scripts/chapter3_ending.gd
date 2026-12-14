@@ -2,7 +2,7 @@ extends Node2D
 ## The end of the game (Chapter 3), in Cortexa's arena right after the final battle. The whole squad
 ## gathers around Kelly and celebrates; a bright door appears and they head for it, thinking it
 ## leads home, but each one turns to dust as they reach it. A voice tells Kelly the truth about his
-## world, the world fades away, and then Kelly fades as the voice says goodbye. The End follows.
+## world, the world fades away, and The End takes over the final goodbye.
 ## Plays whenever the scene loads with Cortexa beaten.
 
 const THE_END := "res://scenes/TheEnd.tscn"
@@ -39,9 +39,6 @@ const LINES := {
 		["???", "Your mind held on for as long as it could. But the dream is ending, because you are."],
 		["Kelly", "Dahlia... Michael... Michelle..."],
 	],
-	"goodbye": [
-		["???", "Goodbye Kelly."],
-	],
 }
 
 ## Where the bright door appears.
@@ -49,11 +46,10 @@ const LINES := {
 @export var door_color := Color(1.0, 0.92, 0.55)
 ## How far from Kelly the squad stands while celebrating.
 @export var ring_radius := 110.0
-## Seconds: the squad walking to the door, each one turning to dust, the world fading, Kelly fading.
+## Seconds: the squad walking to the door, each one turning to dust, the world fading.
 @export var walk_time := 2.2
 @export var dust_time := 1.0
 @export var world_fade_time := 3.0
-@export var kelly_fade_time := 3.0
 @export var dust_color := Color(1.0, 0.85, 0.6)
 
 var _player: CharacterBody2D
@@ -119,16 +115,12 @@ func _play() -> void:
 		if child is CanvasItem and child != _player and child != self:
 			world.tween_property(child, "modulate:a", 0.0, world_fade_time)
 	world.tween_property(_door, "modulate:a", 0.0, world_fade_time)
+	var music := Music.current_player()
+	if music:
+		world.tween_property(music, "volume_db", -60.0, world_fade_time)
 	await world.finished
 	await get_tree().create_timer(0.8).timeout
-	# Kelly fades as the voice says goodbye.
-	var sprite := _player.get_node("AnimatedSprite2D") as CanvasItem
-	var fade := create_tween()
-	fade.tween_property(sprite, "modulate:a", 0.0, kelly_fade_time)
-	await DialogueBox.show_lines(LINES.goodbye)
-	if fade.is_running():
-		await fade.finished
-	await get_tree().create_timer(1.0).timeout
+	# Match the living pose on the end screen before the crossfade begins.
 	PartyFollowers.held_back = false
 	get_tree().change_scene_to_file(THE_END)
 
@@ -148,7 +140,7 @@ func _companion(id: String, at: Vector2) -> AnimatedSprite2D:
 	return sprite
 
 
-## Plays a facing's idle (or walk) animation; art without facings turns left or right instead.
+## Use the same directional animations as the overworld followers.
 func _face(sprite_owner: Node, facing: String, walking := false) -> void:
 	var sprite := (sprite_owner.get_node("AnimatedSprite2D") if sprite_owner is CharacterBody2D else sprite_owner) as AnimatedSprite2D
 	if sprite_owner is CharacterBody2D and "facing" in sprite_owner:
@@ -156,13 +148,7 @@ func _face(sprite_owner: Node, facing: String, walking := false) -> void:
 	var animation := ("walk_" if walking else "idle_") + facing
 	if not sprite.sprite_frames.has_animation(animation):
 		animation = "idle_" + facing
-	if sprite.sprite_frames.has_animation(animation):
-		sprite.play(animation)
-		return
-	sprite.play("fly" if walking and sprite.sprite_frames.has_animation("fly") else "idle")
-	var id := str(sprite.get_meta("id", ""))
-	if facing in ["left", "right"]:
-		sprite.flip_h = facing == ("left" if id in PartyFollowers.ART_FACES_RIGHT else "right")
+	sprite.play(animation)
 
 
 func _hop(sprite: AnimatedSprite2D, delay: float) -> Tween:

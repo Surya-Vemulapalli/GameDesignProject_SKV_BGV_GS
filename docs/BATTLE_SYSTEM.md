@@ -55,7 +55,7 @@ Use existing definitions under `assets/battle/enemies/`:
 - `lootie`: Snap Shut, Lock Tight.
 - `sludge_snake`: Venom Fang, Sludge Spit.
 - `sewer_bat`: Dive Bite, Disorienting Screech.
-- `bar_thug`, `jorgan_goon`, `jorgan_henchman`: two skills each. The five biome placeholder resources are active encounter entries. Harold, the criminal leader and each biome boss have four skills and infinite MP. Nightmare Dragon has five skills. Cortexa retains its six cumulative moves.
+- `bar_thug`, `jorgan_goon`, `jorgan_henchman`: two skills each. The Jungle, Desert, Canyon and Mountain Beasts retain their `*_placeholder` IDs. Swamp Beast uses `swamp_beast`, while `swamp_placeholder` remains Swamp Frog. These six enemies are outside the current random encounter pools. Harold, the criminal leader and each biome boss have four skills and infinite MP. Nightmare Dragon has five skills. Cortexa retains its six cumulative moves.
 - `rat_conglomerate`: 1500 HP, infinite MP, 110 offense, 130 defense, 60 speed; four existing skills.
 
 For a fixed F6 test, inherit Battle.tscn and set `preview_party` and `default_enemies` in the Inspector. For a random F6 test, set `random_enemy_pool`; the controller makes exactly two independent picks. An explicit `GameState.pending_enemies` encounter takes precedence over the random pool and defaults. Real overworld triggers should select foes and pass that explicit array. Retry preserves the selected foes rather than rerolling them.

@@ -1,23 +1,20 @@
-[gd_resource type="Resource" script_class="FighterStats" format=3]
+[gd_resource type="Resource" script_class="FighterStats" format=3 uid="uid://cv65nr46hckqb"]
 
-[ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="1"]
-
-[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="Script" uid="uid://boykrc2vh6eh4" path="res://scripts/battle/fighter_stats.gd" id="1"]
 [ext_resource type="Resource" path="res://assets/battle/skills/ice_shard.tres" id="move_0"]
 [ext_resource type="Resource" path="res://assets/battle/skills/winter_gust.tres" id="move_1"]
 [ext_resource type="Resource" path="res://assets/battle/skills/soothing_snow.tres" id="move_2"]
-
-[ext_resource type="Texture2D" path="res://assets/sprites/battle/crystowl.png" id="portrait"]
+[ext_resource type="Texture2D" uid="uid://dgvg2l7v2du0e" path="res://assets/sprites/battle/crystowl.png" id="portrait"]
+[ext_resource type="Script" uid="uid://1mcfe0wtq16g" path="res://scripts/battle/skill.gd" id="skill_type"]
 
 [resource]
 script = ExtResource("1")
 character_id = &"crystowl"
 display_name = "Crystowl"
-attack_elements = PackedStringArray("ice")
+texture = ExtResource("portrait")
+max_hp = 300
+max_mp = 40
 offense = 57
 defense = 74
 speed = 99
-max_hp = 300
-max_mp = 40
 skills = Array[ExtResource("skill_type")]([ExtResource("move_0"), ExtResource("move_1"), ExtResource("move_2")])
-texture = ExtResource("portrait")

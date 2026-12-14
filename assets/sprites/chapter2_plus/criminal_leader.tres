@@ -1,0 +1,74 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cxiu63aspt2bw"]
+
+[ext_resource type="Texture2D" uid="uid://cju8p7tku3udx" path="res://assets/sprites/chapter2_plus/criminal_leader.png" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="defeat"]
+atlas = ExtResource("sheet")
+region = Rect2(640, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="left"]
+atlas = ExtResource("sheet")
+region = Rect2(320, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="down"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="right"]
+atlas = ExtResource("sheet")
+region = Rect2(160, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="up"]
+atlas = ExtResource("sheet")
+region = Rect2(480, 0, 160, 160)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("defeat")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("left")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("down")
+}],
+"loop": 1,
+"name": &"idle_down",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("left")
+}],
+"loop": 1,
+"name": &"idle_left",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("right")
+}],
+"loop": 1,
+"name": &"idle_right",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("up")
+}],
+"loop": 1,
+"name": &"idle_up",
+"speed": 4.0
+}]

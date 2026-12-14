@@ -77,6 +77,8 @@ func save_game(slot: int) -> bool:
 		"scene": scene.scene_file_path,
 		"flags": GameState.flags,
 	}
+	if Chapter3Intro.is_active():
+		data["party"] = GameState.party.map(func(member: FighterStats) -> String: return String(member.character_id))
 	var player := get_tree().get_first_node_in_group("player") as Node2D
 	if player:
 		data["player"] = {
@@ -104,6 +106,13 @@ func load_game(slot: int) -> bool:
 	# Set before the scene loads, so characters who have left don't appear.
 	var flags: Variant = data.get("flags", {})
 	GameState.flags = flags if flags is Dictionary else {}
+	if Chapter3Intro.is_active():
+		# Older saves predate party persistence. Use the companions who joined after Harold.
+		var ids: Array = data.get("party", ["crystowl", "bramble"])
+		for id in ids:
+			for member in Chapter3Intro.COMPANIONS:
+				if member.character_id == id and not GameState.party.has(member):
+					GameState.add_party_member(member)
 	_pending_load = data
 	_scene_before_load = get_tree().current_scene
 	get_tree().paused = false

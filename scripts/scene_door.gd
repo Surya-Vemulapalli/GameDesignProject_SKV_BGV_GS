@@ -25,9 +25,16 @@ func _on_body_entered(body: Node) -> void:
 		return
 	if "can_move" in body and not body.can_move:
 		return
-	if target_scene == "res://scenes/BarTiled.tscn" and Chapter2Intro.is_active():
-		DialogueBox.show_lines(Chapter3Intro.LINES.ch3_bar_closed if Chapter3Intro.is_active() else Chapter2Intro.LINES.ch2_bar_closed)
-		return
+	if target_scene == "res://scenes/TownHall.tscn":
+		if not Chapter3Intro.is_active():
+			DialogueBox.show_lines([["Kelly", "Town hall is closed."]])
+			return
+		if GameState.has_flag(Chapter3Intro.MEETING_DONE) or Chapter3Intro.town_ruined():
+			DialogueBox.show_lines([["Kelly", "The meeting is over."]])
+			return
+		if not GameState.has_flag(Chapter3Intro.DAHLIA_MORNING_DONE):
+			DialogueBox.show_lines([["Kelly", "I should talk to Dahlia before heading to the meeting."]])
+			return
 	# After Dahlia fades, stepping out of the house leads into the null realm instead of the town.
 	if target_scene == "res://scenes/Overworld.tscn" and Chapter3Intro.null_realm_next() and get_tree().current_scene.scene_file_path in ["res://scenes/Entrance.tscn", "res://scenes/House.tscn"]:
 		set_deferred("monitoring", false)
@@ -37,8 +44,15 @@ func _on_body_entered(body: Node) -> void:
 		DialogueBox.show_lines(Chapter3Intro.LINES.ch3_fork_before_meeting if Chapter3Intro.is_active() else Chapter3Intro.LINES.ch3_fork_not_yet)
 		return
 	if target_scene == "res://scenes/BarTiled.tscn":
-		if GameState.has_flag("bar_fight_won"):
-			DialogueBox.show_lines([["Kelly", "I need to find the kids. I can't stay at the bar."]])
+		if Chapter3Intro.is_active():
+			DialogueBox.show_lines(Chapter3Intro.LINES.ch3_bar_closed)
+			return
+		if Chapter2Intro.is_active():
+			DialogueBox.show_lines(Chapter2Intro.LINES.ch2_bar_closed)
+			return
+		if GameState.has_flag("chapter1_complete") or GameState.has_flag("bar_fight_won") \
+				or GameState.has_flag("bar_battle_won") or GameState.has_flag("bar_fight_started"):
+			DialogueBox.show_lines([["Kelly", "I need to find the kids."]])
 			return
 		if not GameState.has_flag("bar_invited"):
 			DialogueBox.show_lines([["Kelly", "I should talk to Dahlia at home first."]])

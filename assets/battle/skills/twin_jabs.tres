@@ -1,12 +1,11 @@
-[gd_resource type="Resource" script_class="Skill" format=3]
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://bx2rvyjsjyyn4"]
 
-[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill"]
+[ext_resource type="Script" uid="uid://1mcfe0wtq16g" path="res://scripts/battle/skill.gd" id="skill"]
 
 [resource]
 script = ExtResource("skill")
 display_name = "Twin Jabs"
 description = "Neutral | 1.12x one enemy. Ignore 30% defense."
-element = "neutral"
 mp_cost = 4
 power = 1.12
 defense_ignore = 0.3

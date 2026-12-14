@@ -861,7 +861,7 @@ position = Vector2(90, 352)
 position = Vector2(304, 344)
 
 [node name="FromTeleport" type="Marker2D" parent="Spawns" unique_id=1008149635]
-position = Vector2(164, 434)
+position = Vector2(416, 402)
 
 [node name="Encounters" type="Node" parent="." unique_id=1195384754]
 script = ExtResource("5_y8kgh")
@@ -875,9 +875,11 @@ volume_db = -10.0
 script = ExtResource("9_0wui2")
 
 [node name="Teleport" type="Node2D" parent="." unique_id=1598145130]
-position = Vector2(164, 384)
+z_index = 300
+position = Vector2(416, 352)
 script = ExtResource("area_teleport")
 area_id = "jungle"
+radius = 34.0
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1604238466 groups=["player"]]
 z_index = 382

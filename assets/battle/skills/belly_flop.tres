@@ -1,12 +1,10 @@
-[gd_resource type="Resource" script_class="Skill" format=3]
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://dsliffcb8l5"]
 
-[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill"]
+[ext_resource type="Script" uid="uid://1mcfe0wtq16g" path="res://scripts/battle/skill.gd" id="skill"]
 
 [resource]
 script = ExtResource("skill")
 display_name = "Belly Flop"
 description = "Neutral | 0.91x one enemy. Halve next hit taken."
-element = "neutral"
-mp_cost = 0
 power = 0.91
 effect = "fortify"

@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" path="res://assets/images/desert tileset/decor_remains2.png" id="11_1ys1n"]
 [ext_resource type="Texture2D" path="res://assets/images/desert tileset/decor_remains1.png" id="12_hh2f6"]
 [ext_resource type="Texture2D" path="res://assets/images/desert tileset/decor_remains4.png" id="13_drk8y"]
-[ext_resource type="Script" path="res://scripts/scene_door.gd" id="14_r2ht7"]
+[ext_resource type="Script" path="res://scripts/canyon_door.gd" id="14_r2ht7"]
 [ext_resource type="Script" path="res://scripts/field_encounters.gd" id="15_7ssqc"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="16_b3wsr"]
 [ext_resource type="Resource" path="res://assets/battle/enemies/stoneskua.tres" id="18_ufe7h"]

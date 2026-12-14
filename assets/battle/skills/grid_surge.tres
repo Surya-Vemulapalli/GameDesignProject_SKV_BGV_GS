@@ -1,12 +1,11 @@
-[gd_resource type="Resource" script_class="Skill" format=3]
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://ck33nchw0idr7"]
 
-[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill"]
+[ext_resource type="Script" uid="uid://1mcfe0wtq16g" path="res://scripts/battle/skill.gd" id="skill"]
 
 [resource]
 script = ExtResource("skill")
 display_name = "Grid Surge"
 description = "Electric | 0.74x all enemies."
-element = "electric"
-mp_cost = 0
 power = 0.74
+element = "electric"
 all_targets = true

@@ -28,11 +28,12 @@ func _ready() -> void:
 		body.queue_free()
 		return
 	var pulse := create_tween().set_loops()
-	pulse.tween_property(self, "offset:y", -3.0, 1.1).set_trans(Tween.TRANS_SINE)
-	pulse.tween_property(self, "offset:y", 0.0, 1.1).set_trans(Tween.TRANS_SINE)
+	pulse.tween_property($Appearance, "position:y", -3.0, 1.1).set_trans(Tween.TRANS_SINE)
+	pulse.tween_property($Appearance, "position:y", 0.0, 1.1).set_trans(Tween.TRANS_SINE)
 
 
 func _fight() -> void:
 	talk.enabled = false
+	await DialogueBox.show_lines(Chapter3Intro.LINES.ch3_cortexa_boss)
 	var enemies: Array[FighterStats] = [boss_stats]
 	GameState.start_battle(enemies, false, [], BOSS_WON)
