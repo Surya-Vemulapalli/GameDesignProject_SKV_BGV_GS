@@ -142,6 +142,7 @@ func _story_points() -> Array:
 		if level == 4:
 			points.append({label = "Null realm - Nightmare Dragon", scene = "res://scenes/NullRealmDragon.tscn", spawn = "FromBack", flags = in_realm, planted = true, squad = true})
 	points.append({label = "Null realm - Cortexa (final boss)", scene = "res://scenes/NullRealmCortexa.tscn", spawn = "FromBack", flags = in_realm + ["ch3_nightmare_dragon_won"], planted = true, squad = true})
+	points.append({label = "After Cortexa - Chapter 3 ending", scene = "res://scenes/NullRealmCortexa.tscn", spawn = "AfterCortexa", flags = in_realm + ["ch3_nightmare_dragon_won", CortexaBoss.BOSS_WON], planted = true, squad = true})
 	return points
 
 

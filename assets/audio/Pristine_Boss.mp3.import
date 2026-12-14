@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/Pristine_Boss.mp3-2a5a78d46077f4e3830d9283246
 [params]
 
 loop=true
-loop_offset=0
+loop_offset=0.043
 bpm=0
 beat_count=0
 bar_beats=4

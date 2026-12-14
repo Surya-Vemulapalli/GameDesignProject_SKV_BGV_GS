@@ -37,6 +37,9 @@ realm_size = Vector2(4608, 2592)
 
 [node name="Spawns" type="Node2D" parent="."]
 
+[node name="AfterCortexa" type="Marker2D" parent="Spawns"]
+position = Vector2(2300, 1010)
+
 [node name="FromBack" type="Marker2D" parent="Spawns"]
 position = Vector2(2300, 2120)
 

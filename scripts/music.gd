@@ -47,6 +47,7 @@ func _on_scene_changed() -> void:
 	if wanted == null or wanted.stream == null:
 		_player.stop()
 		return
+	_player.pitch_scale = wanted.pitch_scale
 	# Keep the ruined town theme slowed through the house visit and the return to the rift.
 	if wanted.stream.resource_path == "res://assets/audio/Pristine_Overworld.ogg" \
 			and GameState.has_flag(Chapter3Intro.SAW_RUINS) \
