@@ -15,6 +15,7 @@ extends Node2D
 
 ## Frame order of the character sprite sheets (Wife.png, Kid_boy.png, Kid_girl.png).
 const DIRECTION_FRAMES := ["down", "right", "left", "up"]
+const ATTENTION_FONT: FontFile = preload("res://assets/fonts/ShinyPeaberry.fnt")
 
 var _attention_v: Label
 
@@ -64,9 +65,7 @@ func _add_attention_v() -> void:
 	_attention_v.name = "AttentionV"
 	_attention_v.text = "v"
 	_attention_v.position = Vector2(-5, -34)
-	var marker_font := FontFile.new()
-	marker_font.load_bitmap_font("res://assets/fonts/ShinyPeaberry.fnt")
-	_attention_v.add_theme_font_override("font", marker_font)
+	_attention_v.add_theme_font_override("font", ATTENTION_FONT)
 	_attention_v.add_theme_font_size_override("font_size", 24)
 	_attention_v.scale = Vector2(0.5, 0.5)
 	_attention_v.add_theme_color_override("font_color", Color("fff0b5"))

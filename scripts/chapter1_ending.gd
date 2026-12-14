@@ -1,4 +1,5 @@
 extends Node
+const FONT: FontFile = preload("res://assets/fonts/ShinyPeaberry.fnt")
 ## The rescued family returns home; this scene ends on the chapter title card.
 func _ready() -> void:
 	await get_tree().process_frame
@@ -44,9 +45,7 @@ func _ready() -> void:
 		music.stop()
 	var title := Label.new()
 	title.text = "CHAPTER 1 END"
-	var font := FontFile.new()
-	font.load_bitmap_font("res://assets/fonts/ShinyPeaberry.fnt")
-	title.add_theme_font_override("font", font)
+	title.add_theme_font_override("font", FONT)
 	title.add_theme_font_size_override("font_size", 48)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

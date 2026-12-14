@@ -4,7 +4,7 @@ extends CanvasLayer
 ## Registered as the PauseMenu autoload; it can't be opened on the title screen.
 
 const TITLE_SCENE := "res://scenes/start_screen.tscn"
-const FONT_PATH := "res://assets/fonts/ShinyPeaberry.fnt"
+const FONT: FontFile = preload("res://assets/fonts/ShinyPeaberry.fnt")
 
 @onready var root_control: Control = $Root
 @onready var menu: Control = %Menu
@@ -91,11 +91,7 @@ func _on_quit_pressed() -> void:
 
 
 func _apply_font() -> void:
-	var font := FontFile.new()
-	if font.load_bitmap_font(FONT_PATH) != OK:
-		push_error("Could not load the ShinyPeaberry bitmap font.")
-		return
 	var menu_theme := Theme.new()
-	menu_theme.default_font = font
+	menu_theme.default_font = FONT
 	menu_theme.default_font_size = 30
 	root_control.theme = menu_theme

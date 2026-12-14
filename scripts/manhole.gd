@@ -3,7 +3,7 @@ extends Area2D
 ## Choosing "No" closes the prompt; it reappears after the player steps off and back on.
 
 const SEWER_SCENE := "res://scenes/Sewer.tscn"
-const FONT_PATH := "res://assets/fonts/ShinyPeaberry.fnt"
+const FONT: FontFile = preload("res://assets/fonts/ShinyPeaberry.fnt")
 
 @onready var prompt: Control = %EnterPrompt
 @onready var yes_button: Button = %YesButton
@@ -62,11 +62,7 @@ func _enter_sewer() -> void:
 
 
 func _apply_font() -> void:
-	var font := FontFile.new()
-	if font.load_bitmap_font(FONT_PATH) != OK:
-		push_error("Could not load the ShinyPeaberry bitmap font.")
-		return
 	var prompt_theme := Theme.new()
-	prompt_theme.default_font = font
+	prompt_theme.default_font = FONT
 	prompt_theme.default_font_size = 30
 	prompt.theme = prompt_theme

@@ -2,7 +2,7 @@ extends CanvasLayer
 ## On-screen planting hint (Chapter1Intro.PLANTING_HINT), shown while Kelly is in the backyard after
 ## the kitchen talk with Dahlia, until every seed packet is planted.
 
-const FONT_PATH := "res://assets/fonts/ShinyPeaberry.fnt"
+const FONT: FontFile = preload("res://assets/fonts/ShinyPeaberry.fnt")
 
 ## The fenced backyard, in the same coordinates as the player's position.
 @export var backyard := Rect2(280, 400, 240, 380)
@@ -14,12 +14,10 @@ const FONT_PATH := "res://assets/fonts/ShinyPeaberry.fnt"
 func _ready() -> void:
 	label.text = Chapter1Intro.PLANTING_HINT
 	panel.hide()
-	var font := FontFile.new()
-	if font.load_bitmap_font(FONT_PATH) == OK:
-		var hint_theme := Theme.new()
-		hint_theme.default_font = font
-		hint_theme.default_font_size = 24
-		panel.theme = hint_theme
+	var hint_theme := Theme.new()
+	hint_theme.default_font = FONT
+	hint_theme.default_font_size = 24
+	panel.theme = hint_theme
 
 
 func _process(_delta: float) -> void:

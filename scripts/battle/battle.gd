@@ -11,7 +11,7 @@ extends Control
 
 const GAME_OVER_SCENE := "res://scenes/GameOver.tscn"
 const HUD_FONT := preload("res://assets/fonts/Tiny5.ttf")
-const FONT_PATH := "res://assets/fonts/ShinyPeaberry.fnt"
+const FONT: FontFile = preload("res://assets/fonts/ShinyPeaberry.fnt")
 const MESSAGE_TIME := 1.0
 ## Enemies only use healing skills when an ally is below this fraction of max HP.
 const ENEMY_HEAL_THRESHOLD := 0.6
@@ -663,12 +663,8 @@ func _describe_command(command: StringName) -> void:
 
 
 func _apply_font() -> void:
-	var font := FontFile.new()
-	if font.load_bitmap_font(FONT_PATH) != OK:
-		push_error("Could not load the ShinyPeaberry bitmap font.")
-		return
 	var battle_theme := Theme.new()
-	battle_theme.default_font = font
+	battle_theme.default_font = FONT
 	battle_theme.default_font_size = 28
 	# Coordinated tints preserve the bitmap font's existing pixel shading.
 	battle_theme.set_color("font_color", "Button", Color("c9efdc"))

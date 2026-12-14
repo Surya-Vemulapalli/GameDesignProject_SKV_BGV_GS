@@ -1,4 +1,5 @@
 extends Node2D
+const FONT: FontFile = preload("res://assets/fonts/ShinyPeaberry.fnt")
 ## The end of Chapter 2 (Part 2), in the living room: after beating the criminal group's leader,
 ## Kelly comes home to Dahlia and the kids. They greet him, then Michael and Michelle start fading
 ## in and out, calling "Mom, Dad, help me!", and dissolve into magenta dust right in front of him.
@@ -122,9 +123,7 @@ func _play() -> void:
 func _show_chapter_cards() -> void:
 	var title := Label.new()
 	title.text = "CHAPTER 2 END"
-	var font := FontFile.new()
-	font.load_bitmap_font("res://assets/fonts/ShinyPeaberry.fnt")
-	title.add_theme_font_override("font", font)
+	title.add_theme_font_override("font", FONT)
 	title.add_theme_font_size_override("font_size", 48)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

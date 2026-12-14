@@ -5,12 +5,12 @@ var _scene: Node
 var _markers: Dictionary = {}
 var _reached: Dictionary = {}
 var _marker_targets: Dictionary = {}
+const FONT: FontFile = preload("res://assets/fonts/ShinyPeaberry.fnt")
 var _font: FontFile
 var _time := 0.0
 
 func _ready() -> void:
-	_font = FontFile.new()
-	_font.load_bitmap_font("res://assets/fonts/ShinyPeaberry.fnt")
+	_font = FONT
 	z_index = 4090
 
 func _process(delta: float) -> void:

@@ -12,7 +12,7 @@ signal _chosen(index: int)
 ## so characters can change pose for that line.
 signal line_started(speaker: String, pose: String)
 
-const FONT_PATH := "res://assets/fonts/ShinyPeaberry.fnt"
+const FONT: FontFile = preload("res://assets/fonts/ShinyPeaberry.fnt")
 
 ## How fast each line types out. Pressing "interact" mid-line shows the rest at once.
 @export var characters_per_second: float = 40.0
@@ -181,11 +181,7 @@ func _set_player_can_move(value: bool) -> void:
 
 
 func _apply_font() -> void:
-	var font := FontFile.new()
-	if font.load_bitmap_font(FONT_PATH) != OK:
-		push_error("Could not load the ShinyPeaberry bitmap font.")
-		return
 	var box_theme := Theme.new()
-	box_theme.default_font = font
+	box_theme.default_font = FONT
 	box_theme.default_font_size = 30
 	box.theme = box_theme

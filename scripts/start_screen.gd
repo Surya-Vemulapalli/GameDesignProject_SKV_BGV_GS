@@ -1,6 +1,6 @@
 extends Control
 
-const FONT_PATH := "res://assets/fonts/ShinyPeaberry.fnt"
+const FONT: FontFile = preload("res://assets/fonts/ShinyPeaberry.fnt")
 
 @onready var buttons: Control = $CenterContainer
 @onready var continue_button: Button = %ContinueButton
@@ -26,13 +26,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _apply_font() -> void:
-	var shiny_font := FontFile.new()
-	var error := shiny_font.load_bitmap_font(FONT_PATH)
-	if error != OK:
-		push_error("Could not load the ShinyPeaberry bitmap font.")
-		return
 	var title_theme := Theme.new()
-	title_theme.default_font = shiny_font
+	title_theme.default_font = FONT
 	title_theme.default_font_size = 30
 	theme = title_theme
 
