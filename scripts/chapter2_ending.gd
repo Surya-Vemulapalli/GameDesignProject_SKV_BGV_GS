@@ -83,6 +83,7 @@ func _play() -> void:
 	await DialogueBox.show_lines(Chapter2Intro.LINES.ch2_p2_home)
 	await get_tree().create_timer(0.5).timeout
 	# The kids start fading in and out, glowing magenta, and call for help...
+	Music.slow_to_half(0.8 + flicker_time + fade_time)
 	var kids: Array[Sprite2D] = []
 	for kid in [son, daughter]:
 		if kid:

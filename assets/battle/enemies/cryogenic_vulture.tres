@@ -1,5 +1,11 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="FighterStats" format=3]
 
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://assets/battle/skills/whiteout.tres" id="whiteout"]
+[ext_resource type="Resource" path="res://assets/battle/skills/permafrost.tres" id="permafrost"]
+[ext_resource type="Resource" path="res://assets/battle/skills/icefall_dive.tres" id="icefall_dive"]
+[ext_resource type="Resource" path="res://assets/battle/skills/frozen_talons.tres" id="frozen_talons"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/cryogenic_vulture.tres" id="new_frames"]
 [ext_resource type="AudioStream" path="res://assets/audio/Pristine_Biome_Boss.mp3" id="biome_boss_music"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
 [ext_resource type="Texture2D" path="res://assets/sprites/battle/cryogenic_vulture.png" id="portrait"]
@@ -7,13 +13,17 @@
 [resource]
 resource_name = "Cryogenic Vulture"
 script = ExtResource("stats")
+animations = ExtResource("new_frames")
+hide_on_defeat = false
 battle_music = ExtResource("biome_boss_music")
 character_id = &"cryogenic_vulture"
 display_name = "Cryogenic Vulture"
 texture = ExtResource("portrait")
 is_boss = true
-max_hp = 600
+max_hp = 1800
 max_mp = 0
-offense = 75
-defense = 50
-speed = 30
+offense = 119
+defense = 98
+speed = 101
+infinite_mp = true
+skills = Array[ExtResource("skill_type")]([ExtResource("whiteout"), ExtResource("permafrost"), ExtResource("icefall_dive"), ExtResource("frozen_talons")])

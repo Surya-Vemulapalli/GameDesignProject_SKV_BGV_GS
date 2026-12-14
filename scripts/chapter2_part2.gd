@@ -35,7 +35,7 @@ func _ready() -> void:
 	_poisoned_criminal.scale = Vector2.ONE * 0.5
 	_poisoned_criminal.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_poisoned_criminal.flip_h = true
-	_poisoned_criminal.sprite_frames = preload("res://assets/sprites/bar_human_green_frames.tres")
+	_poisoned_criminal.sprite_frames = preload("res://assets/sprites/chapter2_plus/human3.tres")
 	_poisoned_criminal.play(&"idle_right")
 	add_child(_poisoned_criminal)
 	for kind: String in _actors:
@@ -127,7 +127,9 @@ func _on_interact(kind: String) -> void:
 func _slime_encounter() -> void:
 	await DialogueBox.show_lines([["Kelly", "What happened to you?"], ["Criminal", "That slime... poisoned me!"], ["Oozui", "They forced me to brew poison for their gang. I finally fought back."]])
 	var party: Array[FighterStats] = [KELLY, CRYSTOWL, BRAMBLE, OOZUI]
-	GameState.start_battle([GREEN_HENCHMAN], false, party, Chapter2Intro.P2_SLIME_MET)
+	var criminal := GREEN_HENCHMAN.duplicate() as FighterStats
+	criminal.animations = _poisoned_criminal.sprite_frames
+	GameState.start_battle([criminal], false, party, Chapter2Intro.P2_SLIME_MET)
 
 func _torchy_encounter() -> void:
 	await DialogueBox.show_lines(Chapter2Intro.LINES.ch2_p2_torchy)

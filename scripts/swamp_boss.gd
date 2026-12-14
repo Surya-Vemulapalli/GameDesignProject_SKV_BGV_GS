@@ -10,7 +10,7 @@ const BOSS_WON := "ch3_swamp_treasure"
 ## Who Kelly fights.
 @export var boss_stats: FighterStats
 
-@onready var boss: Sprite2D = $Boss
+@onready var boss: Node2D = $Boss
 ## Where Kelly interacts with the boss (group "interactable").
 @onready var boss_talk: Node2D = $Boss/Talk
 

@@ -1,5 +1,5 @@
 extends SceneTree
-## Approved Chapter 1 enemy stat definitions; move sets remain separate design work.
+## Chapter 1 baselines and roster-wide skill availability.
 func _initialize() -> void:
 	call_deferred("verify")
 func verify() -> void:
@@ -17,9 +17,23 @@ func verify() -> void:
 	for id in expected:
 		var stats: FighterStats = load("res://assets/battle/enemies/%s.tres" % id)
 		assert([stats.max_hp, stats.max_mp, stats.offense, stats.defense, stats.speed, stats.get_stat_total()] == expected[id], id)
-		assert(stats.skills.size() == (3 if id.begins_with("jorgan_") and id in ["jorgan_market", "jorgan_sewers"] else 2 if id in ["sewer_rat", "lootie", "sludge_snake", "sewer_bat"] else 0), "Approved enemy move count")
+		assert(stats.skills.size() == (3 if id in ["jorgan_market", "jorgan_sewers"] else 2), "Approved enemy move count")
 		var fighter := Battler.new(stats, true)
 		assert(fighter.hp == stats.max_hp and fighter.mp == stats.max_mp)
 	assert(load("res://assets/battle/enemies/jorgan_market.tres").character_id == load("res://assets/battle/enemies/jorgan_sewers.tres").character_id)
-	print("PASS: all nine approved enemy definitions and totals; Jorgan encounter variants share identity.")
+	var count := 0
+	for file in DirAccess.get_files_at("res://assets/battle/enemies"):
+		if not file.ends_with(".tres") or file.ends_with("_frames.tres"):
+			continue
+		var stats: FighterStats = load("res://assets/battle/enemies/" + file)
+		var actor := Battler.new(stats, true)
+		actor.hp = 1 # Include every unlocked phase.
+		var moves := actor.usable_skills()
+		assert(moves.size() >= (3 if stats.is_boss else 2), file)
+		var names := {}
+		for move in moves:
+			assert(actor.can_afford(move) and not names.has(move.display_name), file)
+			names[move.display_name] = true
+		count += 1
+	print("PASS: %d enemy kits and Chapter 1 baselines" % count)
 	quit()

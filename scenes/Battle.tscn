@@ -87,25 +87,25 @@ script = ExtResource("formation")
 [node name="BottomPanel" type="PanelContainer" parent="."]
 layout_mode = 1
 anchor_right = 1.0
-anchor_bottom = 0.32
+custom_minimum_size = Vector2(0, 68)
 offset_top = 16.0
 offset_left = 16.0
 offset_right = -16.0
-offset_bottom = -16.0
+offset_bottom = 84.0
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="Margin" type="MarginContainer" parent="BottomPanel"]
 layout_mode = 2
-theme_override_constants/margin_left = 16
+theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 16
+theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 8
 
 [node name="Columns" type="HBoxContainer" parent="BottomPanel/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 16
 
 [node name="CommandMenu" type="HBoxContainer" parent="BottomPanel/Margin/Columns"]
 unique_name_in_owner = true
@@ -143,22 +143,16 @@ visible = false
 custom_minimum_size = Vector2(500, 0)
 columns = 2
 theme_override_constants/h_separation = 12
-theme_override_constants/v_separation = 8
+theme_override_constants/v_separation = 4
 layout_mode = 2
 
-[node name="DescriptionScroll" type="ScrollContainer" parent="BottomPanel/Margin/Columns"]
+[node name="DescriptionLabel" type="Label" parent="BottomPanel/Margin/Columns"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-horizontal_scroll_mode = 0
-
-[node name="DescriptionLabel" type="Label" parent="BottomPanel/Margin/Columns/DescriptionScroll"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 1
+size_flags_vertical = 4
 autowrap_mode = 3
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 18
 text = "Choose a command to see its description."
 
 [node name="MessagePanel" type="PanelContainer" parent="."]

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill"]
+
+[resource]
+script = ExtResource("skill")
+display_name = "Venom Flick"
+description = "Poison | 1x one enemy. Poison 14 HP/turn for 2 turns."
+element = "poison"
+mp_cost = 3
+power = 1.0
+effect = "poison"
+effect_strength = 14
+effect_turns = 2

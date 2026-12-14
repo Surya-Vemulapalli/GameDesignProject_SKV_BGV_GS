@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill"]
+
+[resource]
+script = ExtResource("skill")
+display_name = "Scorching Wings"
+description = "Fire | 1.04x one enemy. -25% defense for 2 turns."
+element = "fire"
+mp_cost = 0
+power = 1.04
+effect = "defense_down"
+effect_strength = 0.25
+effect_turns = 2

@@ -1,5 +1,11 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="FighterStats" format=3]
 
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://assets/battle/skills/spark_rush.tres" id="spark_rush"]
+[ext_resource type="Resource" path="res://assets/battle/skills/thunder_roll.tres" id="thunder_roll"]
+[ext_resource type="Resource" path="res://assets/battle/skills/voltage_spike.tres" id="voltage_spike"]
+[ext_resource type="Resource" path="res://assets/battle/skills/ground_current.tres" id="ground_current"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/lightning_tapir.tres" id="new_frames"]
 [ext_resource type="AudioStream" path="res://assets/audio/Pristine_Biome_Boss.mp3" id="biome_boss_music"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
 [ext_resource type="Texture2D" path="res://assets/sprites/battle/lightning_tapir.png" id="portrait"]
@@ -7,13 +13,17 @@
 [resource]
 resource_name = "Lightning Tapir"
 script = ExtResource("stats")
+animations = ExtResource("new_frames")
+hide_on_defeat = false
 battle_music = ExtResource("biome_boss_music")
 character_id = &"lightning_tapir"
 display_name = "Lightning Tapir"
 texture = ExtResource("portrait")
 is_boss = true
-max_hp = 600
+max_hp = 1860
 max_mp = 0
-offense = 75
-defense = 50
-speed = 30
+offense = 120
+defense = 93
+speed = 108
+infinite_mp = true
+skills = Array[ExtResource("skill_type")]([ExtResource("spark_rush"), ExtResource("thunder_roll"), ExtResource("voltage_spike"), ExtResource("ground_current")])

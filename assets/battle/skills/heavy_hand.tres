@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill"]
+
+[resource]
+script = ExtResource("skill")
+display_name = "Heavy Hand"
+description = "Neutral | 1.32x one enemy."
+element = "neutral"
+mp_cost = 0
+power = 1.32

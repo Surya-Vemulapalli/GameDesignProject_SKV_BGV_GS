@@ -13,7 +13,7 @@ const LOOKS := {
 	"elementa": [preload("res://assets/sprites/elementa_frames.tres"), 2.0],
 	"torchy": [preload("res://assets/sprites/torchy_bar_frames.tres"), 0.5],
 	"crystowl": [preload("res://assets/sprites/crystowl_flap_frames.tres"), 0.4],
-	"bramble": [preload("res://assets/battle/enemies/sewer_rat_frames.tres"), 0.12],
+	"bramble": [preload("res://assets/sprites/chapter2_plus/bramble.tres"), 0.36],
 	"laminar": [preload("res://assets/sprites/lizard_default_frames.tres"), 2.0],
 	"oozui": [preload("res://assets/sprites/slime_frames.tres"), 2.0],
 }
@@ -92,7 +92,7 @@ func _process(delta: float) -> void:
 			animation = "idle_" + facing
 		var flip: bool = id == "torchy" and animation in ["walk_left", "walk_right"]
 		if not follower.sprite_frames.has_animation(animation):
-			# No facing animations (Crystowl, Bramble): flap or idle, turned the way they're going.
+			# No facing animations (Crystowl): flap or idle, turned the way they're going.
 			animation = "fly" if moving_time > 0.0 and follower.sprite_frames.has_animation("fly") else "idle"
 			flip = facing == ("left" if id in ART_FACES_RIGHT else "right")
 		follower.flip_h = flip

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill"]
+
+[resource]
+script = ExtResource("skill")
+display_name = "Spark Rush"
+description = "Electric | 1.12x one enemy. 18% flinch before target acts."
+element = "electric"
+mp_cost = 0
+power = 1.12
+effect = "flinch"
+effect_chance = 0.18

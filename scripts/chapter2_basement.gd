@@ -15,7 +15,6 @@ var _objective: Label
 ## True once the beating has played and Harold is waiting for Kelly to step in.
 var waiting_for_kelly := false
 
-## TODO: Harold's overworld sprite is a placeholder (a stretched bar patron).
 @onready var fat_dude: AnimatedSprite2D = $FatDude
 @onready var crystowl: AnimatedSprite2D = $Crystowl
 @onready var bramble: AnimatedSprite2D = $Bramble

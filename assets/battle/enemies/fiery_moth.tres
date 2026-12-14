@@ -1,5 +1,11 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="FighterStats" format=3]
 
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://assets/battle/skills/ember_dust.tres" id="ember_dust"]
+[ext_resource type="Resource" path="res://assets/battle/skills/solar_flare.tres" id="solar_flare"]
+[ext_resource type="Resource" path="res://assets/battle/skills/scorching_wings.tres" id="scorching_wings"]
+[ext_resource type="Resource" path="res://assets/battle/skills/kindle.tres" id="kindle"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/fiery_moth.tres" id="new_frames"]
 [ext_resource type="AudioStream" path="res://assets/audio/Pristine_Biome_Boss.mp3" id="biome_boss_music"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
 [ext_resource type="Texture2D" path="res://assets/sprites/battle/fiery_moth.png" id="portrait"]
@@ -7,13 +13,17 @@
 [resource]
 resource_name = "Fiery Moth"
 script = ExtResource("stats")
+animations = ExtResource("new_frames")
+hide_on_defeat = false
 battle_music = ExtResource("biome_boss_music")
 character_id = &"fiery_moth"
 display_name = "Fiery Moth"
 texture = ExtResource("portrait")
 is_boss = true
-max_hp = 600
+max_hp = 1930
 max_mp = 0
-offense = 75
-defense = 50
-speed = 30
+offense = 131
+defense = 78
+speed = 94
+infinite_mp = true
+skills = Array[ExtResource("skill_type")]([ExtResource("ember_dust"), ExtResource("solar_flare"), ExtResource("scorching_wings"), ExtResource("kindle")])

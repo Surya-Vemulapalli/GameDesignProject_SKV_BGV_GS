@@ -16,7 +16,7 @@
 [ext_resource type="Texture2D" path="res://assets/images/desert tileset/decor_remains4.png" id="14_1huep"]
 [ext_resource type="Texture2D" path="res://assets/images/desert tileset/decor_remains2.png" id="15_aiksp"]
 [ext_resource type="Script" path="res://scripts/scene_door.gd" id="16_85ka1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/battle/aquatic_scarab.png" id="17_ni2ax"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/aquatic_scarab.tres" id="17_ni2ax"]
 [ext_resource type="Script" path="res://scripts/chapter1_story_interactable.gd" id="18_3soug"]
 [ext_resource type="AudioStream" path="res://assets/audio/Desert Mirage.wav" id="19_mwuyl"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="20_u4nla"]
@@ -418,14 +418,20 @@ shape = SubResource("RectangleShape2D_qdse6")
 [node name="FromPrev" type="Marker2D" parent="Spawns" unique_id=1136643006]
 position = Vector2(90, 352)
 
-[node name="Boss" type="Sprite2D" parent="." unique_id=1966198088]
+[node name="Boss" type="Node2D" parent="." unique_id=1966198088]
 z_index = 400
 z_as_relative = false
 position = Vector2(860, 340)
 scale = Vector2(2.5, 2.5)
-texture = ExtResource("17_ni2ax")
 script = ExtResource("7_chxjl")
 base_offset = 60.0
+
+[node name="Appearance" type="AnimatedSprite2D" parent="Boss"]
+texture_filter = 1
+scale = Vector2(0.2, 0.2)
+sprite_frames = ExtResource("17_ni2ax")
+animation = &"idle"
+autoplay = "idle"
 
 [node name="Talk" type="Node2D" parent="Boss" unique_id=1634673264]
 position = Vector2(-19, 19)

@@ -55,7 +55,7 @@ Use existing definitions under `assets/battle/enemies/`:
 - `lootie`: Snap Shut, Lock Tight.
 - `sludge_snake`: Venom Fang, Sludge Spit.
 - `sewer_bat`: Dive Bite, Disorienting Screech.
-- `bar_thug`, `jorgan_goon`, `jorgan_henchman`: currently basic Attack only.
+- `bar_thug`, `jorgan_goon`, `jorgan_henchman`: two skills each. The five biome placeholder resources are active encounter entries. Harold, the criminal leader and each biome boss have four skills and infinite MP. Nightmare Dragon has five skills. Cortexa retains its six cumulative moves.
 - `rat_conglomerate`: 1500 HP, infinite MP, 110 offense, 130 defense, 60 speed; four existing skills.
 
 For a fixed F6 test, inherit Battle.tscn and set `preview_party` and `default_enemies` in the Inspector. For a random F6 test, set `random_enemy_pool`; the controller makes exactly two independent picks. An explicit `GameState.pending_enemies` encounter takes precedence over the random pool and defaults. Real overworld triggers should select foes and pass that explicit array. Retry preserves the selected foes rather than rerolling them.
@@ -83,17 +83,21 @@ Zero-based source frame mapping:
 
 Name animations exactly `idle` and `death`. Death must not loop: the controller awaits `animation_finished`. `hide_on_defeat=false` keeps the final frame visible; default true hides it. Normal animated portraits fit a 140-pixel box; bosses fit 300 pixels, preserving aspect ratio. Party members currently use static PNGs; at 0 HP their portraits darken instead of disappearing.
 
+Chapter 2 and later use the sheets and SpriteFrames in `assets/sprites/chapter2_plus/`. Standard enemies loop all frames except the final defeat pose. The directional human sheets use left-facing battle poses. Bramble uses four frames per facing in down, right, left, up order and the first right-facing frame in battle. Cortexa uses `idle`, then `phase_2` through `phase_5` (four frames each). Its non-looping `death` animation plays frames 21-24 before hiding. The existing HP thresholds and cumulative skill unlocks remain in effect.
+
 ## Skills and mechanics
+
+Defend restores up to `defend_mp_restore` MP on execution, capped at maximum MP. Edit the amount on the Battle scene root. A gold outline marks the party member choosing an action. Skill descriptions use the smaller HUD font and wrap without scrolling.
 
 Create Skill `.tres` resources in `assets/battle/skills/` and assign them to the fighter's `skills` array. Prefer Inspector editing with the Skill script attached. The default free Attack is created by the controller; do not add it to skills.
 
 - `kind`: DAMAGE, HEAL, UTILITY. `target`: ENEMY, ALLY, SELF, relative to the acting side. `all_targets` affects every living eligible target.
 - `mp_cost`, `power`, `heal_amount`, `defense_ignore` control cost/damage/healing. Defense ignore is a fraction, e.g. 0.25.
 - `effect`, `effect_strength`, `effect_turns` describe a status. Existing effects include offense/defense up/down, speed down, poison, shield, charge, counter, and fortify. Opposite effects cancel: gaining offense/defense up while the matching down is active (or the reverse) removes both (`Battler.OPPOSITES`). `flinch` (with `effect_chance`) makes a target that has not acted yet this round lose its action that round; it never shows as a status. A fighter's `flinch_kelly_multiplier` multiplies its flinch chance against Kelly (Cortexa: 2). Consult Battler.apply_effect before adding a new effect. `effect_chance` (0-1, default 1) rolls once per target, or once per use with `effect_on_self`, which puts the effect on the user instead of the targets (e.g. Varkle's Sharp Claw).
-- `element` selects neutral/fire/water/ice/electric/poison presentation. Weakness/resistance multipliers are NOT implemented.
+- `element` selects neutral/fire/water/ice/electric/poison presentation. Direct damage follows fire → ice → poison → electric → water → fire. Each arrow deals 1.5× against the target's `defense_element`, the reverse deals 0.5×, and all other pairs deal 1×. Both sides use the most common element across skills and form skills, excluding heals and neutral moves. Ties (including Elementa) and empty lists stay neutral.
 - `animation_style` selects choreography in BattleEffects. Add a matching branch for new bespoke animations. Basic Attack alone uses `basic_attack` and Boom; neutral skills use Neutral; healing uses Heal. Stat arrows follow supported stat changes. Boom is also intentionally retained in the game-over transition.
 
-Base damage is `max(ceil(effective_offense * power - effective_defense * (1 - defense_ignore) * 0.5), 1)`. Each target independently rolls an integer between ceil(90% of base) and floor(110% of base). Charge and guard effects then apply during resolution. `damage_variance` is Inspector-tunable; 0 gives deterministic tests. Healing and poison ticks remain fixed. Skills spend MP once even when hitting multiple targets. Infinite MP bypasses costs without requiring a huge MP value.
+Base damage is `max(ceil(effective_offense * power - effective_defense * (1 - defense_ignore) * 0.5), 1)`. Multiply by the matchup multiplier and round up before variance. Each target independently rolls an integer between ceil(90% of base) and floor(110% of base). Charge and guard effects then apply during resolution. `damage_variance` is Inspector-tunable; 0 gives deterministic tests. Healing and poison ticks remain fixed. Skills spend MP once even when hitting multiple targets. Infinite MP bypasses costs without requiring a huge MP value.
 
 Boss forms: a fighter with `form_textures` changes form as it loses HP, one equal share of max HP per form; the battle swaps its picture and says it changes form. `form_skills[i]` is the move form i brings, and earlier forms' moves stay available (`Battler.usable_skills()`). Cortexa uses this.
 
@@ -105,7 +109,7 @@ Victory or successful retreat loads `GameState.return_scene`. This reloads the s
 
 A party wipe opens GameOver; retry reconstructs the same party/enemy definitions with full resources. It does not reroll a random encounter. Do not overwrite the retry snapshot while a battle is in progress.
 
-Summons, waves, mid-battle roster swaps, inventory items, elemental matchups, and automated story progression require additional implementation. Existing target controls and layout must be checked for each planned formation.
+Summons, waves, mid-battle roster swaps, inventory items, and automated story progression require additional implementation. Existing target controls and layout must be checked for each planned formation.
 
 ## Validation and maintenance
 

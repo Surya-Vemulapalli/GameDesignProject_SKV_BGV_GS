@@ -1,5 +1,11 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="FighterStats" format=3]
 
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://assets/battle/skills/toxic_wake.tres" id="toxic_wake"]
+[ext_resource type="Resource" path="res://assets/battle/skills/fission_bite.tres" id="fission_bite"]
+[ext_resource type="Resource" path="res://assets/battle/skills/caustic_spray.tres" id="caustic_spray"]
+[ext_resource type="Resource" path="res://assets/battle/skills/fallout.tres" id="fallout"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/radioactive_fish.tres" id="new_frames"]
 [ext_resource type="AudioStream" path="res://assets/audio/Pristine_Biome_Boss.mp3" id="biome_boss_music"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
 [ext_resource type="Texture2D" path="res://assets/sprites/battle/radioactive_fish.png" id="portrait"]
@@ -7,13 +13,17 @@
 [resource]
 resource_name = "Radioactive Fish"
 script = ExtResource("stats")
+animations = ExtResource("new_frames")
+hide_on_defeat = false
 battle_music = ExtResource("biome_boss_music")
 character_id = &"radioactive_fish"
 display_name = "Radioactive Fish"
 texture = ExtResource("portrait")
 is_boss = true
-max_hp = 600
+max_hp = 1960
 max_mp = 0
-offense = 75
-defense = 50
-speed = 30
+offense = 122
+defense = 102
+speed = 70
+infinite_mp = true
+skills = Array[ExtResource("skill_type")]([ExtResource("toxic_wake"), ExtResource("fission_bite"), ExtResource("caustic_spray"), ExtResource("fallout")])

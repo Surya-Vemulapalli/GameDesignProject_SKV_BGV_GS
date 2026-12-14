@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=16 format=3]
+[gd_resource type="Resource" script_class="FighterStats" format=3]
 
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/cortexa.tres" id="new_frames"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
 [ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
 [ext_resource type="Texture2D" path="res://assets/sprites/battle/cortexa_phase1.png" id="form1"]
@@ -14,19 +15,23 @@
 [ext_resource type="Resource" path="res://assets/battle/skills/neural_crush.tres" id="neural_crush"]
 [ext_resource type="Resource" path="res://assets/battle/skills/artillery_barrage.tres" id="artillery_barrage"]
 
+[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Final_Boss.mp3" id="final_music"]
+
 [resource]
 resource_name = "Cortexa"
 script = ExtResource("stats")
+animations = ExtResource("new_frames")
 character_id = &"cortexa"
 display_name = "Cortexa"
 texture = ExtResource("form1")
 infinite_mp = true
 is_boss = true
-max_hp = 1500
+battle_music = ExtResource("final_music")
+max_hp = 2280
 max_mp = 0
-offense = 170
-defense = 110
-speed = 77
+offense = 141
+defense = 91
+speed = 87
 skills = Array[ExtResource("skill_type")]([ExtResource("brain_freeze")])
 form_textures = Array[Texture2D]([ExtResource("form1"), ExtResource("form2"), ExtResource("form3"), ExtResource("form4"), ExtResource("form5")])
 form_skills = Array[ExtResource("skill_type")]([ExtResource("short_circuit"), ExtResource("plating"), ExtResource("mind_beam"), ExtResource("neural_crush"), ExtResource("artillery_barrage")])

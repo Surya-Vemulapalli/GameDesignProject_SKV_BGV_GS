@@ -7,7 +7,7 @@ const TORCHY := preload("res://assets/battle/characters/torchy.tres")
 const OOZUI := preload("res://assets/battle/characters/oozui.tres")
 const LAMINAR := preload("res://assets/battle/characters/laminar.tres")
 
-@onready var leader: Sprite2D = $CriminalLeader
+@onready var leader: Node2D = $CriminalLeader
 @onready var laminar: AnimatedSprite2D = $Laminar
 var _objective: Label
 

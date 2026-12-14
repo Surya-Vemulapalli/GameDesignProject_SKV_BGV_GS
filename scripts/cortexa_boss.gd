@@ -1,5 +1,5 @@
 class_name CortexaBoss
-extends Sprite2D
+extends Node2D
 ## Cortexa, the final boss (Chapter 3), in its arena past the last null realm scene. It waits as
 ## a plain brain; Kelly interacts with it to start the fight (no retreat). In battle it changes
 ## form as it loses HP (see FighterStats.form_textures). Once beaten it's gone, and the ending

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill"]
+
+[resource]
+script = ExtResource("skill")
+display_name = "Abyssal Chill"
+description = "Ice | 0.94x one enemy. -20% offense for 2 turns."
+element = "ice"
+mp_cost = 0
+power = 0.94
+effect = "offense_down"
+effect_strength = 0.2
+effect_turns = 2

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill"]
+
+[resource]
+script = ExtResource("skill")
+display_name = "Whiteout"
+description = "Ice | 0.7x all enemies. -15% speed for 2 turns."
+element = "ice"
+mp_cost = 0
+power = 0.7
+all_targets = true
+effect = "speed_down"
+effect_strength = 0.15
+effect_turns = 2

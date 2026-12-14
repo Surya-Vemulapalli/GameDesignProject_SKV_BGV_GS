@@ -1,15 +1,23 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="FighterStats" format=3]
 
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://assets/battle/skills/dust_pounce.tres" id="dust_pounce"]
+[ext_resource type="Resource" path="res://assets/battle/skills/burrowing_bite.tres" id="burrowing_bite"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/desert_fox.tres" id="new_frames"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
 [ext_resource type="Texture2D" path="res://assets/sprites/battle/desert_fox.png" id="portrait"]
 
 [resource]
 resource_name = "Desert Fox"
 script = ExtResource("stats")
+animations = ExtResource("new_frames")
+hide_on_defeat = false
 character_id = &"desert_fox"
 display_name = "Desert Fox"
 texture = ExtResource("portrait")
-max_hp = 120
-offense = 55
-defense = 35
-speed = 70
+max_hp = 177
+offense = 81
+defense = 42
+speed = 108
+max_mp = 22
+skills = Array[ExtResource("skill_type")]([ExtResource("dust_pounce"), ExtResource("burrowing_bite")])

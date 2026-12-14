@@ -16,7 +16,7 @@ enum Target { ENEMY, ALLY, SELF }
 ## HEAL only: HP restored.
 @export var heal_amount := 0
 
-## Element metadata; matchup multipliers await the approved elemental chart.
+## Direct damage uses this element against the recipient's defense element.
 @export_enum("neutral", "fire", "water", "ice", "electric", "poison") var element: String = "neutral"
 @export var all_targets := false
 @export_range(0.0, 1.0) var defense_ignore := 0.0
@@ -30,3 +30,16 @@ enum Target { ENEMY, ALLY, SELF }
 
 ## Visual choreography only; does not change damage or targeting.
 @export var animation_style: StringName = &"strike"
+
+
+const STRONG_AGAINST := {
+	"fire": "ice", "ice": "poison", "poison": "electric", "electric": "water", "water": "fire",
+}
+
+
+func damage_multiplier(defense_element: String) -> float:
+	if STRONG_AGAINST.get(element) == defense_element:
+		return 1.5
+	if STRONG_AGAINST.get(defense_element) == element:
+		return 0.5
+	return 1.0

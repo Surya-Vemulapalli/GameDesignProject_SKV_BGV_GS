@@ -28,7 +28,15 @@ func start_from_user_gesture(stream: AudioStream, volume_db: float = 0.0) -> voi
 	_player.play()
 
 
+## Pitch scale changes both pitch and playback speed. Bind the ramp to this scene only.
+func slow_to_half(duration: float) -> void:
+	if _player.playing:
+		var ramp := get_tree().current_scene.create_tween().set_trans(Tween.TRANS_SINE)
+		ramp.tween_property(_player, "pitch_scale", 0.5, duration).set_ease(Tween.EASE_IN_OUT)
+
+
 func _on_scene_changed() -> void:
+	_player.pitch_scale = 1.0
 	var scene := get_tree().current_scene
 	var wanted: AudioStreamPlayer = null
 	if scene:
@@ -39,6 +47,11 @@ func _on_scene_changed() -> void:
 	if wanted == null or wanted.stream == null:
 		_player.stop()
 		return
+	# Keep the ruined town theme slowed through the house visit and the return to the rift.
+	if wanted.stream.resource_path == "res://assets/audio/Pristine_Overworld.ogg" \
+			and GameState.has_flag(Chapter3Intro.SAW_RUINS) \
+			and not GameState.has_flag(Chapter3Intro.ENTERED_NULL_REALM):
+		_player.pitch_scale = 0.5
 	_player.volume_db = wanted.volume_db
 	if _player.stream == wanted.stream and _player.playing:
 		return

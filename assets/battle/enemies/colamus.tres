@@ -1,16 +1,23 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="FighterStats" format=3]
 
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://assets/battle/skills/coil_strike.tres" id="coil_strike"]
+[ext_resource type="Resource" path="res://assets/battle/skills/spore_burst.tres" id="spore_burst"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/colamus.tres" id="new_frames"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
 [ext_resource type="Texture2D" path="res://assets/sprites/battle/colamus.png" id="portrait"]
 
 [resource]
 resource_name = "Colamus"
 script = ExtResource("stats")
+animations = ExtResource("new_frames")
+hide_on_defeat = false
 character_id = &"colamus"
 display_name = "Colamus"
 texture = ExtResource("portrait")
-max_hp = 120
-max_mp = 0
-offense = 55
-defense = 35
-speed = 70
+max_hp = 206
+max_mp = 20
+offense = 81
+defense = 59
+speed = 82
+skills = Array[ExtResource("skill_type")]([ExtResource("coil_strike"), ExtResource("spore_burst")])

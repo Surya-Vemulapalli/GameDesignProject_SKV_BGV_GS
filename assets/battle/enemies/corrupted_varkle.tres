@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="FighterStats" format=3]
 
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://assets/battle/skills/void_claw.tres" id="void_claw"]
+[ext_resource type="Resource" path="res://assets/battle/skills/ravenous_leap.tres" id="ravenous_leap"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
 [ext_resource type="Texture2D" path="res://assets/sprites/battle/corrupted/varkle.png" id="portrait"]
-[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
-[ext_resource type="Resource" path="res://assets/battle/skills/sharp_claw.tres" id="sharp_claw"]
 
 [resource]
 resource_name = "Corrupted Varkle"
@@ -11,8 +12,9 @@ script = ExtResource("stats")
 character_id = &"corrupted_varkle"
 display_name = "Corrupted Varkle"
 texture = ExtResource("portrait")
-max_hp = 360
-offense = 165
-defense = 105
-speed = 70
-skills = Array[ExtResource("skill_type")]([ExtResource("sharp_claw")])
+max_hp = 305
+offense = 118
+defense = 86
+speed = 73
+max_mp = 24
+skills = Array[ExtResource("skill_type")]([ExtResource("void_claw"), ExtResource("ravenous_leap")])

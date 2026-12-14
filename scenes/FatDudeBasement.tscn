@@ -3,9 +3,9 @@
 [ext_resource type="Script" path="res://scripts/scene_door.gd" id="1_xvfbg"]
 [ext_resource type="Script" path="res://scripts/chapter2_basement.gd" id="7_basement"]
 [ext_resource type="Script" path="res://scripts/chapter1_story_interactable.gd" id="8_talk"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/bar_human_yellow_frames.tres" id="2_k8yfx"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/fat_dude.tres" id="2_k8yfx"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/crystowl_flap_frames.tres" id="3_q8725"]
-[ext_resource type="SpriteFrames" path="res://assets/battle/enemies/sewer_rat_frames.tres" id="4_5fk4j"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/bramble.tres" id="4_5fk4j"]
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="5_tufgw"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="6_umd4d"]
 
@@ -98,9 +98,10 @@ script = ExtResource("7_basement")
 [node name="FatDude" type="AnimatedSprite2D" parent="Chapter2Basement" unique_id=714495302]
 texture_filter = 1
 position = Vector2(780, 380)
-scale = Vector2(0.62, 0.46)
+scale = Vector2(0.55, 0.55)
 sprite_frames = ExtResource("2_k8yfx")
-animation = &"idle_left"
+animation = &"idle"
+autoplay = "idle"
 
 [node name="Talk" type="Node2D" parent="Chapter2Basement/FatDude"]
 script = ExtResource("8_talk")
@@ -115,14 +116,12 @@ animation = &"idle"
 autoplay = "idle"
 
 [node name="Bramble" type="AnimatedSprite2D" parent="Chapter2Basement" unique_id=590706838]
-modulate = Color(0.62, 0.42, 0.26, 1)
 texture_filter = 1
 position = Vector2(670, 440)
-scale = Vector2(0.12, 0.12)
+scale = Vector2(0.36, 0.36)
 sprite_frames = ExtResource("4_5fk4j")
-animation = &"idle"
-autoplay = "idle"
-flip_h = true
+animation = &"idle_right"
+autoplay = "idle_right"
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=98191755 groups=["player"]]
 position = Vector2(128, 230)
