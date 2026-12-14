@@ -12,13 +12,14 @@ const FIRE_BURST_OFFSETS := [
 
 var _busy := true
 var _dahlia_following := false
-var _dahlia_follow_offset := Vector2.ZERO
+var _trail: Array[Vector2] = []
+const FOLLOW_DISTANCE := 64.0
 
 func _process(_delta: float) -> void:
 	if _busy:
 		$Player.can_move = false
 	if _dahlia_following:
-		_follow_dahlia(_delta)
+		_follow_dahlia()
 
 func _ready() -> void:
 	$Player.facing = "left"
@@ -26,6 +27,9 @@ func _ready() -> void:
 	if GameState.has_flag(TORCHY_INTERVENTION_SHOWN_FLAG):
 		GameState.set_flag("bar_fight_won")
 		_hide_the_thugs()
+		$Torchy.position = Vector2(280, 516)
+		$Torchy.play("idle_right")
+		_start_following()
 		_busy = false
 		$Player.can_move = true
 		return
@@ -60,8 +64,6 @@ func _play_torchy_intervention() -> void:
 	$Torchy.play("walk_down")
 	var walk := create_tween()
 	walk.tween_property($Torchy, "position:y", $Torchy.position.y + 52.0, 1.0)
-	var collision_walk := create_tween()
-	collision_walk.tween_property($TorchyCollision, "position:y", $TorchyCollision.position.y + 52.0, 1.0)
 	await walk.finished
 	if not is_inside_tree():
 		return
@@ -82,25 +84,38 @@ func _play_torchy_intervention() -> void:
 	var approach := create_tween()
 	var target_position := Vector2(280.0, $Torchy.position.y - 50.0)
 	approach.tween_property($Torchy, "position", target_position, 0.9)
-	var collision_approach := create_tween()
-	collision_approach.tween_property($TorchyCollision, "position", target_position + Vector2(0, 16), 0.9)
 	await approach.finished
 	if not is_inside_tree():
 		return
 	$Torchy.play("idle_right")
 	await DialogueBox.show_lines(Chapter1Intro.LINES["bar_torchy_intervention"])
-	_dahlia_follow_offset = $Wife.global_position - $Player.global_position
+	_start_following()
+
+
+func _start_following() -> void:
 	_dahlia_following = true
+	_trail.assign([$Player.position, $Wife.position])
+	DepthSort.apply($Torchy, 32)
 
 
-func _follow_dahlia(delta: float) -> void:
+func _follow_dahlia() -> void:
 	var wife := $Wife as Sprite2D
-	var target: Vector2 = $Player.global_position + _dahlia_follow_offset
-	var movement := target - wife.global_position
-	if movement.length() <= 0.1:
+	var lead: Vector2 = $Player.position
+	if lead == _trail[0]:
 		return
-	wife.global_position = wife.global_position.move_toward(target, $Player.speed * delta)
-	$WifeCollision.global_position = wife.global_position + Vector2(0, 20)
+	_trail.push_front(lead)
+	# Measure along Kelly's actual route so Dahlia rounds the same corners.
+	var remaining := FOLLOW_DISTANCE
+	for i in range(1, _trail.size()):
+		var segment := _trail[i - 1].distance_to(_trail[i])
+		if segment >= remaining:
+			_trail[i] = _trail[i - 1].move_toward(_trail[i], remaining)
+			_trail.resize(i + 1)
+			break
+		remaining -= segment
+	var movement := _trail[-2] - _trail[-1]
+	wife.position = _trail.back()
+	DepthSort.apply(wife, 30)
 	if absf(movement.x) >= absf(movement.y):
 		wife.frame = 1 if movement.x > 0.0 else 2
 	else:

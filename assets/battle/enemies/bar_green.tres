@@ -8,7 +8,7 @@
 
 [sub_resource type="AtlasTexture" id="Portrait"]
 atlas = ExtResource("sheet")
-region = Rect2(0, 0, 160, 160)
+region = Rect2(0, 320, 160, 160)
 
 [resource]
 script = ExtResource("stats")

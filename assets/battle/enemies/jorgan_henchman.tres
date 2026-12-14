@@ -8,7 +8,7 @@
 
 [sub_resource type="AtlasTexture" id="male"]
 atlas = ExtResource("portrait")
-region = Rect2(0, 160, 160, 160)
+region = Rect2(0, 320, 160, 160)
 
 [resource]
 resource_name = "Jorgan Henchman"
@@ -16,7 +16,6 @@ script = ExtResource("stats")
 character_id = &"jorgan_henchman"
 display_name = "Jorgan's Henchman"
 texture = SubResource("male")
-battle_flip_h = true
 blocks_retreat = true
 max_hp = 150
 max_mp = 16

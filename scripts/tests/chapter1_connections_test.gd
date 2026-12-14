@@ -75,7 +75,7 @@ func run() -> void:
 	check(state.has_flag("planting_done"), "Four seeds complete planting")
 	await talk("wife_home")
 	check(state.has_flag("bar_invited"), "Lunch conversation opens bar")
-	await enter("Bar")
+	await enter("BarTiled")
 	await until(func(): return current_scene.scene_file_path == "res://scenes/Battle.tscn", "Bar battle starts")
 	check(current_scene.enemies.size() == 2, "Bar has two thugs")
 	check(state.battle_victory_flag == "bar_battle_won", "Bar victory tracked")

@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://cgohv6hpprfrj"]
 
+[ext_resource type="PackedScene" path="res://scenes/BarDiningSet.tscn" id="dining"]
 [ext_resource type="Script" uid="uid://bdq7dfsf28ips" path="res://scripts/bar_scene.gd" id="1_mit2c"]
 [ext_resource type="AudioStream" uid="uid://cve6jrf5s5aa" path="res://assets/audio/Pristine_Bar.mp3" id="3_d122g"]
 [ext_resource type="Texture2D" uid="uid://p1erij7i8js7" path="res://assets/sprites/Wife.png" id="4_tpihd"]
@@ -11,9 +12,6 @@
 [ext_resource type="Script" uid="uid://c71qep4vl6c48" path="res://scripts/scene_door.gd" id="10_oimpo"]
 [ext_resource type="TileSet" uid="uid://bdby2e2s07blb" path="res://assets/tilesets/atlas_16x_tileset.tres" id="11_lxp74"]
 [ext_resource type="Texture2D" uid="uid://cwtsalxq2wsxf" path="res://assets/images/atlas_16x.png" id="12_d122g"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bar_wife"]
-size = Vector2(42, 22)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bar_character"]
 size = Vector2(28, 20)
@@ -28,16 +26,23 @@ size = Vector2(26.800919, 45.934433)
 atlas = ExtResource("12_d122g")
 region = Rect2(399, 61, 18, 20)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_n46dl"]
-size = Vector2(75.933136, 512.3421)
+[sub_resource type="RectangleShape2D" id="TorchyBody"]
+size = Vector2(76, 104)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lxp74"]
-size = Vector2(36.373276, 93.64858)
+[sub_resource type="RectangleShape2D" id="Counter"]
+size = Vector2(24, 346)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d122g"]
+[sub_resource type="RectangleShape2D" id="CounterEnd"]
+size = Vector2(280, 24)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fbxfn"]
-size = Vector2(271.8488, 78.949036)
+[sub_resource type="RectangleShape2D" id="Stool"]
+size = Vector2(26, 28)
+
+[sub_resource type="RectangleShape2D" id="Wall"]
+size = Vector2(1152, 56)
+
+[sub_resource type="RectangleShape2D" id="Plant"]
+size = Vector2(32, 48)
 
 [node name="Bar" type="Node2D" unique_id=2055680963]
 script = ExtResource("1_mit2c")
@@ -50,7 +55,7 @@ volume_db = -10.0
 autoplay = true
 
 [node name="Wife" type="Sprite2D" parent="." unique_id=414854418]
-position = Vector2(427.84, 516)
+position = Vector2(418, 515)
 scale = Vector2(2.399995, 2.399995)
 z_index = 1000
 z_as_relative = false
@@ -85,13 +90,6 @@ z_as_relative = false
 sprite_frames = ExtResource("7_y5bkj")
 animation = &"idle_down"
 
-[node name="WifeCollision" type="StaticBody2D" parent="." unique_id=1603085601]
-position = Vector2(427.84, 536)
-scale = Vector2(1.0714264, 1.0714264)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WifeCollision" unique_id=1799663351]
-shape = SubResource("RectangleShape2D_bar_wife")
-
 [node name="YellowShirtPatronCollision" type="StaticBody2D" parent="." unique_id=1603085602]
 position = Vector2(160, 530)
 
@@ -104,11 +102,11 @@ position = Vector2(232, 530)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GreenShirtPatronCollision" unique_id=1209513706]
 shape = SubResource("RectangleShape2D_bar_character")
 
-[node name="TorchyCollision" type="StaticBody2D" parent="." unique_id=1603085604]
-position = Vector2(56, 530)
+[node name="Body" type="StaticBody2D" parent="Torchy"]
+position = Vector2(0, 22)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TorchyCollision" unique_id=597295111]
-shape = SubResource("RectangleShape2D_bar_character")
+[node name="Footprint" type="CollisionShape2D" parent="Torchy/Body"]
+shape = SubResource("TorchyBody")
 
 [node name="Spawns" type="Node2D" parent="." unique_id=1940378498]
 
@@ -116,19 +114,18 @@ shape = SubResource("RectangleShape2D_bar_character")
 position = Vector2(576, 548)
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=757991781 groups=["player"]]
-position = Vector2(528, 443.99997)
+position = Vector2(354, 515)
 scale = Vector2(1.04, 1.04)
 script = ExtResource("8_72sim")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1150987023]
 texture_filter = 1
-position = Vector2(-167.35995, 68.48001)
 scale = Vector2(2.28, 2.28)
 sprite_frames = ExtResource("9_bqcxu")
 animation = &"idle_left"
 
 [node name="Feet" type="CollisionShape2D" parent="Player" unique_id=2098745397]
-position = Vector2(-167.35995, 96.48001)
+position = Vector2(0, 28)
 shape = SubResource("RectangleShape2D_player_feet")
 
 [node name="Doorways" type="Node2D" parent="." unique_id=1344925982]
@@ -180,95 +177,89 @@ scale = Vector2(2, 2)
 tile_map_data = PackedByteArray("AAAVABEAAAAQAAAAAAAVABIAAAAQAAEAAAAVABMAAAAQAAIAAAAWABEAAAARAAAAAAAWABIAAAARAAEAAAAWABMAAAARAAIAAAAXABEAAAASAAAAAAAXABIAAAASAAEAAAAXABMAAAASAAIAAAAiABIAAAARAAsAAAAiABMAAAARAAwAAAAgABIAAAAQAAkAAAAgABMAAAAQAAoAAAAAAA4AAAAIAAcAAAACAA4AAAAIAAcAAAAEAA4AAAAIAAcAAAAGAA4AAAAIAAcAAAAIAA4AAAAIAAcAAAAJAA0AAAAIAAcAAAAJAAsAAAAIAAcAAAAJAAkAAAAIAAcAAAAJAAcAAAAIAAcAAAAJAAUAAAAIAAcAAAAJAAMAAAAIAAcAAAAIAAIAAAAIAAcAAAAGAAIAAAAIAAcAAAAEAAIAAAAIAAcAAAACAAIAAAAIAAcAAAAAAAIAAAAIAAcAAAAIAAQAAAAUAAMAAAAIAAkAAAAUAAMAAAAIAAwAAAAUAAMAAAAIAAYAAAAUAAMAAAAPAAQAAAAFAA8AAAAVAAwAAAAFAA8AAAAVAAQAAAAGAA0AAAAbAAwAAAAGAA0AAAAbAAQAAAAFAA0AAAAhAAgAAAAGAA0AAAAbAAgAAAAFAA8AAAAVAAgAAAAFAA0AAAAhAAQAAAAGAA8AAAAPAAwAAAAGAA8AAAAPAA0AAAAPAAkAAAAbAA0AAAAPAAkAAAAhAA0AAAAPAAkAAAAcAAkAAAAPAAkAAAAaAAkAAAAPAAkAAAAgAAkAAAAPAAkAAAAiAAkAAAAPAAkAAAAUAAUAAAAPAAkAAAAWAAUAAAAPAAkAAAAPAAUAAAAPAAkAAAAPAAkAAAAPAAkAAAAbAAUAAAAPAAkAAAAhAAUAAAAPAAkAAAAVAAkAAAAPAAkAAAAUAA0AAAAPAAkAAAAWAA0AAAAPAAkAAAAVAA0AAAAPAAkAAAA=")
 tile_set = ExtResource("11_lxp74")
 
-[node name="Area2D2" type="StaticBody2D" parent="." unique_id=1976907278]
-position = Vector2(592, 312)
-rotation = 3.1415925
-scale = Vector2(4.2467256, 0.8121957)
+[node name="BarFixtures" type="StaticBody2D" parent="."]
+position = Vector2(0, 0)
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D2" unique_id=751647507]
-position = Vector2(102.0159, 59.174164)
-scale = Vector2(1, 0.9999998)
-shape = SubResource("RectangleShape2D_n46dl")
+[node name="BackWall" type="CollisionShape2D" parent="BarFixtures"]
+position = Vector2(576, 28)
+shape = SubResource("Wall")
 
-[node name="Area2D3" type="StaticBody2D" parent="." unique_id=582519609]
-position = Vector2(592, 312)
-rotation = 3.1415925
-scale = Vector2(4.2467256, 0.8121957)
+[node name="Counter" type="CollisionShape2D" parent="BarFixtures"]
+position = Vector2(270, 260)
+shape = SubResource("Counter")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D3" unique_id=821878912]
-position = Vector2(21.954224, 201.99686)
-scale = Vector2(1, 0.9999998)
-shape = SubResource("RectangleShape2D_lxp74")
+[node name="End76" type="CollisionShape2D" parent="BarFixtures"]
+position = Vector2(140, 76)
+shape = SubResource("CounterEnd")
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Area2D3" unique_id=88990999]
-position = Vector2(22.605652, 49.249237)
-scale = Vector2(1, 0.9999998)
-shape = SubResource("RectangleShape2D_lxp74")
+[node name="End420" type="CollisionShape2D" parent="BarFixtures"]
+position = Vector2(140, 420)
+shape = SubResource("CounterEnd")
 
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="Area2D3" unique_id=1358836877]
-position = Vector2(22.605656, -108.348236)
-scale = Vector2(1, 0.9999998)
-shape = SubResource("RectangleShape2D_lxp74")
+[node name="Stool104" type="CollisionShape2D" parent="BarFixtures"]
+position = Vector2(304, 104)
+shape = SubResource("Stool")
 
-[node name="CollisionShape2D5" type="CollisionShape2D" parent="Area2D3" unique_id=1301869445]
-position = Vector2(-22.605682, 204.4217)
-scale = Vector2(1, 0.9999998)
-shape = SubResource("RectangleShape2D_lxp74")
+[node name="Stool168" type="CollisionShape2D" parent="BarFixtures"]
+position = Vector2(304, 168)
+shape = SubResource("Stool")
 
-[node name="CollisionShape2D6" type="CollisionShape2D" parent="Area2D3" unique_id=1137441816]
-position = Vector2(-22.60565, 49.24919)
-scale = Vector2(1, 0.9999998)
-shape = SubResource("RectangleShape2D_lxp74")
+[node name="Stool232" type="CollisionShape2D" parent="BarFixtures"]
+position = Vector2(304, 232)
+shape = SubResource("Stool")
 
-[node name="CollisionShape2D7" type="CollisionShape2D" parent="Area2D3" unique_id=149075445]
-position = Vector2(-22.605646, -108.34828)
-scale = Vector2(1, 0.9999998)
-shape = SubResource("RectangleShape2D_lxp74")
+[node name="Stool296" type="CollisionShape2D" parent="BarFixtures"]
+position = Vector2(304, 296)
+shape = SubResource("Stool")
 
-[node name="CollisionShape2D8" type="CollisionShape2D" parent="Area2D3" unique_id=1160211081]
-position = Vector2(-67.81696, 206.84663)
-scale = Vector2(1, 0.9999998)
-shape = SubResource("RectangleShape2D_lxp74")
+[node name="Stool360" type="CollisionShape2D" parent="BarFixtures"]
+position = Vector2(304, 360)
+shape = SubResource("Stool")
 
-[node name="CollisionShape2D9" type="CollisionShape2D" parent="Area2D3" unique_id=1695777276]
-position = Vector2(-113.028275, 206.84657)
-scale = Vector2(1, 0.9999998)
-shape = SubResource("RectangleShape2D_lxp74")
+[node name="Stool424" type="CollisionShape2D" parent="BarFixtures"]
+position = Vector2(304, 424)
+shape = SubResource("Stool")
 
-[node name="CollisionShape2D10" type="CollisionShape2D" parent="Area2D3" unique_id=304786772]
-position = Vector2(-113.02827, 49.249115)
-scale = Vector2(1, 0.9999998)
-shape = SubResource("RectangleShape2D_lxp74")
+[node name="Plant1040" type="CollisionShape2D" parent="BarFixtures"]
+position = Vector2(1040, 608)
+shape = SubResource("Plant")
 
-[node name="CollisionShape2D11" type="CollisionShape2D" parent="Area2D3" unique_id=92319011]
-position = Vector2(-113.02826, -108.34836)
-scale = Vector2(1, 0.9999998)
-shape = SubResource("RectangleShape2D_lxp74")
+[node name="Plant1104" type="CollisionShape2D" parent="BarFixtures"]
+position = Vector2(1104, 608)
+shape = SubResource("Plant")
 
-[node name="CollisionShape2D12" type="CollisionShape2D" parent="Area2D3" unique_id=1051324726]
-position = Vector2(-67.816956, -108.34832)
-scale = Vector2(1, 0.9999998)
-shape = SubResource("RectangleShape2D_lxp74")
+[node name="DiningSet496_148" parent="." instance=ExtResource("dining")]
+position = Vector2(496, 148)
 
-[node name="CollisionShape2D13" type="CollisionShape2D" parent="Area2D3" unique_id=541958757]
-position = Vector2(-67.81696, 49.249153)
-scale = Vector2(1, 0.9999998)
-shape = SubResource("RectangleShape2D_lxp74")
+[node name="DiningSet688_148" parent="." instance=ExtResource("dining")]
+position = Vector2(688, 148)
 
-[node name="CollisionShape2D14" type="CollisionShape2D" parent="Area2D3" unique_id=643860502]
-position = Vector2(-105.49304, -364.44424)
-scale = Vector2(0.44139048, 2.1327076)
-shape = SubResource("CapsuleShape2D_d122g")
+[node name="DiningSet880_148" parent="." instance=ExtResource("dining")]
+position = Vector2(880, 148)
 
-[node name="CollisionShape2D15" type="CollisionShape2D" parent="Area2D3" unique_id=260774183]
-position = Vector2(-120.56348, -364.44424)
-scale = Vector2(0.44139048, 2.1327076)
-shape = SubResource("CapsuleShape2D_d122g")
+[node name="DiningSet1072_148" parent="." instance=ExtResource("dining")]
+position = Vector2(1072, 148)
 
-[node name="Area2D" type="StaticBody2D" parent="." unique_id=928672820]
+[node name="DiningSet496_276" parent="." instance=ExtResource("dining")]
+position = Vector2(496, 276)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=755364958]
-position = Vector2(574.76636, 23.939053)
-rotation = 3.1415925
-scale = Vector2(4.2467256, 0.8121957)
-shape = SubResource("RectangleShape2D_fbxfn")
+[node name="DiningSet688_276" parent="." instance=ExtResource("dining")]
+position = Vector2(688, 276)
+
+[node name="DiningSet880_276" parent="." instance=ExtResource("dining")]
+position = Vector2(880, 276)
+
+[node name="DiningSet1072_276" parent="." instance=ExtResource("dining")]
+position = Vector2(1072, 276)
+
+[node name="DiningSet496_404" parent="." instance=ExtResource("dining")]
+position = Vector2(496, 404)
+
+[node name="DiningSet688_404" parent="." instance=ExtResource("dining")]
+position = Vector2(688, 404)
+
+[node name="DiningSet880_404" parent="." instance=ExtResource("dining")]
+position = Vector2(880, 404)
+
+[node name="DiningSet1072_404" parent="." instance=ExtResource("dining")]
+position = Vector2(1072, 404)

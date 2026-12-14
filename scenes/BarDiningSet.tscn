@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[sub_resource type="RectangleShape2D" id="Table"]
+size = Vector2(88, 58)
+
+[sub_resource type="RectangleShape2D" id="Seat"]
+size = Vector2(24, 32)
+
+[node name="DiningSet" type="StaticBody2D"]
+
+[node name="Table" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("Table")
+
+[node name="LeftChair" type="CollisionShape2D" parent="."]
+position = Vector2(-64, -12)
+shape = SubResource("Seat")
+
+[node name="RightChair" type="CollisionShape2D" parent="."]
+position = Vector2(64, -12)
+shape = SubResource("Seat")
+
+[node name="FrontChair" type="CollisionShape2D" parent="."]
+position = Vector2(0, 20)
+shape = SubResource("Seat")

@@ -66,7 +66,7 @@ Both sides use `battle_formation.gd`: three members form a triangle, four form a
 
 ## Sprites and defeat behavior
 
-Set `battle_flip_h=true` for right-facing source art (such as the default male henchman) so enemies face the party on the left. Already left-facing enemies keep the default false. This affects battle portraits only.
+Set `battle_flip_h=true` for right-facing source art so enemies face the party on the left. Already left-facing enemies keep the default false. This affects battle portraits only.
 
 FighterStats can reference a static `texture` or `animations: SpriteFrames`; animations take precedence. Frame order, FPS, and looping are in `assets/battle/enemies/*_frames.tres`, referencing extracted PNGs under `assets/sprites/battle/<enemy>/`. Original GIFs remain under `assets/sprites/`. Editing a GIF alone does not update the extracted battle frames.
 
