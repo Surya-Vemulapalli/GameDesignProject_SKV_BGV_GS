@@ -54,6 +54,8 @@ func _play_torchy_intervention() -> void:
 	$Torchy.play("walk_down")
 	var walk := create_tween()
 	walk.tween_property($Torchy, "position:y", $Torchy.position.y + 52.0, 1.0)
+	var collision_walk := create_tween()
+	collision_walk.tween_property($TorchyCollision, "position:y", $TorchyCollision.position.y + 52.0, 1.0)
 	await walk.finished
 	if not is_inside_tree():
 		return
@@ -101,3 +103,5 @@ func _show_fire_burst(centers: Array[Vector2]) -> void:
 func _hide_the_thugs() -> void:
 	$YellowShirtPatron.hide()
 	$GreenShirtPatron.hide()
+	$YellowShirtPatronCollision/CollisionShape2D.set_deferred("disabled", true)
+	$GreenShirtPatronCollision/CollisionShape2D.set_deferred("disabled", true)
