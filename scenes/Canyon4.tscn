@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/canyon_shadows.gd" id="canyon_shadows"]
 [ext_resource type="Texture2D" path="res://assets/images/desert tileset/dry_dirt_3x3.png" id="1_vjcdx"]
 [ext_resource type="Texture2D" path="res://assets/images/desert tileset/slate.png" id="2_gx1wb"]
 [ext_resource type="Texture2D" path="res://assets/images/desert tileset/slate_3x3.png" id="3_oc586"]
@@ -1705,3 +1706,6 @@ limit_left = 0
 limit_top = 0
 limit_right = 3456
 limit_bottom = 648
+
+[node name="Shadows" type="Node2D" parent="World/Ground"]
+script = ExtResource("canyon_shadows")
