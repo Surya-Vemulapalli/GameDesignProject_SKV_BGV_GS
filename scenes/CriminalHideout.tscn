@@ -1,13 +1,15 @@
 [gd_scene format=3 uid="uid://b6p105q6hl7ur"]
 
-[ext_resource type="Texture2D" path="res://assets/images/03_cindervault.png" id="1_background"]
-[ext_resource type="Script" path="res://scripts/chapter2_criminal_hideout.gd" id="2_hideout"]
-[ext_resource type="Script" path="res://scripts/scene_door.gd" id="3_door"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/human4.tres" id="4_leader"]
-[ext_resource type="Script" path="res://scripts/overworld_player.gd" id="5_player"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="6_player_frames"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/lizard_default_frames.tres" id="7_laminar_frames"]
-[ext_resource type="Script" path="res://scripts/depth_sort.gd" id="8_depth_sort"]
+[ext_resource type="Texture2D" uid="uid://dlw5ao6vhi8pb" path="res://assets/images/03_cindervault.png" id="1_background"]
+[ext_resource type="Script" uid="uid://cm1dqpqlwi0uf" path="res://scripts/chapter2_criminal_hideout.gd" id="2_hideout"]
+[ext_resource type="Script" uid="uid://c71qep4vl6c48" path="res://scripts/scene_door.gd" id="3_door"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/criminal_group_leader/criminal_group_leader.tres" id="4_leader"]
+[ext_resource type="Script" uid="uid://ccitae8hau764" path="res://scripts/overworld_player.gd" id="5_player"]
+[ext_resource type="SpriteFrames" uid="uid://ye8f0jl7qrl4" path="res://assets/sprites/player_frames.tres" id="6_player_frames"]
+[ext_resource type="SpriteFrames" uid="uid://vujgmn112mhm" path="res://assets/sprites/lizard_default_frames.tres" id="7_laminar_frames"]
+[ext_resource type="Script" uid="uid://ckx8mp2pthbtm" path="res://scripts/depth_sort.gd" id="8_depth_sort"]
+[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Danger.mp3" id="9_music"]
+[ext_resource type="Script" path="res://scripts/scene_music.gd" id="10_scene_music"]
 
 [sub_resource type="RectangleShape2D" id="ExitShape"]
 size = Vector2(96, 40)
@@ -18,27 +20,31 @@ size = Vector2(20, 8)
 [node name="CriminalHideout" type="Node2D" unique_id=477805331]
 script = ExtResource("2_hideout")
 
+[node name="HideoutMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_music")
+script = ExtResource("10_scene_music")
+
 [node name="Background" type="Sprite2D" parent="." unique_id=1702589011]
+texture_filter = 1
 position = Vector2(576, 324)
 scale = Vector2(1.125, 1.125)
-texture_filter = 1
 texture = ExtResource("1_background")
 
-[node name="CriminalLeader" type="Node2D" parent="."]
+[node name="CriminalLeader" type="Node2D" parent="." unique_id=1764894446]
 texture_filter = 1
 position = Vector2(810, 330)
 scale = Vector2(0.55, 0.55)
 
-[node name="Appearance" type="AnimatedSprite2D" parent="CriminalLeader"]
+[node name="Appearance" type="AnimatedSprite2D" parent="CriminalLeader" unique_id=1083920392]
 texture_filter = 1
-scale = Vector2(1, 1)
+position = Vector2(-158.18181, 327.2727)
 sprite_frames = ExtResource("4_leader")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="Laminar" type="AnimatedSprite2D" parent="."]
+[node name="Laminar" type="AnimatedSprite2D" parent="." unique_id=230142944]
 texture_filter = 1
-position = Vector2(660, 450)
+position = Vector2(464, 515)
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("7_laminar_frames")
 animation = &"idle_down"
@@ -46,40 +52,39 @@ autoplay = "idle_down"
 script = ExtResource("8_depth_sort")
 base_offset = 30.0
 
-[node name="Spawns" type="Node2D" parent="."]
+[node name="Spawns" type="Node2D" parent="." unique_id=289713438]
 
-[node name="FromTown" type="Marker2D" parent="Spawns"]
+[node name="FromTown" type="Marker2D" parent="Spawns" unique_id=1133051520]
 position = Vector2(170, 535)
 
-[node name="Doorways" type="Node2D" parent="."]
+[node name="Doorways" type="Node2D" parent="." unique_id=177979501]
 
-[node name="ToTown" type="Area2D" parent="Doorways"]
+[node name="ToTown" type="Area2D" parent="Doorways" unique_id=1937399391]
 position = Vector2(72, 560)
 script = ExtResource("3_door")
 target_scene = "res://scenes/Overworld.tscn"
 spawn_point = "FromHideout"
 arrival_facing = "right"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/ToTown"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorways/ToTown" unique_id=284350485]
 shape = SubResource("ExitShape")
 
-[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1211534744 groups=["player"]]
 position = Vector2(170, 535)
 motion_mode = 1
 script = ExtResource("5_player")
-bounds = Rect2(0, 0, 1152, 648)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1202281005]
 texture_filter = 1
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("6_player_frames")
 animation = &"idle_down"
 
-[node name="Feet" type="CollisionShape2D" parent="Player"]
+[node name="Feet" type="CollisionShape2D" parent="Player" unique_id=484047107]
 position = Vector2(0, 26)
 shape = SubResource("PlayerFeet")
 
-[node name="Camera2D" type="Camera2D" parent="Player"]
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=907820717]
 limit_left = 0
 limit_top = 0
 limit_right = 1152

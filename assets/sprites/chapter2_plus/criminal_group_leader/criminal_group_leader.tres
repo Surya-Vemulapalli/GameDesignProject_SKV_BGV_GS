@@ -1,0 +1,6 @@
+[gd_resource type="SpriteFrames" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/chapter2_plus/criminal_group_leader/frame_01.png" id="1"]
+
+[resource]
+animations = [{"name": &"idle", "loop": true, "speed": 1.0, "frames": [{"duration": 1.0, "texture": ExtResource("1")}]}]

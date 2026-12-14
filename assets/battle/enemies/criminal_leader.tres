@@ -5,8 +5,8 @@
 [ext_resource type="Resource" path="res://assets/battle/skills/grid_surge.tres" id="grid_surge"]
 [ext_resource type="Resource" path="res://assets/battle/skills/blackout.tres" id="blackout"]
 [ext_resource type="Resource" path="res://assets/battle/skills/overdrive.tres" id="overdrive"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/human4.tres" id="new_frames"]
-[ext_resource type="Texture2D" uid="uid://brsqho1tkpuwf" path="res://assets/sprites/battle/criminal_leader.png" id="portrait"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/criminal_group_leader/criminal_group_leader.tres" id="new_frames"]
+[ext_resource type="Texture2D" path="res://assets/sprites/chapter2_plus/criminal_group_leader/frame_01.png" id="portrait"]
 [ext_resource type="Script" uid="uid://boykrc2vh6eh4" path="res://scripts/battle/fighter_stats.gd" id="stats"]
 
 [resource]
