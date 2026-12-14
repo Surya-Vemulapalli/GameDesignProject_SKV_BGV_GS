@@ -30,7 +30,7 @@ const PLANTING_DONE := "planting_done"
 const SEED_PACKETS := {"carrot": 1, "wheat": 3}
 const SEED_NAMES := {"carrot": "Carrot", "wheat": "Wheat"}
 ## Shown on screen in the backyard until all the seeds are planted.
-const PLANTING_HINT := "Stand next to an empty plot and press Z to plant."
+const PLANTING_HINT := "Stand next to an empty plot and press Z / A to plant."
 
 ## All of the intro's dialogue. Each line is [speaker, text], or [speaker, text, pose] to put the
 ## speaker in a pose for that line (e.g. "knife" for the burglar; see MarketBurglar).
