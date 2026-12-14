@@ -1529,6 +1529,8 @@ area_id = "mountain"
 
 [node name="Encounters" type="Node" parent="." unique_id=2054899954]
 script = ExtResource("9_v1e8j")
+min_steps = 12
+max_steps = 48
 enemy_pool = Array[ExtResource("10_n4mn8")]([ExtResource("11_5fll3"), ExtResource("sleopard_enc"), ExtResource("fox_enc")])
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=54651652]

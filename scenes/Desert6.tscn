@@ -1221,6 +1221,8 @@ position = Vector2(1900, 750)
 
 [node name="Encounters" type="Node" parent="." unique_id=1272048796]
 script = ExtResource("49_xk7s2")
+min_steps = 12
+max_steps = 48
 enemy_pool = Array[ExtResource("50_ksbno")]([ExtResource("51_7hfva"), ExtResource("toxizard_enc"), ExtResource("camel_enc"), ExtResource("fox_enc")])
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=949449023]

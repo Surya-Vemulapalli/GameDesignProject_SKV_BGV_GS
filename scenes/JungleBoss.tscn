@@ -7,7 +7,7 @@
 [ext_resource type="Script" path="res://scripts/scene_door.gd" id="5_qykfl"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/lightning_tapir_frames.tres" id="6_n5oag"]
 [ext_resource type="Script" path="res://scripts/chapter1_story_interactable.gd" id="7_8v3cc"]
-[ext_resource type="AudioStream" path="res://assets/audio/Pristine_Overworld.ogg" id="8_g786u"]
+[ext_resource type="AudioStream" path="res://assets/audio/Rainforest Ruins.wav" id="8_g786u"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="9_vke6s"]
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="10_wqkmk"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="11_t38sn"]

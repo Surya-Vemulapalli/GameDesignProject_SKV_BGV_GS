@@ -9,6 +9,8 @@ extends Node
 ## Gentler encounter pacing once Chapter 2's first arc is complete and Kelly is returning to town.
 @export_range(1, 100) var post_harold_min_steps: int = 24
 @export_range(1, 100) var post_harold_max_steps: int = 48
+## Multiplies the step interval during Chapter 3 (2.0 = half as many encounters).
+@export_range(0.1, 10.0) var chapter3_step_multiplier: float = 1.0
 @export var min_enemies: int = 1
 @export var max_enemies: int = 3
 ## Enemies an encounter is drawn from.
@@ -55,7 +57,9 @@ func _physics_process(_delta: float) -> void:
 func _step_interval() -> Vector2i:
 	if Chapter2Intro.is_active() and GameState.has_flag(Chapter2Intro.SQUAD_JOINED) and not Chapter3Intro.is_active():
 		return Vector2i(post_harold_min_steps, maxi(post_harold_min_steps, post_harold_max_steps))
-	return Vector2i(min_steps, maxi(min_steps, max_steps))
+	var multiplier := chapter3_step_multiplier if Chapter3Intro.is_active() else 1.0
+	var low := roundi(min_steps * multiplier)
+	return Vector2i(low, maxi(low, roundi(max_steps * multiplier)))
 
 
 func _start_encounter() -> void:
