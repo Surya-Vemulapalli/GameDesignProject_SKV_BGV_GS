@@ -7,6 +7,7 @@ const FONT: FontFile = preload("res://assets/fonts/ShinyPeaberry.fnt")
 @onready var save_slots: SaveSlots = %SaveSlots
 @onready var title_music: AudioStreamPlayer = $AudioStreamPlayer
 
+static var _notice_shown := false
 var _audio_started := false
 
 
@@ -16,7 +17,21 @@ func _ready() -> void:
 	continue_button.pressed.connect(_on_continue_pressed)
 	save_slots.slot_chosen.connect(_on_slot_chosen)
 	save_slots.closed.connect(_on_slots_closed)
-	if not continue_button.disabled:
+	if not _notice_shown:
+		_notice_shown = true
+		buttons.hide()
+		var notice: Label = $HeadphoneNotice
+		notice.show()
+		var fade := create_tween()
+		fade.tween_property(notice, "modulate:a", 1.0, 0.3).from(0.0)
+		fade.tween_interval(4.0)
+		fade.tween_property(notice, "modulate:a", 0.0, 0.4)
+		await fade.finished
+		notice.hide()
+		buttons.show()
+	if continue_button.disabled:
+		%NewGameButton.grab_focus()
+	else:
 		continue_button.grab_focus()
 
 

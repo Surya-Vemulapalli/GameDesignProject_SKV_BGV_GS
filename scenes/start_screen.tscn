@@ -61,3 +61,38 @@ autoplay = false
 [node name="SaveSlots" parent="." instance=ExtResource("4_save_slots")]
 unique_name_in_owner = true
 layout_mode = 1
+
+[node name="HeadphoneNotice" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 26
+text = "We recommend playing this game with the audio on
+(computer speakers OR headphones).
+Otherwise, you miss out on the jams"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Notes" type="Control" parent="HeadphoneNotice"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+mouse_filter = 2
+
+[node name="UpperNote" type="Polygon2D" parent="HeadphoneNotice/Notes"]
+position = Vector2(-12, -98)
+color = Color(1, 0.82, 0.45, 1)
+polygon = PackedVector2Array(12, 0, 16, 0, 16, 4, 20, 4, 20, 8, 24, 8, 24, 16, 20, 16, 20, 12, 16, 12, 16, 28, 12, 28, 12, 32, 4, 32, 4, 28, 0, 28, 0, 20, 4, 20, 4, 16, 12, 16)
+
+[node name="LowerNotes" type="Polygon2D" parent="HeadphoneNotice/Notes"]
+position = Vector2(-18, 66)
+color = Color(1, 0.82, 0.45, 1)
+polygon = PackedVector2Array(12, 4, 24, 4, 24, 0, 36, 0, 36, 24, 32, 24, 32, 28, 24, 28, 24, 24, 20, 24, 20, 16, 24, 16, 24, 12, 32, 12, 32, 8, 24, 8, 24, 12, 16, 12, 16, 28, 12, 28, 12, 32, 4, 32, 4, 28, 0, 28, 0, 20, 4, 20, 4, 16, 12, 16)
