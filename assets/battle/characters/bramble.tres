@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="FighterStats" format=3]
 
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/bramble.tres" id="new_frames"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="1"]
 
 [ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
@@ -9,6 +10,7 @@
 
 [resource]
 script = ExtResource("1")
+animations = ExtResource("new_frames")
 character_id = &"bramble"
 display_name = "Bramble"
 attack_elements = PackedStringArray("electric")

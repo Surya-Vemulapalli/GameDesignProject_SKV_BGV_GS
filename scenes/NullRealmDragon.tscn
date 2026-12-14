@@ -7,7 +7,7 @@
 [ext_resource type="Script" path="res://scripts/scene_door.gd" id="5_door"]
 [ext_resource type="Script" path="res://scripts/nightmare_dragon.gd" id="6_dragon"]
 [ext_resource type="Resource" path="res://assets/battle/enemies/nightmare_dragon.tres" id="7_stats"]
-[ext_resource type="Texture2D" path="res://assets/sprites/battle/nightmare_dragon.png" id="8_tex"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/nightmare_dragon.tres" id="8_tex"]
 [ext_resource type="Script" path="res://scripts/chapter1_story_interactable.gd" id="9_talk"]
 [ext_resource type="Texture2D" path="res://assets/images/town/House_Hay_1.png" id="d0"]
 [ext_resource type="Texture2D" path="res://assets/images/town/House_Hay_4_Brown.png" id="d2"]
@@ -63,12 +63,18 @@ arrival_facing = "right"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rifts/Forward"]
 shape = SubResource("RectangleShape2D_rift")
 
-[node name="NightmareDragon" type="Sprite2D" parent="."]
+[node name="NightmareDragon" type="Node2D" parent="."]
 position = Vector2(2300, 1250)
 scale = Vector2(3, 3)
-texture = ExtResource("8_tex")
 script = ExtResource("6_dragon")
 boss_stats = ExtResource("7_stats")
+
+[node name="Appearance" type="AnimatedSprite2D" parent="NightmareDragon"]
+texture_filter = 1
+scale = Vector2(0.2, 0.2)
+sprite_frames = ExtResource("8_tex")
+animation = &"idle"
+autoplay = "idle"
 
 [node name="Talk" type="Node2D" parent="NightmareDragon"]
 position = Vector2(-46, 10)

@@ -59,7 +59,6 @@ func _thieves_run_inside() -> void:
 	busy = true
 	thieves.global_position = thieves_start
 	crystowl.flip_h = false  # Her art faces right, the way they run.
-	bramble.flip_h = true  # His stand-in art faces left.
 	crystowl.play(&"fly")
 	thieves.show()
 	await DialogueBox.show_lines(Chapter2Intro.LINES.ch2_outskirts)

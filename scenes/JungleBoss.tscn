@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/images/Kaz_Togo_Jungle/Jungle.png" id="3_03ane"]
 [ext_resource type="Script" path="res://scripts/depth_sort.gd" id="4_uhlei"]
 [ext_resource type="Script" path="res://scripts/scene_door.gd" id="5_qykfl"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/lightning_tapir_frames.tres" id="6_n5oag"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/lightning_tapir.tres" id="6_n5oag"]
 [ext_resource type="Script" path="res://scripts/chapter1_story_interactable.gd" id="7_8v3cc"]
 [ext_resource type="AudioStream" path="res://assets/audio/Rainforest Ruins.wav" id="8_g786u"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="9_vke6s"]
@@ -429,18 +429,21 @@ position = Vector2(1062, 352)
 [node name="FromWest" type="Marker2D" parent="Spawns" unique_id=1576659608]
 position = Vector2(90, 352)
 
-[node name="Boss" type="AnimatedSprite2D" parent="." unique_id=304324785]
+[node name="Boss" type="Node2D" parent="." unique_id=304324785]
 z_index = 375
 z_as_relative = false
 position = Vector2(332, 330)
 scale = Vector2(2.5, 2.5)
+script = ExtResource("4_uhlei")
+base_offset = 45.0
+
+[node name="Appearance" type="AnimatedSprite2D" parent="Boss"]
+texture_filter = 1
+scale = Vector2(0.2, 0.2)
 sprite_frames = ExtResource("6_n5oag")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.05493
 flip_h = true
-script = ExtResource("4_uhlei")
-base_offset = 45.0
 
 [node name="Talk" type="Node2D" parent="Boss" unique_id=1914242977]
 position = Vector2(0, 24)

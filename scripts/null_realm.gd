@@ -47,6 +47,11 @@ var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	var music := SceneMusic.new()
+	music.stream = preload("res://assets/audio/Pristine_Null.mp3")
+	music.volume_db = -10.0
+	add_child(music)
+
 	_rng.seed = scenery_seed
 	var back := TextureRect.new()
 	back.texture = void_tile

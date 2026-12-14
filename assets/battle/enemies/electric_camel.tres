@@ -1,5 +1,8 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="FighterStats" format=3]
 
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://assets/battle/skills/charged_stomp.tres" id="charged_stomp"]
+[ext_resource type="Resource" path="res://assets/battle/skills/static_haze.tres" id="static_haze"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
 [ext_resource type="Texture2D" path="res://assets/sprites/battle/electric_camel.png" id="portrait"]
 
@@ -9,7 +12,9 @@ script = ExtResource("stats")
 character_id = &"electric_camel"
 display_name = "Electric Camel"
 texture = ExtResource("portrait")
-max_hp = 120
-offense = 55
-defense = 35
-speed = 70
+max_hp = 278
+offense = 83
+defense = 83
+speed = 38
+max_mp = 24
+skills = Array[ExtResource("skill_type")]([ExtResource("charged_stomp"), ExtResource("static_haze")])

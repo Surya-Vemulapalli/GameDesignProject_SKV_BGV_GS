@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="Script" path="res://scripts/bramble_motion.gd" id="bramble_motion"]
 [ext_resource type="Texture2D" path="res://assets/spritesheets/roads2W.png" id="1_csby1"]
 [ext_resource type="Texture2D" path="res://assets/images/Oak_Tree.png" id="2_ir1ql"]
 [ext_resource type="Script" path="res://scripts/depth_sort.gd" id="3_afhc0"]
@@ -14,7 +15,7 @@
 [ext_resource type="Resource" path="res://assets/battle/enemies/woodall.tres" id="9_woodall"]
 [ext_resource type="Script" path="res://scripts/chapter2_chase.gd" id="10_bawf3"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/crystowl_flap_frames.tres" id="11_ogcbr"]
-[ext_resource type="SpriteFrames" path="res://assets/battle/enemies/sewer_rat_frames.tres" id="12_4dj7l"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/bramble.tres" id="12_4dj7l"]
 [ext_resource type="AudioStream" path="res://assets/audio/Pristine_Overworld.ogg" id="13_xh3f7"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="14_dun11"]
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="15_406lj"]
@@ -261,13 +262,13 @@ animation = &"idle"
 autoplay = "idle"
 
 [node name="Bramble" type="AnimatedSprite2D" parent="Chapter2Chase/Thieves" unique_id=1246396634]
-modulate = Color(0.62, 0.42, 0.26, 1)
 texture_filter = 1
 position = Vector2(46, 18)
-scale = Vector2(0.12, 0.12)
+scale = Vector2(0.36, 0.36)
 sprite_frames = ExtResource("12_4dj7l")
-animation = &"idle"
-autoplay = "idle"
+animation = &"idle_right"
+autoplay = "idle_right"
+script = ExtResource("bramble_motion")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1968423143]
 stream = ExtResource("13_xh3f7")

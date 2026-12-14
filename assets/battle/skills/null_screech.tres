@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill"]
+
+[resource]
+script = ExtResource("skill")
+display_name = "Null Screech"
+description = "Neutral | 0.68x all enemies. -12% offense for 2 turns."
+element = "neutral"
+mp_cost = 4
+power = 0.68
+all_targets = true
+effect = "offense_down"
+effect_strength = 0.12
+effect_turns = 2

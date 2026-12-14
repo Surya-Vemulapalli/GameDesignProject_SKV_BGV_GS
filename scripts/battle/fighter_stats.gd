@@ -37,5 +37,23 @@ extends Resource
 @export var battle_music: AudioStream
 
 
+## Use the most common element across all forms. Ties and untyped kits stay neutral.
+func defense_element() -> String:
+	var counts := {}
+	var highest := 0
+	var affinity := "neutral"
+	for skill in skills + form_skills:
+		if skill == null or skill.kind == Skill.Kind.HEAL or skill.element == "neutral":
+			continue
+		var count: int = counts.get(skill.element, 0) + 1
+		counts[skill.element] = count
+		if count > highest:
+			highest = count
+			affinity = skill.element
+		elif count == highest:
+			affinity = "neutral"
+	return affinity
+
+
 func get_stat_total() -> int:
 	return offense + defense + speed

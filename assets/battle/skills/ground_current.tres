@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill"]
+
+[resource]
+script = ExtResource("skill")
+display_name = "Ground Current"
+description = "Electric | 0.95x one enemy. -30% speed for 2 turns."
+element = "electric"
+mp_cost = 0
+power = 0.95
+effect = "speed_down"
+effect_strength = 0.3
+effect_turns = 2

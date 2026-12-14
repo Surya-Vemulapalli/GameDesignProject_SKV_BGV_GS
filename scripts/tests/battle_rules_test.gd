@@ -36,6 +36,40 @@ func run_checks() -> void:
 	var examples := {"kelly": ["piercing_strike", 91], "elementa": ["flame_breath", 115], "torchy": ["blazing_horns", 141], "laminar": ["pressure_lance", 85], "oozui": ["toxic_glob", 17], "crystowl": ["ice_shard", 54], "bramble": ["thunder_quill", 71]}
 	for id in examples:
 		check(battle._calc_damage(fighter(id), dummy, move(examples[id][0])).amount == examples[id][1], id + " approved damage example")
+	# Each row lists the vulnerable and resistant defender, respectively.
+	var matchups := {"fire": ["ice", "water"], "water": ["fire", "electric"], "electric": ["water", "poison"], "poison": ["electric", "ice"], "ice": ["poison", "fire"], "neutral": ["", ""]}
+	var attack := Skill.new()
+	var source := FighterStats.new()
+	source.offense = 100
+	var attacker := Battler.new(source, false)
+	var target_stats := FighterStats.new()
+	target_stats.defense = 40
+	var target := Battler.new(target_stats, true)
+	for element in matchups:
+		attack.element = element
+		for affinity in matchups:
+			var affinity_move := Skill.new()
+			affinity_move.element = affinity
+			target_stats.skills.assign([affinity_move])
+			var expected := 80
+			if affinity == matchups[element][0]:
+				expected = 120
+			elif affinity == matchups[element][1]:
+				expected = 40
+			check(battle._calc_damage(attacker, target, attack).amount == expected, element + " against " + affinity)
+		check(attack.damage_multiplier(fighter("elementa").stats.defense_element()) == 1.0, "Elementa stays neutral")
+	var heal := Skill.new()
+	heal.kind = Skill.Kind.HEAL
+	heal.element = "water"
+	target_stats.skills.assign([move("flame_breath"), basic, heal])
+	check(target_stats.defense_element() == "fire", "Ignore heals and neutral attacks")
+	target_stats.form_skills.assign([move("pressure_lance")])
+	check(target_stats.defense_element() == "neutral", "Tied elements across forms")
+	target_stats.form_skills.append(move("blazing_horns"))
+	check(target_stats.defense_element() == "fire", "Most common element wins")
+	var scarab := Battler.new(load("res://assets/battle/enemies/aquatic_scarab.tres"), true)
+	check(move("thunder_quill").damage_multiplier(scarab.stats.defense_element()) == 1.5, "Scarab is weak to electric")
+	check(move("flame_breath").damage_multiplier(fighter("laminar").stats.defense_element()) == 0.5, "Laminar resists fire")
 	# Sample the real RNG with a fixed seed; check bounds and both sides of normal.
 	battle.damage_variance = 0.10
 	seed(12345)

@@ -1,5 +1,5 @@
 class_name NightmareDragon
-extends Sprite2D
+extends Node2D
 ## The Nightmare Dragon, the null realm's mini-boss (Chapter 3), halfway through the null realm.
 ## It blocks the bridge to the rift onward; Kelly interacts with it to start the fight (no
 ## retreat). Once beaten it's gone and the bridge is clear.

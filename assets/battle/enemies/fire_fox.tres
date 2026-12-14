@@ -1,15 +1,23 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="FighterStats" format=3]
 
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://assets/battle/skills/cinder_fang.tres" id="cinder_fang"]
+[ext_resource type="Resource" path="res://assets/battle/skills/brush_fire.tres" id="brush_fire"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/fire_fox.tres" id="new_frames"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
 [ext_resource type="Texture2D" path="res://assets/sprites/battle/fire_fox.png" id="portrait"]
 
 [resource]
 resource_name = "Fire Fox"
 script = ExtResource("stats")
+animations = ExtResource("new_frames")
+hide_on_defeat = false
 character_id = &"fire_fox"
 display_name = "Fire Fox"
 texture = ExtResource("portrait")
-max_hp = 120
-offense = 55
-defense = 35
-speed = 70
+max_hp = 174
+offense = 93
+defense = 44
+speed = 96
+max_mp = 24
+skills = Array[ExtResource("skill_type")]([ExtResource("cinder_fang"), ExtResource("brush_fire")])

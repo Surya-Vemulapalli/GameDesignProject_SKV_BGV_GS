@@ -7,7 +7,7 @@
 [ext_resource type="Script" path="res://scripts/scene_door.gd" id="5_door"]
 [ext_resource type="Script" path="res://scripts/cortexa_boss.gd" id="6_cortexa"]
 [ext_resource type="Resource" path="res://assets/battle/enemies/cortexa.tres" id="7_stats"]
-[ext_resource type="Texture2D" path="res://assets/sprites/cortexa_overworld.png" id="8_tex"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/cortexa.tres" id="8_tex"]
 [ext_resource type="Script" path="res://scripts/chapter1_story_interactable.gd" id="9_talk"]
 [ext_resource type="Script" path="res://scripts/chapter3_ending.gd" id="15_ending"]
 [ext_resource type="Texture2D" path="res://assets/images/town/House_Hay_2_Purple.png" id="d1"]
@@ -50,12 +50,18 @@ arrival_facing = "up"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rifts/Back"]
 shape = SubResource("RectangleShape2D_rift")
 
-[node name="Cortexa" type="Sprite2D" parent="."]
+[node name="Cortexa" type="Node2D" parent="."]
 position = Vector2(2300, 900)
 scale = Vector2(3, 3)
-texture = ExtResource("8_tex")
 script = ExtResource("6_cortexa")
 boss_stats = ExtResource("7_stats")
+
+[node name="Appearance" type="AnimatedSprite2D" parent="Cortexa"]
+texture_filter = 1
+scale = Vector2(0.2, 0.2)
+sprite_frames = ExtResource("8_tex")
+animation = &"idle"
+autoplay = "idle"
 
 [node name="Talk" type="Node2D" parent="Cortexa"]
 position = Vector2(0, 22)

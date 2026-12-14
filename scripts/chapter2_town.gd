@@ -180,7 +180,7 @@ func _start_line(direction: Vector2) -> void:
 	_trail = [head - direction.normalized() * follow_gap, head]
 	_line_active = true
 	_face(crystowl, direction.x)
-	_face(bramble, direction.x)
+
 	_update_line()
 
 
@@ -202,16 +202,13 @@ func _update_line() -> void:
 			break
 		remaining -= step
 		spot = _trail[i]
-	var bramble_moved := spot.x - bramble.global_position.x
-	if absf(bramble_moved) > 0.1:
-		_face(bramble, bramble_moved)
 	bramble.global_position = spot + Vector2(0, 14)  # He's shorter; keep their feet level.
 	while _trail.size() > 200:
 		_trail.remove_at(0)
 
 
 ## Turns a sprite to face its direction of travel. Crystowl's art (a party portrait) faces right;
-## Bramble's stand-in (an enemy sprite) faces left.
+## Bramble follows his own direction of travel.
 func _face(sprite: CanvasItem, dx: float) -> void:
 	if absf(dx) <= 0.1:
 		return
@@ -246,7 +243,7 @@ func start_camp_out() -> void:
 	# They turn to run right: Bramble steps round behind Crystowl so she still leads the line.
 	_line_active = false
 	_face(crystowl, 1.0)
-	_face(bramble, 1.0)
+
 	var regroup := create_tween()
 	regroup.tween_property(bramble, "global_position", thieves.global_position + Vector2(-follow_gap, 14), 0.3)
 	await regroup.finished

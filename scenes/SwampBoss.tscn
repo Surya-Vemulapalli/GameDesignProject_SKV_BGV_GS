@@ -12,7 +12,7 @@
 [ext_resource type="Script" path="res://scripts/chapter1_story_interactable.gd" id="10_seu65"]
 [ext_resource type="Script" path="res://scripts/overworld_player.gd" id="11_efnhe"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/player_frames.tres" id="12_c7kin"]
-[ext_resource type="Texture2D" path="res://assets/sprites/battle/radioactive_fish.png" id="fish_tex"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/radioactive_fish.tres" id="fish_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hwk8l"]
 size = Vector2(12.3, 8)
@@ -531,15 +531,21 @@ stream = ExtResource("8_huuyx")
 volume_db = -10.0
 script = ExtResource("9_b52wl")
 
-[node name="Boss" type="Sprite2D" parent="." unique_id=576147010]
+[node name="Boss" type="Node2D" parent="." unique_id=576147010]
 z_index = 394
 z_as_relative = false
 position = Vector2(292, 330)
 scale = Vector2(2.5, 2.5)
-texture = ExtResource("fish_tex")
-flip_h = true
 script = ExtResource("4_e5pk4")
 base_offset = 64.0
+
+[node name="Appearance" type="AnimatedSprite2D" parent="Boss"]
+texture_filter = 1
+scale = Vector2(0.2, 0.2)
+sprite_frames = ExtResource("fish_tex")
+animation = &"idle"
+autoplay = "idle"
+flip_h = true
 
 [node name="Talk" type="Node2D" parent="Boss" unique_id=540528790]
 position = Vector2(0, 19)

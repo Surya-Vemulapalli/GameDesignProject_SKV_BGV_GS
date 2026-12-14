@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill"]
+
+[resource]
+script = ExtResource("skill")
+display_name = "Low Kick"
+description = "Neutral | 0.85x one enemy. -20% speed for 2 turns."
+element = "neutral"
+mp_cost = 4
+power = 0.85
+effect = "speed_down"
+effect_strength = 0.2
+effect_turns = 2

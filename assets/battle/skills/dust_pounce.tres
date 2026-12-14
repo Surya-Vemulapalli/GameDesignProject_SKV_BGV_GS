@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill"]
+
+[resource]
+script = ExtResource("skill")
+display_name = "Dust Pounce"
+description = "Neutral | 1.06x one enemy. 15% flinch before target acts."
+element = "neutral"
+mp_cost = 3
+power = 1.06
+effect = "flinch"
+effect_chance = 0.15

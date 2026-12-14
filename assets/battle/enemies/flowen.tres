@@ -1,5 +1,8 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="FighterStats" format=3]
 
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://assets/battle/skills/petal_gust.tres" id="petal_gust"]
+[ext_resource type="Resource" path="res://assets/battle/skills/pollen_sting.tres" id="pollen_sting"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
 [ext_resource type="Texture2D" path="res://assets/sprites/battle/flowen.png" id="portrait"]
 
@@ -9,7 +12,9 @@ script = ExtResource("stats")
 character_id = &"flowen"
 display_name = "Flowen"
 texture = ExtResource("portrait")
-max_hp = 120
-offense = 55
-defense = 35
-speed = 70
+max_hp = 169
+offense = 75
+defense = 45
+speed = 95
+max_mp = 26
+skills = Array[ExtResource("skill_type")]([ExtResource("petal_gust"), ExtResource("pollen_sting")])

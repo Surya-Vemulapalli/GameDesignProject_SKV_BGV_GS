@@ -58,6 +58,7 @@ func _ready() -> void:
 	pulse.tween_property(cracks, "modulate:a", 1.0, 1.4).set_trans(Tween.TRANS_SINE)
 	if not GameState.has_flag(Chapter3Intro.SAW_RUINS):
 		await get_tree().create_timer(0.6).timeout
+		Music.slow_to_half(4.0)
 		var player := get_tree().get_first_node_in_group("player")
 		if player:
 			player.can_move = false

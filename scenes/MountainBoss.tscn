@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/images/MountainPlants,TreesAndOther.png" id="5_oedjv"]
 [ext_resource type="Script" path="res://scripts/depth_sort.gd" id="6_asbjq"]
 [ext_resource type="Script" path="res://scripts/scene_door.gd" id="7_t23sy"]
-[ext_resource type="Texture2D" path="res://assets/sprites/battle/cryogenic_vulture.png" id="8_gt2ky"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/cryogenic_vulture.tres" id="8_gt2ky"]
 [ext_resource type="Script" path="res://scripts/chapter1_story_interactable.gd" id="9_ypxph"]
 [ext_resource type="AudioStream" uid="uid://dgbdnwqpjrmvb" path="res://assets/audio/Winter Magic.mp3" id="10_e5gnp"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="11_g3n0q"]
@@ -398,12 +398,18 @@ shape = SubResource("RectangleShape2D_c6ak5")
 [node name="FromPrev" type="Marker2D" parent="Spawns" unique_id=1292210220]
 position = Vector2(90, 352)
 
-[node name="Boss" type="Sprite2D" parent="." unique_id=620033684]
+[node name="Boss" type="Node2D" parent="." unique_id=620033684]
 position = Vector2(860, 320)
 scale = Vector2(2.4, 2.4)
-texture = ExtResource("8_gt2ky")
 script = ExtResource("6_asbjq")
 base_offset = 70.0
+
+[node name="Appearance" type="AnimatedSprite2D" parent="Boss"]
+texture_filter = 1
+scale = Vector2(0.2, 0.2)
+sprite_frames = ExtResource("8_gt2ky")
+animation = &"idle"
+autoplay = "idle"
 
 [node name="Talk" type="Node2D" parent="Boss" unique_id=238177931]
 position = Vector2(0, 26)

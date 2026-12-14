@@ -1,15 +1,23 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="FighterStats" format=3]
 
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://assets/battle/skills/rime_fang.tres" id="rime_fang"]
+[ext_resource type="Resource" path="res://assets/battle/skills/crystal_needle.tres" id="crystal_needle"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/ice_fox.tres" id="new_frames"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
 [ext_resource type="Texture2D" path="res://assets/sprites/battle/ice_fox.png" id="portrait"]
 
 [resource]
 resource_name = "Ice Fox"
 script = ExtResource("stats")
+animations = ExtResource("new_frames")
+hide_on_defeat = false
 character_id = &"ice_fox"
 display_name = "Ice Fox"
 texture = ExtResource("portrait")
-max_hp = 120
-offense = 55
-defense = 35
-speed = 70
+max_hp = 182
+offense = 82
+defense = 48
+speed = 103
+max_mp = 24
+skills = Array[ExtResource("skill_type")]([ExtResource("rime_fang"), ExtResource("crystal_needle")])

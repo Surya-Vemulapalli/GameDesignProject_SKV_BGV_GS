@@ -1,16 +1,27 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="FighterStats" format=3]
 
+[ext_resource type="Script" path="res://scripts/battle/skill.gd" id="skill_type"]
+[ext_resource type="Resource" path="res://assets/battle/skills/heavy_hand.tres" id="heavy_hand"]
+[ext_resource type="Resource" path="res://assets/battle/skills/floor_shake.tres" id="floor_shake"]
+[ext_resource type="Resource" path="res://assets/battle/skills/bear_hug.tres" id="bear_hug"]
+[ext_resource type="Resource" path="res://assets/battle/skills/belly_flop.tres" id="belly_flop"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/fat_dude.tres" id="new_frames"]
 [ext_resource type="Script" path="res://scripts/battle/fighter_stats.gd" id="stats"]
 [ext_resource type="Texture2D" path="res://assets/sprites/battle/fat_dude.png" id="portrait"]
 
 [resource]
 resource_name = "Harold"
 script = ExtResource("stats")
+animations = ExtResource("new_frames")
+hide_on_defeat = false
 character_id = &"fat_dude"
 display_name = "Harold"
 texture = ExtResource("portrait")
 is_boss = true
-max_hp = 600
-offense = 75
-defense = 50
-speed = 30
+max_hp = 1500
+offense = 117
+defense = 89
+speed = 42
+max_mp = 0
+infinite_mp = true
+skills = Array[ExtResource("skill_type")]([ExtResource("heavy_hand"), ExtResource("floor_shake"), ExtResource("bear_hug"), ExtResource("belly_flop")])

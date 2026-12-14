@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/images/desert tileset/slate_3x3.png" id="6_kj51w"]
 [ext_resource type="Script" path="res://scripts/depth_sort.gd" id="7_0850w"]
 [ext_resource type="Script" path="res://scripts/scene_door.gd" id="8_60ox4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/battle/fiery_moth.png" id="moth_tex"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/chapter2_plus/fiery_moth.tres" id="moth_tex"]
 [ext_resource type="Script" path="res://scripts/chapter1_story_interactable.gd" id="10_mj85w"]
 [ext_resource type="AudioStream" path="res://assets/audio/We Ride At Dawn! (loop).mp3" id="11_3e8og"]
 [ext_resource type="Script" path="res://scripts/scene_music.gd" id="12_30kc1"]
@@ -554,12 +554,18 @@ shape = SubResource("RectangleShape2D_iuux4")
 [node name="FromPrev" type="Marker2D" parent="Spawns" unique_id=132449432]
 position = Vector2(90, 352)
 
-[node name="Boss" type="Sprite2D" parent="." unique_id=302974186]
+[node name="Boss" type="Node2D" parent="." unique_id=302974186]
 position = Vector2(860, 330)
 scale = Vector2(2.5, 2.5)
-texture = ExtResource("moth_tex")
 script = ExtResource("7_0850w")
 base_offset = 70.0
+
+[node name="Appearance" type="AnimatedSprite2D" parent="Boss"]
+texture_filter = 1
+scale = Vector2(0.2, 0.2)
+sprite_frames = ExtResource("moth_tex")
+animation = &"idle"
+autoplay = "idle"
 
 [node name="Talk" type="Node2D" parent="Boss" unique_id=479050912]
 position = Vector2(0, 24)

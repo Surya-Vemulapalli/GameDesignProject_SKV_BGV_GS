@@ -33,6 +33,9 @@ const ACTIVE_COLOR := Color(1.0, 0.85, 0.3)
 ## Per-target damage roll around normal damage; 0 disables randomness.
 @export_range(0.0, 0.5, 0.01) var damage_variance := 0.10
 
+## MP recovered when a party member successfully takes the Defend action.
+@export_range(0, 40) var defend_mp_restore := 4
+
 ## Emitted with the chosen value while the player is picking (null means "back").
 signal _picked(value: Variant)
 signal _accepted
@@ -46,7 +49,6 @@ signal _accepted
 @onready var message_label: Label = %MessageLabel
 @onready var action_panel: PanelContainer = $BottomPanel
 @onready var description_label: Label = %DescriptionLabel
-@onready var description_scroll: ScrollContainer = %DescriptionScroll
 @onready var command_buttons := {
 	&"attack": %AttackButton as Button,
 	&"skills": %SkillsButton as Button,
@@ -81,6 +83,9 @@ func _ready() -> void:
 	command_menu.hide()
 	skill_menu.hide()
 	action_panel.hide()
+	# Fit the visible command or skill rows, including when returning to a shorter menu.
+	action_panel.minimum_size_changed.connect(func() -> void:
+		action_panel.offset_bottom = action_panel.offset_top + action_panel.get_combined_minimum_size().y)
 
 	var enemy_stats := default_enemies
 	if GameState.pending_enemies.is_empty() and not random_enemy_pool.is_empty():
@@ -130,9 +135,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F8:
 		get_viewport().set_input_as_handled()
 		_set_all_enemies_to_one_hp()
-	elif _picking and skill_menu.visible and _is_description_scroll_input(event):
-		get_viewport().set_input_as_handled()
-		_scroll_description(_description_scroll_direction(event))
 	elif _picking and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_sound(&"ui_cancel")
@@ -143,27 +145,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	):
 		get_viewport().set_input_as_handled()
 		_accepted.emit()
-
-
-func _is_description_scroll_input(event: InputEvent) -> bool:
-	if event is InputEventKey and event.pressed and not event.echo:
-		return event.keycode in [KEY_PAGEUP, KEY_PAGEDOWN]
-	if event is InputEventJoypadButton and event.pressed:
-		return event.button_index in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]
-	return false
-
-
-func _description_scroll_direction(event: InputEvent) -> int:
-	if event is InputEventKey:
-		return -1 if event.keycode == KEY_PAGEUP else 1
-	if event is InputEventJoypadButton:
-		return -1 if event.button_index == JOY_BUTTON_LEFT_SHOULDER else 1
-	return 0
-
-
-func _scroll_description(direction: int) -> void:
-	var amount := maxi(48, int(description_scroll.size.y * 0.75))
-	description_scroll.scroll_vertical += direction * amount
 
 
 func _set_all_enemies_to_one_hp() -> void:
@@ -287,6 +268,17 @@ func _end_battle(text: String, next_scene: String, cue: StringName) -> void:
 ## Returns {action = &"back"}, {action = &"defend"}, {action = &"run"}, or {action = &"skill", skill = ..., target = ...}.
 func _player_command(actor: Battler) -> Dictionary:
 	actor.name_label.modulate = ACTIVE_COLOR
+	var outline := StyleBoxFlat.new()
+	outline.draw_center = false
+	outline.border_color = ACTIVE_COLOR
+	outline.set_border_width_all(3)
+	var marker := Panel.new()
+	marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	marker.add_theme_stylebox_override("panel", outline)
+	actor.button.add_child(marker)
+	marker.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	marker.size = Vector2(98, 98)
+	marker.position = (actor.button.size - marker.size) * 0.5
 	command_buttons[&"skills"].disabled = actor.stats.skills.is_empty()
 
 	var result := {}
@@ -320,6 +312,7 @@ func _player_command(actor: Battler) -> Dictionary:
 					result = {action = &"run"}
 
 	command_menu.hide()
+	marker.queue_free()
 	actor.name_label.modulate = Color.WHITE
 	return result
 
@@ -398,6 +391,12 @@ func _perform(actor: Battler, command: Dictionary) -> bool:
 	match command.action:
 		&"defend":
 			actor.defending = true
+			if not actor.is_enemy and not actor.stats.infinite_mp:
+				var restored := mini(defend_mp_restore, actor.stats.max_mp - actor.mp)
+				if restored > 0:
+					actor.mp += restored
+					_refresh_view(actor)
+					_float_text(actor, "+%d MP" % restored, MP_COLOR)
 			_sound(&"guard")
 			await _say("%s is defending." % actor.display_name)
 		&"run":
@@ -508,7 +507,10 @@ func _update_form(battler: Battler) -> void:
 	if form == battler.shown_form:
 		return
 	battler.shown_form = form
-	if battler.portrait is TextureRect:
+	var animation := "idle" if form == 0 else "phase_%d" % (form + 1)
+	if battler.sprite and battler.sprite.sprite_frames.has_animation(animation):
+		battler.sprite.play(animation)
+	elif battler.portrait is TextureRect:
 		battler.portrait.texture = battler.stats.form_textures[form]
 	_hit_effect(battler)
 	await _say("%s changes form!" % battler.display_name)
@@ -535,7 +537,8 @@ func _effect_origin(battler: Battler) -> Vector2:
 func _calc_damage(attacker: Battler, defender: Battler, skill: Skill) -> Dictionary:
 	var defense := defender.effective_stat("defense") * (1.0 - skill.defense_ignore)
 	var raw := attacker.effective_stat("offense") * skill.power - defense * 0.5
-	var normal_damage := maxi(ceili(raw), 1)
+	var base_damage := maxi(ceili(raw), 1)
+	var normal_damage := ceili(base_damage * skill.damage_multiplier(defender.stats.defense_element()))
 	var minimum := maxi(ceili(normal_damage * (1.0 - damage_variance)), 1)
 	var maximum := maxi(floori(normal_damage * (1.0 + damage_variance)), minimum)
 	return {amount = randi_range(minimum, maximum)}
@@ -649,7 +652,6 @@ func _set_pickable(buttons: Array, pickable: bool) -> void:
 
 func _set_description(text: String, color := Color("e8dfc8")) -> void:
 	description_label.text = text
-	description_scroll.scroll_vertical = 0
 	description_label.add_theme_color_override("font_color", color)
 
 
@@ -660,7 +662,7 @@ func _describe_command(command: StringName) -> void:
 	var descriptions := {
 		&"attack": "Attack one enemy using offense against defense.",
 		&"skills": "Choose an MP-powered skill. Hover or focus a move to see its effect.",
-		&"defend": "Halve incoming damage until this character's next turn.",
+		&"defend": "Halve incoming damage until your next turn and recover %d MP." % defend_mp_restore,
 		&"run": "Try to retreat with the entire party. Speed affects the chance of escape.",
 	}
 	_set_description(descriptions[command])
@@ -676,6 +678,7 @@ func _apply_font() -> void:
 	battle_theme.set_color("font_focus_color", "Button", Color("e5fff0"))
 	battle_theme.set_color("font_pressed_color", "Button", Color("a9d9c2"))
 	battle_theme.set_color("font_disabled_color", "Button", Color("71807e"))
+	description_label.add_theme_font_override("font", HUD_FONT)
 	description_label.add_theme_color_override("font_color", Color("e8dfc8"))
 	message_label.add_theme_color_override("font_color", Color("d8d2f0"))
 	theme = battle_theme
@@ -731,8 +734,8 @@ func _build_combatant_view(battler: Battler, container: Container, large: bool) 
 		portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		button.add_child(portrait)
 		portrait.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-		portrait.offset_left = -70
-		portrait.offset_right = 70
+		portrait.offset_left = -46 if crowded else -70
+		portrait.offset_right = 46 if crowded else 70
 		portrait.offset_top = -92 if crowded else -140
 		portrait.offset_bottom = 0
 	else:
